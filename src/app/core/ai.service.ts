@@ -189,6 +189,16 @@ export class AiService {
     this.update({ apiKey: '' });
   }
 
+  /** Nyckeln som den är — bara för att dela den i en länk. */
+  key(): string {
+    return this.settings().apiKey;
+  }
+
+  /** Sparar en nyckel som kom med en delad länk, utan att pröva den först. */
+  applySharedKey(apiKey: string): void {
+    this.update({ apiKey: apiKey.trim() });
+  }
+
   /** Nollställer räkningen av det förbrukade. */
   resetSpent(): void {
     this.update({ spent: 0 });
