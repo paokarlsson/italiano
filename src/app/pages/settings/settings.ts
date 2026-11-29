@@ -10,6 +10,7 @@ import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { LibraryService } from '../../core/library.service';
 import { STOCK_TARGET, SupplyService } from '../../core/supply.service';
 import { ToastService } from '../../core/toast.service';
+import { shareUrl } from '../../core/share-keys';
 import { megabytes } from '../../core/utils';
 import { Permission, VoiceError, VoiceService } from '../../core/voice.service';
 import { Voice } from '../../models/leggi.models';
@@ -63,6 +64,13 @@ export class Settings {
   protected readonly claudeError = signal('');
   protected readonly voiceError = signal('');
   protected readonly googleError = signal('');
+  /** Vilka nycklar som följer med i delningslänken. */
+  protected readonly shareClaude = signal(true);
+  protected readonly shareVoice = signal(true);
+  /** Sant när någon nyckel är vald och finns. */
+  protected readonly canShare = computed(
+    () => (this.shareClaude() && this.ai.hasKey()) || (this.shareVoice() && this.voice.hasKey()),
+  );
 
   /**
    * Google-inloggningen behövs bara för att publicera. Den visas när det finns något att
@@ -195,6 +203,33 @@ export class Settings {
   protected resetTemplate(): void {
     if (confirm('Gå tillbaka till standardmallen? Din egen mall försvinner.')) {
       this.gemini.resetTemplate();
+    }
+  }
+
+  /** Länken till appen med de valda nycklarna efter #. */
+  private shareLink(): string {
+    return shareUrl(document.baseURI, {
+      claude: this.shareClaude() && this.ai.hasKey() ? this.ai.key() : undefined,
+      voice: this.shareVoice() && this.voice.hasKey() ? this.voice.shared() : undefined,
+    });
+  }
+
+  protected async copyShareLink(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.shareLink());
+      this.toast.show('Länken är kopierad');
+    } catch {
+      prompt('Kopiera länken:', this.shareLink());
+    }
+  }
+
+  protected readonly canNativeShare = typeof navigator !== 'undefined' && 'share' in navigator;
+
+  protected async nativeShare(): Promise<void> {
+    try {
+      await navigator.share({ title: 'Italiano · Companion', url: this.shareLink() });
+    } catch {
+      /* avbrutet */
     }
   }
 

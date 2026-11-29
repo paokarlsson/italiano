@@ -168,6 +168,25 @@ export class VoiceService {
     this.missing.set([]);
   }
 
+  /** Nyckeln, rösterna och modellen — bara för att dela dem i en länk. */
+  shared(): { key: string; f: string; m: string; modelId: string } {
+    const { apiKey, f, m, modelId } = this.settings();
+    return { key: apiKey, f, m, modelId };
+  }
+
+  /**
+   * Sparar en nyckel som kom med en delad länk, utan att pröva den först, med rösterna och
+   * modellen från den som delade — så låter ljudet likadant och redan inlästa klipp används.
+   */
+  applyShared(shared: { key: string; f?: string; m?: string; modelId?: string }): void {
+    this.update({
+      apiKey: shared.key.trim(),
+      ...(shared.f ? { f: shared.f } : {}),
+      ...(shared.m ? { m: shared.m } : {}),
+      ...(shared.modelId ? { modelId: shared.modelId } : {}),
+    });
+  }
+
   setVoice(voice: Voice, voiceId: string): void {
     this.update({ [voice]: voiceId });
   }

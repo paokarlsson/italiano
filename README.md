@@ -237,6 +237,12 @@ Appen har ingen server. Nyckeln läggs in under Inställningar, sparas i webblä
 används bara i anrop direkt till Anthropic (`@anthropic-ai/sdk`, som laddas först när det
 behövs). Lägg inte in en nyckel på en dator du delar med andra.
 
+**Dela med nycklar.** Under Inställningar finns en länk som öppnar appen med Claude- och
+ElevenLabs-nyckeln redan inlagda (ElevenLabs med rösterna och modellen). Nycklarna ligger som
+base64url-JSON i `#nycklar=…` (`core/share-keys.ts`). Delen efter # skickas inte till servern,
+och uppstarten tar bort den ur adressen innan något annat körs. Mottagarens nycklar skrivs
+över, utan att prövas först. Dela bara nycklar som är tidsbegränsade och har en kostnadsgräns.
+
 - **Ny text.** Claude får pelarna, nivåstegen, listan över mazzi och en inbyggd text som
   mall, och ombeds skriva på läsarens nivå med de senast uppslagna orden invävda. Sticker
   en pelare ut i uppslagen (`focusOf()`) görs texten tät på just den, och mazzin där

@@ -221,6 +221,50 @@
     }
   </div>
 
+  @if (ai.hasKey() || voice.hasKey()) {
+    <div class="stat-section-title">Dela appen med nycklarna</div>
+    <div class="ai-card">
+      <p>
+        En länk som öppnar appen med dina nycklar redan inlagda. Nycklarna ligger efter # i
+        adressen, som aldrig skickas till någon server, och tas bort ur adressfältet när länken
+        öppnas.
+      </p>
+      @if (ai.hasKey()) {
+        <label class="ai-check">
+          <input
+            type="checkbox"
+            [checked]="shareClaude()"
+            (change)="shareClaude.set(!shareClaude())"
+          />
+          <span>Claude-nyckeln</span>
+        </label>
+      }
+      @if (voice.hasKey()) {
+        <label class="ai-check">
+          <input
+            type="checkbox"
+            [checked]="shareVoice()"
+            (change)="shareVoice.set(!shareVoice())"
+          />
+          <span>ElevenLabs-nyckeln, med rösterna och modellen</span>
+        </label>
+      }
+      <button class="cta" type="button" [disabled]="!canShare()" (click)="copyShareLink()">
+        Kopiera länken
+      </button>
+      @if (canNativeShare) {
+        <button class="cta ghost" type="button" [disabled]="!canShare()" (click)="nativeShare()">
+          Dela…
+        </button>
+      }
+      <p class="ai-fine">
+        Den som har länken kan använda nycklarna, och det dras från ditt konto. Dela bara nycklar
+        som går ut av sig själva och har en kostnadsgräns hos Anthropic och ElevenLabs — och skicka
+        inte länken någonstans där andra kan läsa den.
+      </p>
+    </div>
+  }
+
   <div class="stat-section-title">Gemini · omslag</div>
   <div class="ai-card">
     @if (!gemini.hasKey()) {
