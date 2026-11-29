@@ -106,6 +106,17 @@ formatkontroll (`prettier --check`), enhetstester och produktionsbygge, på Node
 artefakten `dist`. Pull requests byggs bara när de kommer från ett annat repo, så
 samma commit inte körs två gånger.
 
+## Som app på hemskärmen
+
+Appen går att installera från webbläsaren (_Lägg till på hemskärmen_).
+`public/manifest.webmanifest` ger namn och ikoner, och `public/sw.js` är en
+handskriven service worker som `main.ts` registrerar i produktionsbygget: nätverk först
+och cache som reserv, så att appen alltid är färsk med nät och ändå startar utan.
+`app-data.json` och `letture.json` förcachas. Anropen till Claude, ElevenLabs, Gemini och
+Google går till andra origins och rörs aldrig. Allt i manifestet och workern är relativt,
+och därför fungerar samma bygge under `/italiano/` på Pages. Höj cachenamnet i `sw.js`
+om förcachelistan ändras.
+
 ## Så hänger det ihop
 
 | Vy          | Route                  | Vad som händer                                                  |
@@ -141,6 +152,8 @@ src/app/
                  result, stats
   shared/        topbar, perche
 public/data/     app-data.json — gymmets frågor · letture.json — texterna och ordlistan
+public/icons/    ikonen (en uppslagen bok med bokmärke) som SVG och PNG, plus favicon.ico
+public/          manifest.webmanifest och sw.js — det som gör appen installerbar
 ```
 
 - **`LeggiService`** håller texterna, ordlistan och vad som hänt med varje ord. Ett

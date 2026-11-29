@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Italiano: en uppslagen bok med ett tegelrött bokmärke, på appens emaljgröna botten (grönt, vitt, rött). -->
+  <rect width="512" height="512" rx="112" fill="#234b3a"/>
+  <g transform="translate(256 256) scale(1.04) translate(-256 -290)">
+    <path d="M256 196 C206 162 146 156 92 170 L92 384 C146 372 206 378 256 412 C306 378 366 372 420 384 L420 170 C366 156 306 162 256 196 Z" fill="#c9c0a9"/>
+    <path d="M256 180 C206 146 146 140 92 154 L92 368 C146 356 206 362 256 396 Z" fill="#f6f1e3"/>
+    <path d="M256 180 C306 146 366 140 420 154 L420 368 C366 356 306 362 256 396 Z" fill="#ece5d3"/>
+    <path d="M234 168 L278 168 L278 440 L256 418 L234 440 Z" fill="#a83e29"/>
+  </g>
+</svg>
