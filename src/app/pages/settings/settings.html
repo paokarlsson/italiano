@@ -358,5 +358,15 @@
     </div>
   }
 
+  <div class="stat-section-title">Exportera användningsdata</div>
+  <div class="ai-card">
+    <p>
+      En JSON-fil med statistiken, orden du har slagit upp, texterna och böckerna du har läst, och
+      vad Claude, ElevenLabs och Gemini har använts till. Nycklarna följer aldrig med.
+    </p>
+    <button class="cta" type="button" (click)="exportUsage()">Ladda ned som JSON</button>
+    <p class="ai-fine">Filen sparas på din enhet. Skicka den till den som ska läsa den.</p>
+  </div>
+
   <button class="cta ghost push-bottom" type="button" routerLink="/">Tillbaka</button>
 </div>

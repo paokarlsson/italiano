@@ -11,6 +11,8 @@ import { LibraryService } from '../../core/library.service';
 import { STOCK_TARGET, SupplyService } from '../../core/supply.service';
 import { ToastService } from '../../core/toast.service';
 import { shareUrl } from '../../core/share-keys';
+import { StorageService } from '../../core/storage.service';
+import { buildUsageExport, exportFileName } from '../../core/usage-export';
 import { megabytes } from '../../core/utils';
 import { Permission, VoiceError, VoiceService } from '../../core/voice.service';
 import { Voice } from '../../models/leggi.models';
@@ -35,6 +37,7 @@ const credits = (n: number) => Math.round(n).toLocaleString('sv-SE');
 })
 export class Settings {
   private readonly toast = inject(ToastService);
+  private readonly storage = inject(StorageService);
   protected readonly ai = inject(AiService);
   protected readonly data = inject(DataService);
   protected readonly supply = inject(SupplyService);
@@ -231,6 +234,22 @@ export class Settings {
     } catch {
       /* avbrutet */
     }
+  }
+
+  /** Laddar ned användningsdata som JSON — utan nycklar. */
+  protected async exportUsage(): Promise<void> {
+    const now = new Date();
+    const data = await buildUsageExport((k) => this.storage.get(k), now);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = exportFileName(now);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.toast.show('Filen är nedladdad');
   }
 
   protected connectGoogle(): Promise<void> {
