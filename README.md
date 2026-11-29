@@ -243,6 +243,11 @@ base64url-JSON i `#nycklar=…` (`core/share-keys.ts`). Delen efter # skickas in
 och uppstarten tar bort den ur adressen innan något annat körs. Mottagarens nycklar skrivs
 över, utan att prövas först. Dela bara nycklar som är tidsbegränsade och har en kostnadsgräns.
 
+**Exportera användningsdata.** Under Inställningar laddas allt i lagringen som säger hur appen
+används ned som en JSON-fil (`core/usage-export.ts`): statistik, uppslag, texter, böcker och
+förbrukningen hos Claude, ElevenLabs och Gemini. Fält som heter `apiKey` tas bort, var i datan de
+än står. Ljudklipp och omslag följer inte med.
+
 - **Ny text.** Claude får pelarna, nivåstegen, listan över mazzi och en inbyggd text som
   mall, och ombeds skriva på läsarens nivå med de senast uppslagna orden invävda. Sticker
   en pelare ut i uppslagen (`focusOf()`) görs texten tät på just den, och mazzin där
