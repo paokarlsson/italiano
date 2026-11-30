@@ -1,6 +1,21 @@
 <app-topbar step="Impostazioni" title="Inställningar" />
 
 <div class="stage">
+  <div class="stat-section-title">Dina svar</div>
+  <div class="ai-card">
+    @if (placement.placement(); as p) {
+      <p>
+        Korten du svepte första gången satte din nivå till steg {{ p.level }}. Svaren sparas i
+        telefonen och styr vilken nivå nya texter skrivs på.
+      </p>
+    } @else {
+      <p>Svep en hög kort, så hittar appen din nivå och lär känna dig lite.</p>
+    }
+    <button class="cta ghost" type="button" (click)="redoPlacement()">
+      {{ placement.placement() ? 'Gör om korten' : 'Svep korten' }}
+    </button>
+  </div>
+
   <div class="stat-section-title">Claude · texter och frågor</div>
   <div class="ai-card">
     @if (!ai.hasKey()) {

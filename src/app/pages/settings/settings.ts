@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AI_MODELS, AiModel, AiService } from '../../core/ai.service';
 import { AiError } from '../../core/ai-text';
 import { AudioService } from '../../core/audio.service';
@@ -8,6 +8,7 @@ import { DataService } from '../../core/data.service';
 import { DriveError, DriveService } from '../../core/drive.service';
 import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { LibraryService } from '../../core/library.service';
+import { PlacementService } from '../../core/placement.service';
 import { STOCK_TARGET, SupplyService } from '../../core/supply.service';
 import { ToastService } from '../../core/toast.service';
 import { shareUrl } from '../../core/share-keys';
@@ -47,7 +48,15 @@ export class Settings {
   protected readonly drive = inject(DriveService);
   protected readonly library = inject(LibraryService);
   protected readonly gemini = inject(GeminiService);
+  protected readonly placement = inject(PlacementService);
+  private readonly router = inject(Router);
   protected readonly megabytes = megabytes;
+
+  /** Glömmer svaren och börjar om med korten. */
+  protected redoPlacement(): void {
+    this.placement.reset();
+    void this.router.navigateByUrl('/ciao');
+  }
 
   protected readonly models = AI_MODELS;
   protected readonly stockTarget = STOCK_TARGET;

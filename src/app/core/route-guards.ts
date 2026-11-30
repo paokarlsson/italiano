@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { DataService } from './data.service';
 import { LeggiService } from './leggi.service';
+import { PlacementService } from './placement.service';
 import { QuizService } from './quiz.service';
 import { StoryStore } from './story-store';
 
@@ -33,3 +34,7 @@ export const songExistsGuard: CanActivateFn = (route) => {
   const exists = !!songId && !!inject(StoryStore).song(songId);
   return exists || inject(Router).createUrlTree(['/']);
 };
+
+/** Första gången appen öppnas börjar den med att lära känna läsaren. */
+export const placementGuard: CanActivateFn = () =>
+  !inject(PlacementService).due() || inject(Router).createUrlTree(['/ciao']);

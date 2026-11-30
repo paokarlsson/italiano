@@ -402,6 +402,12 @@ export class LeggiService {
     }
   }
 
+  /** Sätter nivån nästa skrivna text ska ligga på — från placeringen. */
+  setLevel(n: number): void {
+    const level = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.round(n)));
+    this.saveProgress({ ...this._progress(), level });
+  }
+
   /** Nollställer läsningen. Egna texter ligger kvar — de är innehåll, inte framsteg. */
   reset(): void {
     this.saveProgress(EMPTY);
