@@ -14,6 +14,7 @@ import { DriveService } from './core/drive.service';
 import { HintService } from './core/hint.service';
 import { LeggiService } from './core/leggi.service';
 import { LibraryService } from './core/library.service';
+import { PlacementService } from './core/placement.service';
 import { StatsService } from './core/stats.service';
 import { StorageService } from './core/storage.service';
 import { StoryStore } from './core/story-store';
@@ -58,6 +59,7 @@ export const appConfig: ApplicationConfig = {
       const drive = inject(DriveService);
       const library = inject(LibraryService);
       const story = inject(StoryStore);
+      const placement = inject(PlacementService);
       const covers = inject(CoverStore);
       const gemini = inject(GeminiService);
       await storage.init();
@@ -74,6 +76,7 @@ export const appConfig: ApplicationConfig = {
         story.load(),
         covers.init(),
         gemini.load(),
+        placement.load(),
       ]);
       if (shared) {
         if (shared.claude) ai.applySharedKey(shared.claude);

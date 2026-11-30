@@ -6,6 +6,12 @@ Tanken bakom är att en liten kärna bär det mesta av löpande text: limmet (sm
 reglerna (`-tion → -zione`), motorn (ändelserna) och de vanligaste orden. Appen har två
 delar som bygger på samma fyra pelare:
 
+- **Ciao** — första mötet. Första gången appen öppnas kommer en hög kort som sveps: höger
+  för sant, vänster för falskt, ned för vet inte. Italienska ord-kort («oggi = i dag»), tagna
+  ur appens egna texter, hittar nivån med en trappa: tre rätt i rad ett steg upp, ett fel
+  eller vet inte ett steg ned. Svenska kort om personen («Jag lagar gärna mat») kommer
+  emellan och flyttar aldrig nivån. Allt räknas i appen; svaren sparas i telefonen och
+  nivån styr vilken nivå nya texter skrivs på. Under Inställningar går korten att göra om.
 - **Leggi** — vägen. Korta texter som nästan helt består av kärnan. Du läser, trycker på
   det du inte ser igenom och får ordet förklarat genom sin pelare. En fråga om innehållet
   avslutar texten. Det enda appen mäter är hur stor del du läste på egen hand.

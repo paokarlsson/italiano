@@ -25,6 +25,9 @@ import { PillarId, ReadSummary, Token } from '../../models/leggi.models';
 import { Perche } from '../../shared/perche';
 import { Topbar } from '../../shared/topbar';
 
+/** Så långt ett svep över texten ska gå för att vända sidan, i px. */
+const SWIPE_PX = 70;
+
 interface Option {
   label: string;
   correct: boolean;
@@ -265,6 +268,27 @@ export class Leggi {
 
   protected ask(): void {
     this.asking.set(true);
+  }
+
+  /** Var ett svep över texten började — ett svep åt vänster vänder sidan. */
+  private swipeStart: { x: number; y: number } | null = null;
+
+  protected swipeDown(e: PointerEvent): void {
+    this.swipeStart = { x: e.clientX, y: e.clientY };
+  }
+
+  /** Ett tydligt svep åt vänster betyder «jag har läst» — frågan kommer. */
+  protected swipeUp(e: PointerEvent): void {
+    const start = this.swipeStart;
+    this.swipeStart = null;
+    if (!start || this.asking() || this.summary()) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (dx < -SWIPE_PX && Math.abs(dy) < Math.abs(dx) / 2) {
+      // Ett svep med musen markerar text på vägen — det var inte meningen.
+      window.getSelection()?.removeAllRanges();
+      this.ask();
+    }
   }
 
   protected answer(option: Option): void {

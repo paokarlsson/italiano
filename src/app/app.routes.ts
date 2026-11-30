@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import {
   activeRoundGuard,
   deckExistsGuard,
+  placementGuard,
   songExistsGuard,
   textExistsGuard,
 } from './core/route-guards';
@@ -10,7 +11,13 @@ export const routes: Routes = [
   {
     path: '',
     title: 'Italiano · Companion',
+    canActivate: [placementGuard],
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'ciao',
+    title: 'Ciao · Italiano',
+    loadComponent: () => import('./pages/ciao/ciao').then((m) => m.Ciao),
   },
   {
     path: 'stats',

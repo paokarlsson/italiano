@@ -33,7 +33,13 @@
       </div>
     }
 
-    <div class="lt-text" [class.skel]="skeleton()">
+    <div
+      class="lt-text"
+      [class.skel]="skeleton()"
+      (pointerdown)="swipeDown($event)"
+      (pointerup)="swipeUp($event)"
+      (pointercancel)="swipeUp($event)"
+    >
       @for (sentence of tokens(); track $index; let i = $index) {
         <p class="lt-s" lang="it" [class.playing]="playingSentence() === i">
           @for (tok of sentence; track $index) {
@@ -123,8 +129,10 @@
       <button class="cta gold push-bottom" type="button" (click)="ask()">Jag har läst →</button>
     } @else {
       <div class="lt-q">
-        <div class="qkind">Capito?</div>
-        <div class="lt-q-text">{{ t.question.sv }}</div>
+        <div class="q-card">
+          <div class="sw-circle q" lang="it" aria-hidden="true">Capito?</div>
+          <div class="lt-q-text">{{ t.question.sv }}</div>
+        </div>
         <div class="options">
           @for (option of options(); track option.label) {
             <button
