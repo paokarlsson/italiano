@@ -81,7 +81,12 @@ Google-inloggning ingen länk till Bibliotek. Inställningar syns alltid — det
   repetitionen: Claude förklarar varför formen ser ut som den gör, eller varför svaret var
   fel, när appens egen rad inte räcker.
 
-Allt sparas lokalt. Gymmets statistik kan exporteras som en färdig prompt till valfri AI.
+Allt sparas lokalt. Under Inställningar → Exportera går allt att ta med sig som en zip-fil:
+`data.json` med statistiken, läsningen, texterna, böckerna och korten, `ljud/` med varje
+inläst klipp som mp3 och en förteckning över vad det läser upp, och `omslag/` med bokens
+bilder. Nycklarna följer aldrig med. Filen laddas ned, eller sparas i läsarens egen Google
+Drive, i en privat mapp som appen skapar («Italiano Companion – export»). Gymmets statistik
+kan också exporteras som en färdig prompt till valfri AI.
 
 Appen började som en enfilad HTML-prototyp (`docs/original-prototype.html`) och är nu en
 Angular 22-app med standalone-komponenter, signaler och zoneless change detection.

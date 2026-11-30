@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
 import { DataService } from '../../core/data.service';
 import { CoverStore } from '../../core/cover-store';
@@ -10,6 +10,7 @@ import { AudioStore } from '../../core/audio-store';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS } from '../../core/levels';
 import { LibraryService } from '../../core/library.service';
+import { PlacementService } from '../../core/placement.service';
 import { recommend } from '../../core/recommend';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
@@ -44,6 +45,8 @@ export class Home {
   protected readonly saga = inject(StoryStore);
   protected readonly gemini = inject(GeminiService);
   private readonly covers = inject(CoverStore);
+  private readonly placement = inject(PlacementService);
+  private readonly router = inject(Router);
 
   protected readonly megabytes = megabytes;
 
@@ -280,6 +283,9 @@ export class Home {
       this.stats.reset();
       this.leggi.reset();
       this.hints.restore();
+      // Allt nollställt — då börjar appen om med korten, som första gången.
+      this.placement.reset();
+      void this.router.navigateByUrl('/ciao');
     }
   }
 }

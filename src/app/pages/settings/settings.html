@@ -373,14 +373,33 @@
     </div>
   }
 
-  <div class="stat-section-title">Exportera användningsdata</div>
+  <div class="stat-section-title">Exportera</div>
   <div class="ai-card">
     <p>
-      En JSON-fil med statistiken, orden du har slagit upp, texterna och böckerna du har läst, och
-      vad Claude, ElevenLabs och Gemini har använts till. Nycklarna följer aldrig med.
+      Allt du har gjort i appen i en zip-fil: statistiken, orden du har slagit upp, texterna och
+      böckerna, ljudet och omslagen. Nycklarna följer aldrig med.
     </p>
-    <button class="cta" type="button" (click)="exportUsage()">Ladda ned som JSON</button>
-    <p class="ai-fine">Filen sparas på din enhet. Skicka den till den som ska läsa den.</p>
+    <button class="cta" type="button" [disabled]="exporting()" (click)="exportAll()">
+      Ladda ned allt{{ exportSize() ? ' · ' + exportSize() : '' }}
+    </button>
+    @if (drive.canConnect) {
+      <button class="cta gold" type="button" [disabled]="exporting()" (click)="exportToDrive()">
+        {{ exporting() === 'drive' ? 'Sparar i Google Drive…' : 'Spara i min Google Drive' }}
+      </button>
+    }
+    @if (savedLink(); as link) {
+      <p class="ai-fine" role="status">
+        Sparad i mappen «Italiano Companion – export».
+        <a [href]="link" target="_blank" rel="noopener">Öppna i Drive</a>
+      </p>
+    }
+    @if (exportError()) {
+      <p class="ai-error" role="alert">{{ exportError() }}</p>
+    }
+    <p class="ai-fine">
+      Filen i Drive hamnar i en egen mapp som bara du ser.
+      <button class="ai-link" type="button" (click)="exportUsage()">Bara datan, som JSON</button>
+    </p>
   </div>
 
   <button class="cta ghost push-bottom" type="button" routerLink="/">Tillbaka</button>

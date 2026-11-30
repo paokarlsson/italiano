@@ -13,7 +13,10 @@ import { STOCK_TARGET, SupplyService } from '../../core/supply.service';
 import { ToastService } from '../../core/toast.service';
 import { shareUrl } from '../../core/share-keys';
 import { StorageService } from '../../core/storage.service';
+import { backupEntries, backupFileName } from '../../core/backup';
+import { CoverStore } from '../../core/cover-store';
 import { buildUsageExport, exportFileName } from '../../core/usage-export';
+import { zip } from '../../core/zip';
 import { megabytes } from '../../core/utils';
 import { Permission, VoiceError, VoiceService } from '../../core/voice.service';
 import { Voice } from '../../models/leggi.models';
@@ -49,6 +52,15 @@ export class Settings {
   protected readonly library = inject(LibraryService);
   protected readonly gemini = inject(GeminiService);
   protected readonly placement = inject(PlacementService);
+  private readonly covers = inject(CoverStore);
+  protected readonly exporting = signal<'file' | 'drive' | null>(null);
+  protected readonly exportError = signal('');
+  protected readonly savedLink = signal('');
+  /** Ungefär så stor blir zip-filen — ljudet och omslagen väger, datan nästan inget. */
+  protected readonly exportSize = computed(() => {
+    const bytes = this.store.bytes() + this.covers.bytes();
+    return bytes ? megabytes(bytes) : '';
+  });
   private readonly router = inject(Router);
   protected readonly megabytes = megabytes;
 
@@ -249,16 +261,58 @@ export class Settings {
   protected async exportUsage(): Promise<void> {
     const now = new Date();
     const data = await buildUsageExport((k) => this.storage.get(k), now);
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = exportFileName(now);
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    download(
+      new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+      exportFileName(now),
+    );
     this.toast.show('Filen är nedladdad');
+  }
+
+  /** Allt — datan, ljudet och omslagen — som en zip-fil på enheten. */
+  protected exportAll(): Promise<void> {
+    return this.runExport('file', async () => {
+      const now = new Date();
+      download(
+        new Blob([(await this.buildBackup(now)).slice()], { type: ZIP }),
+        backupFileName(now),
+      );
+      this.toast.show('Filen är nedladdad');
+    });
+  }
+
+  /**
+   * Samma zip-fil, sparad i läsarens egen Drive. Inloggningen öppnas först, direkt ur
+   * tryckningen — annars kan webbläsaren stoppa popupen.
+   */
+  protected exportToDrive(): Promise<void> {
+    return this.runExport('drive', async () => {
+      if (!this.drive.connected()) await this.drive.connect();
+      const now = new Date();
+      const link = await this.drive.saveOwn(backupFileName(now), await this.buildBackup(now), ZIP);
+      this.savedLink.set(link);
+      this.toast.show('Sparad i Google Drive');
+    });
+  }
+
+  private async buildBackup(now: Date): Promise<Uint8Array> {
+    const [data, clips] = await Promise.all([
+      buildUsageExport((k) => this.storage.get(k), now),
+      this.store.all(),
+    ]);
+    return zip(backupEntries(data, clips, this.covers.all()), now);
+  }
+
+  private async runExport(kind: 'file' | 'drive', task: () => Promise<void>): Promise<void> {
+    this.exportError.set('');
+    this.savedLink.set('');
+    this.exporting.set(kind);
+    try {
+      await task();
+    } catch (e) {
+      this.exportError.set(message(e));
+    } finally {
+      this.exporting.set(null);
+    }
   }
 
   protected connectGoogle(): Promise<void> {
@@ -289,8 +343,25 @@ export class Settings {
   }
 }
 
+const ZIP = 'application/zip';
+
+/** Laddar ned en fil till enheten. */
+function download(blob: Blob, name: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function message(e: unknown): string {
-  return e instanceof AiError || e instanceof VoiceError || e instanceof GeminiError
+  return e instanceof AiError ||
+    e instanceof VoiceError ||
+    e instanceof GeminiError ||
+    e instanceof DriveError
     ? e.message
     : 'Något gick fel. Försök igen.';
 }
