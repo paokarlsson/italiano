@@ -3,6 +3,7 @@ import { CLOUD } from './cloud.config';
 import { StorageService } from './storage.service';
 
 const FOLDER_KEY = 'it_companion_folder_v1';
+const OWN_FOLDER_KEY = 'it_companion_own_folder_v1';
 const GIS = 'https://accounts.google.com/gsi/client';
 const FILES = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
@@ -10,6 +11,8 @@ const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const FOLDER_NAME = 'Italiano Companion – bibliotek';
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
+/** Mappen i läsarens egen Drive där exporterna hamnar. Den delas inte med någon. */
+const OWN_FOLDER_NAME = 'Italiano Companion – export';
 
 export interface DriveFile {
   id: string;
@@ -175,6 +178,56 @@ export class DriveService {
     });
     const file = (await res.json()) as { id: string; name: string; size?: string };
     return { id: file.id, name: file.name, size: Number(file.size) || bytes.byteLength };
+  }
+
+  /**
+   * Sparar en fil i läsarens egen Drive, i en privat mapp som appen skapar första gången.
+   * Uppladdningen sker i två steg — så går även stora filer, som en export med ljud.
+   * Kräver inloggning. Ger en länk till filen i Drive.
+   */
+  async saveOwn(name: string, bytes: Uint8Array, mime: string): Promise<string> {
+    const folder = await this.ownFolder();
+    const start = await this.write(`${UPLOAD}?uploadType=resumable&fields=id,webViewLink`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Type': mime,
+        'X-Upload-Content-Length': String(bytes.byteLength),
+      },
+      body: JSON.stringify({ name, parents: [folder], mimeType: mime }),
+    });
+    const session = start.headers.get('Location');
+    if (!session) throw new DriveError('Google Drive tog inte emot uppladdningen.');
+    const res = await this.write(session, {
+      method: 'PUT',
+      headers: { 'Content-Type': mime },
+      body: new Blob([bytes.slice()], { type: mime }),
+    });
+    const file = (await res.json()) as { id: string; webViewLink?: string };
+    return file.webViewLink ?? `https://drive.google.com/file/d/${file.id}/view`;
+  }
+
+  /** Den privata exportmappen — den sparade om den finns kvar, annars en ny. */
+  private async ownFolder(): Promise<string> {
+    const saved = await this.storage.get(OWN_FOLDER_KEY);
+    if (saved) {
+      try {
+        const res = await this.write(`${FILES}/${encodeURIComponent(saved)}?fields=id,trashed`, {});
+        const meta = (await res.json()) as { trashed?: boolean };
+        if (!meta.trashed) return saved;
+      } catch (e) {
+        // Mappen är borta, eller tillhör ett annat Google-konto — då görs en ny.
+        if (!(e instanceof DriveError) || !this.connected()) throw e;
+      }
+    }
+    const created = await this.write(`${FILES}?fields=id`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: OWN_FOLDER_NAME, mimeType: FOLDER_MIME }),
+    });
+    const { id } = (await created.json()) as { id: string };
+    void this.storage.set(OWN_FOLDER_KEY, id);
+    return id;
   }
 
   /**

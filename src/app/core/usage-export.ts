@@ -15,6 +15,7 @@ const PARTS: Record<string, string> = {
   claude: 'it_companion_ai_v1',
   elevenlabs: 'it_companion_voice_v1',
   gemini: 'it_companion_gemini_v1',
+  placement: 'it_companion_placement_v1',
 };
 
 /** Nycklarna — de lämnar aldrig webbläsaren, var i datan de än står. */

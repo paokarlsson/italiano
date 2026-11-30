@@ -85,6 +85,18 @@ export class CoverStore {
       .map(([book, s]) => ({ book, mime: s.mime, bytes: new Uint8Array(s.bytes) }));
   }
 
+  /** Alla omslag — till exporten. */
+  all(): Cover[] {
+    return [...this.stored].map(([book, s]) => ({
+      book,
+      mime: s.mime,
+      bytes: new Uint8Array(s.bytes),
+    }));
+  }
+
+  /** Storleken på alla omslag, i byte. */
+  readonly bytes = computed(() => Object.values(this._covers()).reduce((n, c) => n + c.bytes, 0));
+
   /** Märker omslag som publicerade, när paketet de ligger i har laddats upp. */
   async markPublished(books: readonly string[]): Promise<void> {
     for (const book of books) {

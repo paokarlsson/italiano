@@ -136,6 +136,16 @@ export class AudioStore {
     return out;
   }
 
+  /** Alla klipp, med rösten de är inlästa med — till exporten. */
+  async all(): Promise<(Clip & { voice: string })[]> {
+    const out: (Clip & { voice: string })[] = [];
+    for (const [key, meta] of this.meta) {
+      const bytes = await this.read(key);
+      if (bytes) out.push({ voice: meta.voice, text: meta.text, bytes });
+    }
+    return out;
+  }
+
   /** Antal klipp med en viss röstetikett som väntar på att publiceras. */
   pending(tag: string): number {
     this.revision();
