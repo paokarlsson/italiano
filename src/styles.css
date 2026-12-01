@@ -2470,6 +2470,18 @@ app-ciao {
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
+.sw-why {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  margin: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--gold-soft);
+}
 .sw-hints {
   display: flex;
   justify-content: space-between;

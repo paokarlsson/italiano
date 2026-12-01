@@ -45,6 +45,9 @@
           </div>
         } @else {
           <div class="sw-text">{{ c.text }}</div>
+          @if (c.id !== 'start') {
+            <p class="sw-why">Om dig · ger texterna ämnen, och ibland något helt annat</p>
+          }
         }
       </app-swipe-card>
     }
