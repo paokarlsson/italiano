@@ -297,3 +297,72 @@ export function areasOf(p: Placement): string[] {
     ...new Set(all.filter((c) => p.person[c.id] === 'sant' && c.id !== 'start').map((c) => c.area)),
   ];
 }
+
+/**
+ * Livsområdena som ämnen i en beställning till Claude. «språk» saknas med flit: att kunna
+ * engelska är en förkunskap, inget man vill läsa om.
+ */
+const TOPIC_AREAS: Record<string, string> = {
+  mat: 'mat och matlagning',
+  natur: 'att vara ute i naturen',
+  italien: 'Italien — platser och vardag där',
+  musik: 'musik',
+  läsning: 'böcker och läsning',
+  resa: 'att resa och klara sig på restaurang, hotell och tåg',
+};
+
+/**
+ * Hur personkorten lutar ett fritt ämne: mot något läsaren gillar, eller bort från allt det
+ * för att tänka på annat en stund.
+ */
+export type Lean = { near: string } | { away: string[] };
+
+/** Chansen att en beställning lutar bort, som den börjar och efter en bort-lutning. */
+const AWAY_START = 0.3;
+const AWAY_AFTER_AWAY = 0.15;
+/** Så mycket chansen att luta bort växer för varje nära-lutning i rad. */
+const AWAY_GROWTH = 0.2;
+
+/**
+ * Lutningen för den n:te beställningen. Oftast nära ett av läsarens områden, men ju fler
+ * nära i rad desto troligare att nästa lutar bort från dem alla — det man gillar är inte allt
+ * man vill läsa. Två bort i rad händer, fast sällan, och samma område kommer inte två gånger
+ * i följd. Slumpen är fröad med `seed`, så samma läsare och n ger alltid samma svar och
+ * ingen historik behöver sparas. Null när personkorten inte sa något som duger som ämne.
+ */
+export function leanOf(areas: readonly string[], n: number, seed = 0): Lean | null {
+  const topics = areas.map((a) => TOPIC_AREAS[a]).filter((t): t is string => !!t);
+  if (!topics.length) return null;
+  const turn = Math.max(0, Math.floor(n));
+  let away = AWAY_START;
+  let lastNear = -1;
+  let lean: Lean = { away: topics };
+  for (let i = 0; i <= turn; i++) {
+    if (chance(seed, i, 0) < away) {
+      lean = { away: topics };
+      away = AWAY_AFTER_AWAY;
+      continue;
+    }
+    const pick = Math.floor(chance(seed, i, 1) * topics.length);
+    const near = topics.length > 1 && pick === lastNear ? (pick + 1) % topics.length : pick;
+    lean = { near: topics[near] };
+    lastNear = near;
+    away = Math.min(1, (away === AWAY_AFTER_AWAY ? AWAY_START : away) + AWAY_GROWTH);
+  }
+  return lean;
+}
+
+/** Ett fröat tal i [0, 1) för steg `i` — samma in, samma ut. */
+function chance(seed: number, i: number, salt: number): number {
+  let h = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(i + 1, 0xc2b2ae35) ^ salt;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+/** Lutningen som den sägs till Claude, när läsaren lämnat ämnet fritt. */
+export function leanLine(lean: Lean): string {
+  return 'near' in lean
+    ? `Läsaren har sagt att hen tycker om ${lean.near}. Låt ämnet gärna ha med det att göra, utan att det blir en lektion om det.`
+    : `Läsaren har sagt att hen tycker om ${lean.away.join(', ')}. Välj den här gången något helt annat, så att läsaren får tänka på annat en stund.`;
+}

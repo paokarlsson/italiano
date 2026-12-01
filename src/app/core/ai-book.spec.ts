@@ -111,6 +111,14 @@ describe('egen bok', () => {
     expect(bookPageProblems(past, 4, [])).toEqual([]);
   });
 
+  it('låter personkorten luta en fristående bok med fritt ämne', () => {
+    const lean = { away: ['musik'] };
+    expect(bookPlanPrompt({ topic: '', level: 2, pages: 4, lean })).toContain('något helt annat');
+    expect(bookPlanPrompt({ topic: 'En flört', level: 2, pages: 4, lean })).not.toContain(
+      'något helt annat',
+    );
+  });
+
   it('ger Claude beställningen, planen, nivån och sidan före', () => {
     const b = book();
     expect(bookPlanPrompt({ topic: 'En flört', level: 2, pages: 6 })).toMatch(

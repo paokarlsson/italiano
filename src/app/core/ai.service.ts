@@ -28,6 +28,8 @@ import {
   RawDeckQuestions,
 } from './ai-deck';
 import { EXPLAIN_SYSTEM } from './ai-explain';
+import { areasOf, Lean, leanOf } from './placement';
+import { PlacementService } from './placement.service';
 import { adaptProblems, adaptPrompt, storySystem } from './ai-story';
 import {
   AiError,
@@ -131,6 +133,7 @@ export class AiService {
   private readonly leggi = inject(LeggiService);
   private readonly stats = inject(StatsService);
   private readonly story = inject(StoryStore);
+  private readonly placement = inject(PlacementService);
 
   private readonly settings = signal<AiSettings>(EMPTY);
 
@@ -231,6 +234,7 @@ export class AiService {
         topic,
         avoid,
         focus,
+        lean: this.lean(),
         story: last && {
           part,
           recap: last.recap ?? '',
@@ -351,6 +355,7 @@ export class AiService {
       level: Math.min(LEVELS.length, Math.max(1, Math.round(req.level))),
       pages: Math.min(BOOK_MAX_PAGES, Math.max(BOOK_MIN_PAGES, Math.round(req.pages))),
       sequel: req.sequel ?? null,
+      lean: this.lean(),
     };
     this.series.set(true);
     try {
@@ -751,6 +756,12 @@ export class AiService {
   }
 
   /** Pelaren där uppslagen hopar sig, med mazzin utskrivna — som en beställning vill ha den. */
+  /** Personkortens lutning för nästa beställning, fröad med när högen sveptes. */
+  private lean(): Lean | null {
+    const p = this.placement.placement();
+    return p ? leanOf(areasOf(p), this.leggi.userTexts().length, p.at) : null;
+  }
+
   private focusRequest() {
     const focus = this.focus();
     const deckLabel = (id: string) => {
