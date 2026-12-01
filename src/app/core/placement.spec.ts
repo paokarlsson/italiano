@@ -161,18 +161,48 @@ describe('svaren', () => {
 });
 
 describe('personkortens lutning', () => {
-  it('turas om: nära ett område i tur och ordning, sedan bort från alla', () => {
-    const areas = ['mat', 'musik'];
-    expect(leanOf(areas, 0)).toEqual({ near: 'mat och matlagning' });
-    expect(leanOf(areas, 1)).toEqual({ away: ['mat och matlagning', 'musik'] });
-    expect(leanOf(areas, 2)).toEqual({ near: 'musik' });
-    expect(leanOf(areas, 4)).toEqual({ near: 'mat och matlagning' });
+  const run = (areas: string[], seed: number, n = 200) =>
+    Array.from({ length: n }, (_, i) => leanOf(areas, i, seed)!);
+
+  it('lutar oftast nära, ibland bort, och inte i ett fast mönster', () => {
+    const leans = run(['mat', 'musik', 'natur'], 42);
+    const away = leans.filter((l) => 'away' in l).length;
+    expect(away).toBeGreaterThan(30);
+    expect(away).toBeLessThan(100);
+    const pattern = leans.map((l) => ('away' in l ? 'b' : 'n')).join('');
+    expect(pattern).not.toMatch(/^(nb)+$/);
+    expect(run(['mat', 'musik', 'natur'], 7).map((l) => 'away' in l)).not.toEqual(
+      leans.map((l) => 'away' in l),
+    );
+  });
+
+  it('låter inte nära-lutningarna dra ut i det oändliga', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const pattern = run(['mat', 'musik'], seed)
+        .map((l) => ('away' in l ? 'b' : 'n'))
+        .join('');
+      expect(pattern).not.toMatch(/n{5}/);
+    }
+  });
+
+  it('tar aldrig samma område två gånger i följd', () => {
+    const leans = run(['mat', 'musik'], 9);
+    for (let i = 1; i < leans.length; i++) {
+      const [a, b] = [leans[i - 1], leans[i]];
+      if ('near' in a && 'near' in b) expect(b.near).not.toBe(a.near);
+    }
+  });
+
+  it('ger samma svar för samma läsare och n', () => {
+    expect(leanOf(['mat', 'musik'], 13, 5)).toEqual(leanOf(['mat', 'musik'], 13, 5));
   });
 
   it('säger inget när inget område duger som ämne', () => {
     expect(leanOf([], 0)).toBeNull();
     expect(leanOf(['språk'], 0)).toBeNull();
-    expect(leanOf(['språk', 'natur'], 0)).toEqual({ near: 'att vara ute i naturen' });
+    expect(run(['språk', 'natur'], 3).filter((l) => 'near' in l)[0]).toEqual({
+      near: 'att vara ute i naturen',
+    });
   });
 
   it('säger lutningen till Claude åt båda hållen', () => {

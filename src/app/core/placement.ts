@@ -317,17 +317,47 @@ const TOPIC_AREAS: Record<string, string> = {
  */
 export type Lean = { near: string } | { away: string[] };
 
+/** Chansen att en beställning lutar bort, som den börjar och efter en bort-lutning. */
+const AWAY_START = 0.3;
+const AWAY_AFTER_AWAY = 0.15;
+/** Så mycket chansen att luta bort växer för varje nära-lutning i rad. */
+const AWAY_GROWTH = 0.2;
+
 /**
- * Lutningen för den n:te beställningen: varannan gång nära ett av läsarens områden, i tur och
- * ordning, och varannan gång bort från dem alla — det man gillar är inte allt man vill läsa.
- * Null när personkorten inte sa något som duger som ämne.
+ * Lutningen för den n:te beställningen. Oftast nära ett av läsarens områden, men ju fler
+ * nära i rad desto troligare att nästa lutar bort från dem alla — det man gillar är inte allt
+ * man vill läsa. Två bort i rad händer, fast sällan, och samma område kommer inte två gånger
+ * i följd. Slumpen är fröad med `seed`, så samma läsare och n ger alltid samma svar och
+ * ingen historik behöver sparas. Null när personkorten inte sa något som duger som ämne.
  */
-export function leanOf(areas: readonly string[], n: number): Lean | null {
+export function leanOf(areas: readonly string[], n: number, seed = 0): Lean | null {
   const topics = areas.map((a) => TOPIC_AREAS[a]).filter((t): t is string => !!t);
   if (!topics.length) return null;
   const turn = Math.max(0, Math.floor(n));
-  if (turn % 2) return { away: topics };
-  return { near: topics[Math.floor(turn / 2) % topics.length] };
+  let away = AWAY_START;
+  let lastNear = -1;
+  let lean: Lean = { away: topics };
+  for (let i = 0; i <= turn; i++) {
+    if (chance(seed, i, 0) < away) {
+      lean = { away: topics };
+      away = AWAY_AFTER_AWAY;
+      continue;
+    }
+    const pick = Math.floor(chance(seed, i, 1) * topics.length);
+    const near = topics.length > 1 && pick === lastNear ? (pick + 1) % topics.length : pick;
+    lean = { near: topics[near] };
+    lastNear = near;
+    away = Math.min(1, (away === AWAY_AFTER_AWAY ? AWAY_START : away) + AWAY_GROWTH);
+  }
+  return lean;
+}
+
+/** Ett fröat tal i [0, 1) för steg `i` — samma in, samma ut. */
+function chance(seed: number, i: number, salt: number): number {
+  let h = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(i + 1, 0xc2b2ae35) ^ salt;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
 /** Lutningen som den sägs till Claude, när läsaren lämnat ämnet fritt. */

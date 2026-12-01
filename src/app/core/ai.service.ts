@@ -756,10 +756,10 @@ export class AiService {
   }
 
   /** Pelaren där uppslagen hopar sig, med mazzin utskrivna — som en beställning vill ha den. */
-  /** Personkortens lutning för nästa beställning, som skiftar för varje ny text. */
+  /** Personkortens lutning för nästa beställning, fröad med när högen sveptes. */
   private lean(): Lean | null {
     const p = this.placement.placement();
-    return p ? leanOf(areasOf(p), this.leggi.userTexts().length) : null;
+    return p ? leanOf(areasOf(p), this.leggi.userTexts().length, p.at) : null;
   }
 
   private focusRequest() {
