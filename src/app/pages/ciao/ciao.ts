@@ -95,6 +95,8 @@ export class Ciao {
   protected readonly started = signal(false);
   protected readonly wordCount = signal(0);
   protected readonly result = signal<Placement | null>(null);
+  /** Om förklaringen under personkortet är utfälld. */
+  protected readonly why = signal(false);
 
   protected readonly progress = computed(() =>
     Math.min(100, Math.round((this.wordCount() / MAX_WORD_CARDS) * 100)),
@@ -141,6 +143,7 @@ export class Ciao {
     const next = this.nextCard(c);
     if (!next) return this.finish();
     this.card.set(next);
+    this.why.set(false);
     this.shownAt = performance.now();
   }
 
