@@ -10,6 +10,7 @@ import {
 } from '../models/leggi.models';
 import { Pillar } from '../models/quiz.models';
 import { LEVELS, level as levelOf } from './levels';
+import { Lean, leanLine } from './placement';
 import { PILLAR_NAMES } from './profile';
 import { speakersFit } from './speech';
 import { tokenize } from './tokenize';
@@ -260,6 +261,8 @@ export interface WriteRequest {
   focus?: { p: PillarId; decks: string[] } | null;
   /** Berättelsen texten ska fortsätta på — utelämnad när en ny börjar. */
   story?: { part: number; recap: string; title: string; last: string[] } | null;
+  /** Personkortens lutning — gäller bara när ämnet är fritt och en ny berättelse börjar. */
+  lean?: Lean | null;
 }
 
 export function writePrompt(req: WriteRequest): string {
@@ -277,6 +280,7 @@ export function writePrompt(req: WriteRequest): string {
       : req.story
         ? 'Ämne: välj själv — nästa scen i berättelsen.'
         : 'Ämne: välj själv — en vardaglig scen eller en liten berättelse med en poäng.',
+    ...(!req.topic.trim() && !req.story && req.lean ? [leanLine(req.lean)] : []),
   ];
   if (req.story) {
     lines.push(

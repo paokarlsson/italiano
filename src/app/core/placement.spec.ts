@@ -6,6 +6,8 @@ import {
   buildBank,
   drawWordCard,
   isDone,
+  leanLine,
+  leanOf,
   levelOf,
   MAX_WORD_CARDS,
   Placement,
@@ -155,5 +157,28 @@ describe('svaren', () => {
       person: {},
     };
     expect(rulesUsed(p)).toEqual(['-zione']);
+  });
+});
+
+describe('personkortens lutning', () => {
+  it('turas om: nära ett område i tur och ordning, sedan bort från alla', () => {
+    const areas = ['mat', 'musik'];
+    expect(leanOf(areas, 0)).toEqual({ near: 'mat och matlagning' });
+    expect(leanOf(areas, 1)).toEqual({ away: ['mat och matlagning', 'musik'] });
+    expect(leanOf(areas, 2)).toEqual({ near: 'musik' });
+    expect(leanOf(areas, 4)).toEqual({ near: 'mat och matlagning' });
+  });
+
+  it('säger inget när inget område duger som ämne', () => {
+    expect(leanOf([], 0)).toBeNull();
+    expect(leanOf(['språk'], 0)).toBeNull();
+    expect(leanOf(['språk', 'natur'], 0)).toEqual({ near: 'att vara ute i naturen' });
+  });
+
+  it('säger lutningen till Claude åt båda hållen', () => {
+    expect(leanLine({ near: 'musik' })).toContain('tycker om musik');
+    expect(leanLine({ away: ['musik', 'mat och matlagning'] })).toMatch(
+      /musik, mat och matlagning[\s\S]*något helt annat/,
+    );
   });
 });

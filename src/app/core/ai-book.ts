@@ -11,6 +11,7 @@ import {
 } from '../models/leggi.models';
 import { AiError } from './ai-text';
 import { LEVELS, level as levelOf } from './levels';
+import { Lean, leanLine } from './placement';
 import { checkPage } from './story-check';
 import { tokenize } from './tokenize';
 
@@ -78,6 +79,8 @@ export interface BookRequest {
   pages: number;
   /** Boken den nya är en uppföljare till — utelämnad för en fristående bok. */
   sequel?: BookSequel | null;
+  /** Personkortens lutning — gäller bara en fristående bok med fritt ämne. */
+  lean?: Lean | null;
 }
 
 /** Så många scener ur en tidigare bok som följer med — de sista, där uppföljaren tar vid. */
@@ -164,6 +167,7 @@ export function bookPlanPrompt(req: BookRequest): string {
         ? 'Välj själv vad som händer sedan.'
         : 'Välj själv: en liten berättelse med en poäng och lite humor.'),
     '</beställning>',
+    ...(!req.topic.trim() && !req.sequel && req.lean ? ['', leanLine(req.lean)] : []),
     '',
     `Nivå: ${lv.n} av ${LEVELS.length} — ${lv.scope}`,
     `Längd: exakt ${req.pages} sidor, fördelade på ${req.pages <= 4 ? 'ett eller två' : 'två eller tre'} kapitel.`,

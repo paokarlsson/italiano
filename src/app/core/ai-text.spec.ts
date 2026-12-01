@@ -208,6 +208,19 @@ describe('prompterna', () => {
     expect(example.sentences.every((s) => Array.isArray(s.speakers))).toBe(true);
   });
 
+  it('låter personkorten luta ett fritt ämne i en ny berättelse, men aldrig annars', () => {
+    const base = { level: 2, weave: [], avoid: [], lean: { near: 'musik' } };
+    expect(writePrompt({ ...base, topic: '' })).toContain('tycker om musik');
+    expect(writePrompt({ ...base, topic: 'En katt' })).not.toContain('tycker om');
+    const next = writePrompt({
+      ...base,
+      topic: '',
+      story: { part: 2, recap: '', title: 'La chiave', last: ['Luca cerca.'] },
+    });
+    expect(next).not.toContain('tycker om');
+    expect(writePrompt({ ...base, topic: '', lean: null })).not.toContain('tycker om');
+  });
+
   it('börjar en berättelse, eller fortsätter den med det som hänt hittills', () => {
     const base = { level: 2, weave: [], avoid: [] };
     const first = writePrompt({ ...base, topic: '' });

@@ -297,3 +297,42 @@ export function areasOf(p: Placement): string[] {
     ...new Set(all.filter((c) => p.person[c.id] === 'sant' && c.id !== 'start').map((c) => c.area)),
   ];
 }
+
+/**
+ * Livsområdena som ämnen i en beställning till Claude. «språk» saknas med flit: att kunna
+ * engelska är en förkunskap, inget man vill läsa om.
+ */
+const TOPIC_AREAS: Record<string, string> = {
+  mat: 'mat och matlagning',
+  natur: 'att vara ute i naturen',
+  italien: 'Italien — platser och vardag där',
+  musik: 'musik',
+  läsning: 'böcker och läsning',
+  resa: 'att resa och klara sig på restaurang, hotell och tåg',
+};
+
+/**
+ * Hur personkorten lutar ett fritt ämne: mot något läsaren gillar, eller bort från allt det
+ * för att tänka på annat en stund.
+ */
+export type Lean = { near: string } | { away: string[] };
+
+/**
+ * Lutningen för den n:te beställningen: varannan gång nära ett av läsarens områden, i tur och
+ * ordning, och varannan gång bort från dem alla — det man gillar är inte allt man vill läsa.
+ * Null när personkorten inte sa något som duger som ämne.
+ */
+export function leanOf(areas: readonly string[], n: number): Lean | null {
+  const topics = areas.map((a) => TOPIC_AREAS[a]).filter((t): t is string => !!t);
+  if (!topics.length) return null;
+  const turn = Math.max(0, Math.floor(n));
+  if (turn % 2) return { away: topics };
+  return { near: topics[Math.floor(turn / 2) % topics.length] };
+}
+
+/** Lutningen som den sägs till Claude, när läsaren lämnat ämnet fritt. */
+export function leanLine(lean: Lean): string {
+  return 'near' in lean
+    ? `Läsaren har sagt att hen tycker om ${lean.near}. Låt ämnet gärna ha med det att göra, utan att det blir en lektion om det.`
+    : `Läsaren har sagt att hen tycker om ${lean.away.join(', ')}. Välj den här gången något helt annat, så att läsaren får tänka på annat en stund.`;
+}
