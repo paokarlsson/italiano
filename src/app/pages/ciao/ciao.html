@@ -45,9 +45,29 @@
           </div>
         } @else {
           <div class="sw-text">{{ c.text }}</div>
-          @if (c.id !== 'start') {
-            <p class="sw-why">Om dig · ger texterna ämnen, och ibland något helt annat</p>
-          }
+        }
+        @if (c.kind === 'person' && c.id !== 'start') {
+          <div swBelow class="sw-below">
+            <button
+              type="button"
+              class="sw-why"
+              [attr.aria-expanded]="why()"
+              aria-controls="sw-why-text"
+              (click)="why.set(!why())"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M12 11v6M12 7.5v.01" />
+              </svg>
+              Varför frågar appen?
+            </button>
+            @if (why()) {
+              <p id="sw-why-text" class="sw-why-text">
+                Svaren ger texterna ämnen – och ibland något helt annat, så att du inte bara läser
+                om det du redan gillar.
+              </p>
+            }
+          </div>
         }
       </app-swipe-card>
     }
