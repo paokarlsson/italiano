@@ -7,7 +7,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { buildAIReport } from '../../core/ai-report';
 import { StatsService } from '../../core/stats.service';
 import { StorageService } from '../../core/storage.service';
@@ -21,7 +20,7 @@ const STRONG = 0.85;
 
 @Component({
   selector: 'app-stats',
-  imports: [RouterLink, Topbar],
+  imports: [Topbar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './stats.html',
 })

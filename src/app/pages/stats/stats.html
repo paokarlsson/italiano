@@ -1,4 +1,4 @@
-<app-topbar step="Companion" title="Statistik" />
+<app-topbar step="Jag" title="Statistik" />
 
 <div class="stage">
   @let note = storageNote();
@@ -19,7 +19,7 @@
             <div class="stat-top">
               <span class="stat-name">
                 {{ row.tagLabel }}
-                <span style="color: var(--ink-soft); font-weight: 400">· {{ row.deckId }}</span>
+                <span style="color: var(--ink-soft); font-weight: 400">· {{ row.deckTitle }}</span>
               </span>
               <span
                 class="stat-pct"
@@ -54,6 +54,4 @@
   @if (exportText(); as text) {
     <textarea class="export-box" #exportBox readonly>{{ text }}</textarea>
   }
-
-  <button class="cta ghost push-bottom" type="button" routerLink="/">Tillbaka till mazzin</button>
 </div>

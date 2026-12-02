@@ -292,7 +292,7 @@
   <a class="rec-card" [routerLink]="['/deck', top.deckId]">
     <span class="rec-label">Satsa på</span>
     <span class="rec-title">{{ top.title }}</span>
-    <span class="rec-meta">{{ top.pillarTitle }} · {{ top.deckId }}</span>
+    <span class="rec-meta">{{ top.pillarTitle }}</span>
     <span class="rec-why">{{ top.reasons.join(' · ') }}</span>
   </a>
   @if (tips.length > 1) {
@@ -327,9 +327,9 @@
           @if (!done && stats.deckHasWeakTag(deck)) {
             <span class="tile-weak" title="Svag punkt här"></span>
           }
-          <span class="tile-num">{{ deck.deckId }}</span>
+          <span class="tile-num">{{ $index + 1 }}</span>
           <span class="tile-title">{{ deck.title }}</span>
-          <span class="tile-hint mono">{{ deck.hint || deck.pool.length + ' questions' }}</span>
+          <span class="tile-hint mono">{{ deck.hint || deck.pool.length + ' frågor' }}</span>
         </button>
       }
     </div>

@@ -8,6 +8,12 @@ export const PILLAR_NAMES: Record<PillarId, string> = {
   D4: 'orden',
 };
 
+/** Ett område som det visas: «Il collante · limmet». */
+export function pillarLabel(pillarId: string, pillarTitle: string): string {
+  const sv = PILLAR_NAMES[pillarId as PillarId];
+  return sv ? `${pillarTitle} · ${sv}` : pillarTitle;
+}
+
 /** Så många gånger ord ur en pelare ska ha lästs och slagits upp innan den pekas ut. */
 const MIN_SEEN = 15;
 const MIN_LOOKED = 3;

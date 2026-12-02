@@ -1,6 +1,16 @@
-<app-topbar step="Leggi" title="Fler texter" />
+<app-topbar step="Läs" title="Fler texter" />
 
 <div class="stage">
+  @if (!ai.hasKey()) {
+    <div class="ai-card">
+      <div class="eyebrow">Fler texter</div>
+      <p>
+        Med en egen nyckel från Anthropic skriver Claude nya texter på din nivå, med dina öppna ord
+        invävda, och gör vilken italiensk text som helst läsbar.
+      </p>
+      <button class="cta gold" type="button" routerLink="/installningar">Lägg in en nyckel</button>
+    </div>
+  }
   @if (ai.hasKey()) {
     <div class="ai-card">
       <div class="eyebrow">Ny text</div>
@@ -295,6 +305,4 @@
       <a routerLink="/installningar">Inställningar</a>.
     </p>
   }
-
-  <button class="cta ghost push-bottom" type="button" routerLink="/">Tillbaka</button>
 </div>

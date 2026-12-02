@@ -1,7 +1,11 @@
 @let q = quiz.current();
 @let deck = quiz.deck();
 @if (q && deck) {
-  <app-topbar [step]="quiz.stepLabel()" [title]="deck.title" [score]="quiz.correct()" />
+  <app-topbar
+    [step]="quiz.stepLabel()"
+    [title]="deck.title"
+    [score]="quiz.pos() + 1 + ' av ' + quiz.queue().length"
+  />
 
   <div class="dots">
     @for (item of quiz.queue(); track $index) {
@@ -65,7 +69,7 @@
           }
         </div>
 
-        <button class="cta" type="button" (click)="next()">
+        <button class="cta gold" type="button" (click)="next()">
           {{ quiz.isLast() ? 'Se resultat →' : 'Nästa →' }}
         </button>
       }
