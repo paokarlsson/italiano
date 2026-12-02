@@ -1,0 +1,73 @@
+<div class="tab-head">
+  <h1 class="tab-title">Öva</h1>
+  <p>Här nöter du en enskild punkt när du vill. Ingenting här måste göras.</p>
+</div>
+
+@let tips = advice();
+@if (tips.length) {
+  @let top = tips[0];
+  <a class="rec-card" [routerLink]="['/deck', top.deckId]">
+    <span class="rec-label">Satsa på</span>
+    <span class="rec-title">{{ top.title }}</span>
+    <span class="rec-meta">{{ top.pillarTitle }}</span>
+    <span class="rec-why">{{ top.reasons.join(' · ') }}</span>
+  </a>
+  @if (tips.length > 1) {
+    <div class="rec-more">
+      Sedan:
+      @for (tip of tips.slice(1); track tip.deckId) {
+        <a [routerLink]="['/deck', tip.deckId]" [title]="tip.reasons.join(' · ')">{{
+          tip.title
+        }}</a>
+      }
+    </div>
+  }
+}
+
+@for (pillar of pillars(); track pillar.pillarId) {
+  <details class="pillar-block">
+    <summary class="pillar-head">
+      <span class="pillar-title">
+        {{ pillar.pillarTitle }}
+        <span class="pillar-sv">{{ pillar.sv }}</span>
+      </span>
+      <span class="pillar-meta">{{ pillar.done }} av {{ pillar.decks.length }}</span>
+    </summary>
+    <div class="grid">
+      @for (deck of pillar.decks; track deck.deckId) {
+        @let done = stats.isDeckDone(deck.deckId);
+        <button
+          class="tile"
+          type="button"
+          [class.done]="done"
+          [routerLink]="['/deck', deck.deckId]"
+        >
+          <span class="tile-check">✓</span>
+          @if (!done && stats.deckHasWeakTag(deck)) {
+            <span class="tile-weak" title="Svag punkt här"></span>
+          }
+          <span class="tile-num">{{ $index + 1 }}</span>
+          <span class="tile-title">{{ deck.title }}</span>
+          <span class="tile-hint mono">{{ deck.hint || deck.pool.length + ' frågor' }}</span>
+        </button>
+      }
+    </div>
+  </details>
+}
+
+@if (!hints.dismissed()) {
+  <div class="hint-box">
+    <span class="hint-icon">💡</span>
+    <span class="hint-text" title="Tryck för ett nytt tips" (click)="hints.cycle()">
+      {{ hints.phrase() }}
+    </span>
+    <span class="hint-actions">
+      <button class="hint-next" type="button" aria-label="Visa nästa tips" (click)="hints.cycle()">
+        ↻
+      </button>
+      <button class="hint-close" type="button" aria-label="Stäng" (click)="hints.dismiss()">
+        ✕
+      </button>
+    </span>
+  </div>
+}

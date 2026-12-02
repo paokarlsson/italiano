@@ -119,9 +119,30 @@
             Publicera i biblioteket
           </button>
         }
-        <button class="cta ghost" type="button" routerLink="/">Till startsidan</button>
       </div>
     }
+
+    <details class="book-pages" [open]="!s.done">
+      <summary>Alla sidor</summary>
+      @for (c of chapters(); track c.n) {
+        <div class="saga-ch">
+          <span class="saga-title" lang="it">{{ c.label }}</span>
+          <div class="read-row">
+            @for (p of c.items; track p.id) {
+              <a
+                class="read-dot"
+                [class.done]="p.read"
+                [class.next]="p.next"
+                [routerLink]="p.link"
+                [attr.aria-label]="p.title"
+                [title]="p.title"
+                >{{ p.label }}</a
+              >
+            }
+          </div>
+        </div>
+      }
+    </details>
   </div>
 } @else {
   <div class="stage">

@@ -5,6 +5,9 @@ import { AiError } from '../../core/ai-text';
 import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
 import { DataService } from '../../core/data.service';
+import { HintService } from '../../core/hint.service';
+import { LeggiService } from '../../core/leggi.service';
+import { StatsService } from '../../core/stats.service';
 import { DriveError, DriveService } from '../../core/drive.service';
 import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { LibraryService } from '../../core/library.service';
@@ -63,6 +66,21 @@ export class Settings {
   });
   private readonly router = inject(Router);
   protected readonly megabytes = megabytes;
+
+  private readonly stats = inject(StatsService);
+  private readonly leggi = inject(LeggiService);
+  private readonly hints = inject(HintService);
+
+  /** Raderar allt som sparats — framsteg, statistik och svaren — och börjar om med korten. */
+  protected confirmReset(): void {
+    if (confirm('Radera alla sparade framsteg och all statistik? Det går inte att ångra.')) {
+      this.stats.reset();
+      this.leggi.reset();
+      this.hints.restore();
+      this.placement.reset();
+      void this.router.navigateByUrl('/ciao');
+    }
+  }
 
   /** Glömmer svaren och börjar om med korten. */
   protected redoPlacement(): void {

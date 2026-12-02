@@ -1,7 +1,7 @@
 @let deck = quiz.deck();
 @let s = summary();
 @if (deck) {
-  <app-topbar [step]="quiz.stepLabel()" [title]="deck.title" back="/" />
+  <app-topbar [step]="quiz.stepLabel()" [title]="deck.title" back="/ova" />
 
   <div class="result">
     <div class="stars">{{ s.stars }}</div>
@@ -23,7 +23,7 @@
         </button>
       }
       <button class="cta ghost" type="button" routerLink="/stats">Se statistik</button>
-      <button class="cta ghost" type="button" routerLink="/">Alla mazzi</button>
+      <button class="cta ghost" type="button" routerLink="/ova">Alla mazzi</button>
     </div>
   </div>
 }

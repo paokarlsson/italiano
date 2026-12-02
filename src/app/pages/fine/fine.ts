@@ -52,6 +52,31 @@ export class Fine {
     return days === 1 ? 'på två dagar' : `på ${days + 1} dagar`;
   });
 
+  /** Kapitlen, med en prick per sida och låt — för att hoppa till en viss sida. */
+  protected readonly chapters = computed(() => {
+    const book = this.book();
+    if (!book) return [];
+    const next = this.saga.itemsOf(book).find((i) => !this.leggi.isRead(i.id))?.id ?? null;
+    return book.chapters.map((chapter) => ({
+      n: chapter.n,
+      label: chapterLabel(chapter),
+      items: [
+        ...chapter.pages.map((p) => ({
+          id: p.id,
+          link: ['/leggi', p.id],
+          label: String(p.part),
+          title: p.title,
+        })),
+        ...chapter.songs.map((s) => ({
+          id: s.id,
+          link: ['/canzone', s.id],
+          label: '♪',
+          title: s.title,
+        })),
+      ].map((i) => ({ ...i, read: this.leggi.isRead(i.id), next: i.id === next })),
+    }));
+  });
+
   /** Det första olästa i boken — för en bok som inte är läst till slut. */
   protected readonly resume = computed(() => {
     const book = this.book();

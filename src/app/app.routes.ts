@@ -20,6 +20,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/ciao/ciao').then((m) => m.Ciao),
   },
   {
+    path: 'ova',
+    title: 'Öva · Italiano',
+    loadComponent: () => import('./pages/ova/ova').then((m) => m.Ova),
+  },
+  {
+    path: 'jag',
+    title: 'Jag · Italiano',
+    loadComponent: () => import('./pages/stats/stats').then((m) => m.Stats),
+  },
+  {
     path: 'stats',
     title: 'Statistik · Italiano',
     loadComponent: () => import('./pages/stats/stats').then((m) => m.Stats),

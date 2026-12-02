@@ -238,9 +238,15 @@ body {
 }
 .pillar-meta {
   margin-left: auto;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink-soft);
+}
+.pillar-sv {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: 4px;
 }
 
 .grid {
@@ -2768,4 +2774,256 @@ app-ciao {
 /* Ett svep åt vänster över texten vänder sidan; lodrätt scrollar sidan som vanligt. */
 .lt-text {
   touch-action: pan-y;
+}
+
+/* --- Flikraden: Läs · Öva · Jag --- */
+.app.with-tabs {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 92px);
+}
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(460px, 100%);
+  z-index: 15;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--paper);
+  border-top: 1.5px solid var(--line);
+  padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+}
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-radius: 10px;
+}
+.tabbar a.on {
+  color: var(--verde);
+}
+.tabbar a:focus-visible {
+  outline: 3px solid var(--gold);
+}
+.tabbar svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.app.with-tabs ~ .copy-toast {
+  bottom: calc(env(safe-area-inset-bottom) + 88px);
+}
+
+/* --- Läs: startsidan --- */
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.home-greet,
+.tab-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.level-chip {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.level-chip:focus-visible,
+.ripasso-card:focus-visible,
+.next-list a:focus-visible,
+.book:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.ripasso-card {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+}
+.ripasso-card b {
+  display: block;
+  font-size: 16px;
+}
+.ripasso-card span span {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.chev {
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+.home-sec {
+  margin-top: 24px;
+}
+.home-sec-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.next-list {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 0 16px;
+}
+.next-list a {
+  display: flex;
+  flex-direction: column;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-list a:last-child {
+  border-bottom: 0;
+}
+.next-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+.next-where {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.shelf {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
+  margin: 0 -20px;
+  padding: 2px 20px 6px;
+}
+.book {
+  flex: 0 0 108px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.book-cover {
+  height: 144px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  background: var(--verde);
+  color: var(--card);
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.1;
+  box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.12);
+}
+.book-cover[data-c='1'] {
+  background: var(--p4);
+}
+.book-cover[data-c='2'] {
+  background: var(--brick);
+}
+.book-cover[data-c='3'] {
+  background: var(--p2);
+}
+.book-cover img {
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  margin: -10px;
+  object-fit: cover;
+}
+.book-cover.book-new {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+  color: var(--ink-soft);
+  box-shadow: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+}
+.book-bar {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.book-bar span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+}
+.book-note {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.basics-open {
+  margin-top: 8px;
+  padding: 2px 14px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+}
+.tab-head {
+  margin-bottom: 14px;
+}
+.tab-head p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.book-pages {
+  margin-top: 22px;
+}
+.book-pages summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cta.danger {
+  color: var(--brick);
+  border-color: var(--brick);
 }
