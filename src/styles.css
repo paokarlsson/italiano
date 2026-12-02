@@ -2512,55 +2512,95 @@ app-ciao {
 }
 .sw-hints {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: space-around;
+  align-items: flex-start;
 }
 .sw-h {
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 99px;
+  padding: 4px 8px;
   border: 0;
   background: transparent;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 6px;
+  color: var(--ink-soft);
+}
+.sw-h-dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 99px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s;
+}
+.sw-h:active .sw-h-dot {
+  transform: scale(0.94);
 }
 .sw-h svg {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.sw-h[data-s='falskt'] {
+.sw-h[data-s='falskt'] .sw-h-dot {
   color: var(--brick);
 }
-.sw-h[data-s='vet'] {
+.sw-h[data-s='vet'] .sw-h-dot {
   color: var(--ink-soft);
 }
-.sw-h[data-s='sant'] {
+.sw-h[data-s='sant'] .sw-h-dot {
   color: var(--verde);
 }
 .sw-h:focus-visible {
+  outline: none;
+}
+.sw-h:focus-visible .sw-h-dot {
   outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
 /* Resultatet efter högen. */
 .ciao-done {
-  gap: 28px;
+  gap: 14px;
   padding-top: 16px;
 }
-.ciao-level {
+.ciao-how {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.ciao-box {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.ciao-box p {
+  font-size: 15px;
+}
+.ciao-box-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.ciao-box-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
 }
 .ciao-steps {
   display: grid;
@@ -2568,93 +2608,56 @@ app-ciao {
   gap: 4px;
 }
 .ciao-steps span {
-  height: 10px;
+  height: 8px;
   border-radius: 99px;
   background: var(--line);
 }
 .ciao-steps span.on {
   background: var(--verde);
 }
-.ciao-level-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 13px;
-  color: #4a4438;
-}
-.ciao-rules {
+.ciao-rule {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 12px;
 }
-.ciao-rules span {
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--verde);
-  color: var(--card);
-  font-size: 15px;
+.ciao-rule span {
+  color: var(--ink-soft);
 }
 .ciao-story {
-  margin-top: auto;
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  gap: 4px;
+  padding: 18px;
   border-radius: 18px;
   background: var(--verde);
   color: var(--card);
   text-decoration: none;
 }
+.ciao-story .ciao-box-label {
+  color: var(--gold-soft);
+}
 .ciao-story:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
-.ciao-story-art {
-  height: 150px;
-  border-radius: 12px;
-  background: var(--gold);
-  color: var(--verde-scuro);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ciao-story-art svg {
-  width: 64px;
-  height: 64px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ciao-story-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
 .ciao-story-title {
   font-family: 'Fraunces', serif;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 26px;
+  font-weight: 700;
 }
-.ciao-story-go {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 99px;
-  background: var(--card);
-  color: var(--verde);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.ciao-story-meta {
+  font-size: 14px;
+  opacity: 0.85;
 }
-.ciao-story-go svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.ciao-story .cta {
+  margin-top: 12px;
+  text-align: center;
+}
+.ciao-later {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
 }
 
 /* Capito? — frågan efter en sida, på samma kort som allt annat. */

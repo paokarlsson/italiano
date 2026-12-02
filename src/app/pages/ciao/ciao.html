@@ -6,6 +6,10 @@
         <div class="eyebrow">Italiano</div>
         <h1 class="ciao-title">Ciao!</h1>
         <p class="ciao-sub">Låt oss lära känna varandra lite först.</p>
+        <p class="ciao-how">
+          Svep höger om kortet stämmer, vänster om det inte gör det och nedåt om du inte vet.
+          Knapparna under gör samma sak.
+        </p>
       </header>
     } @else {
       <div class="ciao-bar">
@@ -80,38 +84,40 @@
   <div class="ciao ciao-done">
     <h1 class="ciao-title">Piacere!</h1>
 
-    <div class="ciao-level">
+    <div class="ciao-box">
+      <div class="ciao-box-label">Du börjar på</div>
+      <div class="ciao-box-title">Steg {{ p.level }} av {{ steps.length }}</div>
       <div class="ciao-steps" aria-hidden="true">
         @for (n of steps; track n) {
           <span [class.on]="n <= p.level"></span>
         }
       </div>
-      <div class="ciao-level-label">Steg {{ p.level }} · ≈ {{ estimate() }} ord</div>
+      <p>
+        Texterna börjar enkelt och blir svårare i din takt. Nivån flyttar sig av sig själv när du
+        läser.
+      </p>
     </div>
 
     @if (rules().length) {
-      <div class="ciao-rules">
-        @for (r of rules(); track r) {
-          <span lang="it">{{ r }}</span>
+      <div class="ciao-box">
+        <div class="ciao-box-label">Det här såg du redan igenom</div>
+        @for (r of rules(); track r.rule) {
+          <p class="ciao-rule">
+            <b lang="it">{{ r.rule }}</b>
+            <span lang="it">{{ r.examples.join(' · ') }}</span>
+          </p>
         }
       </div>
     }
 
     @if (first(); as t) {
       <a class="ciao-story" [routerLink]="['/leggi', t.id]">
-        <span class="ciao-story-art" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" />
-            <path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z" />
-          </svg>
-        </span>
-        <span class="ciao-story-row">
-          <span class="ciao-story-title" lang="it">{{ t.title }}</span>
-          <span class="ciao-story-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
-          </span>
-        </span>
+        <span class="ciao-box-label">Din första text</span>
+        <span class="ciao-story-title" lang="it">{{ t.title }}</span>
+        <span class="ciao-story-meta">{{ firstMeta() }}</span>
+        <span class="cta gold">Börja läsa</span>
       </a>
+      <p class="ciao-later">Korten går att göra om under Inställningar.</p>
     } @else {
       <a class="cta gold" routerLink="/">Till startsidan →</a>
     }
