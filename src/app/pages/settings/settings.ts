@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AI_MODELS, AiModel, AiService } from '../../core/ai.service';
 import { AiError } from '../../core/ai-text';
 import { AudioService } from '../../core/audio.service';
@@ -7,6 +7,7 @@ import { AudioStore } from '../../core/audio-store';
 import { DataService } from '../../core/data.service';
 import { HintService } from '../../core/hint.service';
 import { LeggiService } from '../../core/leggi.service';
+import { LEVELS } from '../../core/levels';
 import { StatsService } from '../../core/stats.service';
 import { DriveError, DriveService } from '../../core/drive.service';
 import { GeminiError, GeminiService } from '../../core/gemini.service';
@@ -66,6 +67,10 @@ export class Settings {
   });
   private readonly router = inject(Router);
   protected readonly megabytes = megabytes;
+
+  /** Raden som öppnas direkt, när en länk pekar hit med #claude, #ljud … */
+  protected readonly opened = inject(ActivatedRoute).snapshot.fragment;
+  protected readonly levelCount = LEVELS.length;
 
   private readonly stats = inject(StatsService);
   private readonly leggi = inject(LeggiService);

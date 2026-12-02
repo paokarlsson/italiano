@@ -1,409 +1,497 @@
 <app-topbar step="Jag" title="Inställningar" />
 
 <div class="stage">
-  <div class="stat-section-title">Dina svar</div>
-  <div class="ai-card">
-    @if (placement.placement(); as p) {
-      <p>
-        Korten du svepte första gången satte din nivå till steg {{ p.level }}. Svaren sparas i
-        telefonen och styr vilken nivå nya texter skrivs på.
-      </p>
-    } @else {
-      <p>Svep en hög kort, så hittar appen din nivå och lär känna dig lite.</p>
-    }
-    <button class="cta ghost" type="button" (click)="redoPlacement()">
-      {{ placement.placement() ? 'Gör om korten' : 'Svep korten' }}
+  <div class="stat-section-title">Din nivå</div>
+  <div class="set-level">
+    <span>
+      @if (placement.placement(); as p) {
+        <b>Steg {{ p.level }} av {{ levelCount }}</b>
+        <span>Satt av korten du svepte. Styr vilken nivå nya texter skrivs på.</span>
+      } @else {
+        <b>Inga kort svepta</b>
+        <span>Svep en hög kort, så hittar appen din nivå och lär känna dig lite.</span>
+      }
+    </span>
+    <button class="jag-go" type="button" (click)="redoPlacement()">
+      {{ placement.placement() ? 'Gör om' : 'Svep' }}
     </button>
   </div>
 
-  <div class="stat-section-title">Claude · texter och frågor</div>
-  <div class="ai-card">
-    @if (!ai.hasKey()) {
-      <p>
-        Med en egen API-nyckel från Anthropic skriver appen nya texter på din nivå, gör vilken
-        italiensk text som helst läsbar och förklarar ett ord eller ett svar när du frågar varför.
-      </p>
-      <input
-        type="password"
-        autocomplete="off"
-        placeholder="sk-ant-…"
-        aria-label="Claude API-nyckel"
-        [value]="claudeKey()"
-        [disabled]="busy()"
-        (input)="claudeKey.set(valueOf($event))"
-      />
-      <button class="cta gold" type="button" [disabled]="busy()" (click)="saveClaudeKey()">
-        Spara nyckeln
-      </button>
-      <p class="ai-fine">
-        Nyckeln sparas bara i den här webbläsaren och skickas bara till Anthropic. Lägg inte in den
-        på en dator du delar med andra.
-      </p>
-    } @else {
-      <label class="su-field">
-        Modell
-        <select [disabled]="ai.busy()" (change)="setModel($event)">
-          @for (m of models; track m.id) {
-            <option [value]="m.id" [selected]="m.id === ai.model()">
-              {{ m.label }} — {{ m.note }}
-            </option>
-          }
-        </select>
-      </label>
-
-      <label class="ai-check">
-        <input type="checkbox" [checked]="ai.auto()" (change)="toggleAuto()" />
-        <span>Fyll på av sig själv</span>
-      </label>
-      <p class="ai-fine">
-        Påslagen håller appen {{ stockTarget }} olästa texter på lager och skriver nya frågor till
-        ett mazzo du har gått igenom utan att det sitter. Det sker medan appen är öppen och dras
-        från ditt Anthropic-konto utan att du trycker på något.
-      </p>
-      @if (supply.active() && supply.error()) {
-        <p class="ai-fine">
-          Står still: {{ supply.error() }}
-          <button class="ai-link" type="button" (click)="supply.retry()">Försök igen</button>
-        </p>
-      }
-
-      <div class="set-cost">
-        <span class="set-cost-label">Förbrukat härifrån</span>
-        <span class="set-cost-value">ca ${{ ai.spent().toFixed(2) }}</span>
-      </div>
-      <p class="ai-fine">
-        Räknat på listpriserna, för allt som beställts från den här webbläsaren.
-        @if (data.extraCount()) {
-          {{ data.extraCount() }} frågor är tillskrivna i gymmet.
-          <button class="ai-link" type="button" (click)="removeExtras()">Ta bort dem</button>
-        }
-      </p>
-      <p class="ai-fine">
-        <button class="ai-link" type="button" (click)="removeClaudeKey()">Ta bort nyckeln</button>
-      </p>
-    }
-    @if (claudeError()) {
-      <p class="ai-error" role="alert">{{ claudeError() }}</p>
-    }
-  </div>
-
-  <div class="stat-section-title">ElevenLabs · ljud</div>
-  <div class="ai-card">
-    @if (!voice.hasKey()) {
-      <p>
-        Med en egen API-nyckel från ElevenLabs läser appen in det som saknar ljud: berättaren och
-        replikerna med en kvinnlig och en manlig röst, efter vem som talar.
-      </p>
-      <input
-        type="password"
-        autocomplete="off"
-        placeholder="sk_…"
-        aria-label="ElevenLabs API-nyckel"
-        [value]="voiceKey()"
-        [disabled]="busy()"
-        (input)="voiceKey.set(valueOf($event))"
-      />
-      <button class="cta" type="button" [disabled]="busy()" (click)="saveVoiceKey()">
-        Spara nyckeln
-      </button>
-      <p class="ai-fine">
-        Nyckeln sparas bara i den här webbläsaren och skickas bara till ElevenLabs. Varje inläsning
-        dras från ditt ElevenLabs-konto.
-      </p>
-    } @else {
-      @if (missing().length) {
-        <div class="set-note">
-          Nyckeln fungerar för inläsning, men får inte läsa:
-          <ul>
-            @for (m of missing(); track m.id) {
-              <li>
-                <code>{{ m.id }}</code> — {{ m.use }}
-              </li>
-            }
-          </ul>
-          Ge nyckeln de behörigheterna hos ElevenLabs och tryck
-          <button class="ai-link" type="button" [disabled]="busy()" (click)="refreshVoices()">
-            Försök igen</button
-          >, eller klistra in röst-ID:n nedan.
-        </div>
-      }
-
-      @for (role of roles; track role.id) {
-        @if (voice.voices().length) {
+  <div class="stat-section-title">Tillägg · valfria</div>
+  <div class="set-list">
+    <details class="set-row" id="claude" [open]="opened === 'claude'">
+      <summary>
+        <span class="set-row-text">
+          <b>Nya texter</b>
+          <span>Claude skriver texter på din nivå och förklarar varför</span>
+        </span>
+        <span class="set-status">{{ ai.hasKey() ? 'Klar ✓' : 'Lägg till' }}</span>
+      </summary>
+      <div class="ai-card set-body">
+        @if (!ai.hasKey()) {
+          <p>
+            Med en egen API-nyckel från Anthropic skriver appen nya texter på din nivå, gör vilken
+            italiensk text som helst läsbar och förklarar ett ord eller ett svar när du frågar
+            varför.
+          </p>
+          <input
+            type="password"
+            autocomplete="off"
+            placeholder="sk-ant-…"
+            aria-label="Claude API-nyckel"
+            [value]="claudeKey()"
+            [disabled]="busy()"
+            (input)="claudeKey.set(valueOf($event))"
+          />
+          <button class="cta gold" type="button" [disabled]="busy()" (click)="saveClaudeKey()">
+            Spara nyckeln
+          </button>
+          <p class="ai-fine">
+            Nyckeln sparas bara i den här webbläsaren och skickas bara till Anthropic. Lägg inte in
+            den på en dator du delar med andra.
+          </p>
+        } @else {
           <label class="su-field">
-            {{ role.label }}
-            <select
-              [disabled]="!!audio.progress()"
-              (change)="voice.setVoice(role.id, valueOf($event))"
-            >
-              @for (v of voice.voices(); track v.id) {
-                <option [value]="v.id" [selected]="v.id === voice.voiceId(role.id)">
-                  {{ v.name }}
+            Modell
+            <select [disabled]="ai.busy()" (change)="setModel($event)">
+              @for (m of models; track m.id) {
+                <option [value]="m.id" [selected]="m.id === ai.model()">
+                  {{ m.label }} — {{ m.note }}
                 </option>
               }
             </select>
           </label>
+
+          <label class="ai-check">
+            <input type="checkbox" [checked]="ai.auto()" (change)="toggleAuto()" />
+            <span>Fyll på av sig själv</span>
+          </label>
+          <p class="ai-fine">
+            Påslagen håller appen {{ stockTarget }} olästa texter på lager och skriver nya frågor
+            till ett mazzo du har gått igenom utan att det sitter. Det sker medan appen är öppen och
+            dras från ditt Anthropic-konto utan att du trycker på något.
+          </p>
+          @if (supply.active() && supply.error()) {
+            <p class="ai-fine">
+              Står still: {{ supply.error() }}
+              <button class="ai-link" type="button" (click)="supply.retry()">Försök igen</button>
+            </p>
+          }
+
+          <div class="set-cost">
+            <span class="set-cost-label">Förbrukat härifrån</span>
+            <span class="set-cost-value">ca ${{ ai.spent().toFixed(2) }}</span>
+          </div>
+          <p class="ai-fine">
+            Räknat på listpriserna, för allt som beställts från den här webbläsaren.
+            @if (data.extraCount()) {
+              {{ data.extraCount() }} frågor är tillskrivna i gymmet.
+              <button class="ai-link" type="button" (click)="removeExtras()">Ta bort dem</button>
+            }
+          </p>
+          <p class="ai-fine">
+            <button class="ai-link" type="button" (click)="removeClaudeKey()">
+              Ta bort nyckeln
+            </button>
+          </p>
+        }
+        @if (claudeError()) {
+          <p class="ai-error" role="alert">{{ claudeError() }}</p>
+        }
+      </div>
+    </details>
+
+    <details class="set-row" id="ljud" [open]="opened === 'ljud'">
+      <summary>
+        <span class="set-row-text">
+          <b>Uppläsning</b>
+          <span>ElevenLabs läser in med två röster</span>
+        </span>
+        <span class="set-status">{{ voice.hasKey() ? 'Klar ✓' : 'Lägg till' }}</span>
+      </summary>
+      <div class="ai-card set-body">
+        @if (!voice.hasKey()) {
+          <p>
+            Med en egen API-nyckel från ElevenLabs läser appen in det som saknar ljud: berättaren
+            och replikerna med en kvinnlig och en manlig röst, efter vem som talar.
+          </p>
+          <input
+            type="password"
+            autocomplete="off"
+            placeholder="sk_…"
+            aria-label="ElevenLabs API-nyckel"
+            [value]="voiceKey()"
+            [disabled]="busy()"
+            (input)="voiceKey.set(valueOf($event))"
+          />
+          <button class="cta gold" type="button" [disabled]="busy()" (click)="saveVoiceKey()">
+            Spara nyckeln
+          </button>
+          <p class="ai-fine">
+            Nyckeln sparas bara i den här webbläsaren och skickas bara till ElevenLabs. Varje
+            inläsning dras från ditt ElevenLabs-konto.
+          </p>
+        } @else {
+          @if (missing().length) {
+            <div class="set-note">
+              Nyckeln fungerar för inläsning, men får inte läsa:
+              <ul>
+                @for (m of missing(); track m.id) {
+                  <li>
+                    <code>{{ m.id }}</code> — {{ m.use }}
+                  </li>
+                }
+              </ul>
+              Ge nyckeln de behörigheterna hos ElevenLabs och tryck
+              <button class="ai-link" type="button" [disabled]="busy()" (click)="refreshVoices()">
+                Försök igen</button
+              >, eller klistra in röst-ID:n nedan.
+            </div>
+          }
+
+          @for (role of roles; track role.id) {
+            @if (voice.voices().length) {
+              <label class="su-field">
+                {{ role.label }}
+                <select
+                  [disabled]="!!audio.progress()"
+                  (change)="voice.setVoice(role.id, valueOf($event))"
+                >
+                  @for (v of voice.voices(); track v.id) {
+                    <option [value]="v.id" [selected]="v.id === voice.voiceId(role.id)">
+                      {{ v.name }}
+                    </option>
+                  }
+                </select>
+              </label>
+            } @else {
+              <label class="su-field">
+                {{ role.label }} · röst-ID
+                <input
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  [placeholder]="role.id === 'f' ? 'Samantas röst-ID' : 'Danieles röst-ID'"
+                  [value]="voice.voiceId(role.id)"
+                  [disabled]="!!audio.progress()"
+                  (change)="setVoiceId(role.id, $event)"
+                />
+              </label>
+            }
+          }
+          <label class="su-field">
+            Modell
+            <select [disabled]="!!audio.progress()" (change)="voice.setModel(valueOf($event))">
+              @for (m of voice.modelOptions(); track m.id) {
+                <option [value]="m.id" [selected]="m.id === voice.modelId()">
+                  {{ m.name }}{{ m.rate !== null ? ' (' + perChar(m.rate) + '/tecken)' : '' }}
+                </option>
+              }
+            </select>
+          </label>
+          @if (missingVoice()) {
+            <p class="ai-fine">
+              En vald röst finns inte på kontot längre. Lägg till den i ElevenLabs, eller välj en
+              annan.
+            </p>
+          }
+          <p class="ai-fine">
+            Samanta och Daniele väljs av sig själva om de finns bland rösterna på ditt konto — lägg
+            till dem från röstbiblioteket i ElevenLabs först och tryck sedan
+            <button class="ai-link" type="button" [disabled]="busy()" (click)="refreshVoices()">
+              Hämta rösterna igen</button
+            >. Välj en gång och håll fast vid det: ljud med en annan röst eller modell är en annan
+            inläsning, och det som redan finns återanvänds då inte.
+          </p>
+
+          <div class="set-cost">
+            <span class="set-cost-label">Inläst härifrån</span>
+            <span class="set-cost-value">
+              {{ voice.guessed() ? 'ca ' : '' }}{{ credits(voice.credits()) }} krediter
+            </span>
+          </div>
+          <p class="ai-fine">
+            {{ credits(voice.characters()) }} tecken, räknat på modellens pris per tecken.
+            @if (voice.guessed()) {
+              Priset var inte känt för allt, och räknades då som en kredit per tecken.
+            }
+            @if (voice.characters()) {
+              <button class="ai-link" type="button" (click)="resetCount()">Nollställ</button>
+            }
+          </p>
+
+          @let acc = voice.account();
+          @if (acc) {
+            <div class="set-cost">
+              <span class="set-cost-label">Kontot den här perioden</span>
+              <span class="set-cost-value">
+                {{ credits(acc.used) }} av {{ credits(acc.limit) }} krediter
+              </span>
+            </div>
+            <div class="set-meter" role="presentation">
+              <span [style.width.%]="acc.limit ? (100 * acc.used) / acc.limit : 0"></span>
+            </div>
+            @if (resets()) {
+              <p class="ai-fine">Räkningen börjar om den {{ resets() }}.</p>
+            }
+          }
+
+          @if (audio.missing().length) {
+            <div class="set-cost">
+              <span class="set-cost-label">Att läsa in det som saknas</span>
+              <span class="set-cost-value">
+                {{ voice.rate() === null ? 'ca ' : '' }}{{ credits(estimate()) }} krediter
+              </span>
+            </div>
+            <p class="ai-fine">
+              {{ audio.missing().length }} klipp, {{ credits(audio.missingChars()) }} tecken. Läses
+              in under <a routerLink="/bibliotek">Bibliotek</a>.
+            </p>
+          }
+
+          <p class="ai-fine">
+            <button class="ai-link" type="button" (click)="removeVoiceKey()">
+              Ta bort nyckeln
+            </button>
+          </p>
+        }
+        @if (voiceError()) {
+          <p class="ai-error" role="alert">{{ voiceError() }}</p>
+        }
+      </div>
+    </details>
+
+    @if (ai.hasKey() || voice.hasKey()) {
+      <details class="set-row" id="dela" [open]="opened === 'dela'">
+        <summary>
+          <span class="set-row-text">
+            <b>Dela appen med nycklarna</b>
+            <span>En länk med nycklarna redan inlagda</span>
+          </span>
+          <span class="set-status">Dela</span>
+        </summary>
+        <div class="ai-card set-body">
+          <p>
+            En länk som öppnar appen med dina nycklar redan inlagda. Nycklarna ligger efter # i
+            adressen, som aldrig skickas till någon server, och tas bort ur adressfältet när länken
+            öppnas.
+          </p>
+          @if (ai.hasKey()) {
+            <label class="ai-check">
+              <input
+                type="checkbox"
+                [checked]="shareClaude()"
+                (change)="shareClaude.set(!shareClaude())"
+              />
+              <span>Claude-nyckeln</span>
+            </label>
+          }
+          @if (voice.hasKey()) {
+            <label class="ai-check">
+              <input
+                type="checkbox"
+                [checked]="shareVoice()"
+                (change)="shareVoice.set(!shareVoice())"
+              />
+              <span>ElevenLabs-nyckeln, med rösterna och modellen</span>
+            </label>
+          }
+          <button class="cta gold" type="button" [disabled]="!canShare()" (click)="copyShareLink()">
+            Kopiera länken
+          </button>
+          @if (canNativeShare) {
+            <button
+              class="cta ghost"
+              type="button"
+              [disabled]="!canShare()"
+              (click)="nativeShare()"
+            >
+              Dela…
+            </button>
+          }
+          <p class="ai-fine">
+            Den som har länken kan använda nycklarna, och det dras från ditt konto. Dela bara
+            nycklar som går ut av sig själva och har en kostnadsgräns hos Anthropic och ElevenLabs —
+            och skicka inte länken någonstans där andra kan läsa den.
+          </p>
+        </div>
+      </details>
+    }
+
+    <details class="set-row" id="omslag" [open]="opened === 'omslag'">
+      <summary>
+        <span class="set-row-text">
+          <b>Omslag</b>
+          <span>Gemini ritar en framsida till varje bok</span>
+        </span>
+        <span class="set-status">{{ gemini.hasKey() ? 'Klar ✓' : 'Lägg till' }}</span>
+      </summary>
+      <div class="ai-card set-body">
+        @if (!gemini.hasKey()) {
+          <p>
+            Med en egen API-nyckel från Google AI Studio ritar Gemini («Nano Banana») en framsida
+            till varje bok. Omslagen skapas under Bibliotek och följer med när biblioteket
+            publiceras.
+          </p>
+          <input
+            type="password"
+            autocomplete="off"
+            placeholder="AIza…"
+            aria-label="Gemini API-nyckel"
+            [value]="geminiKey()"
+            [disabled]="busy()"
+            (input)="geminiKey.set(valueOf($event))"
+          />
+          <button class="cta gold" type="button" [disabled]="busy()" (click)="saveGeminiKey()">
+            Spara nyckeln
+          </button>
+          <p class="ai-fine">
+            Nyckeln sparas bara i den här webbläsaren och skickas bara till Google. Varje omslag
+            dras från ditt Google-konto.
+          </p>
         } @else {
           <label class="su-field">
-            {{ role.label }} · röst-ID
-            <input
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              [placeholder]="role.id === 'f' ? 'Samantas röst-ID' : 'Danieles röst-ID'"
-              [value]="voice.voiceId(role.id)"
-              [disabled]="!!audio.progress()"
-              (change)="setVoiceId(role.id, $event)"
-            />
+            Modell
+            <select (change)="gemini.setModel(valueOf($event))">
+              @for (m of gemini.models; track m.id) {
+                <option [value]="m.id" [selected]="m.id === gemini.model()">
+                  {{ m.name }} — {{ m.note }}
+                </option>
+              }
+            </select>
           </label>
+          <label class="su-field">
+            Mall för alla omslag
+            <textarea
+              rows="12"
+              [value]="gemini.template()"
+              (change)="saveTemplate($event)"
+            ></textarea>
+          </label>
+          <p class="ai-fine">
+            Mallen står först i varje prompt och ger böckerna samma stil. Efter den kommer bokens
+            titel och bokens egen bildprompt, som du ändrar under
+            <a routerLink="/bibliotek">Bibliotek</a>.
+            @if (gemini.customTemplate()) {
+              Det här är din egen mall.
+              <button class="ai-link" type="button" (click)="resetTemplate()">
+                Återställ standardmallen
+              </button>
+            }
+          </p>
+          <div class="set-cost">
+            <span class="set-cost-label">Omslag ritade härifrån</span>
+            <span class="set-cost-value">{{ gemini.images() }}</span>
+          </div>
+          <p class="ai-fine">
+            <button class="ai-link" type="button" (click)="removeGeminiKey()">
+              Ta bort nyckeln
+            </button>
+          </p>
         }
-      }
-      <label class="su-field">
-        Modell
-        <select [disabled]="!!audio.progress()" (change)="voice.setModel(valueOf($event))">
-          @for (m of voice.modelOptions(); track m.id) {
-            <option [value]="m.id" [selected]="m.id === voice.modelId()">
-              {{ m.name }}{{ m.rate !== null ? ' (' + perChar(m.rate) + '/tecken)' : '' }}
-            </option>
-          }
-        </select>
-      </label>
-      @if (missingVoice()) {
-        <p class="ai-fine">
-          En vald röst finns inte på kontot längre. Lägg till den i ElevenLabs, eller välj en annan.
-        </p>
-      }
-      <p class="ai-fine">
-        Samanta och Daniele väljs av sig själva om de finns bland rösterna på ditt konto — lägg till
-        dem från röstbiblioteket i ElevenLabs först och tryck sedan
-        <button class="ai-link" type="button" [disabled]="busy()" (click)="refreshVoices()">
-          Hämta rösterna igen</button
-        >. Välj en gång och håll fast vid det: ljud med en annan röst eller modell är en annan
-        inläsning, och det som redan finns återanvänds då inte.
-      </p>
-
-      <div class="set-cost">
-        <span class="set-cost-label">Inläst härifrån</span>
-        <span class="set-cost-value">
-          {{ voice.guessed() ? 'ca ' : '' }}{{ credits(voice.credits()) }} krediter
-        </span>
+        @if (geminiError()) {
+          <p class="ai-error" role="alert">{{ geminiError() }}</p>
+        }
       </div>
-      <p class="ai-fine">
-        {{ credits(voice.characters()) }} tecken, räknat på modellens pris per tecken.
-        @if (voice.guessed()) {
-          Priset var inte känt för allt, och räknades då som en kredit per tecken.
-        }
-        @if (voice.characters()) {
-          <button class="ai-link" type="button" (click)="resetCount()">Nollställ</button>
-        }
-      </p>
+    </details>
 
-      @let acc = voice.account();
-      @if (acc) {
-        <div class="set-cost">
-          <span class="set-cost-label">Kontot den här perioden</span>
-          <span class="set-cost-value">
-            {{ credits(acc.used) }} av {{ credits(acc.limit) }} krediter
+    @if (showGoogle()) {
+      <details class="set-row" id="google" [open]="opened === 'google'">
+        <summary>
+          <span class="set-row-text">
+            <b>Google Drive</b>
+            <span>Publicera i biblioteket</span>
           </span>
+          <span class="set-status">{{ drive.connected() ? 'Inloggad ✓' : 'Logga in' }}</span>
+        </summary>
+        <div class="ai-card set-body">
+          @if (drive.connected()) {
+            <p>
+              Inloggad. Publicera det du har läst in under <a routerLink="/bibliotek">Bibliotek</a>.
+            </p>
+          } @else {
+            <p>
+              Logga in med Google för att lägga det du har läst in, omslagen och texterna du har
+              läst i biblioteket. Inloggningen gäller i ungefär en timme.
+            </p>
+            <button class="cta gold" type="button" [disabled]="busy()" (click)="connectGoogle()">
+              Logga in med Google
+            </button>
+          }
+          @if (googleError()) {
+            <p class="ai-error" role="alert">{{ googleError() }}</p>
+          }
         </div>
-        <div class="set-meter" role="presentation">
-          <span [style.width.%]="acc.limit ? (100 * acc.used) / acc.limit : 0"></span>
-        </div>
-        @if (resets()) {
-          <p class="ai-fine">Räkningen börjar om den {{ resets() }}.</p>
-        }
-      }
-
-      @if (audio.missing().length) {
-        <div class="set-cost">
-          <span class="set-cost-label">Att läsa in det som saknas</span>
-          <span class="set-cost-value">
-            {{ voice.rate() === null ? 'ca ' : '' }}{{ credits(estimate()) }} krediter
-          </span>
-        </div>
-        <p class="ai-fine">
-          {{ audio.missing().length }} klipp, {{ credits(audio.missingChars()) }} tecken. Läses in
-          under <a routerLink="/bibliotek">Bibliotek</a>.
-        </p>
-      }
-
-      <p class="ai-fine">
-        <button class="ai-link" type="button" (click)="removeVoiceKey()">Ta bort nyckeln</button>
-      </p>
-    }
-    @if (voiceError()) {
-      <p class="ai-error" role="alert">{{ voiceError() }}</p>
+      </details>
     }
   </div>
 
-  @if (ai.hasKey() || voice.hasKey()) {
-    <div class="stat-section-title">Dela appen med nycklarna</div>
-    <div class="ai-card">
-      <p>
-        En länk som öppnar appen med dina nycklar redan inlagda. Nycklarna ligger efter # i
-        adressen, som aldrig skickas till någon server, och tas bort ur adressfältet när länken
-        öppnas.
-      </p>
-      @if (ai.hasKey()) {
-        <label class="ai-check">
-          <input
-            type="checkbox"
-            [checked]="shareClaude()"
-            (change)="shareClaude.set(!shareClaude())"
-          />
-          <span>Claude-nyckeln</span>
-        </label>
-      }
-      @if (voice.hasKey()) {
-        <label class="ai-check">
-          <input
-            type="checkbox"
-            [checked]="shareVoice()"
-            (change)="shareVoice.set(!shareVoice())"
-          />
-          <span>ElevenLabs-nyckeln, med rösterna och modellen</span>
-        </label>
-      }
-      <button class="cta" type="button" [disabled]="!canShare()" (click)="copyShareLink()">
-        Kopiera länken
-      </button>
-      @if (canNativeShare) {
-        <button class="cta ghost" type="button" [disabled]="!canShare()" (click)="nativeShare()">
-          Dela…
-        </button>
-      }
-      <p class="ai-fine">
-        Den som har länken kan använda nycklarna, och det dras från ditt konto. Dela bara nycklar
-        som går ut av sig själva och har en kostnadsgräns hos Anthropic och ElevenLabs — och skicka
-        inte länken någonstans där andra kan läsa den.
-      </p>
-    </div>
-  }
+  <div class="stat-section-title">Data</div>
+  <div class="set-list">
+    @if (store.count()) {
+      <details class="set-row" id="ljudfiler" [open]="opened === 'ljudfiler'">
+        <summary>
+          <span class="set-row-text">
+            <b>Ljud i den här webbläsaren</b>
+            <span>{{ store.count() }} klipp · {{ megabytes(store.bytes()) }}</span>
+          </span>
+          <span class="set-status"></span>
+        </summary>
+        <div class="ai-card set-body">
+          <p class="ai-fine">
+            <button class="ai-link" type="button" (click)="clearAudio()">Töm ljudet</button>
+          </p>
+        </div>
+      </details>
+    }
 
-  <div class="stat-section-title">Gemini · omslag</div>
-  <div class="ai-card">
-    @if (!gemini.hasKey()) {
-      <p>
-        Med en egen API-nyckel från Google AI Studio ritar Gemini («Nano Banana») en framsida till
-        varje bok. Omslagen skapas under Bibliotek och följer med när biblioteket publiceras.
-      </p>
-      <input
-        type="password"
-        autocomplete="off"
-        placeholder="AIza…"
-        aria-label="Gemini API-nyckel"
-        [value]="geminiKey()"
-        [disabled]="busy()"
-        (input)="geminiKey.set(valueOf($event))"
-      />
-      <button class="cta" type="button" [disabled]="busy()" (click)="saveGeminiKey()">
-        Spara nyckeln
-      </button>
-      <p class="ai-fine">
-        Nyckeln sparas bara i den här webbläsaren och skickas bara till Google. Varje omslag dras
-        från ditt Google-konto.
-      </p>
-    } @else {
-      <label class="su-field">
-        Modell
-        <select (change)="gemini.setModel(valueOf($event))">
-          @for (m of gemini.models; track m.id) {
-            <option [value]="m.id" [selected]="m.id === gemini.model()">
-              {{ m.name }} — {{ m.note }}
-            </option>
-          }
-        </select>
-      </label>
-      <label class="su-field">
-        Mall för alla omslag
-        <textarea rows="12" [value]="gemini.template()" (change)="saveTemplate($event)"></textarea>
-      </label>
-      <p class="ai-fine">
-        Mallen står först i varje prompt och ger böckerna samma stil. Efter den kommer bokens titel
-        och bokens egen bildprompt, som du ändrar under <a routerLink="/bibliotek">Bibliotek</a>.
-        @if (gemini.customTemplate()) {
-          Det här är din egen mall.
-          <button class="ai-link" type="button" (click)="resetTemplate()">
-            Återställ standardmallen
+    <details class="set-row" id="export" [open]="opened === 'export'">
+      <summary>
+        <span class="set-row-text">
+          <b>Exportera</b>
+          <span>Allt i en zip-fil, eller i din Google Drive</span>
+        </span>
+        <span class="set-status"></span>
+      </summary>
+      <div class="ai-card set-body">
+        <p>
+          Allt du har gjort i appen i en zip-fil: statistiken, orden du har slagit upp, texterna och
+          böckerna, ljudet och omslagen. Nycklarna följer aldrig med.
+        </p>
+        <button class="cta gold" type="button" [disabled]="exporting()" (click)="exportAll()">
+          Ladda ned allt{{ exportSize() ? ' · ' + exportSize() : '' }}
+        </button>
+        @if (drive.canConnect) {
+          <button
+            class="cta ghost"
+            type="button"
+            [disabled]="exporting()"
+            (click)="exportToDrive()"
+          >
+            {{ exporting() === 'drive' ? 'Sparar i Google Drive…' : 'Spara i min Google Drive' }}
           </button>
         }
-      </p>
-      <div class="set-cost">
-        <span class="set-cost-label">Omslag ritade härifrån</span>
-        <span class="set-cost-value">{{ gemini.images() }}</span>
+        @if (savedLink(); as link) {
+          <p class="ai-fine" role="status">
+            Sparad i mappen «Italiano Companion – export».
+            <a [href]="link" target="_blank" rel="noopener">Öppna i Drive</a>
+          </p>
+        }
+        @if (exportError()) {
+          <p class="ai-error" role="alert">{{ exportError() }}</p>
+        }
+        <p class="ai-fine">
+          Filen i Drive hamnar i en egen mapp som bara du ser.
+          <button class="ai-link" type="button" (click)="exportUsage()">
+            Bara datan, som JSON
+          </button>
+        </p>
       </div>
-      <p class="ai-fine">
-        <button class="ai-link" type="button" (click)="removeGeminiKey()">Ta bort nyckeln</button>
-      </p>
-    }
-    @if (geminiError()) {
-      <p class="ai-error" role="alert">{{ geminiError() }}</p>
-    }
-  </div>
-
-  @if (showGoogle()) {
-    <div class="stat-section-title">Google · publicera</div>
-    <div class="ai-card">
-      @if (drive.connected()) {
-        <p>
-          Inloggad. Publicera det du har läst in under <a routerLink="/bibliotek">Bibliotek</a>.
-        </p>
-      } @else {
-        <p>
-          Logga in med Google för att lägga det du har läst in, omslagen och texterna du har läst i
-          biblioteket. Inloggningen gäller i ungefär en timme.
-        </p>
-        <button class="cta" type="button" [disabled]="busy()" (click)="connectGoogle()">
-          Logga in med Google
-        </button>
-      }
-      @if (googleError()) {
-        <p class="ai-error" role="alert">{{ googleError() }}</p>
-      }
-    </div>
-  }
-
-  @if (store.count()) {
-    <div class="stat-section-title">Ljud i den här webbläsaren</div>
-    <div class="ai-card">
-      <p>{{ store.count() }} klipp · {{ megabytes(store.bytes()) }}</p>
-      <p class="ai-fine">
-        <button class="ai-link" type="button" (click)="clearAudio()">Töm ljudet</button>
-      </p>
-    </div>
-  }
-
-  <div class="stat-section-title">Exportera</div>
-  <div class="ai-card">
-    <p>
-      Allt du har gjort i appen i en zip-fil: statistiken, orden du har slagit upp, texterna och
-      böckerna, ljudet och omslagen. Nycklarna följer aldrig med.
-    </p>
-    <button class="cta" type="button" [disabled]="exporting()" (click)="exportAll()">
-      Ladda ned allt{{ exportSize() ? ' · ' + exportSize() : '' }}
-    </button>
-    @if (drive.canConnect) {
-      <button class="cta gold" type="button" [disabled]="exporting()" (click)="exportToDrive()">
-        {{ exporting() === 'drive' ? 'Sparar i Google Drive…' : 'Spara i min Google Drive' }}
-      </button>
-    }
-    @if (savedLink(); as link) {
-      <p class="ai-fine" role="status">
-        Sparad i mappen «Italiano Companion – export».
-        <a [href]="link" target="_blank" rel="noopener">Öppna i Drive</a>
-      </p>
-    }
-    @if (exportError()) {
-      <p class="ai-error" role="alert">{{ exportError() }}</p>
-    }
-    <p class="ai-fine">
-      Filen i Drive hamnar i en egen mapp som bara du ser.
-      <button class="ai-link" type="button" (click)="exportUsage()">Bara datan, som JSON</button>
-    </p>
+    </details>
   </div>
 
   <div class="stat-section-title">Börja om</div>
-  <div class="ai-card danger-card">
+  <div class="ai-card">
     <p>Raderar alla framsteg, uppslag och all statistik i den här webbläsaren.</p>
     <button class="cta ghost danger" type="button" (click)="confirmReset()">Nollställ allt</button>
     <p class="ai-fine">Det går inte att ångra. Exportera först om du vill ha en kopia.</p>

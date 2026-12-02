@@ -954,12 +954,10 @@ body {
   padding: 40px 20px;
 }
 .stat-section-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink-soft);
-  margin: 20px 0 10px;
+  margin: 22px 0 8px;
 }
 .stat-section-title:first-child {
   margin-top: 0;
@@ -3121,4 +3119,87 @@ app-ciao {
 }
 .jag-links {
   margin-top: 24px;
+}
+
+/* --- Inställningar: en lista, en rad per tillägg --- */
+.set-level {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+}
+.set-level > span,
+.set-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.set-level b,
+.set-row-text b {
+  font-size: 16px;
+}
+.set-level > span > span,
+.set-row-text span {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.set-list {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 0 16px;
+}
+.set-row {
+  border-bottom: 1px solid var(--line);
+}
+.set-row:last-child {
+  border-bottom: 0;
+}
+.set-row > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.set-row > summary::-webkit-details-marker {
+  display: none;
+}
+.set-row > summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.set-status {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.set-status::after {
+  content: ' ›';
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.set-row[open] .set-status::after {
+  transform: rotate(90deg);
+}
+.set-row .set-status:not(:empty) {
+  color: var(--verde);
+}
+.ai-card.set-body {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 16px;
+  margin: 0;
+}
+.set-body > p:first-child {
+  margin-top: 0;
 }
