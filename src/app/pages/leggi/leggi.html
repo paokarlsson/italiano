@@ -3,147 +3,183 @@
 @if (t) {
   <app-topbar [step]="step()" [title]="t.title" />
 
-  <div class="stage">
-    <p class="lt-nota">{{ t.nota }}</p>
-    @if (adapted()) {
-      <p class="lt-adapted">Omskriven åt dig, på nivå {{ t.level }}</p>
+  <div class="stage" [class.with-sheet]="sheet()">
+    @if (s) {
+      <div class="lt-result">
+        <div class="lt-answer" [class.wrong]="!chosen()?.correct">
+          <div class="lt-answer-q">Capito? · {{ t.question.sv }}</div>
+          <div class="lt-answer-head">
+            @if (chosen()?.correct) {
+              Rätt! {{ chosen()?.label }}.
+            } @else {
+              Inte riktigt. Svaret är: {{ rightOption()?.label }}.
+            }
+          </div>
+          @if (!chosen()?.correct) {
+            <p>Svaret står i texten. Svenskan ligger nu under varje rad, längre ner.</p>
+          }
+        </div>
+
+        @if (bookDone(); as done) {
+          <a class="fine-banner" [routerLink]="['/fine', done.id]">
+            <span class="fine-banner-word" lang="it">Fine.</span>
+            <span>
+              Du har läst hela <i lang="it">{{ done.title }}</i
+              >. Baksidan, ditt omdöme och vad du kan göra nu →
+            </span>
+          </a>
+        }
+
+        <div class="lt-done">
+          <div class="lt-own">{{ s.own }}<span> %</span></div>
+          <div class="lt-own-label">läste du på egen hand</div>
+          <div class="lt-own-meta">{{ s.words }} ord · {{ s.looked }} uppslag</div>
+        </div>
+
+        @if (s.lookedKeys.length || s.settledKeys.length || (ai.hasKey() && s.levelShift)) {
+          <div class="lt-notes">
+            @if (s.lookedKeys.length) {
+              <p>
+                Du slog upp <i lang="it">{{ s.lookedKeys.join(' · ') }}</i
+                >. De kommer tillbaka i Ripasso.
+              </p>
+            }
+            @if (s.settledKeys.length) {
+              <p>
+                Satt den här gången: <i lang="it">{{ s.settledKeys.join(' · ') }}</i>
+              </p>
+            }
+            @if (ai.hasKey() && s.levelShift) {
+              <p>
+                {{ storyPage()?.story.canon ? 'Nästa sida skrivs' : 'Nästa skrivna text blir' }}
+                lite {{ s.levelShift > 0 ? 'svårare' : 'lättare' }}.
+              </p>
+            }
+          </div>
+        }
+
+        <div class="result-btns">
+          @let next = nextText();
+          @let song = afterSong();
+          @let page = afterPage();
+          @if (bookDone(); as done) {
+            <button class="cta gold" type="button" [routerLink]="['/fine', done.id]">
+              Fine — boken är slut →
+            </button>
+          } @else if (song) {
+            <button class="cta gold" type="button" [routerLink]="['/canzone', song.id]">
+              Låten: {{ song.title }} →
+            </button>
+          } @else if (page && supply.pageComing(page.id)) {
+            <button class="cta gold" type="button" disabled>Nästa sida skrivs om åt dig…</button>
+          } @else if (page) {
+            <button class="cta gold" type="button" [routerLink]="['/leggi', page.id]">
+              Nästa sida: {{ page.title }} →
+            </button>
+          } @else if (next && nextIsNew()) {
+            <button class="cta gold" type="button" [routerLink]="['/leggi', next.id]">
+              Nästa text: {{ next.title }} →
+            </button>
+          } @else if (supply.textComing()) {
+            <button class="cta gold" type="button" disabled>Nästa text skrivs just nu…</button>
+          } @else if (writeNext()) {
+            <button class="cta gold" type="button" routerLink="/testi">Ny text →</button>
+          } @else if (next) {
+            <button class="cta gold" type="button" [routerLink]="['/leggi', next.id]">
+              {{ leggi.isRead(next.id) ? 'Läs om' : 'Nästa text' }}: {{ next.title }} →
+            </button>
+          }
+          @if (chosen()?.correct) {
+            <button class="cta ghost" type="button" (click)="showText()">
+              {{ withText() ? 'Dölj texten' : 'Läs igen med svenskan' }}
+            </button>
+          }
+          <a class="lt-later" routerLink="/">Klart för nu</a>
+        </div>
+      </div>
     }
 
-    <div class="lt-tools">
-      @if (canListen()) {
-        <button type="button" [class.on]="speaking()" (click)="toggleSpeech()">
-          {{ speaking() ? '■ Tyst' : '▶ Lyssna' }}
-        </button>
-      }
-      <button
-        type="button"
-        [class.on]="skeleton()"
-        [attr.aria-pressed]="skeleton()"
-        (click)="skeleton.set(!skeleton())"
-      >
-        Visa skelettet
-      </button>
-    </div>
+    @if (!s || withText()) {
+      @if (!s) {
+        <p class="lt-nota">{{ t.nota }}</p>
+        @if (adapted()) {
+          <p class="lt-adapted">Omskriven åt dig, på nivå {{ t.level }}</p>
+        }
 
-    @if (skeleton()) {
-      <div class="lt-legend">
-        @for (p of pillars(); track p.id) {
-          <span [attr.data-p]="p.id">{{ p.sv }}</span>
+        <div class="lt-tools">
+          @if (canListen()) {
+            <button type="button" [class.on]="speaking()" (click)="toggleSpeech()">
+              {{ speaking() ? '■ Tyst' : '▶ Lyssna' }}
+            </button>
+          }
+          <button
+            type="button"
+            [class.on]="skeleton()"
+            [attr.aria-pressed]="skeleton()"
+            (click)="skeleton.set(!skeleton())"
+          >
+            Färga orden
+          </button>
+        </div>
+
+        @if (skeleton()) {
+          <div class="lt-legend">
+            @for (p of pillars(); track p.id) {
+              <span [attr.data-p]="p.id">{{ p.sv }}</span>
+            }
+          </div>
+        }
+      }
+
+      <div
+        id="lt-text"
+        class="lt-text"
+        [class.skel]="skeleton()"
+        (pointerdown)="swipeDown($event)"
+        (pointerup)="swipeUp($event)"
+        (pointercancel)="swipeUp($event)"
+      >
+        @for (sentence of tokens(); track $index; let i = $index) {
+          <p class="lt-s" lang="it" [class.playing]="playingSentence() === i">
+            @for (tok of sentence; track $index) {
+              @if (tok.pre) {
+                <span>{{ tok.pre }}</span>
+              }
+              @if (tok.entry) {
+                <span
+                  class="lt-w"
+                  role="button"
+                  tabindex="0"
+                  [attr.data-p]="tok.entry.p"
+                  [class.looked]="looked().has(tok.key!)"
+                  [class.sel]="selected() === tok"
+                  (click)="lookUp(tok)"
+                  (keydown.enter)="lookUp(tok)"
+                  (keydown.space)="lookUp(tok); $event.preventDefault()"
+                  >{{ tok.text }}</span
+                >
+              } @else {
+                <span>{{ tok.text }}</span>
+              }
+              <span>{{ tok.post + (tok.space ? ' ' : '') }}</span>
+            }
+          </p>
+          @if (s) {
+            <p class="lt-sv">{{ t.sentences[i].sv }}</p>
+          }
         }
       </div>
     }
 
-    <div
-      class="lt-text"
-      [class.skel]="skeleton()"
-      (pointerdown)="swipeDown($event)"
-      (pointerup)="swipeUp($event)"
-      (pointercancel)="swipeUp($event)"
-    >
-      @for (sentence of tokens(); track $index; let i = $index) {
-        <p class="lt-s" lang="it" [class.playing]="playingSentence() === i">
-          @for (tok of sentence; track $index) {
-            @if (tok.pre) {
-              <span>{{ tok.pre }}</span>
-            }
-            @if (tok.entry) {
-              <span
-                class="lt-w"
-                role="button"
-                tabindex="0"
-                [attr.data-p]="tok.entry.p"
-                [class.looked]="looked().has(tok.key!)"
-                [class.sel]="selected() === tok"
-                (click)="lookUp(tok)"
-                (keydown.enter)="lookUp(tok)"
-                (keydown.space)="lookUp(tok); $event.preventDefault()"
-                >{{ tok.text }}</span
-              >
-            } @else {
-              <span>{{ tok.text }}</span>
-            }
-            <span>{{ tok.post + (tok.space ? ' ' : '') }}</span>
-          }
-        </p>
-        @if (s) {
-          <p class="lt-sv">{{ t.sentences[i].sv }}</p>
-        }
-      }
-    </div>
-
-    @let g = gloss();
-    <div class="lt-gloss" [attr.data-p]="g?.p" aria-live="polite">
-      @if (g) {
-        <div class="lt-g-tag">{{ g.pillar }}</div>
-        <div class="lt-g-main">
-          <b lang="it">{{ g.form }}</b>
-          <span>{{ g.sv }}</span>
-        </div>
-        @if (g.note) {
-          <div class="lt-g-note">{{ g.note }}</div>
-        }
-        @let snd = sound();
-        @if (snd?.word || snd?.sentence) {
-          <div class="lt-g-sound">
-            @if (snd?.word; as word) {
-              <button
-                type="button"
-                [class.on]="audio.playing()?.mark === 'word'"
-                (click)="say([word])"
-              >
-                ▶ ordet
-              </button>
-            }
-            @if (snd?.sentence; as sentence) {
-              <button
-                type="button"
-                [class.on]="audio.playing()?.mark === 'sentence'"
-                (click)="say(sentence)"
-              >
-                ▶ meningen
-              </button>
-            }
-          </div>
-        }
-        @let w = why();
-        @if (w) {
-          <app-perche [prompt]="w" />
-        }
-        @if (s && g.deckRef) {
-          <a class="lt-g-deck" [routerLink]="['/deck', g.deckRef.deckId]">
-            Nöta just det här: {{ g.deckRef.title }} →
-          </a>
-        }
-      } @else {
-        <div class="lt-g-empty">
-          {{
-            s
-              ? 'Tryck på ett ord för att se det igen.'
-              : 'Tryck på det du inte ser igenom. Det är ingen miss — bara ett uppslag.'
-          }}
-        </div>
-      }
-    </div>
-
-    @if (!asking()) {
-      <button class="cta gold push-bottom" type="button" (click)="ask()">Jag har läst →</button>
-    } @else {
-      <div class="lt-q">
+    @if (asking() && !s) {
+      <div class="lt-q" id="lt-q">
         <div class="q-card">
           <div class="sw-circle q" lang="it" aria-hidden="true">Capito?</div>
           <div class="lt-q-text">{{ t.question.sv }}</div>
         </div>
         <div class="options">
           @for (option of options(); track option.label) {
-            <button
-              class="opt"
-              type="button"
-              [disabled]="!!chosen()"
-              [class.correct]="chosen() && option.correct"
-              [class.wrong]="chosen() === option && !option.correct"
-              [class.dim]="chosen() && chosen() !== option && !option.correct"
-              (click)="answer(option)"
-            >
+            <button class="opt" type="button" (click)="answer(option)">
               {{ option.label }}
             </button>
           }
@@ -151,72 +187,68 @@
       </div>
     }
 
-    @if (s) {
-      @if (bookDone(); as done) {
-        <a class="fine-banner" [routerLink]="['/fine', done.id]">
-          <span class="fine-banner-word" lang="it">Fine.</span>
-          <span>
-            Du har läst hela <i lang="it">{{ done.title }}</i
-            >. Baksidan, ditt omdöme och vad du kan göra nu →
-          </span>
-        </a>
-      }
-      <div class="lt-done">
-        <div class="lt-own">{{ s.own }}<span>%</span></div>
-        <div class="lt-own-label">på egen hand · {{ s.words }} ord, {{ s.looked }} uppslag</div>
-        @if (!chosen()?.correct) {
-          <p>Frågan gick snett — svaret står i texten. Svenskan ligger nu under varje rad.</p>
+    @if (sheet()) {
+      @let g = gloss();
+      <div class="lt-sheet" [attr.data-p]="g?.p" aria-live="polite">
+        @if (g) {
+          <div class="lt-g-top">
+            <div class="lt-g-main">
+              <b lang="it">{{ g.form }}</b>
+              <span>{{ g.sv }}</span>
+            </div>
+            <button
+              class="lt-g-close"
+              type="button"
+              aria-label="Stäng"
+              (click)="selected.set(null)"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="lt-g-tag">{{ g.pillar }}</div>
+          @if (g.note) {
+            <div class="lt-g-note">{{ g.note }}</div>
+          }
+          @let snd = sound();
+          @if (snd?.word || snd?.sentence) {
+            <div class="lt-g-sound">
+              @if (snd?.word; as word) {
+                <button
+                  type="button"
+                  [class.on]="audio.playing()?.mark === 'word'"
+                  (click)="say([word])"
+                >
+                  ▶ ordet
+                </button>
+              }
+              @if (snd?.sentence; as sentence) {
+                <button
+                  type="button"
+                  [class.on]="audio.playing()?.mark === 'sentence'"
+                  (click)="say(sentence)"
+                >
+                  ▶ meningen
+                </button>
+              }
+            </div>
+          }
+          @let w = why();
+          @if (w) {
+            <app-perche [prompt]="w" />
+          }
+          @if (s && g.deckRef) {
+            <a class="lt-g-deck" [routerLink]="['/deck', g.deckRef.deckId]">
+              Nöta just det här: {{ g.deckRef.title }} →
+            </a>
+          }
+        } @else if (firstTime()) {
+          <div class="lt-g-empty">
+            Tryck på det du inte ser igenom. Det är ingen miss, bara ett uppslag.
+          </div>
         }
-        @if (s.settledKeys.length) {
-          <p>
-            Satt den här gången: <i lang="it">{{ s.settledKeys.join(' · ') }}</i>
-          </p>
+        @if (!asking() && !s) {
+          <button class="cta gold" type="button" (click)="ask()">Jag har läst</button>
         }
-        @if (ai.hasKey() && s.levelShift) {
-          <p>
-            {{ storyPage()?.story.canon ? 'Nästa sida skrivs' : 'Nästa skrivna text blir' }} lite
-            {{ s.levelShift > 0 ? 'svårare' : 'lättare' }}.
-          </p>
-        }
-        @if (s.lookedKeys.length) {
-          <p>
-            Du slog upp: <i lang="it">{{ s.lookedKeys.join(' · ') }}</i>
-          </p>
-        }
-      </div>
-
-      <div class="result-btns">
-        @let next = nextText();
-        @let song = afterSong();
-        @let page = afterPage();
-        @if (bookDone(); as done) {
-          <button class="cta gold" type="button" [routerLink]="['/fine', done.id]">
-            Fine — boken är slut →
-          </button>
-        } @else if (song) {
-          <button class="cta gold" type="button" [routerLink]="['/canzone', song.id]">
-            Låten: {{ song.title }} →
-          </button>
-        } @else if (page && supply.pageComing(page.id)) {
-          <button class="cta gold" type="button" disabled>Nästa sida skrivs om åt dig…</button>
-        } @else if (page) {
-          <button class="cta gold" type="button" [routerLink]="['/leggi', page.id]">
-            Nästa sida: {{ page.title }} →
-          </button>
-        } @else if (next && nextIsNew()) {
-          <button class="cta gold" type="button" [routerLink]="['/leggi', next.id]">
-            Nästa text: {{ next.title }} →
-          </button>
-        } @else if (supply.textComing()) {
-          <button class="cta gold" type="button" disabled>Nästa text skrivs just nu…</button>
-        } @else if (writeNext()) {
-          <button class="cta gold" type="button" routerLink="/testi">Ny text →</button>
-        } @else if (next) {
-          <button class="cta gold" type="button" [routerLink]="['/leggi', next.id]">
-            {{ leggi.isRead(next.id) ? 'Läs om' : 'Nästa text' }}: {{ next.title }} →
-          </button>
-        }
-        <button class="cta ghost" type="button" routerLink="/">Klart för nu</button>
       </div>
     }
   </div>
