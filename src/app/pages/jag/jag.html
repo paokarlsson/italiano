@@ -1,0 +1,135 @@
+<div class="tab-head">
+  <h1 class="tab-title">Jag</h1>
+</div>
+
+<div class="jag-level">
+  <div class="jag-row">
+    <span class="jag-label">Din nivå</span>
+    <span class="jag-label">Steg {{ level().n }} av {{ levelCount }} · {{ level().label }}</span>
+  </div>
+  <div class="ciao-steps" aria-hidden="true">
+    @for (n of steps; track n) {
+      <span [class.on]="n <= level().n"></span>
+    }
+  </div>
+  @if (own() !== null) {
+    <div class="jag-row jag-figures">
+      <span>
+        <b class="jag-big">{{ own() }} %</b>
+        <span class="jag-label">på egen hand, alla texter</span>
+      </span>
+      <span class="jag-count">
+        <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}<br />
+        <b>{{ reading().words }}</b> ord lästa
+      </span>
+    </div>
+  } @else {
+    <p class="jag-label">När du har läst en text syns här hur mycket du läser på egen hand.</p>
+  }
+</div>
+
+<h2 class="home-sec-title jag-sec">Det som skaver</h2>
+@if (open().count) {
+  <div class="jag-open">
+    <span>
+      <b>{{ open().count }} {{ open().count === 1 ? 'uppslaget ord' : 'uppslagna ord' }}</b>
+      <span class="jag-label" lang="it">{{ open().words.join(' · ') }}</span>
+    </span>
+    @if (open().ripasso) {
+      <a class="jag-go" routerLink="/ripasso">Ripasso</a>
+    }
+  </div>
+}
+@if (!rows().length && !open().count) {
+  <div class="stat-empty">
+    Inget skaver än. Det du slår upp i texterna och det som går trögt i gymmet dyker upp här.
+  </div>
+}
+@for (section of sections(); track section.title) {
+  <div class="stat-section-title">{{ section.title }} ({{ section.rows.length }})</div>
+  @for (row of section.rows; track row.key) {
+    <a class="stat-row stat-link" [routerLink]="['/deck', row.deckId]">
+      <div class="stat-top">
+        <span class="stat-name">
+          {{ row.tagLabel }}
+        </span>
+        <span
+          class="stat-pct"
+          [class.weak]="pctClass(row.acc) === 'weak'"
+          [class.mid]="pctClass(row.acc) === 'mid'"
+          [class.strong]="pctClass(row.acc) === 'strong'"
+        >
+          {{ pct(row.acc) }}%
+        </span>
+      </div>
+      <div class="stat-meta">
+        {{ row.correct }} av {{ row.attempts }} rätt · {{ row.deckTitle }} ·
+        {{ seen(row.lastSeen) }}
+      </div>
+      <div class="stat-bar">
+        <div
+          class="stat-bar-fill"
+          [style.width.%]="pct(row.acc)"
+          [style.background]="barColor(row.acc)"
+        ></div>
+      </div>
+      <span class="stat-go">Öva {{ row.deckTitle }} →</span>
+    </a>
+  }
+}
+@if (settled().length) {
+  <details class="book-pages">
+    <summary>Det som sitter ({{ settled().length }})</summary>
+    @for (row of settled(); track row.key) {
+      <div class="stat-row">
+        <div class="stat-top">
+          <span class="stat-name">
+            {{ row.tagLabel }}
+          </span>
+          <span
+            class="stat-pct"
+            [class.weak]="pctClass(row.acc) === 'weak'"
+            [class.mid]="pctClass(row.acc) === 'mid'"
+            [class.strong]="pctClass(row.acc) === 'strong'"
+          >
+            {{ pct(row.acc) }}%
+          </span>
+        </div>
+        <div class="stat-meta">
+          {{ row.correct }} av {{ row.attempts }} rätt · {{ row.deckTitle }} ·
+          {{ seen(row.lastSeen) }}
+        </div>
+        <div class="stat-bar">
+          <div
+            class="stat-bar-fill"
+            [style.width.%]="pct(row.acc)"
+            [style.background]="barColor(row.acc)"
+          ></div>
+        </div>
+      </div>
+    }
+  </details>
+}
+@if (rows().length) {
+  <button class="cta ghost" type="button" (click)="copyForAI()">
+    Kopiera sammanfattning till AI →
+  </button>
+  @if (exportText(); as text) {
+    <textarea class="export-box" #exportBox readonly>{{ text }}</textarea>
+  }
+}
+@let note = storageNote();
+@if (note) {
+  <div class="storage-note">{{ note }}</div>
+}
+
+<div class="next-list jag-links">
+  <a routerLink="/installningar">
+    <span class="next-title">Inställningar</span>
+    <span class="next-where">Nycklar, röster, export och att börja om</span>
+  </a>
+  <a routerLink="/bibliotek">
+    <span class="next-title">Bibliotek</span>
+    <span class="next-where">{{ library() }}</span>
+  </a>
+</div>
