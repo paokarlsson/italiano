@@ -10,11 +10,17 @@ delar som bygger på samma fyra pelare:
   för sant, vänster för falskt, ned för vet inte. Italienska ord-kort («oggi = i dag»), tagna
   ur appens egna texter, hittar nivån med en trappa: tre rätt i rad ett steg upp, ett fel
   eller vet inte ett steg ned. Svenska kort om personen («Jag lagar gärna mat») kommer
-  emellan och flyttar aldrig nivån. Allt räknas i appen; svaren sparas i telefonen och
-  nivån styr vilken nivå nya texter skrivs på. Under Inställningar går korten att göra om.
+  emellan och flyttar aldrig nivån. Knappar under kortet (✕ ? ✓) gör samma sak som svepen.
+  Allt räknas i appen; svaren sparas i telefonen och nivån styr vilken nivå nya texter
+  skrivs på. Efteråt säger «Piacere!» vilket steg av sju du börjar på, vilka regler du
+  redan såg igenom, och leder till den första texten. Under Inställningar går korten att
+  göra om.
 - **Leggi** — vägen. Korta texter som nästan helt består av kärnan. Du läser, trycker på
-  det du inte ser igenom och får ordet förklarat genom sin pelare. En fråga om innehållet
-  avslutar texten. Det enda appen mäter är hur stor del du läste på egen hand.
+  det du inte ser igenom och får ordet förklarat i ett blad som glider upp nertill, där
+  tummen når både ordet och «Jag har läst». En fråga om innehållet avslutar texten, och
+  svaret, andelen och uppslagen visas sedan på en egen skärm. Svenskan under raderna är
+  ett val — utom när svaret blev fel, då ligger den där direkt. Det enda appen mäter är hur
+  stor del du läste på egen hand.
 - **Alba & Luca** — följetongen. En kärlekshistoria i Genua i 14 kapitel, ett per låt på
   albumet _Alba & Luca_ (Lontano), där grammatiken följer handlingen: dåtid när personerna
   börjar minnas, framtid när de vågar tänka framåt. Efter varje kapitel kommer låtens
@@ -36,12 +42,17 @@ delar som bygger på samma fyra pelare:
   som lästes på egen hand och hur länge läsningen pågick. Där ger du boken ett omdöme —
   stjärnor och en rad — som följer med om du beställer en uppföljare, och därifrån går
   det att dela att boken är läst, skriva en uppföljare, publicera en egen bok eller gå
-  vidare till nästa. Lästa böcker på startsidan har en länk tillbaka till baksidan.
+  vidare till nästa. Varje bok i bokhyllan leder hit: en oläst bok säger «Inte påbörjad»
+  och varför den inte är nästa, en påbörjad visar hur långt den är läst, och under alla
+  ligger kapitlen med en knapp per sida.
 - **Ripasso** — det som skaver. En kort repetition som appen själv plockar ihop ur det du
   slagit upp och det som går trögt i gymmet.
-- **Palestra** — gymmet. 66 mazzi och drygt tusen frågor för den som vill nöta en enskild
-  punkt. Motorn drar nya, blandade frågor varje runda och skjuter in en repetition på det
-  du just missade. Ingenting här måste göras.
+- **Öva** — gymmet (Palestra). 66 mazzi och drygt tusen frågor för den som vill nöta en
+  enskild punkt, i de fyra områdena. Motorn drar nya, blandade frågor varje runda och
+  skjuter in en repetition på det du just missade. Ingenting här måste göras.
+- **Jag** — det appen vet om dig: nivån, hur stor del du läser på egen hand, och det som
+  skaver — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
+  övning. Härifrån nås Inställningar och Bibliotek.
 - **Fler texter** — valfritt. Med en egen API-nyckel från Anthropic skriver Claude nya
   texter på din nivå, som delar i en berättelse och täta på det du slår upp mest, och gör
   vilken italiensk text som helst läsbar. Varje sådan text kommer med egna frågor till
@@ -51,8 +62,7 @@ delar som bygger på samma fyra pelare:
   titel, personer, kapitel och en scen per sida — och skriver sedan sidorna en i taget på
   den nivån, med samma kontroll som de inbyggda böckerna: meningslängd, tempus och ett
   uppslag för varje ord. En sida som inte håller skrivs en gång till. Boken sparas sida
-  för sida och läses som de andra följetongerna; en påbörjad egen bok visas på
-  startsidan bredvid den du står i. Stannar den på vägen skrivs resten med _Skriv klart_.
+  för sida och läses som de andra följetongerna; den står i bokhyllan på startsidan. Stannar den på vägen skrivs resten med _Skriv klart_.
   En ny bok kan vara en uppföljare till en tidigare — en egen, en hämtad eller en av
   böckerna i appen: Claude får personerna, scenerna och sista sidan ur den och fortsätter
   där den slutade, på originalbokens nivå om du inte väljer en annan. Bakgrunden sparas med uppföljaren, så att den håller även om den
@@ -71,9 +81,15 @@ delar som bygger på samma fyra pelare:
   framsida till varje bok. Prompten är en mall som är densamma för alla böcker, följd av
   bokens titel och bokens egen bildprompt. Omslagen publiceras i biblioteket som ljudet.
 
-Det som kräver en nyckel eller en inloggning syns bara när den finns. Utan Claude-nyckel
-finns ingen länk till Fler texter, utan ElevenLabs- eller Gemini-nyckel eller
-Google-inloggning ingen länk till Bibliotek. Inställningar syns alltid — det är där nycklarna läggs in.
+Appen har tre flikar längst ner: **Läs**, **Öva** och **Jag**. Flikraden syns på de tre
+översiktssidorna och är borta under läsning, en runda och korten. Tillbaka-knappen går
+ett steg bakåt i appen, utom till korten eller en runda som är slut.
+
+Det som kräver en nyckel syns bara när den finns: utan Claude-nyckel finns ingen länk till
+Fler texter på startsidan (sidan själv förklarar vad nyckeln ger, för den som hamnar där).
+Inställningar och Bibliotek nås alltid från Jag. Under Inställningar är varje tillägg en
+rad med status — Lägg till, Klar ✓, Logga in — som fälls ut när man trycker; en länk till
+`/installningar#claude` (eller `#ljud`, `#omslag`, `#google`, `#export`) öppnar rätt rad.
 
 - **Påfyllning** — med nyckeln inlagd ligger det alltid två olästa texter färdiga, och ett
   mazzo som är genomgånget utan att sitta får nya frågor. Ingenting behöver beställas.
@@ -130,23 +146,26 @@ om förcachelistan ändras.
 
 ## Så hänger det ihop
 
-| Vy          | Route                  | Vad som händer                                                  |
-| ----------- | ---------------------- | --------------------------------------------------------------- |
-| Hem         | `/`                    | Nästa text, berättelsen, mazzot att satsa på, gymmet per pelare |
-| Leggi       | `/leggi/:textId`       | En text, uppslag per ord, en fråga om innehållet                |
-| Canzone     | `/canzone/:songId`     | Låten efter ett kapitel i följetongen: refrängen it/sv          |
-| Fine        | `/fine/:storyId`       | Bokens baksida: hur det gick, omdöme, dela, uppföljare          |
-| Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter         |
-| Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter        |
-| Bibliotek   | `/bibliotek`           | Hämta, läs in med egen röst, rita omslag, publicera             |
-| Inställn.   | `/installningar`       | Nycklar, modell, röster, påfyllning och vad allt har kostat     |
-| Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)        |
-| Runda       | `/deck/:deckId/quiz`   | Flerval, sant/falskt och para ihop, med direkt facit            |
-| Resultat    | `/deck/:deckId/result` | Poäng, stjärnor och vägen vidare                                |
-| Statistik   | `/stats`               | Träffsäkerhet per tagg, sorterad svagast först, plus AI-export  |
+| Vy          | Route                  | Vad som händer                                                |
+| ----------- | ---------------------- | ------------------------------------------------------------- |
+| Läs         | `/`                    | Nästa text, Ripasso, läsordningen framåt, bokhyllan           |
+| Öva         | `/ova`                 | Mazzot att satsa på, gymmet per område                        |
+| Jag         | `/jag`                 | Nivå, andel på egen hand, det som skaver, plus AI-export      |
+| Ciao        | `/ciao`                | Korten första gången, och «Piacere!» efteråt                  |
+| Leggi       | `/leggi/:textId`       | En text, uppslag per ord, en fråga om innehållet              |
+| Canzone     | `/canzone/:songId`     | Låten efter ett kapitel i följetongen: refrängen it/sv        |
+| Fine        | `/fine/:storyId`       | Bokens sida: hur det gick, kapitlen, omdöme, dela, uppföljare |
+| Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter       |
+| Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter      |
+| Bibliotek   | `/bibliotek`           | Hämta, läs in med egen röst, rita omslag, publicera           |
+| Inställn.   | `/installningar`       | Nivån, tilläggen som rader, export, nollställ allt            |
+| Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)      |
+| Runda       | `/deck/:deckId/quiz`   | Flerval, sant/falskt och para ihop, med direkt facit          |
+| Resultat    | `/deck/:deckId/result` | Poäng, stjärnor och vägen vidare                              |
 
 Runda och resultat kräver en påbörjad runda — annars leder `activeRoundGuard`
-tillbaka till introt. Okända id:n fångas av `deckExistsGuard` och `textExistsGuard`.
+tillbaka till introt. Gamla adresser leds rätt: `/stats` till `/jag`, `/suono` till
+`/bibliotek`. Okända id:n fångas av `deckExistsGuard` och `textExistsGuard`.
 
 ### Kod
 
@@ -159,8 +178,8 @@ src/app/
                  cloud.config,
                  hint, toast, ai-report, tag-labels, guards
   models/        typerna bakom app-data.json och letture.json
-  pages/         home, leggi, ripasso, testi, suono, settings, intro, quiz (+ mc/tf/match),
-                 result, stats
+  pages/         home (Läs), ova, jag, ciao, leggi, canzone, fine, ripasso, testi,
+                 suono (Bibliotek), settings, intro, quiz (+ mc/tf/match), result
   shared/        topbar, perche
 public/data/     app-data.json — gymmets frågor · letture.json — texterna och ordlistan
 public/icons/    ikonen (en uppslagen bok med bokmärke) som SVG och PNG, plus favicon.ico
@@ -176,13 +195,15 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   grundkursen: varje sida kommer efter grundkursens texter på sidans nivå. Följetongerna
   ligger i `public/data/storie/` och räknas upp i `StoryStore`. Bara en följetong med
   `canon` skrivs om åt läsaren.
-- **Startsidan** har två skeden. Först grundkursen: de 13 inbyggda texterna som en rad,
-  med en knapp per text, och under den följetongen du står i. En följetong som är läst
-  till slut fälls ihop. När den är läst och en berättelse finns fälls den ihop till en
-  rad, och berättelsen (`LeggiService.story`, delarna från den senaste del 1) tar platsen
-  som ett fönster: de två senast lästa delarna, den du står på och det som ligger på lager.
-  Läskortet har «Förra gången» — sammanfattningen Claude skrev av förra delen, bakom ett
-  tryck — och raden under visar nivån och andelen på egen hand.
+- **Startsidan** (fliken Läs) visar ett nästa steg, inte allt. Överst läskortet med det
+  som står på tur, med «Förra gången» — sammanfattningen av förra sidan eller delen,
+  bakom ett tryck. Under det Ripasso när något skaver, och «Sedan»: de tre platserna
+  efter i läsordningen, så att varvningen med följetongerna syns. Sist bokhyllan:
+  grundkursen, berättelsen Claude skriver (`LeggiService.story`), och följetongerna och de
+  egna böckerna, var och en med omslag — eller en enfärgad framsida med titeln — och hur
+  långt den är läst. Grundkursen fäller ut sina 13 texter som knappar; de andra leder till
+  bokens sida. Nivån och andelen på egen hand står i ett märke uppe till höger, som leder
+  till Jag.
 - **`tokenize()`** delar en mening i uppslagbara bitar. Längsta träffen i ordlistan
   vinner, så «ho mangiato» och «c'è» förklaras som en enhet.
 - **`buildRipasso()`** väljer repetitionens frågor. Ord repeteras som ord, regler på nya
@@ -213,11 +234,11 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   senaste fem svaren och när taggen senast övades. Ett mazzo räknas som klarat vid
   minst 60 % rätt.
 - **`tagLabel()`** översätter den interna taggnyckeln till det övningspunkten heter —
-  `sap-con` blir «sapere eller conoscere». Statistikvyn och AI-exporten visar namnet,
+  `sap-con` blir «sapere eller conoscere». Jag och AI-exporten visar namnet,
   aldrig nyckeln.
 - **`StorageService`** väljer lagring i tur och ordning: `window.storage` om appen körs
-  i en värd som erbjuder det, annars `localStorage`, annars minnet. Statistikvyn
-  berättar vilken som används när det inte är den beständiga.
+  i en värd som erbjuder det, annars `localStorage`, annars minnet. Jag berättar när
+  det bara är minnet.
 
 ### Innehållet
 
@@ -234,7 +255,8 @@ frågor räcker det att fylla på JSON-filen — inget i koden behöver ändras.
 `tag` visas som den är i statistiken tills den får en rad i `core/tag-labels.ts`.
 
 Varje mazzo har också ett `hint` — minnesregeln, `"-tion → -zione"` — som står under
-titeln på startsidans bricka. Är det tomt visas antalet frågor i stället.
+titeln på mazzots bricka under Öva. Är det tomt visas antalet frågor i stället. Koden
+(`D1.2`) är intern och visas aldrig; i rubrikerna står området, «Il collante · limmet».
 
 ### Texterna
 
@@ -399,8 +421,8 @@ Gemini får tre delar i följd (`coverPrompt()` i `core/cover.ts`):
   med bilden i formatet 3:4.
 - **Rita** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla. Hela
   prompten som skickas går att fälla ut under varje bok.
-- **Lagras** gör omslagen i webbläsaren (`CoverStore`, IndexedDB) och visas på startsidan
-  bredvid följetongen man står i.
+- **Lagras** gör omslagen i webbläsaren (`CoverStore`, IndexedDB) och visas i bokhyllan
+  på startsidan och på bokens sida.
 - **Publiceras** gör de i samma paket som ljudet och texterna: huvudet räknar upp
   omslagen (`covers`) och bilderna ligger efter klippen, så att en äldre app läser paketet
   som förut. En besökare hämtar dem av sig själv. Ett senare omslag till samma bok ersätter
