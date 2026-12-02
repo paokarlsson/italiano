@@ -1,11 +1,11 @@
 @let d = deck();
 @let ex = example();
 @if (d) {
-  <app-topbar [step]="quiz.pillar()?.pillarTitle ?? ''" [title]="d.title" />
+  <app-topbar [step]="quiz.stepLabel()" [title]="d.title" />
 
   <div class="stage">
     <div class="intro-card">
-      <div class="eyebrow">{{ quiz.pillar()?.pillarTitle }} · {{ d.deckId }}</div>
+      <div class="eyebrow">{{ quiz.stepLabel() }}</div>
       <h2>{{ d.title }}</h2>
 
       @if (ex) {

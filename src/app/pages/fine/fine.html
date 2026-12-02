@@ -1,6 +1,6 @@
 @let b = book();
 @let s = summary();
-<app-topbar step="Fine" [title]="b?.title ?? 'Boken'" />
+<app-topbar [step]="s?.done ? 'Fine' : 'Boken'" [title]="b?.title ?? 'Boken'" />
 
 @if (b && s) {
   <div class="stage">
@@ -8,7 +8,9 @@
       @if (cover(); as c) {
         <img class="fine-cover" [src]="c" [alt]="'Omslaget till ' + b.title" />
       }
-      <div class="fine-word" lang="it">{{ s.done ? 'Fine.' : 'Quasi…' }}</div>
+      @if (s.read) {
+        <div class="fine-word" lang="it">{{ s.done ? 'Fine.' : 'Quasi…' }}</div>
+      }
       <h2 class="fine-title" lang="it">{{ b.title }}</h2>
       @if (b.sv) {
         <p class="fine-blurb">{{ b.sv }}</p>
@@ -19,35 +21,45 @@
         </p>
       }
 
-      <div class="fine-stats">
-        <div>
-          <b>{{ s.pages }}</b
-          ><span>{{ s.pages === 1 ? 'sida' : 'sidor' }}</span>
+      @if (!s.read) {
+        <p class="fine-meta">
+          Inte påbörjad · {{ s.pages }} {{ s.pages === 1 ? 'sida' : 'sidor' }}.
+          @if (b.course) {
+            Sidorna läses varvat med grundkursen, när du har kommit till rätt nivå.
+          }
+        </p>
+      } @else {
+        <div class="fine-stats">
+          <div>
+            <b>{{ s.pages }}</b
+            ><span>{{ s.pages === 1 ? 'sida' : 'sidor' }}</span>
+          </div>
+          <div>
+            <b>{{ s.words }}</b
+            ><span>ord</span>
+          </div>
+          <div>
+            <b
+              >{{ s.words ? s.own : '–' }}<small>{{ s.words ? '%' : '' }}</small></b
+            ><span>på egen hand</span>
+          </div>
         </div>
-        <div>
-          <b>{{ s.words }}</b
-          ><span>ord</span>
-        </div>
-        <div>
-          <b>{{ s.own }}<small>%</small></b
-          ><span>på egen hand</span>
-        </div>
-      </div>
-      <p class="fine-meta">
-        @if (s.done) {
-          Läst {{ span()
-          }}{{ s.songs ? ', med ' + s.songs + (s.songs === 1 ? ' låt' : ' låtar') : '' }} ·
-          {{ s.looked }} uppslag.
-        } @else {
-          {{ s.read }} av {{ s.total }} lästa · {{ s.looked }} uppslag hittills.
-        }
-      </p>
+        <p class="fine-meta">
+          @if (s.done) {
+            Läst {{ span()
+            }}{{ s.songs ? ', med ' + s.songs + (s.songs === 1 ? ' låt' : ' låtar') : '' }} ·
+            {{ s.looked }} uppslag.
+          } @else {
+            {{ s.read }} av {{ s.total }} lästa · {{ s.looked }} uppslag hittills.
+          }
+        </p>
+      }
     </div>
 
     @if (!s.done) {
       @if (resume(); as r) {
         <button class="cta gold" type="button" [routerLink]="r.link">
-          Läs vidare: {{ r.label }} →
+          {{ s.read ? 'Läs vidare' : 'Läs första sidan' }}: {{ r.label }} →
         </button>
       }
     } @else {
@@ -107,9 +119,30 @@
             Publicera i biblioteket
           </button>
         }
-        <button class="cta ghost" type="button" routerLink="/">Till startsidan</button>
       </div>
     }
+
+    <details class="book-pages" [open]="!s.done">
+      <summary>Alla sidor</summary>
+      @for (c of chapters(); track c.n) {
+        <div class="saga-ch">
+          <span class="saga-title" lang="it">{{ c.label }}</span>
+          <div class="read-row">
+            @for (p of c.items; track p.id) {
+              <a
+                class="read-dot"
+                [class.done]="p.read"
+                [class.next]="p.next"
+                [routerLink]="p.link"
+                [attr.aria-label]="p.title"
+                [title]="p.title"
+                >{{ p.label }}</a
+              >
+            }
+          </div>
+        </div>
+      }
+    </details>
   </div>
 } @else {
   <div class="stage">

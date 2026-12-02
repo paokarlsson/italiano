@@ -20,10 +20,17 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/ciao/ciao').then((m) => m.Ciao),
   },
   {
-    path: 'stats',
-    title: 'Statistik · Italiano',
-    loadComponent: () => import('./pages/stats/stats').then((m) => m.Stats),
+    path: 'ova',
+    title: 'Öva · Italiano',
+    loadComponent: () => import('./pages/ova/ova').then((m) => m.Ova),
   },
+  {
+    path: 'jag',
+    title: 'Jag · Italiano',
+    loadComponent: () => import('./pages/jag/jag').then((m) => m.Jag),
+  },
+  // Statistiken ligger nu under Jag — gamla länkar och bokmärken hamnar rätt.
+  { path: 'stats', redirectTo: 'jag' },
   {
     path: 'leggi/:textId',
     title: 'Leggi · Italiano',

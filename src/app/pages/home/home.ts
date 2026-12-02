@@ -1,25 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
-import { DataService } from '../../core/data.service';
 import { CoverStore } from '../../core/cover-store';
-import { DriveService } from '../../core/drive.service';
-import { GeminiService } from '../../core/gemini.service';
-import { HintService } from '../../core/hint.service';
-import { AudioStore } from '../../core/audio-store';
 import { LeggiService } from '../../core/leggi.service';
-import { level, LEVELS } from '../../core/levels';
+import { level } from '../../core/levels';
 import { LibraryService } from '../../core/library.service';
-import { PlacementService } from '../../core/placement.service';
-import { recommend } from '../../core/recommend';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
-import { chapterLabel } from '../../core/story';
+import { chapterLabel, PathItem } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { SupplyService } from '../../core/supply.service';
 import { megabytes } from '../../core/utils';
-import { VoiceService } from '../../core/voice.service';
-import { Lettura, StoryData, UserText } from '../../models/leggi.models';
+import { Lettura, UserText } from '../../models/leggi.models';
 
 /** Så många lästa delar som syns före den du står på, och hur många delar fönstret rymmer. */
 const STORY_BEHIND = 2;
@@ -32,25 +24,18 @@ const STORY_WINDOW = 7;
   templateUrl: './home.html',
 })
 export class Home {
-  private readonly data = inject(DataService);
   protected readonly stats = inject(StatsService);
-  protected readonly hints = inject(HintService);
   protected readonly leggi = inject(LeggiService);
   protected readonly ai = inject(AiService);
   protected readonly supply = inject(SupplyService);
   protected readonly library = inject(LibraryService);
-  protected readonly audio = inject(AudioStore);
-  protected readonly voice = inject(VoiceService);
-  protected readonly drive = inject(DriveService);
   protected readonly saga = inject(StoryStore);
-  protected readonly gemini = inject(GeminiService);
   private readonly covers = inject(CoverStore);
-  private readonly placement = inject(PlacementService);
-  private readonly router = inject(Router);
 
   protected readonly megabytes = megabytes;
 
-  protected readonly pillars = this.data.pillars;
+  /** «Buongiorno» eller «Buonasera», efter klockan. */
+  protected readonly greeting = new Date().getHours() < 17 ? 'Buongiorno' : 'Buonasera';
 
   /**
    * Kortet överst. En oläst text går alltid först — en inbyggd, eller en ur lagret. Är
@@ -140,115 +125,100 @@ export class Home {
     return i > 0 ? (parts[i - 1].recap ?? null) : null;
   });
 
-  /**
-   * Följetongen du står i: den som har nästa olästa sida eller låt, annars den sista. Null
-   * när ingen finns.
-   */
-  private readonly currentSaga = computed(() => {
-    // En egen bok utan skrivna sidor har inget att visa.
-    const stories = this.saga.stories().filter((s) => this.saga.itemsOf(s).length);
-    return this.leggi.storyNext()?.story ?? stories.at(-1) ?? null;
-  });
-
-  /**
-   * Den senaste egna boken som inte är läst till slut — den visas bredvid följetongen du
-   * står i, så att en ny bok går att läsa direkt. Null när ingen sådan finns.
-   */
-  private readonly ownSaga = computed(
-    () =>
-      this.saga.books().find((b) => this.saga.itemsOf(b).some((i) => !this.leggi.isRead(i.id))) ??
-      null,
-  );
-
-  /**
-   * Följetongerna att visa öppna, som kapitel: den du står i och en påbörjad egen bok, med
-   * det du står i öppet, en prick per sida och låt, och de andra kapitlen hopfällda.
-   */
-  protected readonly sagaViews = computed(() =>
-    [...new Set([this.currentSaga(), this.ownSaga()])]
-      .filter((s): s is StoryData => !!s)
-      .map((s) => this.sagaOf(s)),
-  );
-
-  /** De andra följetongerna som är lästa till slut — hopfällda, för den som vill läsa om. */
-  protected readonly sagasDone = computed(() =>
-    this.saga
-      .stories()
-      .filter((s) => s !== this.currentSaga() && s !== this.ownSaga())
-      .map((s) => this.sagaOf(s))
-      .filter((s) => s.read === s.total && s.total > 0),
-  );
-
-  private sagaOf(data: StoryData) {
-    const isRead = (id: string) => this.leggi.isRead(id);
-    const all = this.saga.itemsOf(data);
-    const next = all.find((i) => !isRead(i.id)) ?? null;
-    const chapters = data.chapters.map((chapter) => {
-      const items = [
-        ...chapter.pages.map((p) => ({
-          id: p.id,
-          link: ['/leggi', p.id],
-          label: String(p.part),
-          title: p.title,
-          read: isRead(p.id),
-        })),
-        ...chapter.songs.map((s) => ({
-          id: s.id,
-          link: ['/canzone', s.id],
-          label: '♪',
-          title: s.title,
-          read: isRead(s.id),
-        })),
-      ];
-      return {
-        n: chapter.n,
-        label: chapterLabel(chapter),
-        items,
-        done: items.every((i) => i.read),
-      };
-    });
-    const current = next ? next.chapter.n : (chapters.at(-1)?.n ?? 0);
-    return {
-      id: data.id,
-      cover: this.covers.url(data.id),
-      title: data.title,
-      sv: data.sv,
-      chapters,
-      current: chapters.find((c) => c.n === current)!,
-      nextId: next?.id ?? null,
-      read: all.filter((i) => isRead(i.id)).length,
-      total: all.length,
-    };
+  /** Var en plats i läsordningen hör hemma: «Grundkursen · text 3», «La valigia blu · 1 · Due valigie». */
+  private where(item: PathItem): string {
+    if (item.kind === 'text') return `Grundkursen · text ${this.leggi.number(item.id)}`;
+    if (item.kind === 'song') return `${item.story.title} · låten`;
+    return `${item.story.title} · ${chapterLabel(item.chapter)}`;
   }
 
-  /** Länken till Bibliotek: vad som går att göra där, med de nycklar och den inloggning som finns. */
-  protected readonly suono = computed(() => {
-    const can = [
-      this.voice.hasKey() && 'läs in',
-      this.gemini.hasKey() && 'rita omslag',
-      this.drive.connected() && 'publicera',
-    ].filter((x): x is string => !!x);
-    if (!can.length) return null;
-    const text = can.length > 1 ? `${can.slice(0, -1).join(', ')} och ${can.at(-1)}` : can[0];
-    return { title: 'Bibliotek', text };
+  /** De tre platserna efter den som står på tur — så att varvningen syns. */
+  protected readonly currentId = computed(() => {
+    const r = this.reading();
+    return r?.kind === 'text' ? r.text.id : r?.kind === 'song' ? r.song.id : null;
   });
 
-  /** Grundkursen fälls ihop när den är läst och en berättelse har tagit över. */
-  protected readonly basicsDone = computed(
-    () => this.leggi.allRead() && (!!this.story() || this.leggi.storyRead() > 0),
-  );
+  protected readonly upcoming = computed(() => {
+    const current = this.currentId();
+    return this.leggi
+      .path()
+      .filter((i) => i.id !== current && !this.leggi.isRead(i.id))
+      .slice(0, 3)
+      .map((i) => ({
+        id: i.id,
+        title:
+          i.kind === 'song' ? `♪ ${i.song.title}` : i.kind === 'page' ? i.page.title : i.text.title,
+        where: this.where(i),
+        link: [i.kind === 'song' ? '/canzone' : '/leggi', i.id],
+      }));
+  });
+
+  /** Grundkursens texter, som en rad prickar — fälls ut från bokhyllan. */
+  protected readonly basicsOpen = signal(false);
+
+  /**
+   * Bokhyllan: grundkursen, berättelsen Claude skriver, och följetongerna — var och en med
+   * omslag och hur långt den är läst.
+   */
+  protected readonly shelf = computed(() => {
+    const texts = this.leggi.texts();
+    const basics = {
+      id: 'grundkurs',
+      title: 'Grundkursen',
+      cover: null as string | null,
+      read: this.leggi.readCount(),
+      total: texts.length,
+      note: '',
+      link: null as string[] | null,
+      fragment: null as string | null,
+    };
+    basics.note = basics.read === basics.total ? 'Läst' : `${basics.read} av ${basics.total}`;
+    const books = this.saga
+      .stories()
+      .filter((s) => this.saga.itemsOf(s).length)
+      .map((s) => {
+        const items = this.saga.itemsOf(s);
+        const read = items.filter((i) => this.leggi.isRead(i.id)).length;
+        const note =
+          read === items.length
+            ? 'Läst'
+            : read
+              ? `${read} av ${items.length}`
+              : s.course
+                ? 'Varvas med grundkursen'
+                : s.own
+                  ? 'Din bok'
+                  : `${s.chapters.reduce((n, c) => n + c.pages.length, 0)} sidor`;
+        return {
+          id: s.id,
+          title: s.title,
+          cover: this.covers.url(s.id),
+          read,
+          total: items.length,
+          note,
+          link: ['/fine', s.id],
+          fragment: null as string | null,
+        };
+      });
+    const parts = this.story();
+    const told = parts
+      ? [
+          {
+            id: 'berattelsen',
+            title: 'Berättelsen',
+            cover: null,
+            read: parts.read,
+            total: parts.total,
+            note: `${parts.read} av ${parts.total}`,
+            link: ['/testi'],
+            fragment: 'dina-texter' as string | null,
+          },
+        ]
+      : [];
+    return [basics, ...told, ...books];
+  });
 
   protected readonly level = computed(() => level(this.leggi.level()));
-  protected readonly levelCount = LEVELS.length;
-
-  /** Mazzin värda att satsa på, viktigast först. */
-  protected readonly advice = computed(() =>
-    recommend({
-      pillars: this.pillars(),
-      lookups: this.leggi.profile().decks,
-      stats: this.stats.stats(),
-    }),
-  );
 
   /** Antal frågor en repetition skulle få just nu — 0 när inget skaver. */
   protected readonly ripasso = computed(() =>
@@ -266,26 +236,10 @@ export class Home {
     }
     const number = this.leggi.number(text.id);
     if (number) {
-      return `${again ? 'Läs om' : 'Leggi'} · text ${number} av ${this.leggi.texts().length}`;
+      return `${again ? 'Läs om' : 'Grundkursen'} · text ${number} av ${this.leggi.texts().length}`;
     }
     const { part, source } = text as UserText;
     const from = source === 'shared' ? 'ur biblioteket' : 'skriven åt dig';
     return `Leggi · ${from}${part && part > 1 ? ` · del ${part}` : ''}`;
-  }
-
-  protected doneInPillar(pillarIndex: number): number {
-    const done = this.stats.stats().deckDone;
-    return this.pillars()[pillarIndex].decks.filter((d) => done[d.deckId]).length;
-  }
-
-  protected confirmReset(): void {
-    if (confirm('Radera alla sparade framsteg och all statistik? Det går inte att ångra.')) {
-      this.stats.reset();
-      this.leggi.reset();
-      this.hints.restore();
-      // Allt nollställt — då börjar appen om med korten, som första gången.
-      this.placement.reset();
-      void this.router.navigateByUrl('/ciao');
-    }
   }
 }

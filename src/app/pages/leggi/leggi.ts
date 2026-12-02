@@ -77,7 +77,7 @@ export class Leggi {
       return `${where} · ${item.page.part}/${item.chapter.pages.length}`;
     }
     const number = this.leggi.number(this.textId());
-    if (number) return `Leggi · ${number} / ${this.leggi.texts().length}`;
+    if (number) return `Text ${number} av ${this.leggi.texts().length}`;
     const own = this.leggi.userTexts().find((t) => t.id === this.textId());
     if (own?.source === 'paste') return 'Leggi · din text';
     return own?.source === 'shared' ? 'Leggi · ur biblioteket' : 'Leggi · skriven åt dig';
@@ -93,6 +93,24 @@ export class Leggi {
   protected readonly options = signal<Option[]>([]);
   protected readonly chosen = signal<Option | null>(null);
   protected readonly summary = signal<ReadSummary | null>(null);
+  /** Sant när läsaren valt att se texten igen, med svenskan, efter frågan. */
+  private readonly textAgain = signal(false);
+
+  /** Det rätta svaret på frågan. */
+  protected readonly rightOption = computed(() => this.options().find((o) => o.correct) ?? null);
+  /** Texten syns efter frågan när läsaren ber om den — och alltid när svaret blev fel. */
+  protected readonly withText = computed(
+    () => !!this.summary() && (this.textAgain() || !this.chosen()?.correct),
+  );
+  /**
+   * Bladet nertill: under läsningen med «Jag har läst», och annars bara när ett ord är
+   * uppslaget.
+   */
+  protected readonly sheet = computed(
+    () => !!this.selected() || (!this.asking() && !this.summary()),
+  );
+  /** Tipset om att trycka på orden visas tills den första texten är läst. */
+  protected readonly firstTime = computed(() => this.leggi.reads() === 0);
 
   protected readonly pillars = computed(() =>
     this.data.pillars().map((p) => ({
@@ -230,6 +248,7 @@ export class Leggi {
         this.asking.set(false);
         this.chosen.set(null);
         this.summary.set(null);
+        this.textAgain.set(false);
         this.options.set(
           text
             ? shuffle(
@@ -268,6 +287,21 @@ export class Leggi {
 
   protected ask(): void {
     this.asking.set(true);
+    this.selected.set(null);
+    setTimeout(() =>
+      document.getElementById('lt-q')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    );
+  }
+
+  /** Visar eller döljer texten med svenskan efter frågan. */
+  protected showText(): void {
+    const show = !this.textAgain();
+    this.textAgain.set(show);
+    if (show) {
+      setTimeout(() =>
+        document.getElementById('lt-text')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      );
+    }
   }
 
   /** Var ett svep över texten började — ett svep åt vänster vänder sidan. */
@@ -296,6 +330,7 @@ export class Leggi {
     this.chosen.set(option);
     this.selected.set(null);
     this.summary.set(this.leggi.complete(this.textId(), this.looked(), this.tokens()));
+    window.scrollTo({ top: 0 });
   }
 
   protected async toggleSpeech(): Promise<void> {

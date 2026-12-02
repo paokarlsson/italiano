@@ -56,16 +56,24 @@ const STAMP: Record<Swipe, string> = { sant: 'Sant', falskt: 'Falskt', vet: 'Vet
     <ng-content select="[swBelow]" />
     <div class="sw-hints">
       <button type="button" class="sw-h" data-s="falskt" (click)="fling('falskt')">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        <span class="sw-h-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </span>
         Falskt
       </button>
       <button type="button" class="sw-h" data-s="vet" (click)="fling('vet')">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        <span class="sw-h-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.01" />
+          </svg>
+        </span>
         Vet inte
       </button>
       <button type="button" class="sw-h" data-s="sant" (click)="fling('sant')">
+        <span class="sw-h-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </span>
         Sant
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
     </div>
   `,

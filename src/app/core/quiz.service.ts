@@ -2,6 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { QueuedQuestion, Question } from '../models/quiz.models';
 import { DataService } from './data.service';
 import { StatsService } from './stats.service';
+import { pillarLabel } from './profile';
 import { pickRandom, shuffle } from './utils';
 
 /** Så många extra repetitioner en och samma tagg kan få i en runda. */
@@ -50,11 +51,10 @@ export class QuizService {
     const id = this._deckId();
     return id ? (this.data.pillarOf(id) ?? null) : null;
   });
-  /** «Pelare · mazzo» till rubrikraden. */
+  /** Området till rubrikraden: «Il collante · limmet». */
   readonly stepLabel = computed(() => {
     const pillar = this.pillar();
-    const deck = this.deck();
-    return pillar && deck ? `${pillar.pillarTitle} · ${deck.deckId}` : '';
+    return pillar ? pillarLabel(pillar.pillarId, pillar.pillarTitle) : '';
   });
   /** Sant när en runda har körts klart och resultatet kan visas. */
   readonly roundOver = computed(

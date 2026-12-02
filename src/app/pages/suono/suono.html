@@ -1,4 +1,4 @@
-<app-topbar step="Biblioteca" title="Bibliotek" />
+<app-topbar step="Jag" title="Bibliotek" />
 
 <div class="stage">
   <div class="ai-card">
@@ -34,7 +34,11 @@
           }
         </p>
       } @else {
-        <p>Biblioteket gick inte att läsa av just nu.</p>
+        <p>
+          Biblioteket svarar inte just nu. Oftast är det nätet: det som redan är hämtat fungerar som
+          vanligt.
+        </p>
+        <button class="cta ghost" type="button" (click)="library.check()">Försök igen</button>
       }
       @if (library.error()) {
         <p class="ai-error" role="alert">{{ library.error() }}</p>
@@ -203,6 +207,4 @@
   @if (error()) {
     <div class="ai-error" role="alert">{{ error() }}</div>
   }
-
-  <button class="cta ghost push-bottom" type="button" routerLink="/">Tillbaka</button>
 </div>

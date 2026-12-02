@@ -1,6 +1,9 @@
-<div class="home-head">
-  <div class="eyebrow">L'impalcatura</div>
-  <h1 class="home-title">Italiano<br /><em>companion</em></h1>
+<div class="home-top">
+  <h1 class="home-greet" lang="it">{{ greeting }}</h1>
+  @let own = leggi.own();
+  <a class="level-chip" routerLink="/jag">
+    Steg {{ level().n }}{{ own !== null ? ' · ' + own + ' %' : '' }}
+  </a>
 </div>
 
 @let r = reading();
@@ -51,106 +54,82 @@
       <button class="cta gold" type="button" [routerLink]="['/leggi', r.text.id]">Läs →</button>
     </div>
   }
+}
 
-  @for (a of sagaViews(); track a.id) {
-    <div class="story saga">
-      @if (a.cover) {
-        <img class="saga-cover" [src]="a.cover" [alt]="'Omslaget till ' + a.title" />
-      }
-      <div class="story-head">
-        <span class="stock-label">{{ a.title }} · {{ a.read }} av {{ a.total }}</span>
-      </div>
-      <div class="saga-ch">
-        <span class="saga-title" lang="it">{{ a.current.label }}</span>
-        <div class="read-row">
-          @for (p of a.current.items; track p.id) {
-            <a
-              class="read-dot"
-              [class.done]="p.read"
-              [class.next]="p.id === a.nextId"
-              [routerLink]="p.link"
-              [attr.aria-label]="p.title"
-              [title]="p.title"
-              >{{ p.label }}</a
-            >
-          }
-        </div>
-      </div>
-      @if (a.chapters.length > 1) {
-        <details class="basics saga-all">
-          <summary><span class="stock-label">Alla kapitel</span></summary>
-          @for (c of a.chapters; track c.n) {
-            <div class="saga-ch" [class.done]="c.done">
-              <span class="saga-title" lang="it">{{ c.label }}</span>
-              <div class="read-row">
-                @for (p of c.items; track p.id) {
-                  <a
-                    class="read-dot"
-                    [class.done]="p.read"
-                    [class.next]="p.id === a.nextId"
-                    [routerLink]="p.link"
-                    [attr.aria-label]="p.title"
-                    [title]="p.title"
-                    >{{ p.label }}</a
-                  >
-                }
-              </div>
-            </div>
-          }
-        </details>
+@if (ripasso()) {
+  <a class="ripasso-card" routerLink="/ripasso">
+    <span>
+      <b>Ripasso</b>
+      <span>{{ ripasso() }} {{ ripasso() === 1 ? 'fråga' : 'frågor' }} på det som skaver</span>
+    </span>
+    <span class="chev" aria-hidden="true">›</span>
+  </a>
+}
+
+@if (upcoming().length) {
+  <section class="home-sec">
+    <h2 class="home-sec-title">Sedan</h2>
+    <div class="next-list">
+      @for (u of upcoming(); track u.id) {
+        <a [routerLink]="u.link">
+          <span class="next-title" lang="it">{{ u.title }}</span>
+          <span class="next-where">{{ u.where }}</span>
+        </a>
       }
     </div>
-  }
+  </section>
+}
 
-  @let s = story();
-  @if (s) {
-    <div class="story">
-      <div class="story-head">
-        <span class="stock-label">Berättelsen · {{ s.read }} av {{ s.total }} lästa</span>
-        <a routerLink="/testi" fragment="dina-texter">alla delar →</a>
-      </div>
-      <div class="read-row">
-        @if (s.before) {
-          <span class="story-gap" [title]="s.before + ' delar före'">…</span>
-        }
-        @for (p of s.items; track p.id) {
-          <a
-            class="read-dot"
-            [class.done]="p.state === 'read'"
-            [class.next]="p.state === 'current'"
-            [class.waiting]="p.state === 'stock'"
-            [routerLink]="['/leggi', p.id]"
-            [attr.aria-label]="'Del ' + p.n + ': ' + p.title"
-            [title]="p.title"
-            >{{ p.n }}</a
-          >
-        }
-        @if (s.after) {
-          <span class="story-gap">+{{ s.after }}</span>
-        } @else if (supply.working() === 'text') {
-          <span
-            class="read-dot coming"
-            title="Skrivs just nu"
-            aria-label="Nästa del skrivs just nu"
-            >{{ s.next }}</span
-          >
-        }
-      </div>
-    </div>
-  }
-
-  @if (basicsDone()) {
-    <details class="basics">
-      <summary>
-        <span class="stock-label"
-          >Grundkursen · {{ leggi.readCount() }} av {{ r.total }} lästa</span
+<section class="home-sec">
+  <h2 class="home-sec-title">Bokhyllan</h2>
+  <div class="shelf">
+    @for (b of shelf(); track b.id; let i = $index) {
+      @if (b.link) {
+        <a class="book" [routerLink]="b.link" [fragment]="b.fragment ?? undefined">
+          <span class="book-cover" [attr.data-c]="i % 4">
+            @if (b.cover) {
+              <img [src]="b.cover" alt="" />
+            } @else {
+              <span lang="it">{{ b.title }}</span>
+            }
+          </span>
+          <span class="book-bar"
+            ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
+          ></span>
+          <span class="book-note">{{ b.note }}</span>
+        </a>
+      } @else {
+        <button
+          class="book"
+          type="button"
+          [attr.aria-expanded]="basicsOpen()"
+          (click)="basicsOpen.set(!basicsOpen())"
         >
-      </summary>
+          <span class="book-cover" [attr.data-c]="i % 4"
+            ><span>{{ b.title }}</span></span
+          >
+          <span class="book-bar"
+            ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
+          ></span>
+          <span class="book-note">{{ b.note }}</span>
+        </button>
+      }
+    }
+    @if (ai.hasKey()) {
+      <a class="book" routerLink="/testi">
+        <span class="book-cover book-new"><span>+ Fler texter</span></span>
+        <span class="book-note">Skriv en ny eller klistra in</span>
+      </a>
+    }
+  </div>
+  @if (basicsOpen()) {
+    <div class="basics-open">
       <div class="read-row">
         @for (text of leggi.texts(); track text.id; let i = $index) {
           <a
             class="read-dot"
             [class.done]="leggi.isRead(text.id)"
+            [class.next]="text.id === currentId()"
             [routerLink]="['/leggi', text.id]"
             [attr.aria-label]="'Text ' + (i + 1) + ': ' + text.title"
             [title]="text.title"
@@ -158,77 +137,22 @@
           >
         }
       </div>
-    </details>
-  } @else {
-    <div class="read-row">
-      @for (text of leggi.texts(); track text.id; let i = $index) {
-        <a
-          class="read-dot"
-          [class.done]="leggi.isRead(text.id)"
-          [class.next]="r.kind === 'text' && text.id === r.text.id"
-          [routerLink]="['/leggi', text.id]"
-          [attr.aria-label]="'Text ' + (i + 1) + ': ' + text.title"
-          [title]="text.title"
-          >{{ i + 1 }}</a
-        >
-      }
     </div>
   }
+</section>
 
-  @for (d of sagasDone(); track d.id) {
-    <details class="basics">
-      <summary>
-        <span class="stock-label">{{ d.title }} · {{ d.read }} av {{ d.total }} lästa</span>
-      </summary>
-      @if (d.cover) {
-        <img class="saga-cover" [src]="d.cover" [alt]="'Omslaget till ' + d.title" />
-      }
-      <a class="fine-link" [routerLink]="['/fine', d.id]">Baksidan och ditt omdöme →</a>
-      @for (c of d.chapters; track c.n) {
-        <div class="saga-ch done">
-          <span class="saga-title" lang="it">{{ c.label }}</span>
-          <div class="read-row">
-            @for (p of c.items; track p.id) {
-              <a
-                class="read-dot done"
-                [routerLink]="p.link"
-                [attr.aria-label]="p.title"
-                [title]="p.title"
-                >{{ p.label }}</a
-              >
-            }
-          </div>
-        </div>
-      }
-    </details>
-  }
-
-  @let own = leggi.own();
-  @if (own !== null) {
-    <div class="read-meta">
-      @if (!basicsDone()) {
-        {{ leggi.readCount() }} av {{ r.total }} lästa ·
-      }
-      nivå {{ level().n }} av {{ levelCount }} · {{ own }} % på egen hand
-      @if (leggi.openWords().length) {
-        · {{ leggi.openWords().length }} ord öppna
-      }
-    </div>
-  }
-
-  @if (supply.active() && supply.working()) {
-    <div class="stock-row">
-      <span class="stock-busy">
-        {{ supply.working() === 'text' ? 'nästa del skrivs…' : 'ett mazzo byggs ut…' }}
-      </span>
-    </div>
-  }
-  @if (supply.active() && supply.error()) {
-    <div class="stock-error" role="alert">
-      Påfyllningen står still: {{ supply.error() }}
-      <button type="button" (click)="supply.retry()">Försök igen</button>
-    </div>
-  }
+@if (supply.active() && supply.working()) {
+  <div class="stock-row">
+    <span class="stock-busy">
+      {{ supply.working() === 'text' ? 'nästa del skrivs…' : 'ett mazzo byggs ut…' }}
+    </span>
+  </div>
+}
+@if (supply.active() && supply.error()) {
+  <div class="stock-error" role="alert">
+    Påfyllningen står still: {{ supply.error() }}
+    <button type="button" (click)="supply.retry()">Försök igen</button>
+  </div>
 }
 
 @if (library.working() === 'download') {
@@ -242,102 +166,3 @@
     <button type="button" (click)="library.download()">Försök igen</button>
   </div>
 }
-
-<div class="home-links">
-  @if (ripasso()) {
-    <a routerLink="/ripasso">
-      <b>Ripasso</b>
-      <span>{{ ripasso() }} {{ ripasso() === 1 ? 'fråga' : 'frågor' }} på det som skaver</span>
-    </a>
-  }
-  @if (ai.hasKey()) {
-    <a routerLink="/testi">
-      <b>Fler texter</b>
-      <span>skriv en ny eller klistra in en egen</span>
-    </a>
-  }
-  @if (suono(); as l) {
-    <a routerLink="/bibliotek">
-      <b>{{ l.title }}</b>
-      <span>{{ l.text }}</span>
-    </a>
-  }
-</div>
-
-@if (!hints.dismissed()) {
-  <div class="hint-box">
-    <span class="hint-icon">💡</span>
-    <span class="hint-text" title="Tryck för ett nytt tips" (click)="hints.cycle()">
-      {{ hints.phrase() }}
-    </span>
-    <span class="hint-actions">
-      <button class="hint-next" type="button" aria-label="Visa nästa tips" (click)="hints.cycle()">
-        ↻
-      </button>
-      <button class="hint-close" type="button" aria-label="Stäng" (click)="hints.dismiss()">
-        ✕
-      </button>
-    </span>
-  </div>
-}
-
-<div class="gym-head">
-  <div class="eyebrow">Palestra</div>
-  <p>Gymmet. Här nöter du en enskild punkt när du vill — ingenting här måste göras.</p>
-</div>
-
-@let tips = advice();
-@if (tips.length) {
-  @let top = tips[0];
-  <a class="rec-card" [routerLink]="['/deck', top.deckId]">
-    <span class="rec-label">Satsa på</span>
-    <span class="rec-title">{{ top.title }}</span>
-    <span class="rec-meta">{{ top.pillarTitle }} · {{ top.deckId }}</span>
-    <span class="rec-why">{{ top.reasons.join(' · ') }}</span>
-  </a>
-  @if (tips.length > 1) {
-    <div class="rec-more">
-      Sedan:
-      @for (tip of tips.slice(1); track tip.deckId) {
-        <a [routerLink]="['/deck', tip.deckId]" [title]="tip.reasons.join(' · ')">{{
-          tip.title
-        }}</a>
-      }
-    </div>
-  }
-}
-
-@for (pillar of pillars(); track pillar.pillarId; let pIdx = $index) {
-  <details class="pillar-block">
-    <summary class="pillar-head">
-      <span class="pillar-num">0{{ pIdx + 1 }}</span>
-      <span class="pillar-title">{{ pillar.pillarTitle }}</span>
-      <span class="pillar-meta">{{ doneInPillar(pIdx) }}/{{ pillar.decks.length }}</span>
-    </summary>
-    <div class="grid">
-      @for (deck of pillar.decks; track deck.deckId) {
-        @let done = stats.isDeckDone(deck.deckId);
-        <button
-          class="tile"
-          type="button"
-          [class.done]="done"
-          [routerLink]="['/deck', deck.deckId]"
-        >
-          <span class="tile-check">✓</span>
-          @if (!done && stats.deckHasWeakTag(deck)) {
-            <span class="tile-weak" title="Svag punkt här"></span>
-          }
-          <span class="tile-num">{{ deck.deckId }}</span>
-          <span class="tile-title">{{ deck.title }}</span>
-          <span class="tile-hint mono">{{ deck.hint || deck.pool.length + ' questions' }}</span>
-        </button>
-      }
-    </div>
-  </details>
-}
-
-<div class="home-actions">
-  <button type="button" routerLink="/stats">📊 Statistik</button>
-  <button type="button" routerLink="/installningar">⚙ Inställningar</button>
-  <button type="button" (click)="confirmReset()">Nollställ allt</button>
-</div>

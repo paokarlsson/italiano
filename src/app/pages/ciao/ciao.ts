@@ -19,7 +19,6 @@ import {
   stepStaircase,
   Swipe,
   WordAnswer,
-  wordEstimate,
   WORDS_PER_PERSON,
 } from '../../core/placement';
 import { PlacementService } from '../../core/placement.service';
@@ -102,16 +101,31 @@ export class Ciao {
     Math.min(100, Math.round((this.wordCount() / MAX_WORD_CARDS) * 100)),
   );
 
-  protected readonly estimate = computed(() => {
-    const p = this.result();
-    return p ? wordEstimate(this.bank, p) : 0;
-  });
+  /** Reglerna läsaren såg igenom, var och en med orden som visade det. */
   protected readonly rules = computed(() => {
     const p = this.result();
-    return p ? rulesUsed(p) : [];
+    if (!p) return [];
+    return rulesUsed(p).map((rule) => ({
+      rule,
+      examples: [
+        ...new Set(
+          p.words.filter((w) => w.rule === rule && w.result === 'right').map((w) => w.form),
+        ),
+      ].slice(0, 3),
+    }));
   });
   /** Det första att läsa efter högen. */
   protected readonly first = computed(() => (this.result() ? this.leggi.next() : null));
+  /** «5 meningar · ungefär en minut» — hur lång den första texten är. */
+  protected readonly firstMeta = computed(() => {
+    const t = this.first();
+    if (!t) return '';
+    const n = t.sentences.length;
+    const words = t.sentences.reduce((sum, s) => sum + s.it.split(/\s+/).length, 0);
+    // En nybörjare läser ungefär 40 ord i minuten med uppslag.
+    const min = Math.max(1, Math.round(words / 40));
+    return `${n} ${n === 1 ? 'mening' : 'meningar'} · ungefär ${min === 1 ? 'en minut' : min + ' minuter'}`;
+  });
 
   protected label(c: Card): string {
     return c.kind === 'word' ? `${c.word.form} = ${c.shown}` : c.text;
