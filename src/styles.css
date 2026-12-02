@@ -2398,6 +2398,9 @@ app-ciao {
   cursor: grab;
   transition: transform 0.25s ease;
 }
+.sw-person .sw-card {
+  background: var(--p4);
+}
 .sw-card.dragging {
   transition: none;
   cursor: grabbing;
