@@ -26,7 +26,11 @@
     }
 
     @for (c of deck(); track c.id) {
-      <app-swipe-card [label]="label(c)" (answer)="onSwipe($event)">
+      <app-swipe-card
+        [label]="label(c)"
+        [class.sw-person]="c.kind === 'person'"
+        (answer)="onSwipe($event)"
+      >
         <div class="sw-circle" [class.it]="c.kind === 'word'" aria-hidden="true">
           @if (c.kind === 'word') {
             it

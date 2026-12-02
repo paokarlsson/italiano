@@ -91,8 +91,8 @@ export const MAX_WORD_CARDS = 16;
 const MAX_REVERSALS = 6;
 /** Nivån räknas på så många av de sista vändningarna. */
 const LAST_REVERSALS = 4;
-/** Ett personkort efter så här många ord-kort. */
-export const WORDS_PER_PERSON = 2;
+/** Ett personkort efter så här många ord-kort — var femte kort blir en person. */
+export const WORDS_PER_PERSON = 4;
 /** Längre översättningar än så blir för tunga på ett kort. */
 const MAX_SV = 24;
 /** Kortare former än så blir inga kort. */
