@@ -1,4 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { BUDGET_ERROR, GEMINI_URL } from './backend';
 import {
   DEFAULT_IMAGE_MODEL,
   DEFAULT_TEMPLATE,
@@ -28,16 +29,19 @@ const EMPTY: GeminiSettings = { apiKey: '', model: '', template: '', prompts: {}
 export class GeminiError extends Error {}
 
 /**
- * Kopplingen till Googles Gemini API, som ritar omslagen. Som med Claude och ElevenLabs
- * finns ingen server: nyckeln ligger i webbläsarens lagring och anropen går direkt till
- * Google.
+ * Kopplingen till Googles Gemini API, som ritar omslagen. Som med Claude och ElevenLabs går
+ * anropen via appens server när ingen egen nyckel är inlagd (`backend.ts`). Med en egen
+ * nyckel, som ligger i webbläsarens lagring, går de direkt till Google.
  */
 @Injectable({ providedIn: 'root' })
 export class GeminiService {
   private readonly storage = inject(StorageService);
   private readonly settings = signal<GeminiSettings>(EMPTY);
 
+  /** Sant när en egen nyckel är inlagd. Den behövs för att rita om och publicera omslag. */
   readonly hasKey = computed(() => !!this.settings().apiKey);
+  /** Sant när ett omslag går att rita: med egen nyckel, eller via appens server. */
+  readonly canDraw = computed(() => this.hasKey() || !!GEMINI_URL);
   readonly model = computed(() => this.settings().model || DEFAULT_IMAGE_MODEL);
   readonly images = computed(() => this.settings().images);
   /** Mallen som gäller: läsarens egen, eller standardmallen. */
@@ -98,9 +102,10 @@ export class GeminiService {
   /** Ritar en bild efter prompten. */
   async generate(prompt: string): Promise<{ mime: string; bytes: Uint8Array }> {
     const { apiKey } = this.settings();
-    if (!apiKey) throw new GeminiError('Ingen Gemini-nyckel är inlagd.');
+    if (!this.canDraw()) throw new GeminiError('Ingen Gemini-nyckel är inlagd.');
+    // Utan egen nyckel: samma anrop, men till appens server, som lägger på sin nyckel.
     const res = await this.call(
-      `${API}/models/${encodeURIComponent(this.model())}:generateContent`,
+      `${apiKey ? API : GEMINI_URL}/models/${encodeURIComponent(this.model())}:generateContent`,
       apiKey,
       imageRequest(prompt),
     );
@@ -119,7 +124,7 @@ export class GeminiService {
       return await fetch(url, {
         method: body ? 'POST' : 'GET',
         headers: {
-          'x-goog-api-key': apiKey,
+          ...(apiKey ? { 'x-goog-api-key': apiKey } : {}),
           ...(body ? { 'Content-Type': 'application/json' } : {}),
         },
         body: body ? JSON.stringify(body) : undefined,
@@ -132,10 +137,16 @@ export class GeminiService {
   /** Ett misslyckat svar som ett fel att visa, med Googles egen förklaring när den finns. */
   private async failure(res: Response): Promise<GeminiError> {
     let said = '';
+    let status = '';
     try {
-      said = ((await res.json()) as { error?: { message?: string } }).error?.message ?? '';
+      const error = ((await res.json()) as { error?: { message?: string; status?: string } }).error;
+      said = error?.message ?? '';
+      status = error?.status ?? '';
     } catch {
       /* inget att läsa */
+    }
+    if (status === BUDGET_ERROR) {
+      return new GeminiError('Appens dagsbudget är slut. Den öppnar igen vid midnatt (UTC).');
     }
     if (res.status === 400 && /api key/i.test(said)) {
       return new GeminiError('Google godkänner inte nyckeln.');

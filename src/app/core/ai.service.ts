@@ -28,6 +28,7 @@ import {
   RawDeckQuestions,
 } from './ai-deck';
 import { EXPLAIN_SYSTEM } from './ai-explain';
+import { BUDGET_ERROR, CLAUDE_URL, VIA_BACKEND } from './backend';
 import { areasOf, Lean, leanOf } from './placement';
 import { PlacementService } from './placement.service';
 import { adaptProblems, adaptPrompt, storySystem } from './ai-story';
@@ -123,8 +124,9 @@ export interface BookResult {
 }
 
 /**
- * Kopplingen till Claude. Appen har ingen server: nyckeln ligger i webbläsarens lagring och
- * anropen går direkt till Anthropic. SDK:t laddas först när det behövs.
+ * Kopplingen till Claude. Utan egen nyckel går anropen via appens server, som håller nyckeln
+ * (`backend.ts`). Med en egen nyckel, som ligger i webbläsarens lagring, går de direkt till
+ * Anthropic. SDK:t laddas först när det behövs.
  */
 @Injectable({ providedIn: 'root' })
 export class AiService {
@@ -137,7 +139,10 @@ export class AiService {
 
   private readonly settings = signal<AiSettings>(EMPTY);
 
-  readonly hasKey = computed(() => !!this.settings().apiKey);
+  /** Sant när en egen nyckel är inlagd. Då går anropen direkt till Anthropic. */
+  readonly hasOwnKey = computed(() => !!this.settings().apiKey);
+  /** Sant när appen kan skriva med Claude: med egen nyckel, eller via appens server. */
+  readonly hasKey = computed(() => this.hasOwnKey() || !!CLAUDE_URL);
   readonly model = computed(() => this.settings().model);
   readonly auto = computed(() => this.settings().auto);
   readonly spent = computed(() => this.settings().spent);
@@ -618,7 +623,7 @@ export class AiService {
     try {
       const { default: Anthropic } = await import('@anthropic-ai/sdk');
       const { apiKey, model } = this.settings();
-      const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+      const client = new Anthropic(clientOptions(apiKey));
       const stream = client.beta.messages.stream(
         {
           model,
@@ -667,7 +672,7 @@ export class AiService {
       import('@anthropic-ai/sdk/helpers/json-schema'),
     ]);
     const { apiKey, model } = this.settings();
-    const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+    const client = new Anthropic(clientOptions(apiKey));
 
     const stream = client.beta.messages.stream({
       model,
@@ -777,6 +782,20 @@ export class AiService {
   }
 }
 
+/**
+ * Hur klienten kopplas upp: med den egna nyckeln direkt mot Anthropic, eller — utan egen
+ * nyckel — mot appens server, som lägger på sin nyckel där.
+ */
+export function clientOptions(apiKey: string): {
+  apiKey: string;
+  baseURL?: string;
+  dangerouslyAllowBrowser: true;
+} {
+  return apiKey
+    ? { apiKey, dangerouslyAllowBrowser: true }
+    : { apiKey: VIA_BACKEND, baseURL: CLAUDE_URL, dangerouslyAllowBrowser: true };
+}
+
 /** Haiku har ingen reservmodell på serversidan; de andra får Anthropics förvalda. */
 function fallback(model: AiModel) {
   return model === 'claude-haiku-5-5'
@@ -785,7 +804,7 @@ function fallback(model: AiModel) {
 }
 
 /** Översätter ett fel från SDK:t till något läsaren kan göra något åt. */
-async function describe(error: unknown): Promise<AiError> {
+export async function describe(error: unknown): Promise<AiError> {
   if (error instanceof AiError) return error;
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
   if (error instanceof Anthropic.AuthenticationError) {
@@ -793,6 +812,13 @@ async function describe(error: unknown): Promise<AiError> {
   }
   if (error instanceof Anthropic.PermissionDeniedError) {
     return new AiError('bad-key', 'Nyckeln har inte tillgång till den valda modellen.');
+  }
+  // Serverns eget besked, inte ett av Anthropics — därför utanför SDK:ts typer.
+  if (error instanceof Anthropic.RateLimitError && (error.type as string | null) === BUDGET_ERROR) {
+    return new AiError(
+      'rate-limit',
+      'Appens dagsbudget för Claude är slut. Den öppnar igen vid midnatt (UTC). Med en egen nyckel under Inställningar går det att fortsätta nu.',
+    );
   }
   if (error instanceof Anthropic.RateLimitError) {
     return new AiError('rate-limit', 'För många anrop just nu. Vänta en stund och försök igen.');
