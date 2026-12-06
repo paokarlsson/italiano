@@ -78,8 +78,9 @@ delar som bygger på samma fyra pelare:
   hämtar alltihop av sig själv, utan att någon loggar in.
 
 - **Omslag** — valfritt. Med en egen nyckel till Googles Gemini API ritar «Nano Banana» en
-  framsida till varje bok. Prompten är en mall som är densamma för alla böcker, följd av
-  bokens titel och bokens egen bildprompt. Omslagen publiceras i biblioteket som ljudet.
+  framsida till varje bok som saknar en, av sig själv. Prompten är en mall som är densamma
+  för alla böcker, följd av bokens titel och en bildprompt som Claude skriver efter
+  berättelsen. Omslagen publiceras i biblioteket som ljudet.
 
 Appen har tre flikar längst ner: **Läs**, **Öva** och **Jag**. Flikraden syns på de tre
 översiktssidorna och är borta under läsning, en runda och korten. Tillbaka-knappen går
@@ -174,7 +175,7 @@ tillbaka till introt. Gamla adresser leds rätt: `/stats` till `/jag`, `/suono` 
 src/app/
   core/          storage, data, stats, quiz (gymmets motor), leggi, tokenize, levels,
                  profile, recommend, ripasso, ai + ai-text + ai-explain + ai-deck, supply,
-                 cover + gemini + cover-store,
+                 cover + gemini + cover-store + cover-supply,
                  audio + audio-store + audio-pack, speech, voice, drive, library,
                  cloud.config,
                  hint, toast, ai-report, tag-labels, guards
@@ -433,21 +434,32 @@ med bara en API-nyckel.
 
 ### Omslag
 
-Varje följetong har en bildprompt i sin JSON (`cover`) som säger vad framsidan ska visa.
 Gemini får tre delar i följd (`coverPrompt()` i `core/cover.ts`):
 
 1. **Mallen** — stilen, densamma för alla böcker så att de ser ut att höra ihop.
    Standardmallen står i `DEFAULT_TEMPLATE` och går att skriva om under Inställningar; en
    egen mall sparas i webbläsaren och kan återställas.
 2. **Titeln**, som mallen ber om att få tryckt på omslaget.
-3. **Bokens bildprompt** — den ur JSON-filen, eller en egen som skrivs under Bibliotek.
+3. **Bokens bildprompt** — i den här ordningen: en egen som skrivits under Bibliotek, en
+   som Claude har skrivit, eller bokens egen ur JSON-filen (`cover`).
+
+- **Av sig själv.** `CoverSupply` ger varje bok som saknar omslag ett, en i taget, medan
+  appen är öppen — påslaget som förval, under Inställningar. Det går med egen nyckel eller
+  via appens server. Finns ett bibliotek väntar den tills mappen har lästs av och det nya är
+  hämtat, så att ett publicerat omslag hämtas i stället för att ritas om. Går mappen inte att
+  läsa av ritas omslagen ändå. Ett fel stoppar den tills läsaren ber den försöka igen;
+  startsidan säger vad som ritas och vad som gick fel.
+- **Claude skriver prompten.** Claude får mallen och bokens sidor scen för scen
+  (`coverBrief()`), och skriver motivet: en konkret scen ur början, personerna som texten
+  beskriver dem, och inget som avslöjar slutet (`COVER_PROMPT_SYSTEM`). Prompten sparas, så
+  att den skrivs en gång per bok; under Bibliotek kan Claude be om en ny. Går Claude inte att
+  nå används bokens egen.
 
 - **Nyckeln** kommer från Google AI Studio och läggs in under Inställningar, där också
   modellen väljs: Nano Banana 2.1 är förvald, Nano Banana 2 Lite är billigast och Nano
   Banana Pro dyrast. `GeminiService` anropar `generateContent` direkt från webbläsaren,
-  med bilden i formatet 3:4. Utan egen nyckel går omslaget till en nyskriven bok via appens
-  server.
-- **Rita** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla. Hela
+  med bilden i formatet 3:4. Utan egen nyckel går omslagen via appens server.
+- **Rita om** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla. Hela
   prompten som skickas går att fälla ut under varje bok.
 - **Lagras** gör omslagen i webbläsaren (`CoverStore`, IndexedDB) och visas i bokhyllan
   på startsidan och på bokens sida.

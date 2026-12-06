@@ -420,6 +420,38 @@
             </button>
           </p>
         }
+        @if (gemini.canDraw()) {
+          <label class="ai-check">
+            <input
+              type="checkbox"
+              [checked]="gemini.auto()"
+              (change)="gemini.setAuto(!gemini.auto())"
+            />
+            <span>Rita omslag av sig själv</span>
+          </label>
+          <p class="ai-fine">
+            Påslagen får varje bok som saknar omslag ett, medan appen är öppen — ett publicerat
+            omslag hämtas i stället.
+            @if (ai.hasKey()) {
+              Bildprompten skrivs av Claude efter berättelsen, en gång per bok.
+            } @else {
+              Med Claude skrivs bildprompten efter berättelsen; utan används bokens egen.
+            }
+            {{
+              gemini.hasKey()
+                ? 'Varje omslag dras från ditt Google-konto.'
+                : 'Omslagen ritas genom appens server, på dagsbudgeten som delas av alla.'
+            }}
+          </p>
+          @if (coverSupply.error()) {
+            <p class="ai-fine">
+              Står still: {{ coverSupply.error() }}
+              <button class="ai-link" type="button" (click)="coverSupply.retry()">
+                Försök igen
+              </button>
+            </p>
+          }
+        }
         @if (geminiError()) {
           <p class="ai-error" role="alert">{{ geminiError() }}</p>
         }

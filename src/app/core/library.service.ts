@@ -90,6 +90,8 @@ export class LibraryService {
   readonly packs = signal<DriveFile[]>([]);
   /** Sant när mappen har lästs av minst en gång. */
   readonly checked = signal(false);
+  /** Sant när ett försök att läsa av mappen är avslutat — lyckat eller inte. */
+  readonly tried = signal(false);
 
   /** Vad som pågår, och hur långt det har kommit. */
   readonly working = signal<'' | 'download' | 'publish'>('');
@@ -184,6 +186,8 @@ export class LibraryService {
       this.checked.set(true);
     } catch {
       /* visas först när någon faktiskt försöker hämta */
+    } finally {
+      this.tried.set(true);
     }
   }
 

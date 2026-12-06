@@ -20,6 +20,7 @@ import { StorageService } from './core/storage.service';
 import { StoryStore } from './core/story-store';
 import { CoverStore } from './core/cover-store';
 import { GeminiService } from './core/gemini.service';
+import { CoverSupply } from './core/cover-supply';
 import { SupplyService } from './core/supply.service';
 import { VoiceService } from './core/voice.service';
 import { readSharedKeys, withoutSharedKeys } from './core/share-keys';
@@ -62,6 +63,7 @@ export const appConfig: ApplicationConfig = {
       const placement = inject(PlacementService);
       const covers = inject(CoverStore);
       const gemini = inject(GeminiService);
+      const coverSupply = inject(CoverSupply);
       await storage.init();
       await Promise.all([
         data.load(),
@@ -91,6 +93,8 @@ export const appConfig: ApplicationConfig = {
       supply.start();
       // Hämtar det som är nytt i biblioteket — utan att uppstarten väntar på svaret.
       library.startAuto();
+      // Omslag som saknas ritas när biblioteket har fått komma först.
+      coverSupply.start();
     }),
   ],
 };
