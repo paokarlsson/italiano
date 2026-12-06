@@ -282,14 +282,14 @@ aldrig används eller om `deck` pekar på ett mazzo som inte finns. Egennamn st�
 
 Anropen till Claude, ElevenLabs och Gemini går via en liten Cloudflare-worker som håller
 nycklarna (`core/backend.ts`). Det är samma worker som The Driver använder, och den ligger i
-repot `the-driver` under `worker/`. Appen bygger sina anrop som förut — prompterna och scheman
+repot `apps-backend`. Appen bygger sina anrop som förut — prompterna och scheman
 ligger kvar här — och workern lägger på nyckeln och skickar vidare.
 
 - **Vem som får använda den:** sidor på appens adress. Det stoppar andra webbplatser, men
   inte den som hittar hit eller skriver ett eget skript.
 - **Vad som begränsar kostnaden:** workern släpper bara igenom de tre modellerna appen låter
   en välja bland, högst 32 000 tokens per svar, och har en dagsbudget i dollar som delas av
-  alla (`worker/src/apps.js` i `the-driver`). När den är slut säger appen det, och öppnar
+  alla (`src/apps.js` i `apps-backend`). När den är slut säger appen det, och öppnar
   igen vid midnatt UTC.
 - **Vad som går via servern:** allt — Claude, uppläsningen (varje klipp läses in en gång och
   sparas hos workern), att läsa in allt som saknas under Bibliotek, och omslagen. Omslagen

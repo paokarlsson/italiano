@@ -2,7 +2,7 @@
  * Appens server: en liten Cloudflare-worker som håller nycklarna till Claude, ElevenLabs och
  * Gemini, så att läsaren inte behöver några egna.
  *
- * Det är samma worker som The Driver använder (`worker/` i repot `the-driver`). Appen bygger
+ * Det är samma worker som The Driver använder (repot `apps-backend`). Appen bygger
  * sina anrop precis som förut och skickar dem dit i stället för till Anthropic, ElevenLabs och
  * Google; workern lägger på nyckeln och skickar vidare. Prompterna och scheman ligger kvar här.
  *
