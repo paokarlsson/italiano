@@ -8,16 +8,8 @@ import { chapterLabel } from './story';
  * framsida. Rena funktioner; anropet ligger i GeminiService.
  */
 
-/** Bildmodellerna att välja bland, nyast först. Id:t är det som står i anropets adress. */
-export const IMAGE_MODELS: readonly { id: string; name: string; note: string }[] = [
-  { id: 'gemini-nano-banana-2.1', name: 'Nano Banana 2.1', note: 'den nyaste' },
-  { id: 'gemini-3.1-flash-lite-image', name: 'Nano Banana 2 Lite', note: 'snabbast och billigast' },
-  { id: 'gemini-3-pro-image', name: 'Nano Banana Pro', note: 'dyrast, skarpast text' },
-  { id: 'gemini-3.1-flash-image', name: 'Nano Banana 2', note: 'stabil' },
-  { id: 'gemini-2.5-flash-image', name: 'Nano Banana', note: 'den första' },
-];
-
-export const DEFAULT_IMAGE_MODEL = IMAGE_MODELS[0].id;
+/** Bildmodellen som ritar omslagen (Nano Banana 2.1). Id:t är det som står i anropets adress. */
+export const DEFAULT_IMAGE_MODEL = 'gemini-nano-banana-2.1';
 
 /** Omslagets format: stående, som en bok. */
 export const COVER_ASPECT = '3:4';

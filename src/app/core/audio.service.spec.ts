@@ -41,11 +41,11 @@ class FakeVoice {
   tag(voice: Voice): string {
     return `${voice}:mia/m`;
   }
-  async speak(text: string, voice: Voice): Promise<Uint8Array> {
+  async speak(text: string, voice: Voice): Promise<{ bytes: Uint8Array; tag: string }> {
     this.spoken.push(`${voice} ${text}`);
     await Promise.resolve();
     if (this.fail) throw new VoiceError('Slut på krediter.');
-    return new TextEncoder().encode(`${voice} ${text}`);
+    return { bytes: new TextEncoder().encode(`${voice} ${text}`), tag: this.tag(voice) };
   }
   async checkAccount(): Promise<void> {}
 }
@@ -109,6 +109,13 @@ describe('AudioService', () => {
     // Finns både ett eget och ett hämtat går det egna före.
     await store.put('m:mia/m', [{ text: 'Ciao!', bytes: new Uint8Array([9]) }], false);
     expect(await audio.clip('Ciao!', 'm')).toEqual(new Uint8Array([9]));
+  });
+
+  it('spelar ett klipp inläst med v3 i stället för att läsa in det igen', async () => {
+    await store.put('f:mia/eleven_v3', [{ text: 'Ciao!', bytes: new Uint8Array([3]) }], false);
+    expect(await audio.clip('Ciao!', 'f')).toEqual(new Uint8Array([3]));
+    expect(voice.spoken).toEqual([]);
+    expect(audio.missing().some((p) => p.text === 'Ciao!' && p.voice === 'f')).toBe(false);
   });
 
   it('läser in allt som saknas, räknar tecknen och stannar vid första felet', async () => {

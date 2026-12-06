@@ -44,7 +44,7 @@ function fakeApi(
       if (path === '/v1/models') {
         return json([
           {
-            model_id: 'eleven_flash_v2_5',
+            model_id: 'eleven_v4',
             name: 'Flash',
             can_do_text_to_speech: true,
             languages: [{ language_id: 'it' }],
@@ -84,9 +84,9 @@ describe('VoiceService', () => {
     await voice.refresh();
     expect(voice.voiceId('f')).toBe('v1');
     expect(voice.voiceId('m')).toBe('v2');
-    expect(voice.models().map((m) => [m.id, m.rate])).toEqual([['eleven_flash_v2_5', 0.5]]);
+    expect(voice.models().map((m) => [m.id, m.rate])).toEqual([['eleven_v4', 0.5]]);
     expect(voice.ready()).toBe(true);
-    expect(voice.tag('m')).toBe('m:v2/eleven_flash_v2_5');
+    expect(voice.tag('m')).toBe('m:v2/eleven_v4');
   });
 
   it('väljer två olika röster när de önskade saknas', async () => {
@@ -108,7 +108,7 @@ describe('VoiceService', () => {
     ]);
     expect(tts[0].body).toEqual({
       text: 'Ciao!',
-      model_id: 'eleven_flash_v2_5',
+      model_id: 'eleven_v4',
       language_code: 'it',
     });
     expect(voice.characters()).toBe(16);
@@ -120,10 +120,8 @@ describe('VoiceService', () => {
     const calls = fakeApi({ only: 'tts' });
     await voice.refresh();
     expect(voice.missing()).toEqual(['voices_read', 'models_read']);
-    // Utan röstlista väljs rösterna för hand; modellerna är de kända.
+    // Utan röstlista väljs rösterna för hand; modellen är alltid densamma.
     expect(voice.voices()).toEqual([]);
-    expect(voice.modelOptions()[0].id).toBe('eleven_multilingual_v2');
-    expect(voice.modelId()).toBe('eleven_multilingual_v2');
     expect(voice.ready()).toBe(false);
     voice.setVoice('f', 'samanta-id');
     voice.setVoice('m', 'daniele-id');
@@ -131,8 +129,7 @@ describe('VoiceService', () => {
 
     await voice.speak('Ciao!', 'f');
     const tts = calls.filter((c) => c.url.includes('/text-to-speech/'));
-    // Multilingual v2 tar inte emot språket — det skickas inte.
-    expect(tts[0].body).toEqual({ text: 'Ciao!', model_id: 'eleven_multilingual_v2' });
+    expect(tts[0].body).toEqual({ text: 'Ciao!', model_id: 'eleven_v4', language_code: 'it' });
     expect(voice.guessed()).toBe(true);
   });
 
@@ -149,10 +146,28 @@ describe('VoiceService', () => {
     expect(calls.every((c) => c.url.includes('/tts/italiano/'))).toBe(true);
   });
 
+  it('tar ett klipp som servern har från v3, under v3, och räknar det inte som inläst', async () => {
+    fakeApi();
+    await voice.refresh();
+    vi.stubGlobal(
+      'fetch',
+      async () =>
+        new Response(new Uint8Array([7]), {
+          headers: { 'X-Source': 'cache', 'X-Clip-Model': 'eleven_v3' },
+        }),
+    );
+    expect(await voice.speak('Ciao!', 'f')).toEqual({
+      bytes: new Uint8Array([7]),
+      tag: 'f:v1/eleven_v3',
+    });
+    expect(voice.characters()).toBe(0);
+    expect(voice.tags('f')).toEqual(['f:v1/eleven_v4', 'f:v1/eleven_v3']);
+  });
+
   it('räknar en kredit per tecken, och säger det, när priset inte är känt', async () => {
     fakeApi();
     await voice.refresh();
-    voice.setModel('okand_modell');
+    voice.models.set([]);
     await voice.speak('Ciao!', 'f');
     expect(voice.credits()).toBe(5);
     expect(voice.guessed()).toBe(true);

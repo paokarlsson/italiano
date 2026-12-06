@@ -12,16 +12,15 @@ const LANGUAGE = 'it';
 const PREFERRED: Record<Voice, string> = { f: 'samanta', m: 'daniele' };
 
 /**
- * Modellerna att välja bland när nyckeln inte får läsa modellistan. Priset per tecken är
- * då inte känt. Multilingual v2 är förvald — den läser italienska och är ElevenLabs eget
- * exempel.
+ * Modellen allt läses in med — samma som serverns egna repliker. Den väljs inte i appen:
+ * ljud med en annan modell är en annan inläsning och skulle inte återanvändas.
  */
-export const KNOWN_MODELS: readonly ModelOption[] = [
-  { id: 'eleven_multilingual_v2', name: 'Eleven Multilingual v2', rate: null },
-  { id: 'eleven_v3', name: 'Eleven v3', rate: null },
-  { id: 'eleven_flash_v2_5', name: 'Eleven Flash v2.5', rate: null },
-  { id: 'eleven_turbo_v2_5', name: 'Eleven Turbo v2.5', rate: null },
-];
+export const VOICE_MODEL = 'eleven_v4';
+/**
+ * Äldre modeller vars klipp behålls och används i stället för att läsas in igen. Servern
+ * lämnar ut ett sådant klipp när det inte finns något med `VOICE_MODEL`.
+ */
+export const OLDER_MODELS: readonly string[] = ['eleven_v3'];
 
 /** Behörigheterna appen läser med, utöver inläsningen själv. */
 export type Permission = 'voices_read' | 'models_read' | 'user_read';
@@ -36,6 +35,12 @@ export interface ModelOption extends VoiceOption {
   rate: number | null;
 }
 
+/** Ett inläst klipp och etiketten det sparas under — med modellen det faktiskt är läst med. */
+export interface Spoken {
+  bytes: Uint8Array;
+  tag: string;
+}
+
 /** Hur det gick att skicka upp ett klipp: nytt på servern, eller redan där. */
 export type Upload = 'sent' | 'kept';
 
@@ -43,7 +48,6 @@ interface VoiceSettings {
   /** Rösten för kvinnor och för männen, på ElevenLabs. */
   f: string;
   m: string;
-  modelId: string;
   /** Antal tecken som skickats för inläsning härifrån. */
   characters: number;
   /** Krediterna de har kostat, räknat på modellens pris per tecken. */
@@ -55,7 +59,6 @@ interface VoiceSettings {
 const EMPTY: VoiceSettings = {
   f: '',
   m: '',
-  modelId: '',
   characters: 0,
   credits: 0,
   guessed: false,
@@ -81,8 +84,8 @@ const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleL
  * bara läses in en gång, vem som än ber om den. Klipp som bara finns i webbläsaren kan
  * skickas upp dit med `upload()`.
  *
- * Röster och modell väljs en gång och hålls fast — klipp med en annan röst är en annan
- * inläsning och återanvänds inte.
+ * Modellen är alltid `VOICE_MODEL`. Rösterna väljs en gång och hålls fast — klipp med en
+ * annan röst är en annan inläsning och återanvänds inte.
  */
 @Injectable({ providedIn: 'root' })
 export class VoiceService {
@@ -91,43 +94,41 @@ export class VoiceService {
 
   /** Sant när uppläsningen går, via appens server. Falskt bara när servern är avstängd. */
   readonly viaBackend = signal(!!VOICE_URL).asReadonly();
-  readonly modelId = computed(() => this.settings().modelId);
   readonly characters = computed(() => this.settings().characters);
   readonly credits = computed(() => this.settings().credits);
   readonly guessed = computed(() => this.settings().guessed);
-  /** Sant när det går att läsa in: servern finns, och båda rösterna och modell är valda. */
+  /** Sant när det går att läsa in: servern finns, och båda rösterna är valda. */
   readonly ready = computed(() => {
     const s = this.settings();
-    return !!(this.viaBackend() && s.f && s.m && s.modelId);
+    return !!(this.viaBackend() && s.f && s.m);
   });
 
-  /** Rösterna på kontot och modellerna som kan italienska — hämtas med `refresh()`. */
+  /** Rösterna på kontot, och modellerna som kan italienska (för priset) — från `refresh()`. */
   readonly voices = signal<VoiceOption[]>([]);
   readonly models = signal<ModelOption[]>([]);
   /** Behörigheter serverns nyckel saknar — det som hör till dem går inte att läsa. */
   readonly missing = signal<Permission[]>([]);
 
-  /** Modellerna att välja bland: kontots, eller de kända när listan inte går att läsa. */
-  readonly modelOptions = computed(() => (this.models().length ? this.models() : KNOWN_MODELS));
-
-  /** Krediter per tecken med den valda modellen — null om det inte är känt. */
-  readonly rate = computed(
-    () => this.models().find((m) => m.id === this.settings().modelId)?.rate ?? null,
-  );
+  /** Krediter per tecken med modellen — null om det inte är känt. */
+  readonly rate = computed(() => this.models().find((m) => m.id === VOICE_MODEL)?.rate ?? null);
 
   async load(): Promise<void> {
     const raw = await this.storage.get(VOICE_KEY);
     try {
-      const parsed = JSON.parse(raw || '{}') as Partial<VoiceSettings> & { apiKey?: unknown };
-      // En egen nyckel från när appen tog sådana används inte längre, och skrivs bort.
-      if ('apiKey' in parsed) {
+      const parsed = JSON.parse(raw || '{}') as Partial<VoiceSettings> & {
+        apiKey?: unknown;
+        modelId?: unknown;
+      };
+      // En egen nyckel från när appen tog sådana, och en modell från när den gick att välja,
+      // används inte längre och skrivs bort.
+      if ('apiKey' in parsed || 'modelId' in parsed) {
         delete parsed.apiKey;
+        delete parsed.modelId;
         void this.storage.set(VOICE_KEY, JSON.stringify(parsed));
       }
       this.settings.set({
         f: parsed.f ?? '',
         m: parsed.m ?? '',
-        modelId: parsed.modelId ?? '',
         characters: Number(parsed.characters) || 0,
         credits: Number(parsed.credits) || 0,
         guessed: !!parsed.guessed,
@@ -148,21 +149,22 @@ export class VoiceService {
   /** Etiketten som de egna klippen med en röst sparas under. */
   tag(voice: Voice): string {
     const s = this.settings();
-    return voiceTag(voice, s[voice], s.modelId);
+    return voiceTag(voice, s[voice], VOICE_MODEL);
+  }
+
+  /** Etiketterna för en röst med modellen och de äldre modellerna vars klipp används. */
+  tags(voice: Voice): string[] {
+    const id = this.settings()[voice];
+    return [VOICE_MODEL, ...OLDER_MODELS].map((model) => voiceTag(voice, id, model));
   }
 
   setVoice(voice: Voice, voiceId: string): void {
     this.update({ [voice]: voiceId });
   }
 
-  setModel(modelId: string): void {
-    this.update({ modelId });
-  }
-
   /**
    * Hämtar kontots röster och modellerna som kan italienska, via servern. Är en röst inte
-   * vald tas Samanta respektive Daniele om de finns på kontot; är ingen modell vald tas den
-   * första. Allt går att byta innan något har lästs in.
+   * vald tas Samanta respektive Daniele om de finns på kontot.
    */
   async refresh(): Promise<void> {
     if (!this.viaBackend()) return;
@@ -215,21 +217,23 @@ export class VoiceService {
     // En i taget, så att den andra inte får samma röst.
     const f = s.f || this.pick('f', s.m);
     const m = s.m || this.pick('m', f);
-    this.update({ f, m, modelId: s.modelId || (this.modelOptions()[0]?.id ?? '') });
+    this.update({ f, m });
     this.missing.set(missing);
   }
 
-  /** Läser in en text med en röst och ger tillbaka ljudet som MP3. */
-  async speak(text: string, voice: Voice): Promise<Uint8Array> {
+  /**
+   * Läser in en text med en röst och ger tillbaka ljudet som MP3, med etiketten det hör
+   * till. Finns texten redan på servern med en äldre modell kommer det klippet, och
+   * etiketten säger den modellen — det läses inte in igen.
+   */
+  async speak(text: string, voice: Voice): Promise<Spoken> {
     const s = this.settings();
     const voiceId = s[voice];
-    if (!this.viaBackend() || !voiceId || !s.modelId) {
+    if (!this.viaBackend() || !voiceId) {
       throw new VoiceError('Rösterna är inte valda.');
     }
-    const body: Record<string, unknown> = { text, model_id: s.modelId };
-    // Språket låses där modellen tar emot det: ett ensamt «come» eller «a» ska läsas på
-    // italienska. Multilingual v2 stöder inte fältet.
-    if (!s.modelId.includes('multilingual_v2')) body['language_code'] = LANGUAGE;
+    // Språket låses: ett ensamt «come» eller «a» ska läsas på italienska.
+    const body = { text, model_id: VOICE_MODEL, language_code: LANGUAGE };
 
     const res = await this.send(
       `/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=${FORMAT}`,
@@ -241,6 +245,11 @@ export class VoiceService {
     );
     const bytes = new Uint8Array(await res.arrayBuffer());
     if (!bytes.byteLength) throw new VoiceError('ElevenLabs svarade utan ljud.');
+    const said = res.headers.get('X-Clip-Model') ?? '';
+    const model = OLDER_MODELS.includes(said) ? said : VOICE_MODEL;
+    const tag = voiceTag(voice, voiceId, model);
+    // Det som kom ur serverns lager har redan betalats.
+    if (res.headers.get('X-Source') === 'cache') return { bytes, tag };
     const rate = this.rate();
     const now = this.settings();
     this.update({
@@ -248,7 +257,7 @@ export class VoiceService {
       credits: now.credits + text.length * (rate ?? 1),
       guessed: now.guessed || rate === null,
     });
-    return bytes;
+    return { bytes, tag };
   }
 
   /** Den önskade rösten om den finns på kontot, annars den första som inte är `taken`. */

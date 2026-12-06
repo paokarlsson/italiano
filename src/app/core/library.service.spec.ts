@@ -70,7 +70,10 @@ describe('LibraryService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: DriveService, useClass: FakeDrive },
-        { provide: VoiceService, useValue: { tag: (v: string) => `${v}:mia/m` } },
+        {
+          provide: VoiceService,
+          useValue: { tag: (v: string) => `${v}:mia/m`, tags: (v: string) => [`${v}:mia/m`] },
+        },
       ],
     });
     leggi = TestBed.inject(LeggiService);

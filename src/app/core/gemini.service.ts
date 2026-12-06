@@ -1,18 +1,11 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { BUDGET_ERROR, GEMINI_URL } from './backend';
-import {
-  DEFAULT_IMAGE_MODEL,
-  DEFAULT_TEMPLATE,
-  IMAGE_MODELS,
-  imageFrom,
-  imageRequest,
-} from './cover';
+import { DEFAULT_IMAGE_MODEL, DEFAULT_TEMPLATE, imageFrom, imageRequest } from './cover';
 import { StorageService } from './storage.service';
 
 const GEMINI_KEY = 'it_companion_gemini_v1';
 
 interface GeminiSettings {
-  model: string;
   /** Mallen som läggs före varje boks prompt — tom betyder standardmallen. */
   template: string;
   /** Läsarens egna bildprompter per bok, där de skiljer sig från bokens. */
@@ -26,7 +19,6 @@ interface GeminiSettings {
 }
 
 const EMPTY: GeminiSettings = {
-  model: '',
   template: '',
   prompts: {},
   written: {},
@@ -48,32 +40,33 @@ export class GeminiService {
 
   /** Sant när ett omslag går att rita, via appens server. Falskt bara när den är avstängd. */
   readonly canDraw = signal(!!GEMINI_URL).asReadonly();
-  readonly model = computed(() => this.settings().model || DEFAULT_IMAGE_MODEL);
+  /** Modellen som ritar. Den väljs inte i appen. */
+  readonly model = signal(DEFAULT_IMAGE_MODEL).asReadonly();
   readonly images = computed(() => this.settings().images);
   /** Mallen som gäller: läsarens egen, eller standardmallen. */
   readonly template = computed(() => this.settings().template || DEFAULT_TEMPLATE);
   readonly customTemplate = computed(() => !!this.settings().template);
   readonly auto = computed(() => this.settings().auto);
-  readonly models = IMAGE_MODELS;
 
   async load(): Promise<void> {
     try {
       const raw = await this.storage.get(GEMINI_KEY);
       if (!raw) return;
-      const parsed = JSON.parse(raw) as Partial<GeminiSettings> & { apiKey?: unknown };
-      // En egen nyckel från när appen tog sådana används inte längre, och skrivs bort.
-      if ('apiKey' in parsed) {
+      const parsed = JSON.parse(raw) as Partial<GeminiSettings> & {
+        apiKey?: unknown;
+        model?: unknown;
+      };
+      // En egen nyckel från när appen tog sådana, och en modell från när den gick att välja,
+      // används inte längre och skrivs bort.
+      if ('apiKey' in parsed || 'model' in parsed) {
         delete parsed.apiKey;
+        delete parsed.model;
         void this.storage.set(GEMINI_KEY, JSON.stringify(parsed));
       }
       this.settings.set({ ...EMPTY, ...parsed });
     } catch {
       /* trasig data ignoreras */
     }
-  }
-
-  setModel(model: string): void {
-    this.update({ model });
   }
 
   /** Sparar mallen. Samma text som standardmallen, eller tom, betyder standardmallen. */
@@ -180,7 +173,7 @@ export class GeminiService {
       return new GeminiError(`Servern får inte använda Gemini API${said ? `: ${said}` : '.'}`);
     }
     if (res.status === 404) {
-      return new GeminiError(`Modellen ${this.model()} går inte att använda. Välj en annan.`);
+      return new GeminiError(`Modellen ${this.model()} går inte att använda.`);
     }
     if (res.status === 429) {
       return new GeminiError(`Kvoten är slut för stunden${said ? `: ${said}` : '.'}`);

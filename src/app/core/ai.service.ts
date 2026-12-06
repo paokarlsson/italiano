@@ -73,11 +73,12 @@ export const AI_MODELS: readonly {
   note: string;
   price: [number, number];
 }[] = [
-  { id: 'claude-opus-5-5', label: 'Opus 5.5', note: 'förvald', price: [4, 20] },
+  { id: 'claude-opus-5-5', label: 'Opus 5.5', note: 'den som används', price: [4, 20] },
   { id: 'claude-sonnet-5-5', label: 'Sonnet 5.5', note: 'ungefär halva priset', price: [2, 10] },
   { id: 'claude-haiku-5-5', label: 'Haiku 5.5', note: 'billigast', price: [0.1, 0.5] },
 ];
 
+/** Modellen allt skrivs med. Den väljs inte i appen. */
 const DEFAULT_MODEL: AiModel = 'claude-opus-5-5';
 
 interface AiSettings {
@@ -163,12 +164,13 @@ export class AiService {
     try {
       const parsed = JSON.parse(raw) as Partial<AiSettings> & { apiKey?: unknown };
       this.settings.set({
-        model: AI_MODELS.some((m) => m.id === parsed.model) ? parsed.model! : DEFAULT_MODEL,
+        // En modell från när den gick att välja gäller inte längre.
+        model: DEFAULT_MODEL,
         auto: parsed.auto ?? true,
         spent: Number(parsed.spent) || 0,
       });
       // En egen nyckel från när appen tog sådana används inte längre, och skrivs bort.
-      if ('apiKey' in parsed) this.update({});
+      if ('apiKey' in parsed || parsed.model !== DEFAULT_MODEL) this.update({});
     } catch {
       /* trasig data ignoreras */
     }
@@ -177,10 +179,6 @@ export class AiService {
   /** Nollställer räkningen av det förbrukade. */
   resetSpent(): void {
     this.update({ spent: 0 });
-  }
-
-  setModel(model: AiModel): void {
-    this.update({ model });
   }
 
   setAuto(auto: boolean): void {

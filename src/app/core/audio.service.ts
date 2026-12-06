@@ -89,10 +89,9 @@ export class AudioService {
     const key = keyOf({ text: normal, voice });
     let pending = this.inflight.get(key);
     if (!pending) {
-      const tag = this.voice.tag(voice);
       pending = this.voice
         .speak(normal, voice)
-        .then(async (bytes) => {
+        .then(async ({ bytes, tag }) => {
           await this.store.put(tag, [{ text: normal, bytes }], false);
           return bytes;
         })
