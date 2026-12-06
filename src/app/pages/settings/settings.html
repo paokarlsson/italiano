@@ -17,173 +17,45 @@
     </button>
   </div>
 
-  <div class="stat-section-title">Tillägg · valfria</div>
+  <div class="stat-section-title">Data</div>
   <div class="set-list">
-    <details class="set-row" id="claude" [open]="opened === 'claude'">
-      <summary>
-        <span class="set-row-text">
-          <b>Nya texter</b>
-          <span>Claude skriver texter på din nivå och förklarar varför</span>
-        </span>
-        <span class="set-status">{{ ai.hasKey() ? 'Klar ✓' : 'Avstängd' }}</span>
-      </summary>
-      <div class="ai-card set-body">
-        @if (ai.hasKey()) {
-          <label class="ai-check">
-            <input type="checkbox" [checked]="ai.auto()" (change)="toggleAuto()" />
-            <span>Fyll på av sig själv</span>
-          </label>
-          <p class="ai-fine">
-            Påslagen håller appen {{ stockTarget }} olästa texter på lager och skriver nya frågor
-            till ett mazzo du har gått igenom utan att det sitter. Det sker medan appen är öppen,
-            genom appens server, utan att du trycker på något.
-          </p>
-          @if (supply.active() && supply.error()) {
-            <p class="ai-fine">
-              Står still: {{ supply.error() }}
-              <button class="ai-link" type="button" (click)="supply.retry()">Försök igen</button>
-            </p>
-          }
-          @if (data.extraCount()) {
-            <p class="ai-fine">
-              {{ data.extraCount() }} frågor är tillskrivna i gymmet.
-              <button class="ai-link" type="button" (click)="removeExtras()">Ta bort dem</button>
-            </p>
-          }
-        } @else {
-          <p>Appens server är avstängd just nu, så Claude kan inte skriva nya texter.</p>
-        }
-      </div>
-    </details>
-
-    <details class="set-row" id="ljud" [open]="opened === 'ljud'">
-      <summary>
-        <span class="set-row-text">
-          <b>Uppläsning</b>
-          <span>ElevenLabs läser in med två röster</span>
-        </span>
-        <span class="set-status">{{ voice.viaBackend() ? 'Klar ✓' : 'Avstängd' }}</span>
-      </summary>
-      <div class="ai-card set-body">
-        @if (voice.viaBackend()) {
-          @for (role of roles; track role.id) {
-            @if (voice.voices().length) {
-              <label class="su-field">
-                {{ role.label }}
-                <select
-                  [disabled]="!!audio.progress()"
-                  (change)="voice.setVoice(role.id, valueOf($event))"
-                >
-                  @for (v of voice.voices(); track v.id) {
-                    <option [value]="v.id" [selected]="v.id === voice.voiceId(role.id)">
-                      {{ v.name }}
-                    </option>
-                  }
-                </select>
-              </label>
-            }
-          }
-          @if (missingVoice()) {
-            <p class="ai-fine">En vald röst finns inte längre. Välj en annan.</p>
-          }
-          <p class="ai-fine">
-            Uppläsningen går genom appens server: det du lyssnar på läses in första gången och
-            sparas sedan där, åt alla. Välj röster en gång och håll fast vid det — ljud med en annan
-            röst är en annan inläsning, och det som redan finns återanvänds då inte.
-            <button class="ai-link" type="button" [disabled]="busy()" (click)="refreshVoices()">
-              Hämta rösterna igen
-            </button>
-          </p>
-          @if (audio.missing().length) {
-            <p class="ai-fine">
-              {{ audio.missing().length }} klipp saknar ljud. De läses in under
-              <a routerLink="/bibliotek">Bibliotek</a>.
-            </p>
-          }
-        } @else {
-          <p>Appens server är avstängd just nu, så inget nytt ljud kan läsas in.</p>
-        }
-        @if (voiceError()) {
-          <p class="ai-error" role="alert">{{ voiceError() }}</p>
-        }
-      </div>
-    </details>
-
-    <details class="set-row" id="omslag" [open]="opened === 'omslag'">
-      <summary>
-        <span class="set-row-text">
-          <b>Omslag</b>
-          <span>Gemini ritar en framsida till varje bok</span>
-        </span>
-        <span class="set-status">{{ gemini.canDraw() ? 'Klar ✓' : 'Avstängd' }}</span>
-      </summary>
-      <div class="ai-card set-body">
-        @if (gemini.canDraw()) {
-          <label class="su-field">
-            Mall för alla omslag
-            <textarea
-              rows="12"
-              [value]="gemini.template()"
-              (change)="saveTemplate($event)"
-            ></textarea>
-          </label>
-          <p class="ai-fine">
-            Omslagen ritas genom appens server. Mallen står först i varje prompt och ger böckerna
-            samma stil. Efter den kommer bokens titel och bokens egen bildprompt, som du ändrar
-            under <a routerLink="/bibliotek">Bibliotek</a>.
-            @if (gemini.customTemplate()) {
-              Det här är din egen mall.
-              <button class="ai-link" type="button" (click)="resetTemplate()">
-                Återställ standardmallen
-              </button>
-            }
-          </p>
-          <label class="ai-check">
-            <input
-              type="checkbox"
-              [checked]="gemini.auto()"
-              (change)="gemini.setAuto(!gemini.auto())"
-            />
-            <span>Rita omslag av sig själv</span>
-          </label>
-          <p class="ai-fine">
-            Påslagen får varje bok som saknar omslag ett, medan appen är öppen — ett publicerat
-            omslag hämtas i stället. Bildprompten skrivs av Claude efter berättelsen, en gång per
-            bok. Omslagen ritas genom appens server, på dagsbudgeten som delas av alla.
-          </p>
-          @if (coverSupply.error()) {
-            <p class="ai-fine">
-              Står still: {{ coverSupply.error() }}
-              <button class="ai-link" type="button" (click)="coverSupply.retry()">
-                Försök igen
-              </button>
-            </p>
-          }
-        } @else {
-          <p>Appens server är avstängd just nu, så inga omslag kan ritas.</p>
-        }
-      </div>
-    </details>
-
-    @if (showGoogle()) {
+    @if (drive.canConnect) {
       <details class="set-row" id="google" [open]="opened === 'google'">
         <summary>
           <span class="set-row-text">
             <b>Google Drive</b>
-            <span>Publicera i biblioteket</span>
+            <span>Spara framstegen och hämta dem på en annan enhet</span>
           </span>
           <span class="set-status">{{ drive.connected() ? 'Inloggad ✓' : 'Logga in' }}</span>
         </summary>
         <div class="ai-card set-body">
+          <p>
+            Statistiken, orden du har slagit upp, texterna och böckerna sparas i en fil i din egen
+            Google Drive, som bara du ser. Hämta dem sedan här, eller i en annan webbläsare med
+            samma Google-konto.
+          </p>
           @if (drive.connected()) {
-            <p>
-              Inloggad. Publicera det du har läst in under <a routerLink="/bibliotek">Bibliotek</a>.
+            <button
+              class="cta gold"
+              type="button"
+              [disabled]="!!syncing()"
+              (click)="saveProgress()"
+            >
+              {{ syncing() === 'save' ? 'Sparar…' : 'Spara i Google Drive' }}
+            </button>
+            <button
+              class="cta ghost"
+              type="button"
+              [disabled]="!!syncing()"
+              (click)="loadProgress()"
+            >
+              {{ syncing() === 'load' ? 'Hämtar…' : 'Hämta från Google Drive' }}
+            </button>
+            <p class="ai-fine">
+              Att hämta ersätter framstegen i den här webbläsaren. Inloggningen gäller i ungefär en
+              timme.
             </p>
           } @else {
-            <p>
-              Logga in med Google för att lägga det du har läst in, omslagen och texterna du har
-              läst i biblioteket. Inloggningen gäller i ungefär en timme.
-            </p>
             <button class="cta gold" type="button" [disabled]="busy()" (click)="connectGoogle()">
               Logga in med Google
             </button>
@@ -194,58 +66,19 @@
         </div>
       </details>
     }
-  </div>
 
-  <div class="stat-section-title">Data</div>
-  <div class="set-list">
-    @if (store.count() || coverCount()) {
+    @if (store.count()) {
       <details class="set-row" id="ljudfiler" [open]="opened === 'ljudfiler'">
         <summary>
           <span class="set-row-text">
-            <b>Ljud och omslag i den här webbläsaren</b>
-            <span
-              >{{ store.count() }} klipp · {{ coverCount() }} omslag ·
-              {{ megabytes(store.bytes() + covers.bytes()) }}</span
-            >
+            <b>Ljud i den här webbläsaren</b>
+            <span>{{ store.count() }} klipp · {{ megabytes(store.bytes()) }}</span>
           </span>
           <span class="set-status"></span>
         </summary>
         <div class="ai-card set-body">
-          @if (uploader.possible()) {
-            <p>
-              Skicka ljudet och omslagen till appens server, så ligger de där åt alla och behöver
-              inte läsas in eller ritas igen. Ljud som redan finns på servern rörs inte; ett omslag
-              ersätter det som låg där för samma bok.
-            </p>
-            <button
-              class="cta gold"
-              type="button"
-              [disabled]="!!uploader.progress()"
-              (click)="uploadToServer()"
-            >
-              @if (uploader.progress(); as p) {
-                Skickar… {{ p.done }} av {{ p.total }}
-              } @else {
-                Skicka till servern
-              }
-            </button>
-            @if (uploader.result(); as r) {
-              <p class="ai-fine" role="status">
-                Klart: {{ r.sent }} nya på servern, {{ r.kept }} fanns redan där.
-                @if (r.failed) {
-                  {{ r.failed }} kom inte fram — försök igen senare.
-                }
-              </p>
-            }
-            @if (uploadError()) {
-              <p class="ai-error" role="alert">{{ uploadError() }}</p>
-            }
-          }
-          @if (store.count()) {
-            <p class="ai-fine">
-              <button class="ai-link" type="button" (click)="clearAudio()">Töm ljudet</button>
-            </p>
-          }
+          <p>Ljudet hämtas eller läses in igen när det behövs.</p>
+          <button class="cta ghost" type="button" (click)="clearAudio()">Töm ljudet</button>
         </div>
       </details>
     }
@@ -254,7 +87,7 @@
       <summary>
         <span class="set-row-text">
           <b>Exportera</b>
-          <span>Allt i en zip-fil, eller i din Google Drive</span>
+          <span>Allt i en zip-fil</span>
         </span>
         <span class="set-status"></span>
       </summary>
@@ -266,27 +99,10 @@
         <button class="cta gold" type="button" [disabled]="exporting()" (click)="exportAll()">
           Ladda ned allt{{ exportSize() ? ' · ' + exportSize() : '' }}
         </button>
-        @if (drive.canConnect) {
-          <button
-            class="cta ghost"
-            type="button"
-            [disabled]="exporting()"
-            (click)="exportToDrive()"
-          >
-            {{ exporting() === 'drive' ? 'Sparar i Google Drive…' : 'Spara i min Google Drive' }}
-          </button>
-        }
-        @if (savedLink(); as link) {
-          <p class="ai-fine" role="status">
-            Sparad i mappen «Italiano Companion – export».
-            <a [href]="link" target="_blank" rel="noopener">Öppna i Drive</a>
-          </p>
-        }
         @if (exportError()) {
           <p class="ai-error" role="alert">{{ exportError() }}</p>
         }
         <p class="ai-fine">
-          Filen i Drive hamnar i en egen mapp som bara du ser.
           <button class="ai-link" type="button" (click)="exportUsage()">
             Bara datan, som JSON
           </button>

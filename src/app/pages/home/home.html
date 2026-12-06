@@ -169,14 +169,9 @@
   </div>
 }
 
-@if (library.working() === 'download') {
-  @let p = library.progress();
-  <div class="lib-status" role="status">
-    Hämtar ljud och texter… {{ megabytes(p?.done ?? 0) }} av {{ megabytes(p?.total ?? 0) }}
-  </div>
-} @else if (library.error() && library.fresh().length) {
+@if (shared.error() && !shared.syncing()) {
   <div class="lib-status lib-error" role="alert">
-    Biblioteket gick inte att hämta: {{ library.error() }}
-    <button type="button" (click)="library.download()">Försök igen</button>
+    Det som andra har delat gick inte att hämta: {{ shared.error() }}
+    <button type="button" (click)="shared.sync()">Försök igen</button>
   </div>
 }

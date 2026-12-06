@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
-import { CLOUD } from '../../core/cloud.config';
 import { coverPrompt } from '../../core/cover';
 import { CoverStore } from '../../core/cover-store';
 import { AiError } from '../../core/ai-text';
@@ -11,16 +10,15 @@ import { CoverSupply } from '../../core/cover-supply';
 import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { StoryStore } from '../../core/story-store';
 import { StoryData } from '../../models/leggi.models';
-import { DriveError, DriveService } from '../../core/drive.service';
-import { LibraryService } from '../../core/library.service';
+import { SharedService } from '../../core/shared.service';
 import { ToastService } from '../../core/toast.service';
 import { megabytes } from '../../core/utils';
 import { VoiceService } from '../../core/voice.service';
 import { Topbar } from '../../shared/topbar';
 
 /**
- * Bibliotek — ljud, omslag och det som delas: hämta det som delas ut, läs in med egen röst, rita bokomslag med
- * Gemini, publicera.
+ * Bibliotek — ljud, omslag och det som delas: det andra har publicerat, inläsningen och
+ * bokomslagen från Gemini.
  */
 @Component({
   selector: 'app-suono',
@@ -33,8 +31,7 @@ export class Suono {
   protected readonly audio = inject(AudioService);
   protected readonly store = inject(AudioStore);
   protected readonly voice = inject(VoiceService);
-  protected readonly drive = inject(DriveService);
-  protected readonly library = inject(LibraryService);
+  protected readonly shared = inject(SharedService);
   protected readonly gemini = inject(GeminiService);
   protected readonly covers = inject(CoverStore);
   protected readonly coverSupply = inject(CoverSupply);
@@ -42,18 +39,6 @@ export class Suono {
   protected readonly stories = inject(StoryStore).stories;
 
   protected readonly megabytes = megabytes;
-  protected readonly hasApiKey = !!CLOUD.apiKey;
-
-  protected readonly busy = signal(false);
-  protected readonly error = signal('');
-
-  /** Sant när det finns något att publicera. */
-  protected readonly hasPending = computed(
-    () =>
-      this.library.pendingClips() > 0 ||
-      this.library.pendingTexts().length > 0 ||
-      this.library.pendingCovers() > 0,
-  );
 
   /** Var bokens bildprompt kommer ifrån, som det sägs under rutan. */
   protected readonly from = { own: 'Din egen', claude: 'Skriven av Claude', book: 'Bokens egen' };
@@ -86,7 +71,6 @@ export class Suono {
   constructor() {
     // Förbered listorna, så att tryckningarna inte behöver vänta på dem.
     if (this.voice.viaBackend()) void this.voice.refresh().catch(() => undefined);
-    void this.library.check();
   }
 
   protected rewrite(story: StoryData): Promise<void> {
@@ -105,39 +89,5 @@ export class Suono {
 
   protected valueOf(event: Event): string {
     return (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
-  }
-
-  protected createFolder(): Promise<void> {
-    return this.run(async () => {
-      await this.drive.createFolder();
-      await this.library.check();
-      this.toast.show('Mappen är skapad');
-    });
-  }
-
-  protected async publish(): Promise<void> {
-    const n = await this.library.publish();
-    if (n) this.toast.show(n === 1 ? 'Ett paket publicerat' : `${n} paket publicerade`);
-  }
-
-  protected async copyFolderId(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(this.drive.folderId());
-      this.toast.show('Mappens id är kopierat');
-    } catch {
-      this.toast.show('Kunde inte kopiera — markera id:t för hand');
-    }
-  }
-
-  private async run(task: () => Promise<void>): Promise<void> {
-    this.error.set('');
-    this.busy.set(true);
-    try {
-      await task();
-    } catch (e) {
-      this.error.set(e instanceof DriveError ? e.message : 'Något gick fel. Försök igen.');
-    } finally {
-      this.busy.set(false);
-    }
   }
 }

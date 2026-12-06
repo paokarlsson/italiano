@@ -17,8 +17,7 @@ import { GeminiService } from '../../core/gemini.service';
 import { StoryStore } from '../../core/story-store';
 import { AiError, PASTE_MAX_CHARS } from '../../core/ai-text';
 import { LeggiService } from '../../core/leggi.service';
-import { DriveService } from '../../core/drive.service';
-import { LibraryService } from '../../core/library.service';
+import { SharedService } from '../../core/shared.service';
 import { level, LEVELS } from '../../core/levels';
 import { PILLAR_NAMES } from '../../core/profile';
 import { ToastService } from '../../core/toast.service';
@@ -41,10 +40,7 @@ export class Testi {
   private readonly gemini = inject(GeminiService);
   private readonly covers = inject(CoverStore);
   private readonly coverSupply = inject(CoverSupply);
-  protected readonly library = inject(LibraryService);
-  protected readonly drive = inject(DriveService);
-  /** Sant när det går att publicera: inloggad, och med en mapp att lägga paketen i. */
-  protected readonly canPublish = computed(() => this.drive.connected() && !!this.drive.folderId());
+  protected readonly shared = inject(SharedService);
 
   protected readonly levelCount = LEVELS.length;
   protected readonly pasteMax = PASTE_MAX_CHARS;
@@ -121,8 +117,8 @@ export class Testi {
         read: items.filter((i) => this.leggi.isRead(i.id)).length,
         level: book.own?.level ?? 1,
         shared: !!book.own?.shared,
-        published: this.library.isPublished(book.id),
-        publishable: this.library.pendingBooks().includes(book),
+        published: this.shared.isPublished(book.id),
+        publishable: this.shared.pendingBooks().includes(book),
         sequelTo: book.own?.sequel?.title ?? null,
         stars: this.saga.review(book.id)?.stars ?? 0,
       };
@@ -210,17 +206,31 @@ export class Testi {
     return this.run(async () => this.bookDone(await this.ai.continueBook(book.id)));
   }
 
-  /** Publicerar en bok i biblioteket, efter en fråga — ett publicerat paket går inte att ta bort. */
+  /** Publicerar en bok åt alla, efter en fråga — det som är publicerat går inte att ta tillbaka. */
   protected async publishBook(book: StoryData): Promise<void> {
     const ok = confirm(
-      `Publicera «${book.title}» i biblioteket? Alla som hämtar biblioteket får boken, och den går inte att ta tillbaka.`,
+      `Publicera «${book.title}» åt alla? Alla som använder appen får boken, och den går inte att ta tillbaka.`,
     );
     if (!ok) return;
     this.error.set('');
-    if (await this.library.publishBook(book.id)) {
+    if (await this.shared.publishBook(book.id)) {
       this.toast.show(`«${book.title}» är publicerad`);
-    } else if (this.library.error()) {
-      this.error.set(this.library.error());
+    } else if (this.shared.error()) {
+      this.error.set(this.shared.error());
+    }
+  }
+
+  /** Publicerar en egen text åt alla, efter samma fråga. */
+  protected async publishText(text: UserText): Promise<void> {
+    const ok = confirm(
+      `Publicera «${text.title}» åt alla? Alla som använder appen får texten på nivå ${text.level}, och den går inte att ta tillbaka.`,
+    );
+    if (!ok) return;
+    this.error.set('');
+    if (await this.shared.publishText(text.id)) {
+      this.toast.show(`«${text.title}» är publicerad`);
+    } else if (this.shared.error()) {
+      this.error.set(this.shared.error());
     }
   }
 
@@ -265,8 +275,10 @@ export class Testi {
 
   protected sourceLabel(text: UserText): string {
     if (text.source === 'paste') return 'din text';
-    const from = text.source === 'shared' ? 'ur biblioteket' : 'skriven åt dig';
-    return `${from} · nivå ${text.level}${text.part && text.part > 1 ? ` · del ${text.part}` : ''}`;
+    const from = text.source === 'shared' ? 'delad av någon' : 'skriven åt dig';
+    const published =
+      text.source === 'ai' && this.shared.isPublished(text.id) ? ' · publicerad' : '';
+    return `${from} · nivå ${text.level}${text.part && text.part > 1 ? ` · del ${text.part}` : ''}${published}`;
   }
 
   /** Öppnar den nya texten och säger det som är värt att veta om den. */

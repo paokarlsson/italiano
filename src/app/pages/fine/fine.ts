@@ -2,9 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
 import { CoverStore } from '../../core/cover-store';
-import { DriveService } from '../../core/drive.service';
 import { LeggiService } from '../../core/leggi.service';
-import { LibraryService } from '../../core/library.service';
+import { SharedService } from '../../core/shared.service';
 import { bookSummary, chapterLabel } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { ToastService } from '../../core/toast.service';
@@ -30,8 +29,7 @@ export class Fine {
   private readonly leggi = inject(LeggiService);
   private readonly covers = inject(CoverStore);
   private readonly toast = inject(ToastService);
-  private readonly drive = inject(DriveService);
-  protected readonly library = inject(LibraryService);
+  protected readonly shared = inject(SharedService);
   protected readonly ai = inject(AiService);
 
   protected readonly book = computed(
@@ -102,12 +100,7 @@ export class Fine {
   /** Sant när boken är en egen som går att publicera härifrån just nu. */
   protected readonly publishable = computed(() => {
     const book = this.book();
-    return (
-      !!book &&
-      this.library.pendingBooks().includes(book) &&
-      this.drive.connected() &&
-      !!this.drive.folderId()
-    );
+    return !!book && this.shared.canShare && this.shared.pendingBooks().includes(book);
   });
 
   // Omdömet: stjärnorna sparas direkt, raden när den lämnas.
@@ -164,12 +157,12 @@ export class Fine {
     const book = this.book();
     if (!book) return;
     const ok = confirm(
-      `Publicera «${book.title}» i biblioteket? Alla som hämtar biblioteket får boken, och den går inte att ta tillbaka.`,
+      `Publicera «${book.title}» åt alla? Alla som använder appen får boken, och den går inte att ta tillbaka.`,
     );
-    if (ok && (await this.library.publishBook(book.id))) {
+    if (ok && (await this.shared.publishBook(book.id))) {
       this.toast.show(`«${book.title}» är publicerad`);
-    } else if (ok && this.library.error()) {
-      this.toast.show(this.library.error());
+    } else if (ok && this.shared.error()) {
+      this.toast.show(this.shared.error());
     }
   }
 }

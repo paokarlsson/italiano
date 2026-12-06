@@ -13,6 +13,15 @@ const FOLDER_NAME = 'Italiano Companion – bibliotek';
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 /** Mappen i läsarens egen Drive där exporterna hamnar. Den delas inte med någon. */
 const OWN_FOLDER_NAME = 'Italiano Companion – export';
+/** Framstegen i läsarens egen Drive: en fil, som skrivs över varje gång. */
+const PROGRESS_NAME = 'italiano-framsteg.json';
+const JSON_MIME = 'application/json';
+
+/** En sparad fil med framsteg, och när den sparades. */
+export interface SavedProgress {
+  text: string;
+  modified: Date;
+}
 
 export interface DriveFile {
   id: string;
@@ -205,6 +214,57 @@ export class DriveService {
     });
     const file = (await res.json()) as { id: string; webViewLink?: string };
     return file.webViewLink ?? `https://drive.google.com/file/d/${file.id}/view`;
+  }
+
+  /**
+   * Sparar framstegen i läsarens egen Drive. Filen skrivs över, så det finns alltid bara en.
+   * Med scopet drive.file hittar appen bara filer den själv har skapat — på vilken enhet som
+   * helst, med samma Google-konto. Kräver inloggning.
+   */
+  async saveProgress(text: string): Promise<void> {
+    const existing = await this.findProgress();
+    if (existing) {
+      await this.write(`${UPLOAD}/${encodeURIComponent(existing.id)}?uploadType=media`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': JSON_MIME },
+        body: text,
+      });
+      return;
+    }
+    const folder = await this.ownFolder();
+    const boundary = `itpk${Math.random().toString(36).slice(2)}`;
+    await this.write(`${UPLOAD}?uploadType=multipart&fields=id`, {
+      method: 'POST',
+      headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
+      body: [
+        `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,
+        JSON.stringify({ name: PROGRESS_NAME, parents: [folder], mimeType: JSON_MIME }),
+        `\r\n--${boundary}\r\nContent-Type: ${JSON_MIME}\r\n\r\n`,
+        text,
+        `\r\n--${boundary}--`,
+      ].join(''),
+    });
+  }
+
+  /** De senast sparade framstegen, eller null om inga finns. Kräver inloggning. */
+  async loadProgress(): Promise<SavedProgress | null> {
+    const file = await this.findProgress();
+    if (!file) return null;
+    const res = await this.write(`${FILES}/${encodeURIComponent(file.id)}?alt=media`, {});
+    return { text: await res.text(), modified: new Date(file.modifiedTime) };
+  }
+
+  /** Den senast ändrade framstegsfilen appen har skapat i läsarens Drive. */
+  private async findProgress(): Promise<{ id: string; modifiedTime: string } | null> {
+    const params = new URLSearchParams({
+      q: `name = '${PROGRESS_NAME}' and trashed = false`,
+      fields: 'files(id, modifiedTime)',
+      orderBy: 'modifiedTime desc',
+      pageSize: '1',
+    });
+    const res = await this.write(`${FILES}?${params}`, {});
+    const { files } = (await res.json()) as { files?: { id: string; modifiedTime: string }[] };
+    return files?.[0] ?? null;
   }
 
   /** Den privata exportmappen — den sparade om den finns kvar, annars en ny. */

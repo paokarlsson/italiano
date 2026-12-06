@@ -18,6 +18,7 @@ import { CoverStore } from './cover-store';
 import { DriveError, DriveFile, DriveService } from './drive.service';
 import { LeggiService } from './leggi.service';
 import { StorageService } from './storage.service';
+import { readable, readableBook } from './shared-check';
 import { StoryStore } from './story-store';
 import { VoiceService } from './voice.service';
 
@@ -30,41 +31,6 @@ interface LibraryState {
   loaded: string[];
   /** Id för texterna och böckerna som redan är publicerade härifrån. */
   published: string[];
-}
-
-/** Sant om det som kom ur ett paket ser ut som en text som går att läsa. */
-function readable(text: UserText): boolean {
-  return (
-    typeof text?.id === 'string' &&
-    typeof text.title === 'string' &&
-    Array.isArray(text.sentences) &&
-    text.sentences.length > 0 &&
-    text.sentences.every((s) => typeof s?.it === 'string' && typeof s.sv === 'string') &&
-    !!text.lexicon &&
-    typeof text.lexicon === 'object' &&
-    Array.isArray(text.question?.options) &&
-    Number.isInteger(text.question.answer)
-  );
-}
-
-/** Sant om det som kom ur ett paket ser ut som en egen bok som går att läsa. */
-function readableBook(book: StoryData): boolean {
-  return (
-    typeof book?.id === 'string' &&
-    typeof book.title === 'string' &&
-    !!book.own &&
-    Array.isArray(book.own.plan) &&
-    Array.isArray(book.names) &&
-    Array.isArray(book.chapters) &&
-    book.chapters.length > 0 &&
-    book.chapters.every(
-      (c) =>
-        Number.isInteger(c?.n) &&
-        Array.isArray(c.pages) &&
-        Array.isArray(c.songs) &&
-        c.pages.every((p) => readable(p as unknown as UserText)),
-    )
-  );
 }
 
 /**

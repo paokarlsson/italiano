@@ -13,7 +13,7 @@ import { DataService } from './core/data.service';
 import { DriveService } from './core/drive.service';
 import { HintService } from './core/hint.service';
 import { LeggiService } from './core/leggi.service';
-import { LibraryService } from './core/library.service';
+import { SharedService } from './core/shared.service';
 import { PlacementService } from './core/placement.service';
 import { StatsService } from './core/stats.service';
 import { StorageService } from './core/storage.service';
@@ -55,7 +55,7 @@ export const appConfig: ApplicationConfig = {
       const audio = inject(AudioStore);
       const voice = inject(VoiceService);
       const drive = inject(DriveService);
-      const library = inject(LibraryService);
+      const shared = inject(SharedService);
       const story = inject(StoryStore);
       const placement = inject(PlacementService);
       const covers = inject(CoverStore);
@@ -71,7 +71,7 @@ export const appConfig: ApplicationConfig = {
         audio.init(),
         voice.load(),
         drive.load(),
-        library.load(),
+        shared.load(),
         story.load(),
         covers.init(),
         gemini.load(),
@@ -79,9 +79,9 @@ export const appConfig: ApplicationConfig = {
       ]);
       // Först nu vet påfyllningen vad som finns på lager.
       supply.start();
-      // Hämtar det som är nytt i biblioteket — utan att uppstarten väntar på svaret.
-      library.startAuto();
-      // Omslag som saknas ritas när biblioteket har fått komma först.
+      // Hämtar det som andra har delat — utan att uppstarten väntar på svaret.
+      shared.startAuto();
+      // Omslag som saknas ritas när det delade har fått komma först.
       coverSupply.start();
     }),
   ],

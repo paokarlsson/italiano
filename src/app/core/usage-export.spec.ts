@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildUsageExport, exportFileName } from './usage-export';
+import { buildUsageExport, exportFileName, RestoreError, restoreEntries } from './usage-export';
 
 describe('export av användningsdata', () => {
   const store: Record<string, string> = {
@@ -26,5 +26,25 @@ describe('export av användningsdata', () => {
 
   it('namnger filen efter dagen', () => {
     expect(exportFileName(now)).toBe('italiano-anvandning-2026-11-29.json');
+  });
+
+  it('läser tillbaka en export till samma nycklar', async () => {
+    const out = await buildUsageExport(get, now);
+    const entries = restoreEntries(JSON.stringify(out));
+    expect(Object.fromEntries(entries.map((e) => [e.key, JSON.parse(e.value)]))).toEqual({
+      it_companion_stats_v1: { rounds: 3 },
+      it_companion_ai_v1: { model: 'x', spent: 1.5 },
+      it_companion_voice_v1: { f: 'F', characters: 900 },
+    });
+  });
+
+  it('tar inte emot filer som inte är från appen eller är från en nyare version', () => {
+    expect(() => restoreEntries('inte json')).toThrow(RestoreError);
+    expect(() => restoreEntries(JSON.stringify({ app: 'annan', version: 1 }))).toThrow(
+      RestoreError,
+    );
+    expect(() =>
+      restoreEntries(JSON.stringify({ app: 'italiano-companion', version: 99 })),
+    ).toThrow(RestoreError);
   });
 });

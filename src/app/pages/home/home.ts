@@ -5,13 +5,12 @@ import { CoverStore } from '../../core/cover-store';
 import { CoverSupply } from '../../core/cover-supply';
 import { LeggiService } from '../../core/leggi.service';
 import { level } from '../../core/levels';
-import { LibraryService } from '../../core/library.service';
+import { SharedService } from '../../core/shared.service';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
 import { chapterLabel, PathItem } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { SupplyService } from '../../core/supply.service';
-import { megabytes } from '../../core/utils';
 import { Lettura, UserText } from '../../models/leggi.models';
 
 /** Så många lästa delar som syns före den du står på, och hur många delar fönstret rymmer. */
@@ -29,7 +28,7 @@ export class Home {
   protected readonly leggi = inject(LeggiService);
   protected readonly ai = inject(AiService);
   protected readonly supply = inject(SupplyService);
-  protected readonly library = inject(LibraryService);
+  protected readonly shared = inject(SharedService);
   protected readonly saga = inject(StoryStore);
   private readonly covers = inject(CoverStore);
   protected readonly coverSupply = inject(CoverSupply);
@@ -41,8 +40,6 @@ export class Home {
     const story = this.saga.stories().find((s) => s.id === w.book);
     return story ? { title: story.title, step: w.step } : null;
   });
-
-  protected readonly megabytes = megabytes;
 
   /** «Buongiorno» eller «Buonasera», efter klockan. */
   protected readonly greeting = new Date().getHours() < 17 ? 'Buongiorno' : 'Buonasera';
