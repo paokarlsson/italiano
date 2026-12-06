@@ -93,12 +93,11 @@ describe('AudioService', () => {
     // Två som frågar samtidigt delar på en inläsning.
     await Promise.all([audio.clip('amico', 'f'), audio.clip('amico', 'f')]);
     expect(voice.spoken).toEqual(['m Ciao!', 'f Ciao!', 'f amico']);
-    expect(store.pending('f:mia/m')).toBe(2);
-    expect(store.pending('m:mia/m')).toBe(1);
+    expect(store.count()).toBe(3);
   });
 
-  it('tar ett klipp ur biblioteket före en egen inläsning, men bara med rätt sorts röst', async () => {
-    await store.put('m:daniele/x', [{ text: 'Ciao!', bytes: new Uint8Array([7]) }], true);
+  it('tar ett klipp som redan finns före en egen inläsning, men bara med rätt sorts röst', async () => {
+    await store.put('m:daniele/x', [{ text: 'Ciao!', bytes: new Uint8Array([7]) }]);
     expect(await audio.clip('Ciao!', 'm')).toEqual(new Uint8Array([7]));
     expect(voice.spoken).toEqual([]);
     // Den manliga rösten duger inte där en kvinna talar.
@@ -107,12 +106,12 @@ describe('AudioService', () => {
     expect(audio.can({ text: 'Ciao!', voice: 'f' })).toBe(false);
     expect(await audio.clip('Ciao!', 'f')).toBeNull();
     // Finns både ett eget och ett hämtat går det egna före.
-    await store.put('m:mia/m', [{ text: 'Ciao!', bytes: new Uint8Array([9]) }], false);
+    await store.put('m:mia/m', [{ text: 'Ciao!', bytes: new Uint8Array([9]) }]);
     expect(await audio.clip('Ciao!', 'm')).toEqual(new Uint8Array([9]));
   });
 
   it('spelar ett klipp inläst med v3 i stället för att läsa in det igen', async () => {
-    await store.put('f:mia/eleven_v3', [{ text: 'Ciao!', bytes: new Uint8Array([3]) }], false);
+    await store.put('f:mia/eleven_v3', [{ text: 'Ciao!', bytes: new Uint8Array([3]) }]);
     expect(await audio.clip('Ciao!', 'f')).toEqual(new Uint8Array([3]));
     expect(voice.spoken).toEqual([]);
     expect(audio.missing().some((p) => p.text === 'Ciao!' && p.voice === 'f')).toBe(false);

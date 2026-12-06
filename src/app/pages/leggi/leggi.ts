@@ -80,7 +80,7 @@ export class Leggi {
     if (number) return `Text ${number} av ${this.leggi.texts().length}`;
     const own = this.leggi.userTexts().find((t) => t.id === this.textId());
     if (own?.source === 'paste') return 'Leggi · din text';
-    return own?.source === 'shared' ? 'Leggi · ur biblioteket' : 'Leggi · skriven åt dig';
+    return own?.source === 'shared' ? 'Leggi · delad av någon' : 'Leggi · skriven åt dig';
   });
 
   /** Ordet som visas i förklaringsrutan. */

@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Voice } from '../models/leggi.models';
-import { clipText } from './audio-pack';
+import { clipText } from './clip';
 import { AudioStore } from './audio-store';
 import { LeggiService } from './leggi.service';
 import { Part, textParts, WORD_VOICE } from './speech';
@@ -20,8 +20,8 @@ const keyOf = (p: Part) => `${p.voice}\n${p.text}`;
  * Ljudet: slår upp ett klipp, läser in det om det saknas och en egen röst finns, och spelar.
  *
  * Ett klipp är en text med en röst — en replik med den som säger den, det berättaren läser,
- * eller ett ord. Uppslaget går billigast först: det som redan ligger i webbläsaren — hämtat
- * ur biblioteket eller inläst tidigare — och först därefter en ny inläsning. Samma klipp
+ * eller ett ord. Uppslaget går billigast först: det som redan ligger i webbläsaren, och
+ * först därefter en inläsning genom appens server — som har varje klipp någon redan har läst in. Samma klipp
  * läses aldrig in två gånger.
  */
 @Injectable({ providedIn: 'root' })
@@ -92,7 +92,7 @@ export class AudioService {
       pending = this.voice
         .speak(normal, voice)
         .then(async ({ bytes, tag }) => {
-          await this.store.put(tag, [{ text: normal, bytes }], false);
+          await this.store.put(tag, [{ text: normal, bytes }]);
           return bytes;
         })
         .finally(() => this.inflight.delete(key));

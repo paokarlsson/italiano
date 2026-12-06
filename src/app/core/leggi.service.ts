@@ -128,7 +128,7 @@ export class LeggiService {
   });
 
   /**
-   * Lagret: olästa texter som Claude skrivit åt läsaren eller som hämtats ur biblioteket,
+   * Lagret: olästa texter som Claude skrivit åt läsaren eller som andra har delat,
    * i den ordning de kom.
    */
   readonly stock = computed(() => {
@@ -140,7 +140,7 @@ export class LeggiService {
 
   /**
    * Den senaste berättelsen: delarna i den ordning de kom, från den senaste del 1 och
-   * framåt. Texter från Claude och ur biblioteket är delar; inklistrade texter är det inte.
+   * framåt. Texter från Claude och delade texter är delar; inklistrade texter är det inte.
    * En text som saknar delnummer — skriven innan delarna räknades — hör till den berättelse
    * den kom i.
    */

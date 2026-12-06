@@ -1,4 +1,4 @@
-import { Clip, Cover } from './audio-pack';
+import { Clip, Cover } from './clip';
 import { ZipEntry } from './zip';
 
 /**

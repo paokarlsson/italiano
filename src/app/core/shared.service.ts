@@ -255,7 +255,7 @@ export class SharedService {
   private async putCover(book: string): Promise<void> {
     const cover = this.covers.all().find((c) => c.book === book);
     if (!cover) return;
-    await this.send(`${FILES_URL}/covers/${encodeURIComponent(book)}`, {
+    await this.write(`${FILES_URL}/covers/${encodeURIComponent(book)}`, {
       method: 'PUT',
       headers: { 'Content-Type': cover.mime },
       body: cover.bytes.slice().buffer,
@@ -280,11 +280,23 @@ export class SharedService {
   }
 
   private async put(kind: 'texts' | 'books', id: string, body: unknown): Promise<void> {
-    await this.send(`${FILES_URL}/${kind}/${encodeURIComponent(id)}`, {
+    await this.write(`${FILES_URL}/${kind}/${encodeURIComponent(id)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+  }
+
+  /**
+   * Ett anrop som lägger något på servern. Bara 201 (nytt) och 200 (fanns redan) räknas som
+   * att det ligger där — en 404 betyder att servern inte tar emot sorten, och då är det inte
+   * publicerat.
+   */
+  private async write(url: string, init: RequestInit): Promise<void> {
+    const res = await this.send(url, { ...init, method: 'PUT' });
+    if (res.status !== 200 && res.status !== 201) {
+      throw new SharedError('Servern tar inte emot det just nu. Försök igen senare.');
+    }
   }
 
   /** Ett anrop till servern. 404 lämnas åt den som frågar; andra fel blir ett `SharedError`. */
