@@ -68,19 +68,18 @@ delar som bygger på samma fyra pelare:
   där den slutade, på originalbokens nivå om du inte väljer en annan. Bakgrunden sparas med uppföljaren, så att den håller även om den
   tidigare boken tas bort.
   Omslaget ritas via appens server när boken är klar. En bok som är skriven klart
-  publiceras i biblioteket när du väljer det, med en knapp per bok under _Dina böcker_ —
-  en i taget, med sitt omslag, och aldrig med resten under Bibliotek. En besökare får den bland
-  sina böcker, märkt «ur biblioteket».
-- **Ljud och bibliotek** — valfritt. Varje mening och varje ord kan ha ett inläst klipp,
-  med en kvinnlig och en manlig röst efter vem som talar. Det som saknas läses in
-  via appens server under Bibliotek; den som publicerar lägger
-  klippen, sina lästa texter och sina egna böcker i en publik mapp på Google Drive, och en besökares app
-  hämtar alltihop av sig själv, utan att någon loggar in.
+  publiceras åt alla när du väljer det, med en knapp per bok under _Dina böcker_ och vid
+  bokens slut, med sitt omslag. Andra får den bland sina böcker, märkt «delad av någon».
+- **Ljud** — varje mening och varje ord kan ha ett inläst klipp, med en kvinnlig och en
+  manlig röst efter vem som talar. Ett klipp läses in via appens server första gången någon
+  behöver det och sparas där, åt alla.
+- **Dela** — vem som helst kan publicera en egen text från Claude eller en färdig bok, utan
+  att logga in. Det som andra har publicerat hämtas av sig självt.
 
 - **Omslag** — valfritt. Via appens server ritar Googles «Nano Banana» en framsida till
   varje bok som saknar en, av sig själv. Prompten är en mall som är densamma för alla böcker,
-  följd av bokens titel och en bildprompt som Claude skriver efter berättelsen. Omslagen
-  publiceras i biblioteket som ljudet.
+  följd av bokens titel och en bildprompt som Claude skriver efter berättelsen. Ett omslag
+  som ritats delas med alla via servern.
 
 Appen har tre flikar längst ner: **Läs**, **Öva** och **Jag**. Flikraden syns på de tre
 översiktssidorna och är borta under läsning, en runda och korten. Tillbaka-knappen går
@@ -111,7 +110,7 @@ och kan spara framstegen (samma data som `data.json`, utan ljud och omslag) som
 Filen skrivs över varje gång. «Hämta från Google Drive» letar upp den — med scopet
 `drive.file` ser appen bara filer den själv har skapat, på vilken enhet som helst — och skriver
 in den i webbläsaren igen (`restoreEntries()` i `core/usage-export.ts`), varefter sidan laddas
-om. Samma inloggning används för att publicera i biblioteket.
+om.
 
 Appen började som en enfilad HTML-prototyp (`docs/original-prototype.html`) och är nu en
 Angular 22-app med standalone-komponenter, signaler och zoneless change detection.
@@ -166,7 +165,7 @@ om förcachelistan ändras.
 | Fine        | `/fine/:storyId`       | Bokens sida: hur det gick, kapitlen, omdöme, dela, uppföljare |
 | Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter       |
 | Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter      |
-| Bibliotek   | `/bibliotek`           | Hämta, läs in med egen röst, rita omslag, publicera           |
+| Bibliotek   | `/bibliotek`           | Det delade, läs in ljud, rita omslag                          |
 | Inställn.   | `/installningar`       | Nivån, Google Drive, export, nollställ allt                   |
 | Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)      |
 | Runda       | `/deck/:deckId/quiz`   | Flerval, sant/falskt och para ihop, med direkt facit          |
@@ -183,7 +182,7 @@ src/app/
   core/          storage, data, stats, quiz (gymmets motor), leggi, tokenize, levels,
                  profile, recommend, ripasso, ai + ai-text + ai-explain + ai-deck, supply,
                  cover + gemini + cover-store + cover-supply,
-                 audio + audio-store + audio-pack, speech, voice, drive, library,
+                 audio + audio-store + clip, speech, voice, drive, shared + shared-check,
                  cloud.config,
                  hint, toast, ai-report, tag-labels, guards
   models/        typerna bakom app-data.json och letture.json
@@ -300,8 +299,8 @@ ligger kvar här — och workern lägger på nyckeln och skickar vidare.
   alla (`src/apps.js` i `apps-backend`). När den är slut säger appen det, och öppnar
   igen vid midnatt UTC.
 - **Vad som går via servern:** allt — Claude, uppläsningen (varje klipp läses in en gång och
-  sparas hos workern), att läsa in allt som saknas under Bibliotek, och omslagen. Omslagen
-  kräver att workern har en Gemini-nyckel (`GEMINI_API_KEY`).
+  sparas hos workern), att läsa in allt som saknas under Bibliotek, omslagen, och det läsarna
+  delar med varandra. Omslagen kräver att workern har en Gemini-nyckel (`GEMINI_API_KEY`).
 
 **Appen har inga egna nycklar** och inget fält att lägga in någon i, och visar inga kostnader;
 budgeten hålls av servern. En egen nyckel som ligger kvar i webbläsaren sedan förr skrivs bort
@@ -368,14 +367,14 @@ Med appens server och rutan «Fyll på av sig själv» ikryssad (förvalt) gör
   halv gång sin egen storlek, övats de senaste två veckorna och ändå ligger under 85 %.
   Claude får mazzots frågor och läsarens träffsäkerhet per tagg och skriver åtta nya på
   samma punkt (`ai-deck.ts`). Nästa påbyggnad räknas från den förra — tolv försök till —
-  och ett mazzo får högst 40 tillskrivna frågor. De märks «ny · Claude» i rundan, sparas
-  lokalt och går att ta bort under Inställningar.
+  och ett mazzo får högst 40 tillskrivna frågor. De märks «ny · Claude» i rundan och sparas
+  lokalt.
 
 Det här drar från serverns dagsbudget utan att någon trycker på något, så det finns spärrar: ett
 fel stoppar påfyllningen tills en text till har lästs eller läsaren ber den försöka igen,
 och ett besök får högst tolv beställningar i bakgrunden. Frågorna som skrivs till är inte granskade av någon människa.
 
-### Ljud och bibliotek
+### Ljud
 
 Ett klipp slås upp på sorts röst och på den exakta italienskan det läser upp — inte på
 texten det kom ifrån. Samma replik eller ord ger därför alltid samma klipp, och inget läses
@@ -391,54 +390,56 @@ ordlistorna (`AudioService.wanted`); en form som slutar på apostrof, som «l'»
   upp med replikerna läser berättaren. Orden i uppslaget läses av den kvinnliga rösten.
 
 - **Uppslaget går billigast först.** `AudioService.clip()` tar klippet ur webbläsaren
-  (`AudioStore`, IndexedDB) om det finns där — hämtat ur biblioteket eller inläst tidigare.
-  Först därefter läser `VoiceService` in det hos ElevenLabs, via appens server.
-  Ett eget klipp går före ett hämtat.
+  (`AudioStore`, IndexedDB) om det finns där. Annars ber `VoiceService` appens server om det:
+  har någon redan läst in det kommer det ur serverns lager, gratis, annars läses det in hos
+  ElevenLabs och sparas där åt alla.
 - **Läsvyn.** «Lyssna» spelar texten mening för mening med riktigt ljud om hela texten har
   det, annars med webbläsarens egen italienska röst som förut. Uppslaget har knappar för
   att höra ordet och meningen.
-- **Rösterna** väljs en gång under Inställningar. Listorna över röster och modeller hämtas
-  från kontot, och bara modeller som kan italienska visas. Samanta och Daniele väljs av sig
-  själva om de finns bland kontots röster. Språket låses till italienska i anropet där
+- **Rösterna** väljs av sig själva när appen startar: Samanta och Daniele om de finns bland
+  kontots röster. Språket låses till italienska i anropet där
   modellen tar emot det, så att ett ensamt «come» inte läses på engelska.
-- **Paket.** Det som delas ut ligger i paket (`audio-pack.ts`): en fil med klipp och texter
-  som beskriver sig själv. Paket läggs till och skrivs aldrig om, så den som redan hämtat
-  får bara det nya. Ett paket är högst 4 MB, eftersom Drive tar 5 MB i en enkel uppladdning.
-- **Hämta.** `LibraryService.sync()` läser av den publika mappen med en API-nyckel vid
-  uppstart, och igen när sidan kommer tillbaka i förgrunden efter tio minuter, och hämtar
-  det som är nytt utan att någon trycker. Under tiden står en rad på startsidan; går det
-  fel står felet där med en knapp för att försöka igen. Ber webbläsaren om att spara data
-  hämtas inget automatiskt, och knappen finns under Bibliotek i stället. Klippen
-  hamnar i ljudlagret, texterna bland de egna som «ur biblioteket», och de räknas in i
-  lagret av olästa texter. Ett paket har en röst, så en publicering ger minst ett paket per
-  röst.
-- **Publicera.** Inloggningen med Google ligger under Inställningar och visas bara när det
-  finns något att publicera, när mappen inte är skapad, eller när man redan är inloggad.
-  Inloggad laddar Bibliotek upp ett nytt paket med klippen som
-  lästs in sedan sist och texterna från Claude som har lästs. En text som tagits bort, eller
-  inte lästs, följer inte med. Bara den som skapade mappen kan skriva i den.
 
-Inget av det här är provat mot de riktiga tjänsterna — bara mot låtsasversioner av dem i en
-webbläsare. Två saker avgör om det fungerar på riktigt och är värda att pröva först: att
-ElevenLabs API går att anropa direkt från en webbsida, och att en publik mapp går att läsa
-med bara en API-nyckel.
+### Det delade
+
+Allt som läsarna delar ligger hos appens server (`SharedService`, `FILES_URL` i
+`core/backend.ts`), i workerns R2: texter under `texts`, böcker under `books` och omslag
+under `covers`. Vem som helst kan publicera, utan att logga in.
+
+- **Publicera.** En egen text från Claude med en nivå, eller en egen bok som är skriven
+  klart, får en knapp _Publicera_ under Fler texter (och vid bokens slut). En inklistrad text
+  publiceras aldrig, och inte heller en som någon annan har delat. Boken tar med sitt omslag.
+- **Skrivs en gång.** Servern behåller det första den får för ett id: ingen kan skriva över
+  någon annans text, bok eller omslag, och att publicera samma sak två gånger är inget fel.
+- **Hämta.** `SharedService.sync()` läser serverns listor vid uppstart, och igen när sidan
+  kommer tillbaka i förgrunden efter tio minuter, och hämtar det som är nytt. Texterna hamnar
+  bland de egna som «delad av någon» och räknas in i lagret av olästa texter; böckerna bland
+  böckerna. En hämtad text som läsaren tar bort kommer inte tillbaka. Omslag hämtas till varje
+  bok som saknar ett.
+- **Kontrollen.** Appen läser bara det som har formen av en text eller bok
+  (`core/shared-check.ts`), och workern tar bara emot samma form, med en nivå 1–7.
+- **Granskning, senare.** Med `review: true` för italiano i workerns `apps.js` sparas det som
+  publiceras som väntande och visas inte för någon förrän det har godkänts. Godkännandet är
+  inte byggt än.
+
+Fram till december 2026 delades ljud, texter och omslag genom paket i en publik mapp på
+Google Drive. Det som låg där är flyttat till servern; mappen finns kvar som arkiv.
 
 ### Omslag
 
 Gemini får tre delar i följd (`coverPrompt()` i `core/cover.ts`):
 
 1. **Mallen** — stilen, densamma för alla böcker så att de ser ut att höra ihop.
-   Standardmallen står i `DEFAULT_TEMPLATE` och går att skriva om under Inställningar; en
-   egen mall sparas i webbläsaren och kan återställas.
+   Mallen står i `DEFAULT_TEMPLATE`.
 2. **Titeln**, som mallen ber om att få tryckt på omslaget.
 3. **Bokens bildprompt** — i den här ordningen: en egen som skrivits under Bibliotek, en
    som Claude har skrivit, eller bokens egen ur JSON-filen (`cover`).
 
 - **Av sig själv.** `CoverSupply` ger varje bok som saknar omslag ett, en i taget, medan
-  appen är öppen — påslaget som förval, under Inställningar. Det går med egen nyckel eller
-  via appens server. Finns ett bibliotek väntar den tills mappen har lästs av och det nya är
-  hämtat, så att ett publicerat omslag hämtas i stället för att ritas om. Går mappen inte att
-  läsa av ritas omslagen ändå. Ett fel stoppar den tills läsaren ber den försöka igen;
+  appen är öppen, via appens server. Den väntar tills det delade har lästs av, så att ett
+  omslag som redan finns på servern hämtas i stället för att ritas om. Går servern inte att
+  läsa av ritas omslagen ändå. Ett omslag som ritats här delas sedan med alla — utom till en
+  egen bok som inte är publicerad, vars omslag följer med boken. Ett fel stoppar den tills läsaren ber den försöka igen;
   startsidan säger vad som ritas och vad som gick fel.
 - **Claude skriver prompten.** Claude får mallen och bokens sidor scen för scen
   (`coverBrief()`), och skriver motivet: en konkret scen ur början, personerna som texten
@@ -446,25 +447,22 @@ Gemini får tre delar i följd (`coverPrompt()` i `core/cover.ts`):
   att den skrivs en gång per bok; under Bibliotek kan Claude be om en ny. Går Claude inte att
   nå används bokens egen.
 
-- **Modellen** väljs under Inställningar: Nano Banana 2.1 är förvald, Nano Banana 2 Lite är
-  billigast och Nano Banana Pro dyrast. `GeminiService` anropar `generateContent` via appens
-  server, med bilden i formatet 3:4.
-- **Rita om** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla. Hela
-  prompten som skickas går att fälla ut under varje bok.
+- **Modellen** är fast (`DEFAULT_IMAGE_MODEL` i `core/cover.ts`). `GeminiService` anropar
+  `generateContent` via appens server, med bilden i formatet 3:4.
+- **Rita om** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla i
+  den här webbläsaren, men inte på servern: där gäller det första. Hela prompten som skickas
+  går att fälla ut under varje bok.
 - **Lagras** gör omslagen i webbläsaren (`CoverStore`, IndexedDB) och visas i bokhyllan
   på startsidan och på bokens sida.
-- **Publiceras** gör de i samma paket som ljudet och texterna: huvudet räknar upp
-  omslagen (`covers`) och bilderna ligger efter klippen, så att en äldre app läser paketet
-  som förut. En besökare hämtar dem av sig själv. Ett senare omslag till samma bok ersätter
-  ett tidigare, men ett eget omslag som inte är publicerat än skrivs aldrig över.
+- **Delas** gör de via servern, som behåller det första omslaget till varje bok.
 
 Inget av det här är provat mot Googles riktiga API — bara mot en låtsasversion i
 webbläsaren. Det första att pröva är att anropet går igenom direkt från en webbsida.
 
 ### Google
 
-Det här görs en gång. Besökare loggar aldrig in — de läser med API-nyckeln — så
-inloggningen behöver bara fungera för den som publicerar.
+Google används bara för att läsaren ska kunna spara sina framsteg i sin egen Drive och
+hämta dem på en annan enhet (Inställningar → Google Drive). Det här görs en gång.
 
 **I Google Cloud Console** (`console.cloud.google.com`):
 
@@ -472,46 +470,24 @@ inloggningen behöver bara fungera för den som publicerar.
 2. _APIs & Services → Library_: sök «Google Drive API» och tryck _Enable_.
 3. _OAuth consent screen_ (heter _Google Auth Platform_ i nyare konsol):
    - användartyp **External**, ett appnamn och din e-postadress;
-   - under scopes (_Data access_): lägg till `https://www.googleapis.com/auth/drive.file`;
-   - under testanvändare (_Audience_): lägg till ditt eget Google-konto.
+   - under scopes (_Data access_): lägg till `https://www.googleapis.com/auth/drive.file`.
 
-   Låt appen stå kvar i läget **Testing**. Då kan bara testanvändarna logga in, och det är
-   meningen: du är den enda som publicerar.
+   I läget **Testing** kan bara testanvändarna (_Audience_) logga in. För att alla läsare ska
+   kunna spara sina framsteg ska appen stå i läget **In production** (_Publish app_).
+   `drive.file` räknas inte som ett känsligt scope, så Google kräver ingen granskning för det.
 
 4. _Credentials → Create credentials → OAuth client ID_, typ **Web application**. Under
    _Authorized JavaScript origins_: `https://dittnamn.github.io` (bara adressens början,
    utan `/italiano`) och `http://localhost:4200` för `npm start`. Inga redirect-adresser
    behövs. Kopiera **Client ID**.
-5. _Credentials → Create credentials → API key_. Öppna nyckeln och begränsa den:
-   - _Application restrictions_: **Websites**, med `https://dittnamn.github.io/*` och
-     `http://localhost:4200/*`;
-   - _API restrictions_: **Restrict key** → bara **Google Drive API**.
-
-   Kopiera nyckeln. Den kommer att synas i sidans kod, och begränsningarna är det som gör
-   att den inte går att använda någon annanstans.
 
 **I repot:**
 
-6. Klistra in klient-ID:t som `clientId` och API-nyckeln som `apiKey` i
-   `src/app/core/cloud.config.ts`. Pusha, så publiceras sidan.
+5. Klistra in klient-ID:t som `clientId` i `src/app/core/cloud.config.ts`. Pusha, så
+   publiceras sidan.
 
-**I appen**, på den publicerade sidan:
-
-7. Gå till _Inställningar_ och tryck **Logga in med Google**. Välj kontot du lade in som
-   testanvändare. Google varnar för att appen inte är verifierad — välj att fortsätta.
-8. Gå till _Ljud_ och tryck **Skapa den publika mappen**. Appen skapar mappen i din Drive, gör den läsbar för
-   alla med länken och visar dess id. Appen måste skapa mappen själv: med scopet
-   `drive.file` får den inte skriva i en mapp du har gjort för hand.
-9. Klistra in id:t som `folderId` i `cloud.config.ts` och pusha igen. Först nu hittar andra
-   besökare biblioteket.
-
-Därefter: välj röster och modell under Inställningar. Tryck
-sedan **Läs in allt som saknas** under Bibliotek. Logga in med Google under Inställningar och
-tryck **Publicera** under Bibliotek. Inloggningen gäller i ungefär en timme och bara tills sidan
-laddas om; efter det loggar du in igen när du ska publicera.
-
-Lägg inget annat i mappen än det appen lägger dit, och inget du inte vill dela — allt i den
-är läsbart för vem som helst som har id:t.
+Inloggningen gäller i ungefär en timme och bara tills sidan laddas om. Med scopet
+`drive.file` ser appen bara filer den själv har skapat.
 
 ### Perché?
 

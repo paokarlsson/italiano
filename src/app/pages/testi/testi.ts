@@ -94,7 +94,7 @@ export class Testi {
       .map((s) => ({
         id: s.id,
         title: s.title,
-        note: s.own ? (s.own.shared ? 'ur biblioteket' : 'egen') : 'i appen',
+        note: s.own ? (s.own.shared ? 'delad av någon' : 'egen') : 'i appen',
         level: Math.max(...s.chapters.flatMap((c) => c.pages.map((p) => p.level))),
       })),
   );

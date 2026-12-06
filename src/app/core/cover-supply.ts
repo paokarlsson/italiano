@@ -37,7 +37,7 @@ export class CoverSupply {
     () => this.started() && this.gemini.canDraw() && this.gemini.auto() && !this.stalled(),
   );
 
-  /** Nästa bok som saknar omslag — när biblioteket inte har något mer att komma med. */
+  /** Nästa bok som saknar omslag — när servern inte har något mer att komma med. */
   readonly next = computed<StoryData | null>(() => {
     if (!this.active()) return null;
     // Först det som redan finns på servern. Svarar servern inte ritas omslagen ändå; att

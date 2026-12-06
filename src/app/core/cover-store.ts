@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { Cover } from './audio-pack';
+import { Cover } from './clip';
 
 const DB_NAME = 'it_companion_covers';
 const COVERS = 'covers';
@@ -7,7 +7,7 @@ const COVERS = 'covers';
 interface Stored {
   mime: string;
   bytes: ArrayBuffer;
-  /** Sant när omslaget ligger i ett publicerat paket — hämtat därifrån eller uppladdat dit. */
+  /** Sant när omslaget är hämtat från appens server, inte ritat här. */
   pub: boolean;
   at: number;
 }
@@ -38,8 +38,6 @@ export class CoverStore {
 
   /** Omslagen per bok-id. */
   readonly covers = this._covers.asReadonly();
-  /** Antal omslag som inte ligger i något publicerat paket än. */
-  readonly pending = computed(() => Object.values(this._covers()).filter((c) => !c.pub).length);
 
   async init(): Promise<void> {
     if (typeof indexedDB === 'undefined') return;
@@ -64,8 +62,8 @@ export class CoverStore {
   }
 
   /**
-   * Lägger in ett omslag. Ett hämtat omslag (`pub`) tränger inte undan ett eget som inte är
-   * publicerat än — det egna är nyare.
+   * Lägger in ett omslag. Ett hämtat omslag (`pub`) tränger inte undan ett som har ritats här
+   * — det egna är nyare.
    */
   async put(cover: Cover, pub: boolean): Promise<void> {
     const have = this.stored.get(cover.book);
@@ -76,13 +74,6 @@ export class CoverStore {
       pub,
       at: Date.now(),
     });
-  }
-
-  /** Omslagen som inte ligger i något publicerat paket än. */
-  unpublished(): Cover[] {
-    return [...this.stored]
-      .filter(([, s]) => !s.pub)
-      .map(([book, s]) => ({ book, mime: s.mime, bytes: new Uint8Array(s.bytes) }));
   }
 
   /** Alla omslag — till exporten. */
@@ -96,14 +87,6 @@ export class CoverStore {
 
   /** Storleken på alla omslag, i byte. */
   readonly bytes = computed(() => Object.values(this._covers()).reduce((n, c) => n + c.bytes, 0));
-
-  /** Märker omslag som publicerade, när paketet de ligger i har laddats upp. */
-  async markPublished(books: readonly string[]): Promise<void> {
-    for (const book of books) {
-      const s = this.stored.get(book);
-      if (s && !s.pub) await this.write(book, { ...s, pub: true });
-    }
-  }
 
   private async write(book: string, entry: Stored): Promise<void> {
     if (this.db) {

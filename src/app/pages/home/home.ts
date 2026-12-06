@@ -246,7 +246,7 @@ export class Home {
       return `${again ? 'Läs om' : 'Grundkursen'} · text ${number} av ${this.leggi.texts().length}`;
     }
     const { part, source } = text as UserText;
-    const from = source === 'shared' ? 'ur biblioteket' : 'skriven åt dig';
+    const from = source === 'shared' ? 'delad av någon' : 'skriven åt dig';
     return `Leggi · ${from}${part && part > 1 ? ` · del ${part}` : ''}`;
   }
 }

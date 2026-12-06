@@ -8,8 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "flytta": "esbuild scripts/flytta-biblioteket.ts --bundle --platform=node --format=esm --log-level=warning --outfile=dist/flytta-biblioteket.mjs && node dist/flytta-biblioteket.mjs"
+    "format:check": "prettier --check ."
   },
   "private": true,
   "dependencies": {

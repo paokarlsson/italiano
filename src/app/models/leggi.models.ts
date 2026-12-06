@@ -56,7 +56,7 @@ export interface Lettura {
 
 /**
  * En text som inte följer med appen: skriven av Claude åt läsaren («ai»), inklistrad av
- * läsaren («paste»), eller hämtad ur det delade biblioteket («shared»).
+ * läsaren («paste»), eller hämtad från det som andra har delat («shared»).
  */
 export interface UserText extends Lettura {
   source: 'ai' | 'paste' | 'shared';
@@ -174,7 +174,7 @@ export interface OwnBook {
   /** Personerna, på svenska — så att varje sida håller dem lika. */
   cast: string;
   plan: BookChapterPlan[];
-  /** Sant för en bok som hämtats ur biblioteket — någon annan beställde den. */
+  /** Sant för en bok som någon annan har beställt och delat. */
   shared?: boolean;
   /** Boken den här är en uppföljare till — det som följer med varje sida som bakgrund. */
   sequel?: BookSequel;

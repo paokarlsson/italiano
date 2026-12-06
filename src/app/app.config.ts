@@ -10,7 +10,6 @@ import { routes } from './app.routes';
 import { AiService } from './core/ai.service';
 import { AudioStore } from './core/audio-store';
 import { DataService } from './core/data.service';
-import { DriveService } from './core/drive.service';
 import { HintService } from './core/hint.service';
 import { LeggiService } from './core/leggi.service';
 import { SharedService } from './core/shared.service';
@@ -54,7 +53,6 @@ export const appConfig: ApplicationConfig = {
       const supply = inject(SupplyService);
       const audio = inject(AudioStore);
       const voice = inject(VoiceService);
-      const drive = inject(DriveService);
       const shared = inject(SharedService);
       const story = inject(StoryStore);
       const placement = inject(PlacementService);
@@ -70,7 +68,6 @@ export const appConfig: ApplicationConfig = {
         ai.load(),
         audio.init(),
         voice.load(),
-        drive.load(),
         shared.load(),
         story.load(),
         covers.init(),

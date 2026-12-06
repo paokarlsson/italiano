@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { Voice } from '../models/leggi.models';
-import { Clip, clipText, voiceOf } from './audio-pack';
+import { Clip, clipText, voiceOf } from './clip';
 
 const DB_NAME = 'it_companion_audio';
 const CLIPS = 'clips';
@@ -12,8 +12,6 @@ interface ClipMeta {
   voice: string;
   text: string;
   bytes: number;
-  /** Sant när klippet ligger i ett publicerat paket — hämtat därifrån eller uppladdat dit. */
-  pub: boolean;
 }
 
 const keyOf = (voice: string, text: string) => `${voice}\n${text}`;
@@ -102,18 +100,18 @@ export class AudioStore {
     return stored ? new Uint8Array(stored) : null;
   }
 
-  /** Lägger in klipp. `pub` säger om de redan ligger i ett publicerat paket. */
-  async put(voice: string, clips: readonly Clip[], pub: boolean): Promise<void> {
+  /** Lägger in klipp. */
+  async put(voice: string, clips: readonly Clip[]): Promise<void> {
     if (!clips.length) return;
     const entries = clips.map((clip) => {
       const text = clipText(clip.text);
-      const meta: ClipMeta = { voice, text, bytes: clip.bytes.byteLength, pub };
+      const meta: ClipMeta = { voice, text, bytes: clip.bytes.byteLength };
       return { key: keyOf(voice, text), meta, bytes: clip.bytes };
     });
     if (this.db) {
       const tx = this.db.transaction([CLIPS, META], 'readwrite');
       for (const e of entries) {
-        // En egen kopia av just de här byten — klippet kan vara en vy in i ett större paket.
+        // En egen kopia av just de här byten — klippet kan vara en vy in i en större buffert.
         tx.objectStore(CLIPS).put(e.bytes.slice().buffer, e.key);
         tx.objectStore(META).put(e.meta, e.key);
       }
@@ -125,27 +123,6 @@ export class AudioStore {
     this.touch();
   }
 
-  /** Klippen med en viss röstetikett som ännu inte ligger i något publicerat paket. */
-  async unpublished(tag: string): Promise<Clip[]> {
-    const out: Clip[] = [];
-    for (const [key, meta] of this.meta) {
-      if (meta.voice !== tag || meta.pub) continue;
-      const bytes = await this.read(key);
-      if (bytes) out.push({ text: meta.text, bytes });
-    }
-    return out;
-  }
-
-  /** Röstetikett och text för varje klipp, utan ljudet — det läses med `read()`. */
-  list(): { voice: string; text: string }[] {
-    return [...this.meta.values()].map((m) => ({ voice: m.voice, text: m.text }));
-  }
-
-  /** Ljudet i ett klipp, med röstetiketten och texten precis som `list()` ger dem. */
-  clip(voice: string, text: string): Promise<Uint8Array | null> {
-    return this.read(keyOf(voice, text));
-  }
-
   /** Alla klipp, med rösten de är inlästa med — till exporten. */
   async all(): Promise<(Clip & { voice: string })[]> {
     const out: (Clip & { voice: string })[] = [];
@@ -154,26 +131,6 @@ export class AudioStore {
       if (bytes) out.push({ voice: meta.voice, text: meta.text, bytes });
     }
     return out;
-  }
-
-  /** Antal klipp med en viss röstetikett som väntar på att publiceras. */
-  pending(tag: string): number {
-    this.revision();
-    let n = 0;
-    for (const meta of this.meta.values()) if (meta.voice === tag && !meta.pub) n++;
-    return n;
-  }
-
-  /** Märker klipp som publicerade, när paketet de ligger i har laddats upp. */
-  async markPublished(voice: string, texts: readonly string[]): Promise<void> {
-    const keys = texts.map((t) => keyOf(voice, clipText(t))).filter((k) => this.meta.has(k));
-    for (const key of keys) this.meta.set(key, { ...this.meta.get(key)!, pub: true });
-    if (this.db && keys.length) {
-      const tx = this.db.transaction(META, 'readwrite');
-      for (const key of keys) tx.objectStore(META).put(this.meta.get(key)!, key);
-      await finished(tx);
-    }
-    this.touch();
   }
 
   /** Tömmer lagret. */

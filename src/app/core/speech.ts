@@ -1,5 +1,5 @@
 import { Lettura, Sentence, Voice } from '../models/leggi.models';
-import { clipText } from './audio-pack';
+import { clipText } from './clip';
 
 /**
  * Vem som säger vad. En mening delas i det berättaren läser och replikerna inom «…», och

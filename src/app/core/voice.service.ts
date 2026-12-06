@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Voice } from '../models/leggi.models';
-import { voiceTag } from './audio-pack';
+import { voiceTag } from './clip';
 import { BUDGET_ERROR, VOICE_URL } from './backend';
 import { StorageService } from './storage.service';
 
