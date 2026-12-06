@@ -87,6 +87,8 @@ class FakeServer {
   files = new Map<string, { body: string | Uint8Array; type: string }>();
   calls: { method: string; path: string }[] = [];
   down = false;
+  /** Sorterna servern tar emot — en äldre worker känner inte till texter och böcker. */
+  kinds = ['covers', 'texts', 'books'];
 
   handle = async (url: string, init: RequestInit = {}): Promise<Response> => {
     const method = init.method ?? 'GET';
@@ -94,6 +96,9 @@ class FakeServer {
     this.calls.push({ method, path });
     if (this.down) throw new TypeError('offline');
     if (method === 'PUT') {
+      if (!this.kinds.includes(path.split('/')[1])) {
+        return Response.json({ error: { message: 'not found' } }, { status: 404 });
+      }
       if (this.files.has(path)) return Response.json({ stored: false });
       const body = init.body instanceof ArrayBuffer ? new Uint8Array(init.body) : String(init.body);
       this.files.set(path, {
@@ -222,6 +227,18 @@ describe('SharedService', () => {
     expect(await shared.publishText('ai-1')).toBe(false);
     expect(shared.isPublished('ai-1')).toBe(false);
     expect(shared.error()).toMatch(/uppkopplingen/);
+  });
+
+  it('räknar inte en publicering som servern inte tog emot', async () => {
+    server.kinds = ['covers'];
+    leggi.addUserText(text('ai-1'));
+    expect(await shared.publishText('ai-1')).toBe(false);
+    expect(shared.isPublished('ai-1')).toBe(false);
+    expect(shared.error()).toMatch(/tar inte emot/);
+
+    stories.saveBook(book('bok-klar'));
+    expect(await shared.publishBook('bok-klar')).toBe(false);
+    expect(shared.pendingBooks().map((b) => b.id)).toEqual(['bok-klar']);
   });
 
   it('räknar det som publicerades i det gamla biblioteket som publicerat', async () => {

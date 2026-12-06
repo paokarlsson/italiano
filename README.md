@@ -472,9 +472,10 @@ hämta dem på en annan enhet (Inställningar → Google Drive). Det här görs 
    - användartyp **External**, ett appnamn och din e-postadress;
    - under scopes (_Data access_): lägg till `https://www.googleapis.com/auth/drive.file`.
 
-   I läget **Testing** kan bara testanvändarna (_Audience_) logga in. För att alla läsare ska
-   kunna spara sina framsteg ska appen stå i läget **In production** (_Publish app_).
-   `drive.file` räknas inte som ett känsligt scope, så Google kräver ingen granskning för det.
+   I läget **Testing** kan bara testanvändarna (_Audience_) logga in. Ska fler läsare kunna
+   spara sina framsteg behöver appen stå i läget **In production** (_Publish app_). Se under
+   _Data access_ hur konsolen klassar `drive.file` — det avgör om Google vill granska appen
+   först.
 
 4. _Credentials → Create credentials → OAuth client ID_, typ **Web application**. Under
    _Authorized JavaScript origins_: `https://dittnamn.github.io` (bara adressens början,
