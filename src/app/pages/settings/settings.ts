@@ -15,28 +15,18 @@ import { LibraryService } from '../../core/library.service';
 import { PlacementService } from '../../core/placement.service';
 import { STOCK_TARGET, SupplyService } from '../../core/supply.service';
 import { ToastService } from '../../core/toast.service';
-import { shareUrl } from '../../core/share-keys';
 import { StorageService } from '../../core/storage.service';
 import { backupEntries, backupFileName } from '../../core/backup';
 import { CoverStore } from '../../core/cover-store';
+import { ServerUploadService } from '../../core/server-upload.service';
 import { buildUsageExport, exportFileName } from '../../core/usage-export';
 import { zip } from '../../core/zip';
 import { megabytes } from '../../core/utils';
-import { Permission, VoiceError, VoiceService } from '../../core/voice.service';
+import { VoiceError, VoiceService } from '../../core/voice.service';
 import { Voice } from '../../models/leggi.models';
 import { Topbar } from '../../shared/topbar';
 
-/** Vad appen använder varje behörighet till. */
-const PERMISSION_USE: Record<Permission, string> = {
-  voices_read: 'röstlistan, så att Samanta och Daniele kan väljas',
-  models_read: 'modellerna och priset per tecken',
-  user_read: 'kontots krediter den här perioden',
-};
-
-/** Krediter som heltal med mellanrum: «12 480». */
-const credits = (n: number) => Math.round(n).toLocaleString('sv-SE');
-
-/** Inställningar: nycklarna, modellen, rösterna och vad allt har kostat. */
+/** Inställningar: modellen, rösterna, omslagen och det som ligger i webbläsaren. */
 @Component({
   selector: 'app-settings',
   imports: [RouterLink, Topbar],
@@ -56,7 +46,10 @@ export class Settings {
   protected readonly library = inject(LibraryService);
   protected readonly gemini = inject(GeminiService);
   protected readonly placement = inject(PlacementService);
-  private readonly covers = inject(CoverStore);
+  protected readonly covers = inject(CoverStore);
+  protected readonly uploader = inject(ServerUploadService);
+  protected readonly uploadError = signal('');
+  protected readonly coverCount = computed(() => Object.keys(this.covers.covers()).length);
   protected readonly exporting = signal<'file' | 'drive' | null>(null);
   protected readonly exportError = signal('');
   protected readonly savedLink = signal('');
@@ -95,30 +88,14 @@ export class Settings {
 
   protected readonly models = AI_MODELS;
   protected readonly stockTarget = STOCK_TARGET;
-  protected readonly credits = credits;
-  /** Krediter per tecken med decimalkomma: «0,5». */
-  protected readonly perChar = (rate: number) => String(rate).replace('.', ',');
   protected readonly roles: { id: Voice; label: string }[] = [
     { id: 'f', label: 'Kvinnlig röst' },
     { id: 'm', label: 'Manlig röst' },
   ];
 
-  protected readonly claudeKey = signal('');
-  protected readonly voiceKey = signal('');
-  protected readonly geminiKey = signal('');
-  protected readonly geminiError = signal('');
   protected readonly busy = signal(false);
-  protected readonly claudeError = signal('');
   protected readonly voiceError = signal('');
   protected readonly googleError = signal('');
-  /** Vilka nycklar som följer med i delningslänken. */
-  protected readonly shareClaude = signal(true);
-  protected readonly shareVoice = signal(true);
-  /** Sant när någon nyckel är vald och finns. */
-  protected readonly canShare = computed(
-    () => (this.shareClaude() && this.ai.hasOwnKey()) || (this.shareVoice() && this.voice.hasKey()),
-  );
-
   /**
    * Google-inloggningen behövs bara för att publicera. Den visas när det finns något att
    * publicera, när mappen inte är skapad än, eller när man redan är inloggad — en besökare
@@ -134,20 +111,6 @@ export class Settings {
         this.library.pendingCovers() > 0),
   );
 
-  /** Ungefär vad det kostar att läsa in allt som saknas, i krediter. */
-  protected readonly estimate = computed(
-    () => this.audio.missingChars() * (this.voice.rate() ?? 1),
-  );
-  /** När kontots räkning börjar om, som datum. */
-  protected readonly resets = computed(() => {
-    const at = this.voice.account()?.resets;
-    return at ? new Date(at).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : '';
-  });
-  /** Behörigheterna nyckeln saknar, med vad de används till. */
-  protected readonly missing = computed(() =>
-    this.voice.missing().map((p) => ({ id: p, use: PERMISSION_USE[p] })),
-  );
-
   /** Sant när den valda rösten inte finns bland kontots röster. */
   protected readonly missingVoice = computed(
     () =>
@@ -158,28 +121,13 @@ export class Settings {
   constructor() {
     // Ladda inloggningen i förväg, så att tryckningen kan öppna popupen direkt.
     if (this.showGoogle()) void this.drive.prepare().catch(() => undefined);
-    if (this.voice.hasKey()) {
+    if (this.voice.viaBackend()) {
       void this.voice.refresh().catch((e) => this.voiceError.set(message(e)));
     }
   }
 
   protected valueOf(event: Event): string {
     return (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
-  }
-
-  protected saveClaudeKey(): Promise<void> {
-    return this.run(this.claudeError, async () => {
-      await this.ai.saveKey(this.claudeKey());
-      this.supply.retry();
-      this.claudeKey.set('');
-      this.toast.show('Nyckeln är sparad');
-    });
-  }
-
-  protected removeClaudeKey(): void {
-    if (confirm('Ta bort Claude-nyckeln från den här webbläsaren? Dina texter ligger kvar.')) {
-      this.ai.clearKey();
-    }
   }
 
   protected setModel(event: Event): void {
@@ -198,48 +146,8 @@ export class Settings {
     }
   }
 
-  protected saveVoiceKey(): Promise<void> {
-    return this.run(this.voiceError, async () => {
-      await this.voice.saveKey(this.voiceKey());
-      this.voiceKey.set('');
-      this.toast.show('Nyckeln är sparad');
-    });
-  }
-
-  protected removeVoiceKey(): void {
-    if (confirm('Ta bort ElevenLabs-nyckeln från den här webbläsaren? Ljudet ligger kvar.')) {
-      this.voice.clearKey();
-    }
-  }
-
-  /** Sätter en röst från ett inklistrat röst-ID — när röstlistan inte går att läsa. */
-  protected setVoiceId(role: Voice, event: Event): void {
-    const id = this.valueOf(event).trim();
-    if (id && id !== this.voice.voiceId(role)) this.voice.setVoice(role, id);
-  }
-
   protected refreshVoices(): Promise<void> {
     return this.run(this.voiceError, () => this.voice.refresh());
-  }
-
-  protected resetCount(): void {
-    if (confirm('Nollställ räkningen av det som lästs in härifrån? Kontot påverkas inte.')) {
-      this.voice.resetCount();
-    }
-  }
-
-  protected saveGeminiKey(): Promise<void> {
-    return this.run(this.geminiError, async () => {
-      await this.gemini.saveKey(this.geminiKey());
-      this.geminiKey.set('');
-      this.toast.show('Nyckeln är sparad');
-    });
-  }
-
-  protected removeGeminiKey(): void {
-    if (confirm('Ta bort Gemini-nyckeln från den här webbläsaren? Omslagen ligger kvar.')) {
-      this.gemini.clearKey();
-    }
   }
 
   protected saveTemplate(event: Event): void {
@@ -253,34 +161,7 @@ export class Settings {
     }
   }
 
-  /** Länken till appen med de valda nycklarna efter #. */
-  private shareLink(): string {
-    return shareUrl(document.baseURI, {
-      claude: this.shareClaude() && this.ai.hasOwnKey() ? this.ai.key() : undefined,
-      voice: this.shareVoice() && this.voice.hasKey() ? this.voice.shared() : undefined,
-    });
-  }
-
-  protected async copyShareLink(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(this.shareLink());
-      this.toast.show('Länken är kopierad');
-    } catch {
-      prompt('Kopiera länken:', this.shareLink());
-    }
-  }
-
-  protected readonly canNativeShare = typeof navigator !== 'undefined' && 'share' in navigator;
-
-  protected async nativeShare(): Promise<void> {
-    try {
-      await navigator.share({ title: 'Italiano · Companion', url: this.shareLink() });
-    } catch {
-      /* avbrutet */
-    }
-  }
-
-  /** Laddar ned användningsdata som JSON — utan nycklar. */
+  /** Laddar ned användningsdata som JSON. */
   protected async exportUsage(): Promise<void> {
     const now = new Date();
     const data = await buildUsageExport((k) => this.storage.get(k), now);
@@ -346,6 +227,14 @@ export class Settings {
     });
   }
 
+  /** Skickar ljudet och omslagen i webbläsaren till appens server. */
+  protected uploadToServer(): Promise<void> {
+    return this.run(this.uploadError, async () => {
+      const r = await this.uploader.upload();
+      this.toast.show(r.failed ? 'En del kom inte fram' : 'Skickat till servern');
+    });
+  }
+
   protected async clearAudio(): Promise<void> {
     if (confirm('Ta bort allt ljud ur den här webbläsaren? Det hämtas eller läses in igen.')) {
       this.audio.stop();
@@ -353,7 +242,7 @@ export class Settings {
     }
   }
 
-  private async run(error: typeof this.claudeError, task: () => Promise<void>): Promise<void> {
+  private async run(error: typeof this.voiceError, task: () => Promise<void>): Promise<void> {
     error.set('');
     this.busy.set(true);
     try {

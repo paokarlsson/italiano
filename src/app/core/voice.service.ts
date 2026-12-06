@@ -5,7 +5,6 @@ import { BUDGET_ERROR, VOICE_URL } from './backend';
 import { StorageService } from './storage.service';
 
 const VOICE_KEY = 'it_companion_voice_v1';
-const API = 'https://api.elevenlabs.io';
 /** MP3 i 64 kbit/s — ungefär 8 kB per sekund tal. */
 const FORMAT = 'mp3_44100_64';
 const LANGUAGE = 'it';
@@ -37,16 +36,10 @@ export interface ModelOption extends VoiceOption {
   rate: number | null;
 }
 
-/** Kontots förbrukning den här perioden, som ElevenLabs räknar den. */
-export interface Account {
-  used: number;
-  limit: number;
-  /** När räkningen börjar om — null om det inte är känt. */
-  resets: number | null;
-}
+/** Hur det gick att skicka upp ett klipp: nytt på servern, eller redan där. */
+export type Upload = 'sent' | 'kept';
 
 interface VoiceSettings {
-  apiKey: string;
   /** Rösten för kvinnor och för männen, på ElevenLabs. */
   f: string;
   m: string;
@@ -60,7 +53,6 @@ interface VoiceSettings {
 }
 
 const EMPTY: VoiceSettings = {
-  apiKey: '',
   f: '',
   m: '',
   modelId: '',
@@ -73,8 +65,8 @@ const EMPTY: VoiceSettings = {
 export class VoiceError extends Error {
   constructor(
     message: string,
-    /** «key» om nyckeln inte godkänns, «permission» om den saknar en behörighet. */
-    readonly kind: 'key' | 'permission' | 'other' = 'other',
+    /** «permission» om serverns nyckel saknar en behörighet, «stop» när servern säger stopp. */
+    readonly kind: 'permission' | 'stop' | 'other' = 'other',
   ) {
     super(message);
   }
@@ -84,10 +76,10 @@ const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleL
 
 /**
  * Kopplingen till ElevenLabs, som läser in italienskan med två röster: en kvinnlig och en
- * manlig. Som med Claude går anropen via appens server när ingen egen nyckel är inlagd
- * (`backend.ts`); servern sparar varje inläst klipp, så att samma text i samma röst bara
- * läses in en gång, vem som än ber om den. Med en egen nyckel, som ligger i webbläsarens
- * lagring, går anropen direkt till ElevenLabs.
+ * manlig. Som med Claude går anropen via appens server (`backend.ts`), som håller nyckeln;
+ * appen har ingen egen. Servern sparar varje inläst klipp, så att samma text i samma röst
+ * bara läses in en gång, vem som än ber om den. Klipp som bara finns i webbläsaren kan
+ * skickas upp dit med `upload()`.
  *
  * Röster och modell väljs en gång och hålls fast — klipp med en annan röst är en annan
  * inläsning och återanvänds inte.
@@ -97,25 +89,22 @@ export class VoiceService {
   private readonly storage = inject(StorageService);
   private readonly settings = signal<VoiceSettings>(EMPTY);
 
-  /** Sant när en egen nyckel är inlagd. Den behövs för att läsa in allt på en gång. */
-  readonly hasKey = computed(() => !!this.settings().apiKey);
-  /** Sant när uppläsningen går via appens server: ingen egen nyckel, och servern finns. */
-  readonly viaBackend = computed(() => !this.hasKey() && !!VOICE_URL);
+  /** Sant när uppläsningen går, via appens server. Falskt bara när servern är avstängd. */
+  readonly viaBackend = signal(!!VOICE_URL).asReadonly();
   readonly modelId = computed(() => this.settings().modelId);
   readonly characters = computed(() => this.settings().characters);
   readonly credits = computed(() => this.settings().credits);
   readonly guessed = computed(() => this.settings().guessed);
-  /** Sant när det går att läsa in: nyckel eller server, och båda rösterna och modell valda. */
+  /** Sant när det går att läsa in: servern finns, och båda rösterna och modell är valda. */
   readonly ready = computed(() => {
     const s = this.settings();
-    return !!((s.apiKey || this.viaBackend()) && s.f && s.m && s.modelId);
+    return !!(this.viaBackend() && s.f && s.m && s.modelId);
   });
 
   /** Rösterna på kontot och modellerna som kan italienska — hämtas med `refresh()`. */
   readonly voices = signal<VoiceOption[]>([]);
   readonly models = signal<ModelOption[]>([]);
-  readonly account = signal<Account | null>(null);
-  /** Behörigheter nyckeln saknar — det som hör till dem går inte att läsa. */
+  /** Behörigheter serverns nyckel saknar — det som hör till dem går inte att läsa. */
   readonly missing = signal<Permission[]>([]);
 
   /** Modellerna att välja bland: kontots, eller de kända när listan inte går att läsa. */
@@ -129,9 +118,13 @@ export class VoiceService {
   async load(): Promise<void> {
     const raw = await this.storage.get(VOICE_KEY);
     try {
-      const parsed = JSON.parse(raw || '{}') as Partial<VoiceSettings>;
+      const parsed = JSON.parse(raw || '{}') as Partial<VoiceSettings> & { apiKey?: unknown };
+      // En egen nyckel från när appen tog sådana används inte längre, och skrivs bort.
+      if ('apiKey' in parsed) {
+        delete parsed.apiKey;
+        void this.storage.set(VOICE_KEY, JSON.stringify(parsed));
+      }
       this.settings.set({
-        apiKey: parsed.apiKey ?? '',
         f: parsed.f ?? '',
         m: parsed.m ?? '',
         modelId: parsed.modelId ?? '',
@@ -142,8 +135,8 @@ export class VoiceService {
     } catch {
       /* trasig data ignoreras */
     }
-    // Via servern finns inget tillfälle då en nyckel sparas och rösterna väljs, så de väljs
-    // här, en gång, i bakgrunden. Går det inte finns ljudet som andra har publicerat kvar.
+    // Rösterna väljs här, en gång, i bakgrunden. Går det inte finns ljudet som andra har
+    // publicerat kvar.
     if (this.viaBackend() && !this.ready()) void this.refresh().catch(() => undefined);
   }
 
@@ -158,43 +151,6 @@ export class VoiceService {
     return voiceTag(voice, s[voice], s.modelId);
   }
 
-  /**
-   * Prövar nyckeln genom att hämta röster och modeller, och sparar den om ElevenLabs inte
-   * underkänner den. En nyckel som bara får läsa in tal sparas också — då väljs rösterna
-   * för hand.
-   */
-  async saveKey(apiKey: string): Promise<void> {
-    const key = apiKey.trim();
-    if (!key) throw new VoiceError('Klistra in en nyckel först.');
-    await this.refresh(key);
-    this.update({ apiKey: key });
-  }
-
-  clearKey(): void {
-    this.update({ apiKey: '' });
-    this.account.set(null);
-    this.missing.set([]);
-  }
-
-  /** Nyckeln, rösterna och modellen — bara för att dela dem i en länk. */
-  shared(): { key: string; f: string; m: string; modelId: string } {
-    const { apiKey, f, m, modelId } = this.settings();
-    return { key: apiKey, f, m, modelId };
-  }
-
-  /**
-   * Sparar en nyckel som kom med en delad länk, utan att pröva den först, med rösterna och
-   * modellen från den som delade — så låter ljudet likadant och redan inlästa klipp används.
-   */
-  applyShared(shared: { key: string; f?: string; m?: string; modelId?: string }): void {
-    this.update({
-      apiKey: shared.key.trim(),
-      ...(shared.f ? { f: shared.f } : {}),
-      ...(shared.m ? { m: shared.m } : {}),
-      ...(shared.modelId ? { modelId: shared.modelId } : {}),
-    });
-  }
-
   setVoice(voice: Voice, voiceId: string): void {
     this.update({ [voice]: voiceId });
   }
@@ -203,21 +159,15 @@ export class VoiceService {
     this.update({ modelId });
   }
 
-  /** Nollställer räkningen av det som lästs in härifrån. */
-  resetCount(): void {
-    this.update({ characters: 0, credits: 0, guessed: false });
-  }
-
   /**
-   * Hämtar kontots röster, modellerna som kan italienska och förbrukningen. Är en röst inte
+   * Hämtar kontots röster och modellerna som kan italienska, via servern. Är en röst inte
    * vald tas Samanta respektive Daniele om de finns på kontot; är ingen modell vald tas den
    * första. Allt går att byta innan något har lästs in.
    */
-  async refresh(apiKey = this.settings().apiKey): Promise<void> {
-    if (!apiKey && !this.viaBackend()) return;
+  async refresh(): Promise<void> {
+    if (!this.viaBackend()) return;
     const missing: Permission[] = [];
     // En lista som nyckeln inte får läsa är inget fel: det som hör till den väljs för hand.
-    // En nyckel som ElevenLabs underkänner är det.
     const tolerant = async <T>(permission: Permission, call: Promise<T>): Promise<T | null> => {
       try {
         return await call;
@@ -232,7 +182,7 @@ export class VoiceService {
     const [voices, models] = await Promise.all([
       tolerant(
         'voices_read',
-        this.get<{ voices?: { voice_id: string; name?: string }[] }>('/v1/voices', apiKey),
+        this.get<{ voices?: { voice_id: string; name?: string }[] }>('/v1/voices'),
       ),
       tolerant(
         'models_read',
@@ -244,7 +194,7 @@ export class VoiceService {
             languages?: { language_id: string }[];
             model_rates?: { character_cost_multiplier?: number };
           }[]
-        >('/v1/models', apiKey),
+        >('/v1/models'),
       ),
     ]);
     this.voices.set(
@@ -266,45 +216,14 @@ export class VoiceService {
     const f = s.f || this.pick('f', s.m);
     const m = s.m || this.pick('m', f);
     this.update({ f, m, modelId: s.modelId || (this.modelOptions()[0]?.id ?? '') });
-    // Kontots förbrukning är nyckelägarens sak; servern visar den inte.
-    if (apiKey && !(await this.checkAccount(apiKey))) missing.push('user_read');
     this.missing.set(missing);
-  }
-
-  /**
-   * Läser av kontots förbrukning. Tyst om det inte går — en nyckel kan sakna rätt att läsa
-   * kontot, och då visas bara det som räknats härifrån. Returnerar falskt om det inte gick.
-   */
-  async checkAccount(apiKey = this.settings().apiKey): Promise<boolean> {
-    if (!apiKey) return false;
-    try {
-      const sub = await this.get<{
-        character_count?: number;
-        character_limit?: number;
-        next_character_count_reset_unix?: number;
-      }>('/v1/user/subscription', apiKey);
-      if (typeof sub.character_count !== 'number' || typeof sub.character_limit !== 'number') {
-        return false;
-      }
-      this.account.set({
-        used: sub.character_count,
-        limit: sub.character_limit,
-        resets: sub.next_character_count_reset_unix
-          ? sub.next_character_count_reset_unix * 1000
-          : null,
-      });
-      return true;
-    } catch {
-      this.account.set(null);
-      return false;
-    }
   }
 
   /** Läser in en text med en röst och ger tillbaka ljudet som MP3. */
   async speak(text: string, voice: Voice): Promise<Uint8Array> {
     const s = this.settings();
     const voiceId = s[voice];
-    if (!(s.apiKey || this.viaBackend()) || !voiceId || !s.modelId) {
+    if (!this.viaBackend() || !voiceId || !s.modelId) {
       throw new VoiceError('Rösterna är inte valda.');
     }
     const body: Record<string, unknown> = { text, model_id: s.modelId };
@@ -314,7 +233,6 @@ export class VoiceService {
 
     const res = await this.send(
       `/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=${FORMAT}`,
-      s.apiKey,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -343,23 +261,35 @@ export class VoiceService {
     return (free[0] ?? voices.find((v) => v.id !== taken) ?? voices[0])?.id ?? '';
   }
 
-  private async get<T>(path: string, apiKey: string): Promise<T> {
-    return (await (await this.send(path, apiKey)).json()) as T;
+  /**
+   * Skickar ett klipp som bara finns i webbläsaren till appens server, under rösten och
+   * modellen i etiketten (`voiceTag()`). Där blir det en del av serverns lager: nästa gång
+   * någon ber om samma text med samma röst kommer det därifrån. Ett klipp som redan finns
+   * på servern ersätts inte.
+   */
+  async upload(tag: string, text: string, bytes: Uint8Array): Promise<Upload> {
+    const m = /^[fm]:([A-Za-z0-9]+)\/([a-z0-9_.-]+)$/.exec(tag);
+    if (!m) throw new VoiceError('Klippet har ingen röst som servern känner igen.');
+    const res = await this.send(
+      `/v1/clips/${m[1]}?model_id=${encodeURIComponent(m[2])}&output_format=${FORMAT}`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/mpeg', 'X-Clip-Text': encodeURIComponent(text) },
+        body: bytes.slice().buffer,
+      },
+    );
+    return res.status === 201 ? 'sent' : 'kept';
   }
 
-  /**
-   * Ett anrop till ElevenLabs. Med en nyckel går det direkt dit; utan går det via appens
-   * server, som har samma sökvägar och lägger på sin nyckel.
-   */
-  private async send(path: string, apiKey: string, init: RequestInit = {}): Promise<Response> {
+  private async get<T>(path: string): Promise<T> {
+    return (await (await this.send(path)).json()) as T;
+  }
+
+  /** Ett anrop till ElevenLabs via appens server, som lägger på sin nyckel. */
+  private async send(path: string, init: RequestInit = {}): Promise<Response> {
     let res: Response;
     try {
-      res = apiKey
-        ? await fetch(API + path, {
-            ...init,
-            headers: { ...(init.headers as Record<string, string>), 'xi-api-key': apiKey },
-          })
-        : await fetch(VOICE_URL + path, init);
+      res = await fetch(VOICE_URL + path, init);
     } catch {
       throw new VoiceError('Kom inte fram till ElevenLabs. Kontrollera uppkopplingen.');
     }
@@ -389,14 +319,17 @@ export class VoiceService {
       const permission = /\b([a-z_]+_(?:read|write)|text_to_speech)\b/.exec(detail)?.[1];
       throw new VoiceError(
         permission
-          ? `Nyckeln saknar behörigheten ${permission}.`
-          : `Nyckeln saknar en behörighet.${said}`,
+          ? `Serverns nyckel saknar behörigheten ${permission}.`
+          : `Serverns nyckel saknar en behörighet.${said}`,
         'permission',
       );
     }
-    if (res.status === 401) throw new VoiceError(`ElevenLabs godkände inte nyckeln.${said}`, 'key');
+    if (res.status === 401) throw new VoiceError(`Appens server fick inte läsa in ljudet.${said}`);
     if (res.status === 429) {
-      throw new VoiceError('ElevenLabs säger stopp: för många anrop eller slut på krediter.');
+      throw new VoiceError(
+        'Servern säger stopp: för många anrop just nu. Försök igen senare.',
+        'stop',
+      );
     }
     throw new VoiceError(`ElevenLabs svarade med ett fel (${res.status}).${said}`);
   }

@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { VoiceService } from './voice.service';
 
-/** ElevenLabs i minnet: rösterna, modellerna, kontot och inläsningen. */
+/** ElevenLabs bakom appens server, i minnet: rösterna, modellerna och inläsningen. */
 function fakeApi(
   opts: { voices?: string[]; subscription?: number; only?: 'tts'; invalid?: boolean } = {},
 ) {
@@ -13,7 +13,7 @@ function fakeApi(
     'fetch',
     vi.fn(async (url: string, init: RequestInit = {}) => {
       calls.push({ url, body: init.body ? JSON.parse(String(init.body)) : undefined });
-      const path = new URL(url).pathname;
+      const path = new URL(url).pathname.replace(/^\/tts\/italiano/, '');
       if (opts.invalid) {
         return json({ detail: { status: 'invalid_api_key', message: 'Invalid API key' } }, 401);
       }
@@ -81,33 +81,30 @@ describe('VoiceService', () => {
 
   it('väljer Samanta och Daniele om de finns, och bara modeller som kan italienska', async () => {
     fakeApi({ subscription: 1200 });
-    await voice.saveKey('sk_test');
+    await voice.refresh();
     expect(voice.voiceId('f')).toBe('v1');
     expect(voice.voiceId('m')).toBe('v2');
     expect(voice.models().map((m) => [m.id, m.rate])).toEqual([['eleven_flash_v2_5', 0.5]]);
     expect(voice.ready()).toBe(true);
     expect(voice.tag('m')).toBe('m:v2/eleven_flash_v2_5');
-    expect(voice.account()).toEqual({ used: 1200, limit: 100000, resets: 1_800_000_000_000 });
   });
 
   it('väljer två olika röster när de önskade saknas', async () => {
     fakeApi({ voices: ['Rachel', 'Adam'] });
-    await voice.saveKey('sk_test');
+    await voice.refresh();
     expect([voice.voiceId('f'), voice.voiceId('m')].sort()).toEqual(['v0', 'v1']);
-    // Kontot gick inte att läsa — då visas bara det som räknats härifrån.
-    expect(voice.account()).toBeNull();
   });
 
   it('läser in med rätt röst och räknar krediterna med modellens pris', async () => {
     const calls = fakeApi();
-    await voice.saveKey('sk_test');
+    await voice.refresh();
     await voice.speak('Ciao!', 'm');
     await voice.speak('Buongiorno.', 'f');
 
     const tts = calls.filter((c) => c.url.includes('/text-to-speech/'));
     expect(tts.map((c) => new URL(c.url).pathname)).toEqual([
-      '/v1/text-to-speech/v2',
-      '/v1/text-to-speech/v1',
+      '/tts/italiano/v1/text-to-speech/v2',
+      '/tts/italiano/v1/text-to-speech/v1',
     ]);
     expect(tts[0].body).toEqual({
       text: 'Ciao!',
@@ -119,11 +116,10 @@ describe('VoiceService', () => {
     expect(voice.guessed()).toBe(false);
   });
 
-  it('sparar en nyckel som bara får läsa in tal, och säger vad den inte får läsa', async () => {
+  it('klarar en servernyckel som bara får läsa in tal, och säger vad den inte får läsa', async () => {
     const calls = fakeApi({ only: 'tts' });
-    await voice.saveKey('sk_tts');
-    expect(voice.hasKey()).toBe(true);
-    expect(voice.missing()).toEqual(['voices_read', 'models_read', 'user_read']);
+    await voice.refresh();
+    expect(voice.missing()).toEqual(['voices_read', 'models_read']);
     // Utan röstlista väljs rösterna för hand; modellerna är de kända.
     expect(voice.voices()).toEqual([]);
     expect(voice.modelOptions()[0].id).toBe('eleven_multilingual_v2');
@@ -140,22 +136,25 @@ describe('VoiceService', () => {
     expect(voice.guessed()).toBe(true);
   });
 
-  it('underkänner en nyckel som ElevenLabs inte godkänner, och säger varför', async () => {
+  it('säger varför när servern inte släpps in hos ElevenLabs', async () => {
     fakeApi({ invalid: true });
-    await expect(voice.saveKey('sk_fel')).rejects.toThrow(
-      'ElevenLabs godkände inte nyckeln. ElevenLabs säger: «Invalid API key»',
+    await expect(voice.refresh()).rejects.toThrow(
+      'Appens server fick inte läsa in ljudet. ElevenLabs säger: «Invalid API key»',
     );
-    expect(voice.hasKey()).toBe(false);
+  });
+
+  it('går alltid via servern, utan nyckel i anropen', async () => {
+    const calls = fakeApi();
+    await voice.refresh();
+    expect(calls.every((c) => c.url.includes('/tts/italiano/'))).toBe(true);
   });
 
   it('räknar en kredit per tecken, och säger det, när priset inte är känt', async () => {
     fakeApi();
-    await voice.saveKey('sk_test');
+    await voice.refresh();
     voice.setModel('okand_modell');
     await voice.speak('Ciao!', 'f');
     expect(voice.credits()).toBe(5);
     expect(voice.guessed()).toBe(true);
-    voice.resetCount();
-    expect([voice.characters(), voice.credits(), voice.guessed()]).toEqual([0, 0, false]);
   });
 });

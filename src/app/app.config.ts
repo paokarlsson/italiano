@@ -22,8 +22,7 @@ import { CoverStore } from './core/cover-store';
 import { GeminiService } from './core/gemini.service';
 import { SupplyService } from './core/supply.service';
 import { VoiceService } from './core/voice.service';
-import { readSharedKeys, withoutSharedKeys } from './core/share-keys';
-import { ToastService } from './core/toast.service';
+import { withoutSharedKeys } from './core/share-keys';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -35,9 +34,8 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
     ),
     provideAppInitializer(async () => {
-      // Nycklar i en delad länk läses och tas bort ur adressen innan något annat händer,
-      // så att de inte blir kvar i adressfältet, historiken eller ett bokmärke.
-      const shared = readSharedKeys(location.hash);
+      // Nycklar i en gammal delad länk tas bort ur adressen innan något annat händer, så att
+      // de inte blir kvar i adressfältet, historiken eller ett bokmärke. De används inte.
       if (location.hash !== withoutSharedKeys(location.hash)) {
         const { pathname, search } = location;
         history.replaceState(
@@ -46,7 +44,6 @@ export const appConfig: ApplicationConfig = {
           pathname + search + withoutSharedKeys(location.hash),
         );
       }
-      const toast = inject(ToastService);
       const storage = inject(StorageService);
       const data = inject(DataService);
       const stats = inject(StatsService);
@@ -78,15 +75,6 @@ export const appConfig: ApplicationConfig = {
         gemini.load(),
         placement.load(),
       ]);
-      if (shared) {
-        if (shared.claude) ai.applySharedKey(shared.claude);
-        if (shared.voice) voice.applyShared(shared.voice);
-        toast.show(
-          shared.claude && shared.voice
-            ? 'Nycklarna från länken är sparade'
-            : `${shared.claude ? 'Claude' : 'ElevenLabs'}-nyckeln från länken är sparad`,
-        );
-      }
       // Först nu vet påfyllningen vad som finns på lager.
       supply.start();
       // Hämtar det som är nytt i biblioteket — utan att uppstarten väntar på svaret.

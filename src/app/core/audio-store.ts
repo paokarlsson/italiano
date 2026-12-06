@@ -136,6 +136,16 @@ export class AudioStore {
     return out;
   }
 
+  /** Röstetikett och text för varje klipp, utan ljudet — det läses med `read()`. */
+  list(): { voice: string; text: string }[] {
+    return [...this.meta.values()].map((m) => ({ voice: m.voice, text: m.text }));
+  }
+
+  /** Ljudet i ett klipp, med röstetiketten och texten precis som `list()` ger dem. */
+  clip(voice: string, text: string): Promise<Uint8Array | null> {
+    return this.read(keyOf(voice, text));
+  }
+
   /** Alla klipp, med rösten de är inlästa med — till exporten. */
   async all(): Promise<(Clip & { voice: string })[]> {
     const out: (Clip & { voice: string })[] = [];

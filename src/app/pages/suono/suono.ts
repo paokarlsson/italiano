@@ -42,10 +42,6 @@ export class Suono {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
 
-  /** Ungefär vad det kostar att läsa in allt som saknas, i krediter. */
-  protected readonly estimate = computed(() =>
-    Math.round(this.audio.missingChars() * (this.voice.rate() ?? 1)).toLocaleString('sv-SE'),
-  );
   /** Sant när det finns något att publicera. */
   protected readonly hasPending = computed(
     () =>
@@ -94,8 +90,7 @@ export class Suono {
 
   constructor() {
     // Förbered listorna, så att tryckningarna inte behöver vänta på dem.
-    // Priset per tecken kommer med listan över modeller.
-    if (this.voice.hasKey()) void this.voice.refresh().catch(() => undefined);
+    if (this.voice.viaBackend()) void this.voice.refresh().catch(() => undefined);
     void this.library.check();
   }
 
