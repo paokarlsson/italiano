@@ -28,29 +28,7 @@
         <span class="set-status">{{ ai.hasKey() ? 'Klar ✓' : 'Lägg till' }}</span>
       </summary>
       <div class="ai-card set-body">
-        @if (!ai.hasKey()) {
-          <p>
-            Med en egen API-nyckel från Anthropic skriver appen nya texter på din nivå, gör vilken
-            italiensk text som helst läsbar och förklarar ett ord eller ett svar när du frågar
-            varför.
-          </p>
-          <input
-            type="password"
-            autocomplete="off"
-            placeholder="sk-ant-…"
-            aria-label="Claude API-nyckel"
-            [value]="claudeKey()"
-            [disabled]="busy()"
-            (input)="claudeKey.set(valueOf($event))"
-          />
-          <button class="cta gold" type="button" [disabled]="busy()" (click)="saveClaudeKey()">
-            Spara nyckeln
-          </button>
-          <p class="ai-fine">
-            Nyckeln sparas bara i den här webbläsaren och skickas bara till Anthropic. Lägg inte in
-            den på en dator du delar med andra.
-          </p>
-        } @else {
+        @if (ai.hasKey()) {
           <label class="su-field">
             Modell
             <select [disabled]="ai.busy()" (change)="setModel($event)">
@@ -69,7 +47,9 @@
           <p class="ai-fine">
             Påslagen håller appen {{ stockTarget }} olästa texter på lager och skriver nya frågor
             till ett mazzo du har gått igenom utan att det sitter. Det sker medan appen är öppen och
-            dras från ditt Anthropic-konto utan att du trycker på något.
+            dras från
+            {{ ai.hasOwnKey() ? 'ditt Anthropic-konto' : 'appens dagsbudget, som delas av alla,' }}
+            utan att du trycker på något.
           </p>
           @if (supply.active() && supply.error()) {
             <p class="ai-fine">
@@ -89,10 +69,43 @@
               <button class="ai-link" type="button" (click)="removeExtras()">Ta bort dem</button>
             }
           </p>
+          @if (ai.hasOwnKey()) {
+            <p class="ai-fine">
+              <button class="ai-link" type="button" (click)="removeClaudeKey()">
+                Ta bort nyckeln
+              </button>
+            </p>
+          }
+        }
+        @if (!ai.hasOwnKey()) {
+          @if (ai.hasKey()) {
+            <p class="ai-fine">
+              Texterna skrivs genom appens egen server, så ingen nyckel behövs. Servern har en
+              dagsbudget som delas av alla. Lägger du in en egen API-nyckel från Anthropic används
+              den i stället, direkt mot Anthropic.
+            </p>
+          } @else {
+            <p>
+              Med en egen API-nyckel från Anthropic skriver appen nya texter på din nivå, gör vilken
+              italiensk text som helst läsbar och förklarar ett ord eller ett svar när du frågar
+              varför.
+            </p>
+          }
+          <input
+            type="password"
+            autocomplete="off"
+            placeholder="sk-ant-…"
+            aria-label="Claude API-nyckel"
+            [value]="claudeKey()"
+            [disabled]="busy()"
+            (input)="claudeKey.set(valueOf($event))"
+          />
+          <button class="cta gold" type="button" [disabled]="busy()" (click)="saveClaudeKey()">
+            Spara nyckeln
+          </button>
           <p class="ai-fine">
-            <button class="ai-link" type="button" (click)="removeClaudeKey()">
-              Ta bort nyckeln
-            </button>
+            Nyckeln sparas bara i den här webbläsaren och skickas bara till Anthropic. Lägg inte in
+            den på en dator du delar med andra.
           </p>
         }
         @if (claudeError()) {
@@ -107,14 +120,24 @@
           <b>Uppläsning</b>
           <span>ElevenLabs läser in med två röster</span>
         </span>
-        <span class="set-status">{{ voice.hasKey() ? 'Klar ✓' : 'Lägg till' }}</span>
+        <span class="set-status">{{
+          voice.hasKey() || voice.viaBackend() ? 'Klar ✓' : 'Lägg till'
+        }}</span>
       </summary>
       <div class="ai-card set-body">
         @if (!voice.hasKey()) {
-          <p>
-            Med en egen API-nyckel från ElevenLabs läser appen in det som saknar ljud: berättaren
-            och replikerna med en kvinnlig och en manlig röst, efter vem som talar.
-          </p>
+          @if (voice.viaBackend()) {
+            <p>
+              Uppläsningen går genom appens egen server: det du lyssnar på läses in första gången
+              och sparas sedan, så ingen nyckel behövs. Med en egen API-nyckel från ElevenLabs kan
+              du dessutom välja röster och läsa in allt som saknar ljud på en gång.
+            </p>
+          } @else {
+            <p>
+              Med en egen API-nyckel från ElevenLabs läser appen in det som saknar ljud: berättaren
+              och replikerna med en kvinnlig och en manlig röst, efter vem som talar.
+            </p>
+          }
           <input
             type="password"
             autocomplete="off"
@@ -261,7 +284,7 @@
       </div>
     </details>
 
-    @if (ai.hasKey() || voice.hasKey()) {
+    @if (ai.hasOwnKey() || voice.hasKey()) {
       <details class="set-row" id="dela" [open]="opened === 'dela'">
         <summary>
           <span class="set-row-text">
@@ -276,7 +299,7 @@
             adressen, som aldrig skickas till någon server, och tas bort ur adressfältet när länken
             öppnas.
           </p>
-          @if (ai.hasKey()) {
+          @if (ai.hasOwnKey()) {
             <label class="ai-check">
               <input
                 type="checkbox"
@@ -324,15 +347,23 @@
           <b>Omslag</b>
           <span>Gemini ritar en framsida till varje bok</span>
         </span>
-        <span class="set-status">{{ gemini.hasKey() ? 'Klar ✓' : 'Lägg till' }}</span>
+        <span class="set-status">{{ gemini.canDraw() ? 'Klar ✓' : 'Lägg till' }}</span>
       </summary>
       <div class="ai-card set-body">
         @if (!gemini.hasKey()) {
-          <p>
-            Med en egen API-nyckel från Google AI Studio ritar Gemini («Nano Banana») en framsida
-            till varje bok. Omslagen skapas under Bibliotek och följer med när biblioteket
-            publiceras.
-          </p>
+          @if (gemini.canDraw()) {
+            <p>
+              Omslaget till en bok du låter appen skriva ritas genom appens egen server, så ingen
+              nyckel behövs. Med en egen API-nyckel från Google AI Studio kan du dessutom rita om
+              omslagen under Bibliotek, välja modell och ändra mallen.
+            </p>
+          } @else {
+            <p>
+              Med en egen API-nyckel från Google AI Studio ritar Gemini («Nano Banana») en framsida
+              till varje bok. Omslagen skapas under Bibliotek och följer med när biblioteket
+              publiceras.
+            </p>
+          }
           <input
             type="password"
             autocomplete="off"

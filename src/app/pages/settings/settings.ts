@@ -116,7 +116,7 @@ export class Settings {
   protected readonly shareVoice = signal(true);
   /** Sant när någon nyckel är vald och finns. */
   protected readonly canShare = computed(
-    () => (this.shareClaude() && this.ai.hasKey()) || (this.shareVoice() && this.voice.hasKey()),
+    () => (this.shareClaude() && this.ai.hasOwnKey()) || (this.shareVoice() && this.voice.hasKey()),
   );
 
   /**
@@ -256,7 +256,7 @@ export class Settings {
   /** Länken till appen med de valda nycklarna efter #. */
   private shareLink(): string {
     return shareUrl(document.baseURI, {
-      claude: this.shareClaude() && this.ai.hasKey() ? this.ai.key() : undefined,
+      claude: this.shareClaude() && this.ai.hasOwnKey() ? this.ai.key() : undefined,
       voice: this.shareVoice() && this.voice.hasKey() ? this.voice.shared() : undefined,
     });
   }

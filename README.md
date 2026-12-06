@@ -53,11 +53,11 @@ delar som bygger på samma fyra pelare:
 - **Jag** — det appen vet om dig: nivån, hur stor del du läser på egen hand, och det som
   skaver — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
   övning. Härifrån nås Inställningar och Bibliotek.
-- **Fler texter** — valfritt. Med en egen API-nyckel från Anthropic skriver Claude nya
-  texter på din nivå, som delar i en berättelse och täta på det du slår upp mest, och gör
-  vilken italiensk text som helst läsbar. Varje sådan text kommer med egna frågor till
-  repetitionen. Utan nyckel fungerar allt annat som vanligt.
-- **Egna böcker** — samma nyckel. Under _Fler texter_ beskriver du boken du vill läsa,
+- **Fler texter** — Claude skriver nya texter på din nivå, som delar i en berättelse och
+  täta på det du slår upp mest, och gör vilken italiensk text som helst läsbar. Varje sådan
+  text kommer med egna frågor till repetitionen. Anropen går via appens server, så ingen
+  nyckel behövs; en egen API-nyckel från Anthropic går före servern — se «Appens server».
+- **Egna böcker** — samma väg. Under _Fler texter_ beskriver du boken du vill läsa,
   med egna ord, och väljer nivå (1–7) och antal sidor. Claude planerar först boken —
   titel, personer, kapitel och en scen per sida — och skriver sedan sidorna en i taget på
   den nivån, med samma kontroll som de inbyggda böckerna: meningslängd, tempus och ett
@@ -85,8 +85,9 @@ Appen har tre flikar längst ner: **Läs**, **Öva** och **Jag**. Flikraden syns
 översiktssidorna och är borta under läsning, en runda och korten. Tillbaka-knappen går
 ett steg bakåt i appen, utom till korten eller en runda som är slut.
 
-Det som kräver en nyckel syns bara när den finns: utan Claude-nyckel finns ingen länk till
-Fler texter på startsidan (sidan själv förklarar vad nyckeln ger, för den som hamnar där).
+Det som kräver Claude syns bara när det går att nå: utan både server och egen nyckel finns
+ingen länk till Fler texter på startsidan (sidan själv förklarar vad nyckeln ger, för den som
+hamnar där). Med appens server syns den för alla.
 Inställningar och Bibliotek nås alltid från Jag. Under Inställningar är varje tillägg en
 rad med status — Lägg till, Klar ✓, Logga in — som fälls ut när man trycker; en länk till
 `/installningar#claude` (eller `#ljud`, `#omslag`, `#google`, `#export`) öppnar rätt rad.
@@ -277,11 +278,36 @@ En ny text behöver bara en post i `texts` och ordlisteposter för de former som
 `letture.spec.ts` läser filen och fäller bygget om ett ord saknar uppslag, om en post
 aldrig används eller om `deck` pekar på ett mazzo som inte finns. Egennamn står i `names`.
 
+### Appens server
+
+Anropen till Claude, ElevenLabs och Gemini går via en liten Cloudflare-worker som håller
+nycklarna (`core/backend.ts`). Det är samma worker som The Driver använder, och den ligger i
+repot `the-driver` under `worker/`. Appen bygger sina anrop som förut — prompterna och scheman
+ligger kvar här — och workern lägger på nyckeln och skickar vidare.
+
+- **Vem som får använda den:** sidor på appens adress. Det stoppar andra webbplatser, men
+  inte den som hittar hit eller skriver ett eget skript.
+- **Vad som begränsar kostnaden:** workern släpper bara igenom de tre modellerna appen låter
+  en välja bland, högst 32 000 tokens per svar, och har en dagsbudget i dollar som delas av
+  alla (`worker/src/apps.js` i `the-driver`). När den är slut säger appen det, och öppnar
+  igen vid midnatt UTC.
+- **Vad som går via servern:** allt Claude skriver, uppläsningen av det du trycker på — varje
+  klipp läses in en gång och sparas hos workern — och omslaget till en bok appen har skrivit
+  åt dig. Omslagen kräver att workern har en Gemini-nyckel (`GEMINI_API_KEY`).
+- **Vad som fortfarande kräver egen nyckel:** att läsa in allt som saknar ljud på en gång,
+  välja röster, och rita om omslag under Bibliotek. Det är den som publicerar som gör det.
+
+**En egen nyckel går före servern**, tjänst för tjänst. Den läggs in under Inställningar,
+sparas i webbläsarens lagring och används bara i anrop direkt till Anthropic, ElevenLabs
+eller Google. Lägg inte in en nyckel på en dator du delar med andra. Tom `BACKEND_URL` stänger
+av servern; då är appen som den var innan, med egna nycklar för allt.
+
+Där det står «med nyckel» om Claude i resten av den här texten gäller det alltså alla, så
+länge servern finns.
+
 ### Fler texter
 
-Appen har ingen server. Nyckeln läggs in under Inställningar, sparas i webbläsarens lagring och
-används bara i anrop direkt till Anthropic (`@anthropic-ai/sdk`, som laddas först när det
-behövs). Lägg inte in en nyckel på en dator du delar med andra.
+Anropen görs med `@anthropic-ai/sdk`, som laddas först när det behövs.
 
 **Dela med nycklar.** Under Inställningar finns en länk som öppnar appen med Claude- och
 ElevenLabs-nyckeln redan inlagda (ElevenLabs med rösterna och modellen). Nycklarna ligger som
@@ -369,7 +395,8 @@ ordlistorna (`AudioService.wanted`); en form som slutar på apostrof, som «l'»
 
 - **Uppslaget går billigast först.** `AudioService.clip()` tar klippet ur webbläsaren
   (`AudioStore`, IndexedDB) om det finns där — hämtat ur biblioteket eller inläst tidigare.
-  Först därefter, och bara med egen nyckel, läser `VoiceService` in det hos ElevenLabs.
+  Först därefter läser `VoiceService` in det hos ElevenLabs, via appens server eller med
+  egen nyckel.
   Ett eget klipp går före ett hämtat.
 - **Läsvyn.** «Lyssna» spelar texten mening för mening med riktigt ljud om hela texten har
   det, annars med webbläsarens egen italienska röst som förut. Uppslaget har knappar för
@@ -418,7 +445,8 @@ Gemini får tre delar i följd (`coverPrompt()` i `core/cover.ts`):
 - **Nyckeln** kommer från Google AI Studio och läggs in under Inställningar, där också
   modellen väljs: Nano Banana 2.1 är förvald, Nano Banana 2 Lite är billigast och Nano
   Banana Pro dyrast. `GeminiService` anropar `generateContent` direkt från webbläsaren,
-  med bilden i formatet 3:4.
+  med bilden i formatet 3:4. Utan egen nyckel går omslaget till en nyskriven bok via appens
+  server.
 - **Rita** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla. Hela
   prompten som skickas går att fälla ut under varje bok.
 - **Lagras** gör omslagen i webbläsaren (`CoverStore`, IndexedDB) och visas i bokhyllan

@@ -105,7 +105,7 @@ export class Testi {
     () => this.sequelOptions().find((o) => o.id === this.after()) ?? null,
   );
   /** Sant när Gemini ritar omslaget till en ny bok av sig själv. */
-  protected readonly drawsCover = this.gemini.hasKey;
+  protected readonly drawsCover = this.gemini.canDraw;
 
   /** De egna böckerna, med hur långt de har kommit. */
   protected readonly books = computed(() =>
@@ -246,9 +246,9 @@ export class Testi {
     if (first && !result.error) void this.router.navigate(['/leggi', first.id]);
   }
 
-  /** Gemini ritar ett omslag till en ny bok, om det finns en nyckel och inget omslag än. */
+  /** Gemini ritar ett omslag till en ny bok, om det går och boken inte har något än. */
   private async drawCover(book: StoryData): Promise<void> {
-    if (!this.gemini.hasKey() || this.covers.url(book.id)) return;
+    if (!this.gemini.canDraw() || this.covers.url(book.id)) return;
     try {
       const prompt = coverPrompt(this.gemini.template(), book, this.gemini.prompt(book.id));
       const image = await this.gemini.generate(prompt);
