@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AI_MODELS, AiModel, AiService } from '../../core/ai.service';
+import { AiService } from '../../core/ai.service';
 import { AiError } from '../../core/ai-text';
 import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
@@ -88,7 +88,6 @@ export class Settings {
     void this.router.navigateByUrl('/ciao');
   }
 
-  protected readonly models = AI_MODELS;
   protected readonly stockTarget = STOCK_TARGET;
   protected readonly roles: { id: Voice; label: string }[] = [
     { id: 'f', label: 'Kvinnlig röst' },
@@ -130,10 +129,6 @@ export class Settings {
 
   protected valueOf(event: Event): string {
     return (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
-  }
-
-  protected setModel(event: Event): void {
-    this.ai.setModel(this.valueOf(event) as AiModel);
   }
 
   protected toggleAuto(): void {

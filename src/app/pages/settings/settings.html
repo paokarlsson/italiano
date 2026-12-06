@@ -29,17 +29,6 @@
       </summary>
       <div class="ai-card set-body">
         @if (ai.hasKey()) {
-          <label class="su-field">
-            Modell
-            <select [disabled]="ai.busy()" (change)="setModel($event)">
-              @for (m of models; track m.id) {
-                <option [value]="m.id" [selected]="m.id === ai.model()">
-                  {{ m.label }} — {{ m.note }}
-                </option>
-              }
-            </select>
-          </label>
-
           <label class="ai-check">
             <input type="checkbox" [checked]="ai.auto()" (change)="toggleAuto()" />
             <span>Fyll på av sig själv</span>
@@ -94,21 +83,13 @@
               </label>
             }
           }
-          <label class="su-field">
-            Modell
-            <select [disabled]="!!audio.progress()" (change)="voice.setModel(valueOf($event))">
-              @for (m of voice.modelOptions(); track m.id) {
-                <option [value]="m.id" [selected]="m.id === voice.modelId()">{{ m.name }}</option>
-              }
-            </select>
-          </label>
           @if (missingVoice()) {
             <p class="ai-fine">En vald röst finns inte längre. Välj en annan.</p>
           }
           <p class="ai-fine">
             Uppläsningen går genom appens server: det du lyssnar på läses in första gången och
             sparas sedan där, åt alla. Välj röster en gång och håll fast vid det — ljud med en annan
-            röst eller modell är en annan inläsning, och det som redan finns återanvänds då inte.
+            röst är en annan inläsning, och det som redan finns återanvänds då inte.
             <button class="ai-link" type="button" [disabled]="busy()" (click)="refreshVoices()">
               Hämta rösterna igen
             </button>
@@ -138,16 +119,6 @@
       </summary>
       <div class="ai-card set-body">
         @if (gemini.canDraw()) {
-          <label class="su-field">
-            Modell
-            <select (change)="gemini.setModel(valueOf($event))">
-              @for (m of gemini.models; track m.id) {
-                <option [value]="m.id" [selected]="m.id === gemini.model()">
-                  {{ m.name }} — {{ m.note }}
-                </option>
-              }
-            </select>
-          </label>
           <label class="su-field">
             Mall för alla omslag
             <textarea

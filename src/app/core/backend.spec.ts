@@ -53,7 +53,7 @@ describe('appens server', () => {
       });
     });
 
-    it('glömmer en egen nyckel från förr men behåller modellen', async () => {
+    it('glömmer en egen nyckel och en vald modell från förr', async () => {
       const storage = TestBed.inject(StorageService);
       await storage.init();
       await storage.set(
@@ -62,8 +62,11 @@ describe('appens server', () => {
       );
       const ai = TestBed.inject(AiService);
       await ai.load();
-      expect(ai.model()).toBe('claude-haiku-5-5');
-      expect(await storage.get('it_companion_ai_v1')).not.toContain('sk-ant-egen');
+      expect(ai.model()).toBe('claude-opus-5-5');
+      expect(ai.auto()).toBe(false);
+      const saved = await storage.get('it_companion_ai_v1');
+      expect(saved).not.toContain('sk-ant-egen');
+      expect(saved).not.toContain('haiku');
     });
 
     it('skiljer serverns slutna dagsbudget från för många anrop', async () => {
@@ -92,8 +95,8 @@ describe('appens server', () => {
           })
         : Response.json([
             {
-              model_id: 'eleven_multilingual_v2',
-              name: 'Multilingual v2',
+              model_id: 'eleven_v4',
+              name: 'Eleven v4',
               can_do_text_to_speech: true,
               languages: [{ language_id: 'it' }],
             },
@@ -106,10 +109,10 @@ describe('appens server', () => {
       await vi.waitFor(() => expect(voice.ready()).toBe(true));
 
       expect(voice.viaBackend()).toBe(true);
-      expect([voice.voiceId('f'), voice.voiceId('m'), voice.modelId()]).toEqual([
+      expect([voice.voiceId('f'), voice.voiceId('m'), voice.tag('f')]).toEqual([
         's1',
         'd1',
-        'eleven_multilingual_v2',
+        'f:s1/eleven_v4',
       ]);
       expect(calls.map((c) => c.url).sort()).toEqual([
         `${VOICE_URL}/v1/models`,
@@ -133,7 +136,7 @@ describe('appens server', () => {
           url: `${VOICE_URL}/v1/text-to-speech/s1?output_format=mp3_44100_64`,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: { text: 'Ciao!', model_id: 'eleven_multilingual_v2' },
+          body: { text: 'Ciao!', model_id: 'eleven_v4', language_code: 'it' },
         },
       ]);
     });
