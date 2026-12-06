@@ -11,8 +11,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { BOOK_TOPIC_MAX, pagesLeft, plannedCount, sequelOf } from '../../core/ai-book';
 import { AiResult, AiService, BookResult } from '../../core/ai.service';
-import { coverPrompt } from '../../core/cover';
 import { CoverStore } from '../../core/cover-store';
+import { CoverSupply } from '../../core/cover-supply';
 import { GeminiService } from '../../core/gemini.service';
 import { StoryStore } from '../../core/story-store';
 import { AiError, PASTE_MAX_CHARS } from '../../core/ai-text';
@@ -40,6 +40,7 @@ export class Testi {
   protected readonly saga = inject(StoryStore);
   private readonly gemini = inject(GeminiService);
   private readonly covers = inject(CoverStore);
+  private readonly coverSupply = inject(CoverSupply);
   protected readonly library = inject(LibraryService);
   protected readonly drive = inject(DriveService);
   /** Sant när det går att publicera: inloggad, och med en mapp att lägga paketen i. */
@@ -250,9 +251,9 @@ export class Testi {
   private async drawCover(book: StoryData): Promise<void> {
     if (!this.gemini.canDraw() || this.covers.url(book.id)) return;
     try {
-      const prompt = coverPrompt(this.gemini.template(), book, this.gemini.prompt(book.id));
-      const image = await this.gemini.generate(prompt);
-      await this.covers.put({ book: book.id, ...image }, false);
+      // Samma väg som omslagen som ritas av sig själva: Claude skriver prompten, och ritas
+      // ett annat omslag just nu tar den boken efter det.
+      await this.coverSupply.draw(book);
     } catch {
       // Omslaget är ett tillägg — det går att rita det under Omslag i stället.
     }

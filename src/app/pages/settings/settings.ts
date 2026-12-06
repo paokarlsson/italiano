@@ -10,6 +10,7 @@ import { LeggiService } from '../../core/leggi.service';
 import { LEVELS } from '../../core/levels';
 import { StatsService } from '../../core/stats.service';
 import { DriveError, DriveService } from '../../core/drive.service';
+import { CoverSupply } from '../../core/cover-supply';
 import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { LibraryService } from '../../core/library.service';
 import { PlacementService } from '../../core/placement.service';
@@ -59,6 +60,7 @@ export class Settings {
     return bytes ? megabytes(bytes) : '';
   });
   private readonly router = inject(Router);
+  protected readonly coverSupply = inject(CoverSupply);
   protected readonly megabytes = megabytes;
 
   /** Raden som öppnas direkt, när en länk pekar hit med #claude, #ljud … */

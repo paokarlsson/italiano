@@ -5,6 +5,9 @@ import { AudioStore } from '../../core/audio-store';
 import { CLOUD } from '../../core/cloud.config';
 import { coverPrompt } from '../../core/cover';
 import { CoverStore } from '../../core/cover-store';
+import { AiError } from '../../core/ai-text';
+import { AiService } from '../../core/ai.service';
+import { CoverSupply } from '../../core/cover-supply';
 import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { StoryStore } from '../../core/story-store';
 import { StoryData } from '../../models/leggi.models';
@@ -34,6 +37,8 @@ export class Suono {
   protected readonly library = inject(LibraryService);
   protected readonly gemini = inject(GeminiService);
   protected readonly covers = inject(CoverStore);
+  protected readonly coverSupply = inject(CoverSupply);
+  protected readonly ai = inject(AiService);
   protected readonly stories = inject(StoryStore).stories;
 
   protected readonly megabytes = megabytes;
@@ -50,48 +55,52 @@ export class Suono {
       this.library.pendingCovers() > 0,
   );
 
-  /** Boken vars omslag ritas just nu. */
-  protected readonly drawing = signal<string | null>(null);
-  protected readonly coverError = signal('');
+  /** Var bokens bildprompt kommer ifrån, som det sägs under rutan. */
+  protected readonly from = { own: 'Din egen', claude: 'Skriven av Claude', book: 'Bokens egen' };
 
-  /** Bokens bildprompt som den står i rutan: läsarens egen, annars bokens. */
-  protected promptOf(story: StoryData): string {
-    return this.gemini.prompt(story.id) || story.cover || '';
+  /** Bokens bildprompt som den står i rutan, och var den kommer ifrån. */
+  protected promptOf(story: StoryData) {
+    return this.gemini.promptFor(story);
   }
 
   /** Hela prompten som skickas: mallen, titeln och bokens bildprompt. */
   protected fullPrompt(story: StoryData): string {
-    return coverPrompt(this.gemini.template(), story, this.gemini.prompt(story.id));
+    return coverPrompt(this.gemini.template(), story, this.gemini.promptFor(story).text);
   }
 
+  /** Sparar det som skrivs i rutan som en egen prompt — om det skiljer sig från Claudes eller bokens. */
   protected savePrompt(story: StoryData, event: Event): void {
-    this.gemini.setPrompt(story.id, this.valueOf(event), story.cover);
+    const underneath = this.gemini.written(story.id) || story.cover || '';
+    this.gemini.setPrompt(story.id, this.valueOf(event), underneath);
   }
 
   protected resetPrompt(story: StoryData): void {
     this.gemini.setPrompt(story.id, '');
   }
 
-  /** Ritar ett omslag till boken och lägger det bland omslagen, opublicerat. */
   protected async draw(story: StoryData): Promise<void> {
-    if (this.drawing()) return;
-    this.coverError.set('');
-    this.drawing.set(story.id);
-    try {
-      const image = await this.gemini.generate(this.fullPrompt(story));
-      await this.covers.put({ book: story.id, ...image }, false);
-      this.toast.show(`Omslaget till ${story.title} är klart`);
-    } catch (e) {
-      this.coverError.set(e instanceof GeminiError ? e.message : 'Omslaget gick inte att skapa.');
-    } finally {
-      this.drawing.set(null);
-    }
+    await this.cover(() => this.coverSupply.draw(story));
+    if (!this.coverSupply.error()) this.toast.show(`Omslaget till ${story.title} är klart`);
   }
 
   constructor() {
     // Förbered listorna, så att tryckningarna inte behöver vänta på dem.
     if (this.voice.viaBackend()) void this.voice.refresh().catch(() => undefined);
     void this.library.check();
+  }
+
+  protected rewrite(story: StoryData): Promise<void> {
+    return this.cover(() => this.coverSupply.write(story));
+  }
+
+  private async cover(task: () => Promise<void>): Promise<void> {
+    try {
+      await task();
+    } catch (e) {
+      this.coverSupply.error.set(
+        e instanceof GeminiError || e instanceof AiError ? e.message : 'Något gick fel.',
+      );
+    }
   }
 
   protected valueOf(event: Event): string {

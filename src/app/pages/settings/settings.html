@@ -167,6 +167,27 @@
               </button>
             }
           </p>
+          <label class="ai-check">
+            <input
+              type="checkbox"
+              [checked]="gemini.auto()"
+              (change)="gemini.setAuto(!gemini.auto())"
+            />
+            <span>Rita omslag av sig själv</span>
+          </label>
+          <p class="ai-fine">
+            Påslagen får varje bok som saknar omslag ett, medan appen är öppen — ett publicerat
+            omslag hämtas i stället. Bildprompten skrivs av Claude efter berättelsen, en gång per
+            bok. Omslagen ritas genom appens server, på dagsbudgeten som delas av alla.
+          </p>
+          @if (coverSupply.error()) {
+            <p class="ai-fine">
+              Står still: {{ coverSupply.error() }}
+              <button class="ai-link" type="button" (click)="coverSupply.retry()">
+                Försök igen
+              </button>
+            </p>
+          }
         } @else {
           <p>Appens server är avstängd just nu, så inga omslag kan ritas.</p>
         }

@@ -17,11 +17,22 @@ interface GeminiSettings {
   template: string;
   /** Läsarens egna bildprompter per bok, där de skiljer sig från bokens. */
   prompts: Record<string, string>;
+  /** Bildprompterna som Claude har skrivit, per bok. */
+  written: Record<string, string>;
+  /** Sant när omslag som saknas ritas av sig själva. */
+  auto: boolean;
   /** Antal bilder som skapats härifrån. */
   images: number;
 }
 
-const EMPTY: GeminiSettings = { model: '', template: '', prompts: {}, images: 0 };
+const EMPTY: GeminiSettings = {
+  model: '',
+  template: '',
+  prompts: {},
+  written: {},
+  auto: true,
+  images: 0,
+};
 
 /** Ett fel med en förklaring som går att visa. */
 export class GeminiError extends Error {}
@@ -42,6 +53,7 @@ export class GeminiService {
   /** Mallen som gäller: läsarens egen, eller standardmallen. */
   readonly template = computed(() => this.settings().template || DEFAULT_TEMPLATE);
   readonly customTemplate = computed(() => !!this.settings().template);
+  readonly auto = computed(() => this.settings().auto);
   readonly models = IMAGE_MODELS;
 
   async load(): Promise<void> {
@@ -72,6 +84,34 @@ export class GeminiService {
 
   resetTemplate(): void {
     this.update({ template: '' });
+  }
+
+  setAuto(auto: boolean): void {
+    this.update({ auto });
+  }
+
+  /** Bildprompten Claude skrev för en bok — tom om ingen är skriven. */
+  written(bookId: string): string {
+    return this.settings().written[bookId] ?? '';
+  }
+
+  setWritten(bookId: string, text: string): void {
+    this.update({ written: { ...this.settings().written, [bookId]: text.trim() } });
+  }
+
+  /**
+   * Bildprompten som gäller för en bok och var den kommer ifrån: läsarens egen, Claudes,
+   * eller bokens egen ur berättelsens fil.
+   */
+  promptFor(story: { id: string; cover?: string; sv: string }): {
+    text: string;
+    from: 'own' | 'claude' | 'book';
+  } {
+    const own = this.prompt(story.id);
+    if (own) return { text: own, from: 'own' };
+    const written = this.written(story.id);
+    if (written) return { text: written, from: 'claude' };
+    return { text: story.cover?.trim() || story.sv, from: 'book' };
   }
 
   /** Läsarens egen bildprompt för en bok — tom om bokens egen gäller. */
