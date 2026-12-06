@@ -62,10 +62,7 @@
           Läs in allt som saknas →
         </button>
         @if (!voice.ready()) {
-          <p class="ai-fine">
-            Välj en kvinnlig och en manlig röst under
-            <a routerLink="/installningar">Inställningar</a> först.
-          </p>
+          <p class="ai-fine">Rösterna har inte gått att hämta än. Försök igen om en stund.</p>
         }
       } @else {
         <p>Allt i texterna och ordlistan har ljud.</p>
@@ -79,7 +76,6 @@
           <a routerLink="/installningar">Inställningar</a>, så kan du publicera dem här.
         </p>
       }
-      <p class="ai-fine">Rösterna väljs under <a routerLink="/installningar">Inställningar</a>.</p>
     </div>
   }
 
@@ -88,8 +84,7 @@
       <div class="eyebrow">Omslag</div>
       <p class="cover-intro">
         Gemini ritar en framsida till varje bok, och en bok som saknar omslag får ett av sig själv.
-        Prompten är mallen — samma för alla böcker, under
-        <a routerLink="/installningar">Inställningar</a> — följd av bokens titel och bildprompten
+        Prompten är en mall som är samma för alla böcker, följd av bokens titel och bildprompten
         här{{ ai.hasKey() ? ', som Claude skriver efter berättelsen' : '' }}.
       </p>
       @let w = coverSupply.working();

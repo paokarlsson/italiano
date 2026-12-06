@@ -41,9 +41,6 @@ export interface Spoken {
   tag: string;
 }
 
-/** Hur det gick att skicka upp ett klipp: nytt på servern, eller redan där. */
-export type Upload = 'sent' | 'kept';
-
 interface VoiceSettings {
   /** Rösten för kvinnor och för männen, på ElevenLabs. */
   f: string;
@@ -81,8 +78,7 @@ const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleL
  * Kopplingen till ElevenLabs, som läser in italienskan med två röster: en kvinnlig och en
  * manlig. Som med Claude går anropen via appens server (`backend.ts`), som håller nyckeln;
  * appen har ingen egen. Servern sparar varje inläst klipp, så att samma text i samma röst
- * bara läses in en gång, vem som än ber om den. Klipp som bara finns i webbläsaren kan
- * skickas upp dit med `upload()`.
+ * bara läses in en gång, vem som än ber om den.
  *
  * Modellen är alltid `VOICE_MODEL`. Rösterna väljs en gång och hålls fast — klipp med en
  * annan röst är en annan inläsning och återanvänds inte.
@@ -268,26 +264,6 @@ export class VoiceService {
     const other = PREFERRED[voice === 'f' ? 'm' : 'f'];
     const free = voices.filter((v) => v.id !== taken && !plain(v.name).includes(other));
     return (free[0] ?? voices.find((v) => v.id !== taken) ?? voices[0])?.id ?? '';
-  }
-
-  /**
-   * Skickar ett klipp som bara finns i webbläsaren till appens server, under rösten och
-   * modellen i etiketten (`voiceTag()`). Där blir det en del av serverns lager: nästa gång
-   * någon ber om samma text med samma röst kommer det därifrån. Ett klipp som redan finns
-   * på servern ersätts inte.
-   */
-  async upload(tag: string, text: string, bytes: Uint8Array): Promise<Upload> {
-    const m = /^[fm]:([A-Za-z0-9]+)\/([a-z0-9_.-]+)$/.exec(tag);
-    if (!m) throw new VoiceError('Klippet har ingen röst som servern känner igen.');
-    const res = await this.send(
-      `/v1/clips/${m[1]}?model_id=${encodeURIComponent(m[2])}&output_format=${FORMAT}`,
-      {
-        method: 'PUT',
-        headers: { 'Content-Type': 'audio/mpeg', 'X-Clip-Text': encodeURIComponent(text) },
-        body: bytes.slice().buffer,
-      },
-    );
-    return res.status === 201 ? 'sent' : 'kept';
   }
 
   private async get<T>(path: string): Promise<T> {

@@ -1,33 +1,29 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AiService } from '../../core/ai.service';
-import { AiError } from '../../core/ai-text';
 import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
-import { DataService } from '../../core/data.service';
 import { HintService } from '../../core/hint.service';
 import { LeggiService } from '../../core/leggi.service';
 import { LEVELS } from '../../core/levels';
 import { StatsService } from '../../core/stats.service';
 import { DriveError, DriveService } from '../../core/drive.service';
-import { CoverSupply } from '../../core/cover-supply';
-import { GeminiError, GeminiService } from '../../core/gemini.service';
 import { LibraryService } from '../../core/library.service';
 import { PlacementService } from '../../core/placement.service';
-import { STOCK_TARGET, SupplyService } from '../../core/supply.service';
 import { ToastService } from '../../core/toast.service';
 import { StorageService } from '../../core/storage.service';
 import { backupEntries, backupFileName } from '../../core/backup';
 import { CoverStore } from '../../core/cover-store';
-import { ServerUploadService } from '../../core/server-upload.service';
-import { buildUsageExport, exportFileName } from '../../core/usage-export';
+import {
+  buildUsageExport,
+  exportFileName,
+  RestoreError,
+  restoreEntries,
+} from '../../core/usage-export';
 import { zip } from '../../core/zip';
 import { megabytes } from '../../core/utils';
-import { VoiceError, VoiceService } from '../../core/voice.service';
-import { Voice } from '../../models/leggi.models';
 import { Topbar } from '../../shared/topbar';
 
-/** Inställningar: modellen, rösterna, omslagen och det som ligger i webbläsaren. */
+/** Inställningar: nivån, framstegen i Google Drive, det som ligger i webbläsaren och exporten. */
 @Component({
   selector: 'app-settings',
   imports: [RouterLink, Topbar],
@@ -37,33 +33,25 @@ import { Topbar } from '../../shared/topbar';
 export class Settings {
   private readonly toast = inject(ToastService);
   private readonly storage = inject(StorageService);
-  protected readonly ai = inject(AiService);
-  protected readonly data = inject(DataService);
-  protected readonly supply = inject(SupplyService);
-  protected readonly voice = inject(VoiceService);
   protected readonly audio = inject(AudioService);
   protected readonly store = inject(AudioStore);
   protected readonly drive = inject(DriveService);
   protected readonly library = inject(LibraryService);
-  protected readonly gemini = inject(GeminiService);
   protected readonly placement = inject(PlacementService);
   protected readonly covers = inject(CoverStore);
-  protected readonly uploader = inject(ServerUploadService);
-  protected readonly uploadError = signal('');
-  protected readonly coverCount = computed(() => Object.keys(this.covers.covers()).length);
-  protected readonly exporting = signal<'file' | 'drive' | null>(null);
+  protected readonly exporting = signal(false);
   protected readonly exportError = signal('');
-  protected readonly savedLink = signal('');
+  /** Det som pågår mot Google Drive: att spara eller att hämta. */
+  protected readonly syncing = signal<'save' | 'load' | null>(null);
   /** Ungefär så stor blir zip-filen — ljudet och omslagen väger, datan nästan inget. */
   protected readonly exportSize = computed(() => {
     const bytes = this.store.bytes() + this.covers.bytes();
     return bytes ? megabytes(bytes) : '';
   });
   private readonly router = inject(Router);
-  protected readonly coverSupply = inject(CoverSupply);
   protected readonly megabytes = megabytes;
 
-  /** Raden som öppnas direkt, när en länk pekar hit med #claude, #ljud … */
+  /** Raden som öppnas direkt, när en länk pekar hit med #google, #export … */
   protected readonly opened = inject(ActivatedRoute).snapshot.fragment;
   protected readonly levelCount = LEVELS.length;
 
@@ -88,74 +76,19 @@ export class Settings {
     void this.router.navigateByUrl('/ciao');
   }
 
-  protected readonly stockTarget = STOCK_TARGET;
-  protected readonly roles: { id: Voice; label: string }[] = [
-    { id: 'f', label: 'Kvinnlig röst' },
-    { id: 'm', label: 'Manlig röst' },
-  ];
-
   protected readonly busy = signal(false);
-  protected readonly voiceError = signal('');
   protected readonly googleError = signal('');
-  /**
-   * Google-inloggningen behövs bara för att publicera. Den visas när det finns något att
-   * publicera, när mappen inte är skapad än, eller när man redan är inloggad — en besökare
-   * som bara läser ser den aldrig.
-   */
-  protected readonly showGoogle = computed(
+  /** Sant när det finns något att publicera i biblioteket. */
+  protected readonly canPublish = computed(
     () =>
-      this.drive.canConnect &&
-      (this.drive.connected() ||
-        !this.drive.folderId() ||
-        this.library.pendingClips() > 0 ||
-        this.library.pendingTexts().length > 0 ||
-        this.library.pendingCovers() > 0),
-  );
-
-  /** Sant när den valda rösten inte finns bland kontots röster. */
-  protected readonly missingVoice = computed(
-    () =>
-      this.voice.voices().length > 0 &&
-      this.roles.some((r) => !this.voice.voices().some((v) => v.id === this.voice.voiceId(r.id))),
+      this.library.pendingClips() > 0 ||
+      this.library.pendingTexts().length > 0 ||
+      this.library.pendingCovers() > 0,
   );
 
   constructor() {
     // Ladda inloggningen i förväg, så att tryckningen kan öppna popupen direkt.
-    if (this.showGoogle()) void this.drive.prepare().catch(() => undefined);
-    if (this.voice.viaBackend()) {
-      void this.voice.refresh().catch((e) => this.voiceError.set(message(e)));
-    }
-  }
-
-  protected valueOf(event: Event): string {
-    return (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
-  }
-
-  protected toggleAuto(): void {
-    this.ai.setAuto(!this.ai.auto());
-    this.supply.retry();
-  }
-
-  protected removeExtras(): void {
-    const n = this.data.extraCount();
-    if (confirm(`Ta bort de ${n} frågor som Claude har skrivit till i gymmet?`)) {
-      this.data.clearExtras();
-    }
-  }
-
-  protected refreshVoices(): Promise<void> {
-    return this.run(this.voiceError, () => this.voice.refresh());
-  }
-
-  protected saveTemplate(event: Event): void {
-    this.gemini.setTemplate(this.valueOf(event));
-    this.toast.show('Mallen är sparad');
-  }
-
-  protected resetTemplate(): void {
-    if (confirm('Gå tillbaka till standardmallen? Din egen mall försvinner.')) {
-      this.gemini.resetTemplate();
-    }
+    if (this.drive.canConnect) void this.drive.prepare().catch(() => undefined);
   }
 
   /** Laddar ned användningsdata som JSON. */
@@ -171,7 +104,7 @@ export class Settings {
 
   /** Allt — datan, ljudet och omslagen — som en zip-fil på enheten. */
   protected exportAll(): Promise<void> {
-    return this.runExport('file', async () => {
+    return this.runExport(async () => {
       const now = new Date();
       download(
         new Blob([(await this.buildBackup(now)).slice()], { type: ZIP }),
@@ -181,18 +114,50 @@ export class Settings {
     });
   }
 
-  /**
-   * Samma zip-fil, sparad i läsarens egen Drive. Inloggningen öppnas först, direkt ur
-   * tryckningen — annars kan webbläsaren stoppa popupen.
-   */
-  protected exportToDrive(): Promise<void> {
-    return this.runExport('drive', async () => {
-      if (!this.drive.connected()) await this.drive.connect();
-      const now = new Date();
-      const link = await this.drive.saveOwn(backupFileName(now), await this.buildBackup(now), ZIP);
-      this.savedLink.set(link);
-      this.toast.show('Sparad i Google Drive');
+  /** Sparar framstegen i läsarens egen Drive. */
+  protected saveProgress(): Promise<void> {
+    return this.sync('save', async () => {
+      const data = await buildUsageExport((k) => this.storage.get(k));
+      await this.drive.saveProgress(JSON.stringify(data));
+      this.toast.show('Sparat i Google Drive');
     });
+  }
+
+  /**
+   * Hämtar framstegen ur läsarens Drive och ersätter dem i webbläsaren. Sidan laddas om
+   * efteråt, så att allt läses in på nytt.
+   */
+  protected loadProgress(): Promise<void> {
+    return this.sync('load', async () => {
+      const saved = await this.drive.loadProgress();
+      if (!saved) throw new RestoreError('Det finns inga sparade framsteg i din Google Drive.');
+      const entries = restoreEntries(saved.text);
+      const when = saved.modified.toLocaleString('sv-SE', {
+        dateStyle: 'long',
+        timeStyle: 'short',
+      });
+      if (!confirm(`Ersätta framstegen här med de som sparades ${when}? Det går inte att ångra.`)) {
+        return;
+      }
+      for (const { key, value } of entries) {
+        if (!(await this.storage.set(key, value))) {
+          throw new RestoreError('Framstegen gick inte att skriva in i webbläsaren.');
+        }
+      }
+      location.reload();
+    });
+  }
+
+  private async sync(kind: 'save' | 'load', task: () => Promise<void>): Promise<void> {
+    this.googleError.set('');
+    this.syncing.set(kind);
+    try {
+      await task();
+    } catch (e) {
+      this.googleError.set(message(e));
+    } finally {
+      this.syncing.set(null);
+    }
   }
 
   private async buildBackup(now: Date): Promise<Uint8Array> {
@@ -203,16 +168,15 @@ export class Settings {
     return zip(backupEntries(data, clips, this.covers.all()), now);
   }
 
-  private async runExport(kind: 'file' | 'drive', task: () => Promise<void>): Promise<void> {
+  private async runExport(task: () => Promise<void>): Promise<void> {
     this.exportError.set('');
-    this.savedLink.set('');
-    this.exporting.set(kind);
+    this.exporting.set(true);
     try {
       await task();
     } catch (e) {
       this.exportError.set(message(e));
     } finally {
-      this.exporting.set(null);
+      this.exporting.set(false);
     }
   }
 
@@ -224,14 +188,6 @@ export class Settings {
     });
   }
 
-  /** Skickar ljudet och omslagen i webbläsaren till appens server. */
-  protected uploadToServer(): Promise<void> {
-    return this.run(this.uploadError, async () => {
-      const r = await this.uploader.upload();
-      this.toast.show(r.failed ? 'En del kom inte fram' : 'Skickat till servern');
-    });
-  }
-
   protected async clearAudio(): Promise<void> {
     if (confirm('Ta bort allt ljud ur den här webbläsaren? Det hämtas eller läses in igen.')) {
       this.audio.stop();
@@ -239,7 +195,7 @@ export class Settings {
     }
   }
 
-  private async run(error: typeof this.voiceError, task: () => Promise<void>): Promise<void> {
+  private async run(error: typeof this.googleError, task: () => Promise<void>): Promise<void> {
     error.set('');
     this.busy.set(true);
     try {
@@ -267,10 +223,7 @@ function download(blob: Blob, name: string): void {
 }
 
 function message(e: unknown): string {
-  return e instanceof AiError ||
-    e instanceof VoiceError ||
-    e instanceof GeminiError ||
-    e instanceof DriveError
+  return e instanceof DriveError || e instanceof RestoreError
     ? e.message
     : 'Något gick fel. Försök igen.';
 }

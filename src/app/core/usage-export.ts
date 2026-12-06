@@ -58,6 +58,32 @@ export async function buildUsageExport(
   return out;
 }
 
+/** Ett fel med en förklaring som går att visa. */
+export class RestoreError extends Error {}
+
+/**
+ * Vägen tillbaka: en sparad fil blir de värden som ska skrivas in i webbläsaren igen, nyckel
+ * för nyckel. Bara de delar som finns i filen tas med — det som saknas där rörs inte.
+ * Kastar `RestoreError` om filen inte är en export från appen, eller är från en nyare version.
+ */
+export function restoreEntries(text: string): { key: string; value: string }[] {
+  let data: Record<string, unknown>;
+  try {
+    data = JSON.parse(text) as Record<string, unknown>;
+  } catch {
+    throw new RestoreError('Filen går inte att läsa.');
+  }
+  if (!data || typeof data !== 'object' || data['app'] !== 'italiano-companion') {
+    throw new RestoreError('Filen är inte sparad från appen.');
+  }
+  if (typeof data['version'] !== 'number' || data['version'] > EXPORT_VERSION) {
+    throw new RestoreError('Filen är sparad med en nyare version av appen. Ladda om sidan först.');
+  }
+  return Object.entries(PARTS)
+    .filter(([name]) => data[name] !== undefined && data[name] !== null)
+    .map(([name, key]) => ({ key, value: JSON.stringify(data[name]) }));
+}
+
 /** Filnamnet: «italiano-anvandning-2026-11-29.json». */
 export const exportFileName = (now = new Date()) =>
   `italiano-anvandning-${now.toISOString().slice(0, 10)}.json`;

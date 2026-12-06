@@ -89,9 +89,10 @@ ett steg bakåt i appen, utom till korten eller en runda som är slut.
 Det som kräver Claude syns bara när det går att nå: med servern avstängd finns ingen länk
 till Fler texter på startsidan (sidan själv säger att servern är avstängd, för den som hamnar
 där). Med appens server syns den för alla.
-Inställningar och Bibliotek nås alltid från Jag. Under Inställningar är varje tillägg en
-rad med status — Klar ✓, Avstängd, Logga in — som fälls ut när man trycker; en länk till
-`/installningar#claude` (eller `#ljud`, `#omslag`, `#google`, `#export`) öppnar rätt rad.
+Inställningar och Bibliotek nås alltid från Jag. Inställningarna har inga rader för Claude,
+ElevenLabs eller Gemini — påfyllning, röster och omslag sköter sig själva. Raderna under Data
+(Google Drive, ljudet i webbläsaren, Exportera) fälls ut när man trycker; en länk till
+`/installningar#google` (eller `#ljudfiler`, `#export`) öppnar rätt rad.
 
 - **Påfyllning** — med appens server ligger det alltid två olästa texter färdiga, och ett
   mazzo som är genomgånget utan att sitta får nya frågor. Ingenting behöver beställas.
@@ -102,9 +103,15 @@ rad med status — Klar ✓, Avstängd, Logga in — som fälls ut när man tryc
 Allt sparas lokalt. Under Inställningar → Exportera går allt att ta med sig som en zip-fil:
 `data.json` med statistiken, läsningen, texterna, böckerna och korten, `ljud/` med varje
 inläst klipp som mp3 och en förteckning över vad det läser upp, och `omslag/` med bokens
-bilder. Filen laddas ned, eller sparas i läsarens egen Google
-Drive, i en privat mapp som appen skapar («Italiano Companion – export»). Gymmets statistik
-kan också exporteras som en färdig prompt till valfri AI.
+bilder. Gymmets statistik kan också exporteras som en färdig prompt till valfri AI.
+
+**Framstegen i Google Drive.** Under Inställningar → Google Drive loggar läsaren in med Google
+och kan spara framstegen (samma data som `data.json`, utan ljud och omslag) som
+`italiano-framsteg.json` i en privat mapp som appen skapar («Italiano Companion – export»).
+Filen skrivs över varje gång. «Hämta från Google Drive» letar upp den — med scopet
+`drive.file` ser appen bara filer den själv har skapat, på vilken enhet som helst — och skriver
+in den i webbläsaren igen (`restoreEntries()` i `core/usage-export.ts`), varefter sidan laddas
+om. Samma inloggning används för att publicera i biblioteket.
 
 Appen började som en enfilad HTML-prototyp (`docs/original-prototype.html`) och är nu en
 Angular 22-app med standalone-komponenter, signaler och zoneless change detection.
@@ -160,7 +167,7 @@ om förcachelistan ändras.
 | Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter       |
 | Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter      |
 | Bibliotek   | `/bibliotek`           | Hämta, läs in med egen röst, rita omslag, publicera           |
-| Inställn.   | `/installningar`       | Nivån, tilläggen som rader, export, nollställ allt            |
+| Inställn.   | `/installningar`       | Nivån, Google Drive, export, nollställ allt                   |
 | Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)      |
 | Runda       | `/deck/:deckId/quiz`   | Flerval, sant/falskt och para ihop, med direkt facit          |
 | Resultat    | `/deck/:deckId/result` | Poäng, stjärnor och vägen vidare                              |
@@ -301,14 +308,6 @@ budgeten hålls av servern. En egen nyckel som ligger kvar i webbläsaren sedan 
 när appen startar, och en nyckel i en gammal delad länk (`#nycklar=…`) tas bort ur adressen
 utan att användas (`core/share-keys.ts`). Tom `BACKEND_URL` stänger av servern; då går det
 inte att skriva texter, läsa in ljud eller rita omslag.
-
-**Skicka till servern.** Under Inställningar → Data står hur många ljudklipp och omslag som
-ligger i webbläsaren, med knappen «Skicka till servern» (`core/server-upload.service.ts`). Ett
-klipp hamnar i workerns ljudlager (`PUT /tts/italiano/v1/clips/<röst>`) under samma röst,
-modell och text som en inläsning skulle ha fått, så att nästa begäran om det kommer därifrån,
-gratis; ett klipp som redan finns där rörs inte. Ett omslag läggs under bokens id
-(`PUT /files/italiano/covers/<bok>`) och ersätter ett äldre. Inget tas bort ur webbläsaren —
-det är nästa steg, när appen läser allt från servern.
 
 ### Fler texter
 

@@ -10,8 +10,7 @@
  * använder, och har en dagsbudget som delas av alla. När den är slut svarar den 429 till
  * midnatt (UTC), med `BUDGET_ERROR` som felets sort.
  *
- * Appen har inga egna nycklar. Ljud och omslag som bara finns i webbläsaren kan skickas upp
- * till servern (`server-upload.service.ts`), där de ligger åt alla.
+ * Appen har inga egna nycklar.
  *
  * Tom adress stänger av servern. Då går det inte att skriva texter, läsa in ljud eller rita
  * omslag; det som redan finns går att använda.
@@ -29,8 +28,6 @@ export const CLAUDE_URL = route('claude');
 export const VOICE_URL = route('tts');
 /** Dit anropen till Gemini går, i stället för `…/v1beta` hos Google. Tom utan server. */
 export const GEMINI_URL = BACKEND_URL ? `${route('gemini')}/v1beta` : '';
-/** Appens egna filer på servern: `${FILES_URL}/covers/<bok>`. Tom utan server. */
-export const FILES_URL = route('files');
 
 /**
  * Det som står i nyckelns ställe när anropen till Claude går via servern. SDK:t kräver en
