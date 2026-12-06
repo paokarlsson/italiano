@@ -54,9 +54,6 @@
             <p class="ai-fine">
               Att hämta ersätter framstegen i den här webbläsaren. Inloggningen gäller i ungefär en
               timme.
-              @if (canPublish()) {
-                Publicera det du har läst in under <a routerLink="/bibliotek">Bibliotek</a>.
-              }
             </p>
           } @else {
             <button class="cta gold" type="button" [disabled]="busy()" (click)="connectGoogle()">

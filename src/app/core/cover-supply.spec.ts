@@ -5,9 +5,8 @@ import { StoryData } from '../models/leggi.models';
 import { AiService } from './ai.service';
 import { CoverStore } from './cover-store';
 import { CoverSupply } from './cover-supply';
-import { DriveService } from './drive.service';
 import { GeminiService } from './gemini.service';
-import { LibraryService } from './library.service';
+import { SharedService } from './shared.service';
 import { StoryStore } from './story-store';
 
 const book = (id: string, cover?: string): StoryData => ({
@@ -63,12 +62,12 @@ describe('omslagen som ritas av sig själva', () => {
   let gemini: GeminiService;
   let covers: CoverStore;
   let supply: CoverSupply;
-  let library: {
+  let shared: {
+    canShare: boolean;
     tried: ReturnType<typeof signal<boolean>>;
-    working: ReturnType<typeof signal<string>>;
-    fresh: ReturnType<typeof signal<unknown[]>>;
+    syncing: ReturnType<typeof signal<boolean>>;
+    shareCover: ReturnType<typeof vi.fn>;
   };
-  let canRead: ReturnType<typeof signal<boolean>>;
   let prompts: string[];
   let fail = false;
 
@@ -89,13 +88,16 @@ describe('omslagen som ritas av sig själva', () => {
         }),
       );
     });
-    library = { tried: signal(true), working: signal(''), fresh: signal([]) };
-    canRead = signal(false);
+    shared = {
+      canShare: true,
+      tried: signal(true),
+      syncing: signal(false),
+      shareCover: vi.fn(async () => undefined),
+    };
     TestBed.configureTestingModule({
       providers: [
         { provide: AiService, useFactory: () => new FakeAi() },
-        { provide: LibraryService, useValue: library },
-        { provide: DriveService, useValue: { canRead } },
+        { provide: SharedService, useValue: shared },
       ],
     });
     ai = TestBed.inject(AiService) as unknown as FakeAi;
@@ -141,24 +143,32 @@ describe('omslagen som ritas av sig själva', () => {
     expect(prompts[1]).toContain('Framsidan: Om b.');
   });
 
-  it('väntar in biblioteket, så att ett publicerat omslag hämtas i stället', async () => {
-    canRead.set(true);
-    library.tried.set(false);
+  it('väntar in servern, så att ett delat omslag hämtas i stället, och delar det den ritar', async () => {
+    shared.tried.set(false);
     supply.start();
     await settle();
     expect(prompts).toEqual([]);
 
-    library.tried.set(true);
-    library.fresh.set([{ id: 'pack' }]);
+    shared.tried.set(true);
+    shared.syncing.set(true);
     await settle();
     expect(prompts).toEqual([]);
 
-    // Paketet kom med ett omslag till a — bara b behöver ritas.
+    // Servern hade ett omslag till a — bara b behöver ritas, och det delas sedan.
     await covers.put({ book: 'a', mime: 'image/png', bytes: new Uint8Array([1]) }, true);
-    library.fresh.set([]);
+    shared.syncing.set(false);
     await settle();
     expect(prompts.length).toBe(1);
     expect(prompts[0]).toContain('Titeln: «B»');
+    expect(shared.shareCover).toHaveBeenCalledWith('b');
+  });
+
+  it('ritar ändå när det inte finns någon server att vänta på', async () => {
+    shared.canShare = false;
+    shared.tried.set(false);
+    supply.start();
+    await settle();
+    expect(prompts.length).toBe(2);
   });
 
   it('står still efter ett fel tills någon ber den försöka igen, och kan stängas av', async () => {

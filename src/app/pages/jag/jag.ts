@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { buildAIReport } from '../../core/ai-report';
-import { DriveService } from '../../core/drive.service';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS } from '../../core/levels';
@@ -38,7 +37,6 @@ export class Jag {
   private readonly leggi = inject(LeggiService);
   private readonly voice = inject(VoiceService);
   private readonly gemini = inject(GeminiService);
-  private readonly drive = inject(DriveService);
 
   protected readonly levelCount = LEVELS.length;
   protected readonly steps = Array.from({ length: LEVELS.length }, (_, i) => i + 1);
@@ -64,14 +62,13 @@ export class Jag {
     };
   });
 
-  /** Vad som går att göra i biblioteket, med servern och den inloggning som finns. */
+  /** Vad som går att göra i biblioteket, med servern som finns. */
   protected readonly library = computed(() => {
     const can = [
       this.voice.viaBackend() && 'läs in ljud',
       this.gemini.canDraw() && 'rita omslag',
-      this.drive.connected() && 'publicera',
     ].filter((x): x is string => !!x);
-    if (!can.length) return 'Ljud och böcker som andra har publicerat';
+    if (!can.length) return 'Ljudet och omslagen i den här webbläsaren';
     return can.length > 1 ? `${can.slice(0, -1).join(', ')} och ${can.at(-1)}` : can[0];
   });
 

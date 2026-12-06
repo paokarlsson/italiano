@@ -115,8 +115,8 @@
         }
         <button class="cta ghost" type="button" (click)="share()">Dela att du har läst den</button>
         @if (publishable()) {
-          <button class="cta" type="button" [disabled]="!!library.working()" (click)="publish()">
-            Publicera i biblioteket
+          <button class="cta" type="button" [disabled]="!!shared.publishing()" (click)="publish()">
+            {{ shared.publishing() ? 'Publicerar…' : 'Publicera åt alla' }}
           </button>
         }
       </div>

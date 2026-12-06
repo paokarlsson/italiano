@@ -216,7 +216,7 @@
                 · uppföljare till <i lang="it">{{ b.sequelTo }}</i>
               }
               @if (b.shared) {
-                · ur biblioteket
+                · delad av någon
               } @else if (b.published) {
                 · publicerad
               }
@@ -249,34 +249,27 @@
             Fortsätt
           </button>
         }
-        @if (b.publishable && canPublish()) {
+        @if (b.publishable && shared.canShare) {
           <button
             type="button"
             class="ai-row-more"
-            [disabled]="ai.busy() || !!library.working()"
+            [disabled]="ai.busy() || !!shared.publishing()"
             [attr.aria-label]="'Publicera ' + b.book.title"
             (click)="publishBook(b.book)"
           >
-            {{ library.publishing() === b.book.id ? 'Publicerar…' : 'Publicera' }}
+            {{ shared.publishing() === b.book.id ? 'Publicerar…' : 'Publicera' }}
           </button>
         }
         <button
           type="button"
           [attr.aria-label]="'Ta bort ' + b.book.title"
-          [disabled]="ai.busy() || library.publishing() === b.book.id"
+          [disabled]="ai.busy() || shared.publishing() === b.book.id"
           (click)="deleteBook(b.book)"
         >
           ✕
         </button>
       </div>
     }
-  }
-
-  @if (library.pendingBooks().length && !canPublish() && drive.canConnect) {
-    <p class="ai-fine">
-      En bok som är skriven klart kan publiceras i biblioteket. Logga in med Google och välj mappen
-      under <a routerLink="/bibliotek">Bibliotek</a>, så kommer en knapp per bok här.
-    </p>
   }
 
   @if (leggi.userTexts().length) {
@@ -291,7 +284,23 @@
             {{ sourceLabel(text) }}{{ leggi.isRead(text.id) ? ' · läst' : '' }}
           </span>
         </a>
-        <button type="button" [attr.aria-label]="'Ta bort ' + text.title" (click)="remove(text)">
+        @if (shared.canPublishText(text)) {
+          <button
+            type="button"
+            class="ai-row-more"
+            [disabled]="!!shared.publishing()"
+            [attr.aria-label]="'Publicera ' + text.title"
+            (click)="publishText(text)"
+          >
+            {{ shared.publishing() === text.id ? 'Publicerar…' : 'Publicera' }}
+          </button>
+        }
+        <button
+          type="button"
+          [attr.aria-label]="'Ta bort ' + text.title"
+          [disabled]="shared.publishing() === text.id"
+          (click)="remove(text)"
+        >
           ✕
         </button>
       </div>

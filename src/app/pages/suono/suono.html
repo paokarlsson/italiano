@@ -10,38 +10,24 @@
     }
   </div>
 
-  @if (drive.canRead()) {
+  @if (shared.canShare) {
     <div class="ai-card">
-      <div class="eyebrow">Biblioteket</div>
-      @if (library.working() === 'download') {
-        @let p = library.progress();
-        <p role="status">Hämtar… {{ megabytes(p?.done ?? 0) }} av {{ megabytes(p?.total ?? 0) }}</p>
-      } @else if (library.fresh().length) {
-        <p>
-          Det finns ljud, omslag och texter att hämta: {{ library.fresh().length }} paket,
-          {{ megabytes(library.freshBytes()) }}. De hämtas av sig själva när appen öppnas, utom när
-          webbläsaren ber om att spara data.
-        </p>
-        <button class="cta gold" type="button" (click)="library.download()">
-          Ladda ner · {{ megabytes(library.freshBytes()) }} →
-        </button>
-      } @else if (library.checked()) {
-        <p>
-          @if (library.packs().length) {
-            Allt är hämtat — {{ library.packs().length }} paket.
-          } @else {
-            Biblioteket är tomt än så länge.
-          }
-        </p>
+      <div class="eyebrow">Delat av andra</div>
+      @if (shared.syncing()) {
+        <p role="status">Hämtar det som är nytt…</p>
       } @else {
         <p>
-          Biblioteket svarar inte just nu. Oftast är det nätet: det som redan är hämtat fungerar som
-          vanligt.
+          {{ shared.sharedTexts() }} {{ shared.sharedTexts() === 1 ? 'text' : 'texter' }} och
+          {{ shared.sharedBooks() }} {{ shared.sharedBooks() === 1 ? 'bok' : 'böcker' }} som andra
+          har publicerat. Det nya hämtas av sig självt när appen öppnas. Egna texter och böcker
+          publicerar du under <a routerLink="/testi" fragment="dina-texter">Fler texter</a>.
         </p>
-        <button class="cta ghost" type="button" (click)="library.check()">Försök igen</button>
       }
-      @if (library.error()) {
-        <p class="ai-error" role="alert">{{ library.error() }}</p>
+      @if (shared.error()) {
+        <p class="ai-error" role="alert">
+          {{ shared.error() }}
+          <button class="ai-link" type="button" (click)="shared.sync()">Försök igen</button>
+        </p>
       }
     </div>
   }
@@ -69,12 +55,6 @@
       }
       @if (audio.error()) {
         <p class="ai-error" role="alert">{{ audio.error() }}</p>
-      }
-      @if (library.pendingClips() && !drive.connected() && drive.canConnect) {
-        <p class="ai-fine">
-          {{ library.pendingClips() }} klipp väntar på att publiceras. Logga in med Google under
-          <a routerLink="/installningar">Inställningar</a>, så kan du publicera dem här.
-        </p>
       }
     </div>
   }
@@ -145,68 +125,6 @@
           <button class="ai-link" type="button" (click)="coverSupply.retry()">Försök igen</button>
         </p>
       }
-      @if (library.pendingCovers() && !drive.connected() && drive.canConnect) {
-        <p class="ai-fine">
-          {{ library.pendingCovers() }} omslag väntar på att publiceras. Logga in med Google under
-          <a routerLink="/installningar">Inställningar</a>, så kan du publicera dem här.
-        </p>
-      }
     </div>
-  }
-
-  @if (drive.connected()) {
-    <div class="ai-card">
-      <div class="eyebrow">Publicera</div>
-      @if (!drive.folderId()) {
-        <p>Det finns ingen mapp än. Appen skapar en i din Drive och gör den läsbar för alla.</p>
-        <button class="cta" type="button" [disabled]="busy()" (click)="createFolder()">
-          Skapa den publika mappen
-        </button>
-      } @else {
-        @if (drive.folderIsLocal()) {
-          <p>
-            Mappen finns, men bara den här webbläsaren känner till den. Lägg in id:t som
-            <code>folderId</code> i <code>src/app/core/cloud.config.ts</code> och publicera om
-            sidan, så hittar alla besökare den.
-          </p>
-          <p class="su-id">
-            <code>{{ drive.folderId() }}</code>
-            <button class="ai-link" type="button" (click)="copyFolderId()">Kopiera</button>
-          </p>
-        }
-        @if (!hasApiKey) {
-          <p class="ai-fine">
-            Ingen API-nyckel är inlagd i <code>cloud.config.ts</code>. Utan den kan en besökare som
-            inte är inloggad inte läsa biblioteket.
-          </p>
-        }
-        @if (library.working() === 'publish') {
-          @let p = library.progress();
-          <p role="status">Publicerar… paket {{ (p?.done ?? 0) + 1 }} av {{ p?.total ?? 1 }}</p>
-        } @else if (hasPending()) {
-          <p>
-            Nytt sedan sist: {{ library.pendingClips() }} klipp,
-            {{ library.pendingTexts().length }}
-            {{ library.pendingTexts().length === 1 ? 'text' : 'texter' }} och
-            {{ library.pendingCovers() }} omslag. Texter följer med när du har läst dem; en text du
-            har tagit bort följer inte med.
-          </p>
-          <button class="cta gold" type="button" (click)="publish()">Publicera →</button>
-        } @else {
-          <p>Inget nytt att publicera.</p>
-        }
-        @if (library.pendingBooks().length; as n) {
-          <p class="ai-fine">
-            {{ n === 1 ? 'En egen bok är skriven klart' : n + ' egna böcker är skrivna klart' }}
-            men inte publicerad{{ n === 1 ? '' : 'e' }}. Böcker publiceras en i taget, med omslaget,
-            under <a routerLink="/testi" fragment="dina-bocker">Fler texter</a>.
-          </p>
-        }
-      }
-    </div>
-  }
-
-  @if (error()) {
-    <div class="ai-error" role="alert">{{ error() }}</div>
   }
 </div>

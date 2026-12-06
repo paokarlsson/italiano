@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
 import { HintService } from '../../core/hint.service';
@@ -7,7 +7,6 @@ import { LeggiService } from '../../core/leggi.service';
 import { LEVELS } from '../../core/levels';
 import { StatsService } from '../../core/stats.service';
 import { DriveError, DriveService } from '../../core/drive.service';
-import { LibraryService } from '../../core/library.service';
 import { PlacementService } from '../../core/placement.service';
 import { ToastService } from '../../core/toast.service';
 import { StorageService } from '../../core/storage.service';
@@ -26,7 +25,7 @@ import { Topbar } from '../../shared/topbar';
 /** Inställningar: nivån, framstegen i Google Drive, det som ligger i webbläsaren och exporten. */
 @Component({
   selector: 'app-settings',
-  imports: [RouterLink, Topbar],
+  imports: [Topbar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settings.html',
 })
@@ -36,7 +35,6 @@ export class Settings {
   protected readonly audio = inject(AudioService);
   protected readonly store = inject(AudioStore);
   protected readonly drive = inject(DriveService);
-  protected readonly library = inject(LibraryService);
   protected readonly placement = inject(PlacementService);
   protected readonly covers = inject(CoverStore);
   protected readonly exporting = signal(false);
@@ -78,13 +76,6 @@ export class Settings {
 
   protected readonly busy = signal(false);
   protected readonly googleError = signal('');
-  /** Sant när det finns något att publicera i biblioteket. */
-  protected readonly canPublish = computed(
-    () =>
-      this.library.pendingClips() > 0 ||
-      this.library.pendingTexts().length > 0 ||
-      this.library.pendingCovers() > 0,
-  );
 
   constructor() {
     // Ladda inloggningen i förväg, så att tryckningen kan öppna popupen direkt.
@@ -183,7 +174,6 @@ export class Settings {
   protected connectGoogle(): Promise<void> {
     return this.run(this.googleError, async () => {
       await this.drive.connect();
-      await this.library.check();
       this.toast.show('Inloggad med Google');
     });
   }

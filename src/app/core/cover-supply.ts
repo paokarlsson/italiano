@@ -4,9 +4,8 @@ import { AiService } from './ai.service';
 import { AiError } from './ai-text';
 import { COVER_PROMPT_SYSTEM, coverBrief, coverPrompt } from './cover';
 import { CoverStore } from './cover-store';
-import { DriveService } from './drive.service';
 import { GeminiError, GeminiService } from './gemini.service';
-import { LibraryService } from './library.service';
+import { SharedService } from './shared.service';
 import { StoryStore } from './story-store';
 
 /**
@@ -14,8 +13,8 @@ import { StoryStore } from './story-store';
  * ett, en i taget, medan appen är öppen. Bildprompten skrivs av Claude när det finns en
  * Claude-nyckel — en gång per bok, sedan sparas den — annars används bokens egen.
  *
- * Ett publicerat omslag ska hämtas, inte ritas om: finns ett bibliotek väntar den tills
- * biblioteket har lästs av och det nya är hämtat. Ett fel stoppar den tills läsaren ber den försöka igen
+ * Ett delat omslag ska hämtas, inte ritas om: den väntar tills appens server har lästs av och
+ * omslagen som finns där är hämtade. Ett omslag som ritas här delas sedan med alla. Ett fel stoppar den tills läsaren ber den försöka igen
  * eller öppnar appen på nytt — den prövar inte om och om igen på ett konto som säger nej.
  */
 @Injectable({ providedIn: 'root' })
@@ -24,8 +23,7 @@ export class CoverSupply {
   private readonly ai = inject(AiService);
   private readonly covers = inject(CoverStore);
   private readonly stories = inject(StoryStore).stories;
-  private readonly library = inject(LibraryService);
-  private readonly drive = inject(DriveService);
+  private readonly shared = inject(SharedService);
 
   private readonly started = signal(false);
   private readonly stalled = signal(false);
@@ -42,13 +40,9 @@ export class CoverSupply {
   /** Nästa bok som saknar omslag — när biblioteket inte har något mer att komma med. */
   readonly next = computed<StoryData | null>(() => {
     if (!this.active()) return null;
-    // Går mappen inte att läsa av alls — utan nät, eller med en nyckel som är låst till en
-    // annan adress — ritas omslagen ändå; att vänta skulle betyda att de aldrig kommer.
-    if (this.drive.canRead()) {
-      const waiting =
-        !this.library.tried() || this.library.working() || this.library.fresh().length > 0;
-      if (waiting) return null;
-    }
+    // Först det som redan finns på servern. Svarar servern inte ritas omslagen ändå; att
+    // vänta skulle betyda att de aldrig kommer.
+    if (this.shared.canShare && (!this.shared.tried() || this.shared.syncing())) return null;
     const have = this.covers.covers();
     return this.stories().find((s) => !have[s.id]) ?? null;
   });
@@ -86,6 +80,7 @@ export class CoverSupply {
       this.working.set({ book: story.id, step: 'image' });
       const image = await this.gemini.generate(coverPrompt(this.gemini.template(), story, text));
       await this.covers.put({ book: story.id, ...image }, false);
+      void this.shared.shareCover(story.id);
     } finally {
       this.working.set(null);
     }
