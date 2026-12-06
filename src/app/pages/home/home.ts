@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
 import { CoverStore } from '../../core/cover-store';
+import { CoverSupply } from '../../core/cover-supply';
 import { LeggiService } from '../../core/leggi.service';
 import { level } from '../../core/levels';
 import { LibraryService } from '../../core/library.service';
@@ -31,6 +32,15 @@ export class Home {
   protected readonly library = inject(LibraryService);
   protected readonly saga = inject(StoryStore);
   private readonly covers = inject(CoverStore);
+  protected readonly coverSupply = inject(CoverSupply);
+
+  /** Omslaget som ritas just nu, med bokens titel. */
+  protected readonly drawing = computed(() => {
+    const w = this.coverSupply.working();
+    if (!w) return null;
+    const story = this.saga.stories().find((s) => s.id === w.book);
+    return story ? { title: story.title, step: w.step } : null;
+  });
 
   protected readonly megabytes = megabytes;
 

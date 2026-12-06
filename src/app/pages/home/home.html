@@ -148,6 +148,20 @@
     </span>
   </div>
 }
+@if (drawing(); as d) {
+  <div class="stock-row">
+    <span class="stock-busy">
+      omslaget till {{ d.title }}
+      {{ d.step === 'prompt' ? '— Claude skriver prompten…' : 'ritas…' }}
+    </span>
+  </div>
+}
+@if (coverSupply.error()) {
+  <div class="stock-error" role="alert">
+    Omslagen står still: {{ coverSupply.error() }}
+    <button type="button" (click)="coverSupply.retry()">Försök igen</button>
+  </div>
+}
 @if (supply.active() && supply.error()) {
   <div class="stock-error" role="alert">
     Påfyllningen står still: {{ supply.error() }}

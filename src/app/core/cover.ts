@@ -1,4 +1,5 @@
 import { StoryData } from '../models/leggi.models';
+import { chapterLabel } from './story';
 
 /**
  * Omslagen till böckerna — följetongerna som följer med appen. Ett omslag ritas av Gemini
@@ -108,4 +109,42 @@ function fromBase64(data: string): Uint8Array {
   const out = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
   return out;
+}
+
+/**
+ * Systemprompten när Claude skriver en boks bildprompt. Claude skriver bara motivet — mallen
+ * står före och sköter stilen och titeln.
+ */
+export const COVER_PROMPT_SYSTEM = `Du skriver bildprompter till bokomslag. Omslagen ritas av en bildmodell (Gemini) och hör till lättlästa italienska berättelser för vuxna som lär sig språket.
+
+Före din prompt står alltid en mall, som du får se. Den bestämmer stilen och att titeln ska stå på omslaget. Upprepa inte stilen, nämn inte titeln, och be inte om någon text, bokstäver eller skyltar i bilden.
+
+Din prompt beskriver bara motivet på framsidan:
+- en konkret scen ur berättelsens början eller dess bärande bild, med plats, tid på dygnet, ljus och stämning;
+- personer bara som de beskrivs i texten — ålder, hår, kläder, vad de gör — och aldrig likt en verklig person;
+- föremål som återkommer i berättelsen, om de bär den;
+- inget som avslöjar vändningen eller slutet.
+
+Skriv på svenska, 60–120 ord, som löpande text i ett enda stycke. Svara med prompten och inget annat.`;
+
+/** Det Claude får veta om en bok för att skriva dess bildprompt: mallen och berättelsen. */
+export function coverBrief(
+  template: string,
+  story: Pick<StoryData, 'title' | 'sv' | 'chapters'>,
+): string {
+  const pages = story.chapters.flatMap((chapter) =>
+    chapter.pages.map((p) => `- ${chapterLabel(chapter)}, «${p.title}»: ${p.scene}`),
+  );
+  return [
+    '<mall>',
+    template.trim(),
+    '</mall>',
+    '',
+    `Boken: «${story.title}» — ${story.sv}`,
+    '',
+    'Sidorna, scen för scen:',
+    ...pages,
+    '',
+    'Skriv bildprompten till framsidan.',
+  ].join('\n');
 }

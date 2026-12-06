@@ -659,6 +659,39 @@ export class AiService {
     }
   }
 
+  /**
+   * Ett kort svar i löpande text, på den valda modellen med lägsta effort — till exempel en
+   * bildprompt till ett omslag. Kostnaden räknas in i det förbrukade.
+   */
+  async prose(system: string, prompt: string): Promise<string> {
+    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    try {
+      const { default: Anthropic } = await import('@anthropic-ai/sdk');
+      const { apiKey, model } = this.settings();
+      const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+      const message = await client.beta.messages.create({
+        model,
+        max_tokens: 8000,
+        system,
+        messages: [{ role: 'user', content: prompt }],
+        output_config: { effort: 'low' },
+        ...fallback(model),
+      });
+      this.charge(message.usage);
+      if (message.stop_reason === 'refusal') {
+        throw new AiError('refusal', 'Claude avböjde den här beställningen.');
+      }
+      const text = message.content
+        .flatMap((block) => (block.type === 'text' ? [block.text] : []))
+        .join('')
+        .trim();
+      if (!text) throw new AiError('bad-shape', 'Det kom inget svar. Försök igen.');
+      return text;
+    } catch (error) {
+      throw await describe(error);
+    }
+  }
+
   /** Ett anrop med svaret låst till ett schema. Returnerar det tolkade svaret och vad det kostade. */
   private async call(
     system: string,

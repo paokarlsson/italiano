@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   bookPrompt,
+  coverBrief,
   COVER_ASPECT,
   coverPrompt,
   DEFAULT_TEMPLATE,
@@ -83,5 +84,26 @@ describe('svaret från Gemini', () => {
       }),
     ).toThrow(/ingen bild \(MAX_TOKENS\): Jag kan inte\./);
     expect(() => imageFrom({})).toThrow(/ingen bild/);
+  });
+});
+
+describe('det Claude får för att skriva bildprompten', () => {
+  it('har mallen och berättelsen scen för scen', () => {
+    const brief = coverBrief('Mallen.', {
+      title: 'La valigia blu',
+      sv: 'Två blå resväskor.',
+      chapters: [
+        {
+          n: 1,
+          title: 'Due valigie',
+          sv: '',
+          songs: [],
+          pages: [{ title: 'Sofia', scene: 'Sofia på stationen.' }],
+        },
+      ],
+    } as never);
+    expect(brief).toContain('<mall>\nMallen.\n</mall>');
+    expect(brief).toContain('Boken: «La valigia blu» — Två blå resväskor.');
+    expect(brief).toContain('- 1 · Due valigie, «Sofia»: Sofia på stationen.');
   });
 });

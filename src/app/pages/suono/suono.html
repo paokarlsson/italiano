@@ -90,12 +90,15 @@
     <div class="ai-card">
       <div class="eyebrow">Omslag</div>
       <p class="cover-intro">
-        Gemini ritar en framsida till varje bok. Prompten är mallen — samma för alla böcker, under
+        Gemini ritar en framsida till varje bok, och en bok som saknar omslag får ett av sig själv.
+        Prompten är mallen — samma för alla böcker, under
         <a routerLink="/installningar">Inställningar</a> — följd av bokens titel och bildprompten
-        här.
+        här{{ ai.hasKey() ? ', som Claude skriver efter berättelsen' : '' }}.
       </p>
+      @let w = coverSupply.working();
       @for (story of stories(); track story.id) {
         @let c = covers.covers()[story.id];
+        @let p = promptOf(story);
         <div class="cover-row">
           @if (c) {
             <img class="cover-img" [src]="c.url" [alt]="'Omslaget till ' + story.title" />
@@ -110,29 +113,33 @@
               </span>
             }
             <label class="su-field">
-              Bildprompt
+              Bildprompt · {{ from[p.from] }}
               <textarea
                 rows="5"
-                [value]="promptOf(story)"
-                [disabled]="!!drawing()"
+                [value]="p.text"
+                [disabled]="!!w"
                 (change)="savePrompt(story, $event)"
               ></textarea>
             </label>
-            @if (gemini.prompt(story.id)) {
-              <p class="ai-fine">
-                Din egen prompt.
+            <p class="ai-fine">
+              @if (p.from === 'own') {
                 <button class="ai-link" type="button" (click)="resetPrompt(story)">
-                  Återställ bokens
+                  Ta bort din egen
                 </button>
-              </p>
-            }
+              }
+              @if (ai.hasKey()) {
+                <button class="ai-link" type="button" [disabled]="!!w" (click)="rewrite(story)">
+                  Låt Claude skriva en ny
+                </button>
+              }
+            </p>
             <details class="cover-full">
               <summary class="ai-fine">Hela prompten som skickas</summary>
               <pre>{{ fullPrompt(story) }}</pre>
             </details>
-            <button class="cta" type="button" [disabled]="!!drawing()" (click)="draw(story)">
-              @if (drawing() === story.id) {
-                Ritar…
+            <button class="cta" type="button" [disabled]="!!w" (click)="draw(story)">
+              @if (w?.book === story.id) {
+                {{ w?.step === 'prompt' ? 'Claude skriver prompten…' : 'Gemini ritar…' }}
               } @else {
                 {{ c ? 'Rita ett nytt omslag' : 'Rita omslaget' }} →
               }
@@ -140,8 +147,11 @@
           </div>
         </div>
       }
-      @if (coverError()) {
-        <p class="ai-error" role="alert">{{ coverError() }}</p>
+      @if (coverSupply.error()) {
+        <p class="ai-error" role="alert">
+          {{ coverSupply.error() }}
+          <button class="ai-link" type="button" (click)="coverSupply.retry()">Försök igen</button>
+        </p>
       }
       @if (library.pendingCovers() && !drive.connected() && drive.canConnect) {
         <p class="ai-fine">
