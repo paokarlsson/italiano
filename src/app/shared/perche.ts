@@ -13,7 +13,7 @@ import { AiError } from '../core/ai-text';
 
 /**
  * «Perché?» — en knapp som ber Claude förklara det appens egen rad inte räcker till.
- * Syns bara när en nyckel är inlagd. Förklaringen skrivs fram medan den kommer.
+ * Syns bara när appens server går att nå. Förklaringen skrivs fram medan den kommer.
  */
 @Component({
   selector: 'app-perche',

@@ -81,7 +81,6 @@ export const AI_MODELS: readonly {
 const DEFAULT_MODEL: AiModel = 'claude-opus-5-5';
 
 interface AiSettings {
-  apiKey: string;
   model: AiModel;
   /** Om appen fyller på av sig själv: texter på lager och fler frågor i uttömda mazzi. */
   auto: boolean;
@@ -98,7 +97,7 @@ type Schema =
 /** Vad som sägs medan svaret skrivs, utifrån det som kommit så långt. */
 type Progress = (snapshot: string) => string;
 
-const EMPTY: AiSettings = { apiKey: '', model: DEFAULT_MODEL, auto: true, spent: 0 };
+const EMPTY: AiSettings = { model: DEFAULT_MODEL, auto: true, spent: 0 };
 
 /** Resultatet av en beställning: texten, och det läsaren bör få veta om den. */
 export interface AiResult {
@@ -139,10 +138,8 @@ export class AiService {
 
   private readonly settings = signal<AiSettings>(EMPTY);
 
-  /** Sant när en egen nyckel är inlagd. Då går anropen direkt till Anthropic. */
-  readonly hasOwnKey = computed(() => !!this.settings().apiKey);
-  /** Sant när appen kan skriva med Claude: med egen nyckel, eller via appens server. */
-  readonly hasKey = computed(() => this.hasOwnKey() || !!CLAUDE_URL);
+  /** Sant när appen kan skriva med Claude, via appens server. Falskt bara när den är avstängd. */
+  readonly hasKey = signal(!!CLAUDE_URL).asReadonly();
   readonly model = computed(() => this.settings().model);
   readonly auto = computed(() => this.settings().auto);
   readonly spent = computed(() => this.settings().spent);
@@ -164,47 +161,17 @@ export class AiService {
     const raw = await this.storage.get(AI_KEY);
     if (!raw) return;
     try {
-      const parsed = JSON.parse(raw) as Partial<AiSettings>;
+      const parsed = JSON.parse(raw) as Partial<AiSettings> & { apiKey?: unknown };
       this.settings.set({
-        apiKey: parsed.apiKey ?? '',
         model: AI_MODELS.some((m) => m.id === parsed.model) ? parsed.model! : DEFAULT_MODEL,
         auto: parsed.auto ?? true,
         spent: Number(parsed.spent) || 0,
       });
+      // En egen nyckel från när appen tog sådana används inte längre, och skrivs bort.
+      if ('apiKey' in parsed) this.update({});
     } catch {
       /* trasig data ignoreras */
     }
-  }
-
-  /** Prövar nyckeln mot Anthropic och sparar den om den godkänns. */
-  async saveKey(apiKey: string): Promise<void> {
-    const key = apiKey.trim();
-    if (!key) throw new AiError('no-key', 'Klistra in en nyckel först.');
-    this.status.set('Prövar nyckeln…');
-    try {
-      const { default: Anthropic } = await import('@anthropic-ai/sdk');
-      const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
-      await client.models.retrieve(this.settings().model);
-      this.update({ apiKey: key });
-    } catch (error) {
-      throw await describe(error);
-    } finally {
-      this.status.set('');
-    }
-  }
-
-  clearKey(): void {
-    this.update({ apiKey: '' });
-  }
-
-  /** Nyckeln som den är — bara för att dela den i en länk. */
-  key(): string {
-    return this.settings().apiKey;
-  }
-
-  /** Sparar en nyckel som kom med en delad länk, utan att pröva den först. */
-  applySharedKey(apiKey: string): void {
-    this.update({ apiKey: apiKey.trim() });
   }
 
   /** Nollställer räkningen av det förbrukade. */
@@ -353,7 +320,7 @@ export class AiService {
    * skrivas senare med continueBook(). Påfyllningen väntar under tiden.
    */
   async writeBook(req: BookRequest): Promise<BookResult> {
-    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    if (!this.hasKey()) throw new AiError('no-key', 'Appens server är avstängd.');
     if (this.busy()) throw new AiError('api', 'En beställning är redan på väg.');
     const request: BookRequest = {
       topic: req.topic.trim().slice(0, BOOK_TOPIC_MAX),
@@ -393,7 +360,7 @@ export class AiService {
 
   /** Skriver de sidor i en egen bok som återstår enligt planen. */
   async continueBook(id: string): Promise<BookResult> {
-    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    if (!this.hasKey()) throw new AiError('no-key', 'Appens server är avstängd.');
     if (this.busy()) throw new AiError('api', 'En beställning är redan på väg.');
     if (!this.story.book(id)) throw new AiError('bad-shape', 'Boken finns inte.');
     this.series.set(true);
@@ -486,7 +453,7 @@ export class AiService {
     const { deck, pillar } = entry;
     const tags = quickTags(deck);
     if (!tags.length) return { added: 0, cost: 0 };
-    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    if (!this.hasKey()) throw new AiError('no-key', 'Appens server är avstängd.');
     if (this.busy()) throw new AiError('api', 'En beställning är redan på väg.');
 
     const stats = this.stats.stats().tags;
@@ -552,7 +519,7 @@ export class AiService {
     label = '',
     systemText?: string,
   ): Promise<AiResult> {
-    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    if (!this.hasKey()) throw new AiError('no-key', 'Appens server är avstängd.');
     // En serie skriver sina texter här en i taget — det är bara ett anrop som pågår som stoppar.
     if (this.status()) throw new AiError('api', 'En beställning är redan på väg.');
     this.status.set(`${label}Skickar… det brukar ta en halv minut`);
@@ -614,7 +581,7 @@ export class AiService {
     onText: (text: string) => void,
     signal?: AbortSignal,
   ): Promise<string> {
-    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    if (!this.hasKey()) throw new AiError('no-key', 'Appens server är avstängd.');
     const known = this.explained.get(prompt);
     if (known) {
       onText(known);
@@ -622,8 +589,8 @@ export class AiService {
     }
     try {
       const { default: Anthropic } = await import('@anthropic-ai/sdk');
-      const { apiKey, model } = this.settings();
-      const client = new Anthropic(clientOptions(apiKey));
+      const { model } = this.settings();
+      const client = new Anthropic(clientOptions());
       const stream = client.beta.messages.stream(
         {
           model,
@@ -664,11 +631,11 @@ export class AiService {
    * bildprompt till ett omslag. Kostnaden räknas in i det förbrukade.
    */
   async prose(system: string, prompt: string): Promise<string> {
-    if (!this.hasKey()) throw new AiError('no-key', 'Ingen nyckel är inlagd.');
+    if (!this.hasKey()) throw new AiError('no-key', 'Appens server är avstängd.');
     try {
       const { default: Anthropic } = await import('@anthropic-ai/sdk');
-      const { apiKey, model } = this.settings();
-      const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+      const { model } = this.settings();
+      const client = new Anthropic(clientOptions());
       const message = await client.beta.messages.create({
         model,
         max_tokens: 8000,
@@ -704,8 +671,8 @@ export class AiService {
       import('@anthropic-ai/sdk'),
       import('@anthropic-ai/sdk/helpers/json-schema'),
     ]);
-    const { apiKey, model } = this.settings();
-    const client = new Anthropic(clientOptions(apiKey));
+    const { model } = this.settings();
+    const client = new Anthropic(clientOptions());
 
     const stream = client.beta.messages.stream({
       model,
@@ -816,17 +783,15 @@ export class AiService {
 }
 
 /**
- * Hur klienten kopplas upp: med den egna nyckeln direkt mot Anthropic, eller — utan egen
- * nyckel — mot appens server, som lägger på sin nyckel där.
+ * Hur klienten kopplas upp: mot appens server, som lägger på sin nyckel där. SDK:n kräver
+ * en nyckel för att alls skicka något; märket i dess ställe kastas av servern.
  */
-export function clientOptions(apiKey: string): {
+export function clientOptions(): {
   apiKey: string;
-  baseURL?: string;
+  baseURL: string;
   dangerouslyAllowBrowser: true;
 } {
-  return apiKey
-    ? { apiKey, dangerouslyAllowBrowser: true }
-    : { apiKey: VIA_BACKEND, baseURL: CLAUDE_URL, dangerouslyAllowBrowser: true };
+  return { apiKey: VIA_BACKEND, baseURL: CLAUDE_URL, dangerouslyAllowBrowser: true };
 }
 
 /** Haiku har ingen reservmodell på serversidan; de andra får Anthropics förvalda. */

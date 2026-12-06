@@ -100,7 +100,6 @@ describe('omslagen som ritas av sig själva', () => {
     });
     ai = TestBed.inject(AiService) as unknown as FakeAi;
     gemini = TestBed.inject(GeminiService);
-    await gemini.saveKey('AIza-test');
     covers = TestBed.inject(CoverStore);
     TestBed.inject(StoryStore).hydrate([book('a', 'Bokens motiv.'), book('b')]);
     supply = TestBed.inject(CoverSupply);

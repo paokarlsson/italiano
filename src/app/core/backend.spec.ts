@@ -2,16 +2,17 @@ import { TestBed } from '@angular/core/testing';
 import Anthropic from '@anthropic-ai/sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AiService, clientOptions, describe as describeError } from './ai.service';
-import { BUDGET_ERROR, CLAUDE_URL, GEMINI_URL, VIA_BACKEND, VOICE_URL } from './backend';
+import { AudioStore } from './audio-store';
+import { BUDGET_ERROR, CLAUDE_URL, FILES_URL, GEMINI_URL, VIA_BACKEND, VOICE_URL } from './backend';
+import { CoverStore } from './cover-store';
+import { ServerUploadService } from './server-upload.service';
+import { StorageService } from './storage.service';
 import { GeminiError, GeminiService } from './gemini.service';
 import { VoiceError, VoiceService } from './voice.service';
 
-/**
- * Vart anropen går: till appens server när ingen egen nyckel är inlagd, och direkt till
- * Anthropic, ElevenLabs och Google när en är det.
- */
+/** Vart anropen går: alltid till appens server, som håller nycklarna. */
 describe('appens server', () => {
-  let calls: { url: string; headers: Record<string, string>; body: unknown }[];
+  let calls: { url: string; method: string; headers: Record<string, string>; body: unknown }[];
   let answer: (url: string) => Response;
 
   beforeEach(() => {
@@ -21,8 +22,9 @@ describe('appens server', () => {
     vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
       calls.push({
         url,
+        method: init.method ?? 'GET',
         headers: (init.headers ?? {}) as Record<string, string>,
-        body: init.body ? JSON.parse(init.body as string) : null,
+        body: typeof init.body === 'string' ? JSON.parse(init.body) : (init.body ?? null),
       });
       return answer(url);
     });
@@ -36,32 +38,32 @@ describe('appens server', () => {
     expect(CLAUDE_URL).toMatch(/^https:\/\/[^/]+\/claude\/italiano$/);
     expect(VOICE_URL).toMatch(/^https:\/\/[^/]+\/tts\/italiano$/);
     expect(GEMINI_URL).toMatch(/^https:\/\/[^/]+\/gemini\/italiano\/v1beta$/);
+    expect(FILES_URL).toMatch(/^https:\/\/[^/]+\/files\/italiano$/);
   });
 
   describe('Claude', () => {
-    it('kan skriva utan egen nyckel, och då via servern', () => {
+    it('skriver via servern, utan någon nyckel i webbläsaren', () => {
       const ai = TestBed.inject(AiService);
-      expect(ai.hasOwnKey()).toBe(false);
       expect(ai.hasKey()).toBe(true);
       // Ingen riktig nyckel lämnar webbläsaren: bara märket som workern byter ut.
-      expect(clientOptions('')).toEqual({
+      expect(clientOptions()).toEqual({
         apiKey: VIA_BACKEND,
         baseURL: CLAUDE_URL,
         dangerouslyAllowBrowser: true,
       });
     });
 
-    it('går direkt till Anthropic med en egen nyckel', () => {
+    it('glömmer en egen nyckel från förr men behåller modellen', async () => {
+      const storage = TestBed.inject(StorageService);
+      await storage.init();
+      await storage.set(
+        'it_companion_ai_v1',
+        JSON.stringify({ apiKey: 'sk-ant-egen', model: 'claude-haiku-5-5', auto: false }),
+      );
       const ai = TestBed.inject(AiService);
-      ai.applySharedKey('sk-ant-egen');
-      expect(ai.hasOwnKey()).toBe(true);
-      expect(clientOptions(ai.key())).toEqual({
-        apiKey: 'sk-ant-egen',
-        dangerouslyAllowBrowser: true,
-      });
-      ai.clearKey();
-      expect(ai.hasOwnKey()).toBe(false);
-      expect(ai.hasKey()).toBe(true);
+      await ai.load();
+      expect(ai.model()).toBe('claude-haiku-5-5');
+      expect(await storage.get('it_companion_ai_v1')).not.toContain('sk-ant-egen');
     });
 
     it('skiljer serverns slutna dagsbudget från för många anrop', async () => {
@@ -103,7 +105,6 @@ describe('appens server', () => {
       await voice.load();
       await vi.waitFor(() => expect(voice.ready()).toBe(true));
 
-      expect(voice.hasKey()).toBe(false);
       expect(voice.viaBackend()).toBe(true);
       expect([voice.voiceId('f'), voice.voiceId('m'), voice.modelId()]).toEqual([
         's1',
@@ -130,6 +131,7 @@ describe('appens server', () => {
       expect(calls).toEqual([
         {
           url: `${VOICE_URL}/v1/text-to-speech/s1?output_format=mp3_44100_64`,
+          method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: { text: 'Ciao!', model_id: 'eleven_multilingual_v2' },
         },
@@ -147,13 +149,22 @@ describe('appens server', () => {
       expect((error as VoiceError).message).toContain('dagsbudget');
     });
 
-    it('går direkt till ElevenLabs med en egen nyckel', async () => {
-      answer = lists;
+    it('skickar ett klipp till serverns lager, under rösten och modellen i etiketten', async () => {
       const voice = TestBed.inject(VoiceService);
-      await voice.saveKey('sk_egen');
-      expect(voice.viaBackend()).toBe(false);
-      expect(calls.every((c) => c.url.startsWith('https://api.elevenlabs.io/'))).toBe(true);
-      expect(calls.every((c) => c.headers['xi-api-key'] === 'sk_egen')).toBe(true);
+      answer = () => Response.json({ stored: true }, { status: 201 });
+      expect(await voice.upload('f:s1/eleven_v3', 'Ciao a tutti!', new Uint8Array([1, 2]))).toBe(
+        'sent',
+      );
+      expect(calls[0].url).toBe(
+        `${VOICE_URL}/v1/clips/s1?model_id=eleven_v3&output_format=mp3_44100_64`,
+      );
+      expect(calls[0].method).toBe('PUT');
+      expect(calls[0].headers['X-Clip-Text']).toBe('Ciao%20a%20tutti!');
+      expect('xi-api-key' in calls[0].headers).toBe(false);
+
+      answer = () => Response.json({ stored: false });
+      expect(await voice.upload('m:d1/eleven_v3', 'Ciao', new Uint8Array([1]))).toBe('kept');
+      await expect(voice.upload('trasig', 'Ciao', new Uint8Array([1]))).rejects.toThrow(VoiceError);
     });
   });
 
@@ -165,10 +176,9 @@ describe('appens server', () => {
         ],
       });
 
-    it('ritar ett omslag via servern utan egen nyckel', async () => {
+    it('ritar ett omslag via servern', async () => {
       answer = image;
       const gemini = TestBed.inject(GeminiService);
-      expect(gemini.hasKey()).toBe(false);
       expect(gemini.canDraw()).toBe(true);
 
       const drawn = await gemini.generate('Una valigia blu');
@@ -189,6 +199,36 @@ describe('appens server', () => {
         .catch((e: unknown) => e);
       expect(error).toBeInstanceOf(GeminiError);
       expect((error as GeminiError).message).toContain('dagsbudget');
+    });
+  });
+
+  describe('uppskickning', () => {
+    it('skickar ljudet och omslagen i webbläsaren till servern, och slutar när den säger stopp', async () => {
+      const store = TestBed.inject(AudioStore);
+      const covers = TestBed.inject(CoverStore);
+      await store.put('f:s1/eleven_v3', [{ text: 'Ciao', bytes: new Uint8Array([1]) }], false);
+      await store.put('m:d1/eleven_v3', [{ text: 'Grazie', bytes: new Uint8Array([2]) }], true);
+      await covers.put({ book: 'ai-abc', mime: 'image/png', bytes: new Uint8Array([3]) }, false);
+      const up = TestBed.inject(ServerUploadService);
+      expect(up.possible()).toBe(true);
+
+      answer = (url) =>
+        url.includes('/d1?')
+          ? Response.json({ stored: false })
+          : Response.json({ stored: true }, { status: 201 });
+      expect(await up.upload()).toEqual({ sent: 2, kept: 1, failed: 0 });
+      const cover = calls.find((c) => c.url.startsWith(FILES_URL));
+      expect(cover?.url).toBe(`${FILES_URL}/covers/ai-abc`);
+      expect(cover?.method).toBe('PUT');
+      expect(cover?.headers['Content-Type']).toBe('image/png');
+      expect(up.progress()).toBeNull();
+
+      calls = [];
+      answer = () =>
+        Response.json({ detail: { status: 'proxy', message: 'slow down' } }, { status: 429 });
+      const stopped = await up.upload();
+      expect(stopped.sent + stopped.kept).toBe(0);
+      expect(stopped.failed).toBe(3);
     });
   });
 });

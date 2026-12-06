@@ -46,17 +46,17 @@
     </div>
   }
 
-  @if (voice.hasKey()) {
+  @if (voice.viaBackend()) {
     <div class="ai-card">
-      <div class="eyebrow">Egen röst</div>
+      <div class="eyebrow">Läs in ljud</div>
       @let p = audio.progress();
       @if (p) {
         <p role="status">Läser in… {{ p.done }} av {{ p.total }}</p>
         <button class="cta ghost" type="button" (click)="audio.cancel()">Avbryt</button>
       } @else if (audio.missing().length) {
         <p>
-          {{ audio.missing().length }} klipp saknar ljud — {{ audio.missingChars() }} tecken,
-          {{ voice.rate() === null ? 'ca ' : '' }}{{ estimate() }} krediter hos ElevenLabs.
+          {{ audio.missing().length }} klipp saknar ljud — {{ audio.missingChars() }} tecken. Det
+          läses in genom appens server och dras från dess dagsbudget.
         </p>
         <button class="cta" type="button" [disabled]="!voice.ready()" (click)="audio.fill()">
           Läs in allt som saknas →
@@ -79,14 +79,11 @@
           <a routerLink="/installningar">Inställningar</a>, så kan du publicera dem här.
         </p>
       }
-      <p class="ai-fine">
-        Röster och vad inläsningen har kostat finns under
-        <a routerLink="/installningar">Inställningar</a>.
-      </p>
+      <p class="ai-fine">Rösterna väljs under <a routerLink="/installningar">Inställningar</a>.</p>
     </div>
   }
 
-  @if (gemini.hasKey()) {
+  @if (gemini.canDraw()) {
     <div class="ai-card">
       <div class="eyebrow">Omslag</div>
       <p class="cover-intro">

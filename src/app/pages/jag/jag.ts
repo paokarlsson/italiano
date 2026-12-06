@@ -64,11 +64,11 @@ export class Jag {
     };
   });
 
-  /** Vad som går att göra i biblioteket, med de nycklar och den inloggning som finns. */
+  /** Vad som går att göra i biblioteket, med servern och den inloggning som finns. */
   protected readonly library = computed(() => {
     const can = [
-      this.voice.hasKey() && 'läs in ljud',
-      this.gemini.hasKey() && 'rita omslag',
+      this.voice.viaBackend() && 'läs in ljud',
+      this.gemini.canDraw() && 'rita omslag',
       this.drive.connected() && 'publicera',
     ].filter((x): x is string => !!x);
     if (!can.length) return 'Ljud och böcker som andra har publicerat';

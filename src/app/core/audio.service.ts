@@ -166,8 +166,6 @@ export class AudioService {
       this.error.set(e instanceof VoiceError ? e.message : 'Inläsningen gick fel.');
     } finally {
       this.progress.set(null);
-      // Kontots förbrukning har ändrats — läs av den igen.
-      void this.voice.checkAccount();
     }
   }
 

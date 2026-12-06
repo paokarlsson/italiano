@@ -24,9 +24,9 @@ delar som bygger på samma fyra pelare:
 - **Alba & Luca** — följetongen. En kärlekshistoria i Genua i 14 kapitel, ett per låt på
   albumet _Alba & Luca_ (Lontano), där grammatiken följer handlingen: dåtid när personerna
   börjar minnas, framtid när de vågar tänka framåt. Efter varje kapitel kommer låtens
-  refräng med svenska under. Följetongen följer med appen, utan ljud. Med en Claude-nyckel
-  skrivs varje sida om efter hur det gick på den förra — samma scen och repliker, men
-  språket på din nivå och med dina öppna ord invävda. Med en ElevenLabs-nyckel läses den
+  refräng med svenska under. Följetongen följer med appen, utan ljud. Med Claude, via appens
+  server, skrivs varje sida om efter hur det gick på den förra — samma scen och repliker, men
+  språket på din nivå och med dina öppna ord invävda. Med ElevenLabs läses den
   upp. Planen, kanon och låttexterna ligger i `docs/alba-luca/` och
   `public/data/storie/alba-luca/`.
 - **La valigia blu**, **Il cane di nessuno** och **Ciao, bella!** — tre korta berättelser
@@ -56,7 +56,7 @@ delar som bygger på samma fyra pelare:
 - **Fler texter** — Claude skriver nya texter på din nivå, som delar i en berättelse och
   täta på det du slår upp mest, och gör vilken italiensk text som helst läsbar. Varje sådan
   text kommer med egna frågor till repetitionen. Anropen går via appens server, så ingen
-  nyckel behövs; en egen API-nyckel från Anthropic går före servern — se «Appens server».
+  nyckel behövs — se «Appens server».
 - **Egna böcker** — samma väg. Under _Fler texter_ beskriver du boken du vill läsa,
   med egna ord, och väljer nivå (1–7) och antal sidor. Claude planerar först boken —
   titel, personer, kapitel och en scen per sida — och skriver sedan sidorna en i taget på
@@ -67,42 +67,42 @@ delar som bygger på samma fyra pelare:
   böckerna i appen: Claude får personerna, scenerna och sista sidan ur den och fortsätter
   där den slutade, på originalbokens nivå om du inte väljer en annan. Bakgrunden sparas med uppföljaren, så att den håller även om den
   tidigare boken tas bort.
-  Finns en Gemini-nyckel ritas omslaget när boken är klar. En bok som är skriven klart
+  Omslaget ritas via appens server när boken är klar. En bok som är skriven klart
   publiceras i biblioteket när du väljer det, med en knapp per bok under _Dina böcker_ —
   en i taget, med sitt omslag, och aldrig med resten under Bibliotek. En besökare får den bland
   sina böcker, märkt «ur biblioteket».
 - **Ljud och bibliotek** — valfritt. Varje mening och varje ord kan ha ett inläst klipp,
-  med en kvinnlig och en manlig röst efter vem som talar. Den som har en egen
-  ElevenLabs-nyckel läser in det som saknas; den som publicerar lägger
+  med en kvinnlig och en manlig röst efter vem som talar. Det som saknas läses in
+  via appens server under Bibliotek; den som publicerar lägger
   klippen, sina lästa texter och sina egna böcker i en publik mapp på Google Drive, och en besökares app
   hämtar alltihop av sig själv, utan att någon loggar in.
 
-- **Omslag** — valfritt. Med en egen nyckel till Googles Gemini API ritar «Nano Banana» en
-  framsida till varje bok som saknar en, av sig själv. Prompten är en mall som är densamma
-  för alla böcker, följd av bokens titel och en bildprompt som Claude skriver efter
-  berättelsen. Omslagen publiceras i biblioteket som ljudet.
+- **Omslag** — valfritt. Via appens server ritar Googles «Nano Banana» en framsida till
+  varje bok som saknar en, av sig själv. Prompten är en mall som är densamma för alla böcker,
+  följd av bokens titel och en bildprompt som Claude skriver efter berättelsen. Omslagen
+  publiceras i biblioteket som ljudet.
 
 Appen har tre flikar längst ner: **Läs**, **Öva** och **Jag**. Flikraden syns på de tre
 översiktssidorna och är borta under läsning, en runda och korten. Tillbaka-knappen går
 ett steg bakåt i appen, utom till korten eller en runda som är slut.
 
-Det som kräver Claude syns bara när det går att nå: utan både server och egen nyckel finns
-ingen länk till Fler texter på startsidan (sidan själv förklarar vad nyckeln ger, för den som
-hamnar där). Med appens server syns den för alla.
+Det som kräver Claude syns bara när det går att nå: med servern avstängd finns ingen länk
+till Fler texter på startsidan (sidan själv säger att servern är avstängd, för den som hamnar
+där). Med appens server syns den för alla.
 Inställningar och Bibliotek nås alltid från Jag. Under Inställningar är varje tillägg en
-rad med status — Lägg till, Klar ✓, Logga in — som fälls ut när man trycker; en länk till
+rad med status — Klar ✓, Avstängd, Logga in — som fälls ut när man trycker; en länk till
 `/installningar#claude` (eller `#ljud`, `#omslag`, `#google`, `#export`) öppnar rätt rad.
 
-- **Påfyllning** — med nyckeln inlagd ligger det alltid två olästa texter färdiga, och ett
+- **Påfyllning** — med appens server ligger det alltid två olästa texter färdiga, och ett
   mazzo som är genomgånget utan att sitta får nya frågor. Ingenting behöver beställas.
-- **Perché?** — valfritt, samma nyckel. En knapp i uppslaget och under facit i gymmet och
+- **Perché?** — valfritt, via samma server. En knapp i uppslaget och under facit i gymmet och
   repetitionen: Claude förklarar varför formen ser ut som den gör, eller varför svaret var
   fel, när appens egen rad inte räcker.
 
 Allt sparas lokalt. Under Inställningar → Exportera går allt att ta med sig som en zip-fil:
 `data.json` med statistiken, läsningen, texterna, böckerna och korten, `ljud/` med varje
 inläst klipp som mp3 och en förteckning över vad det läser upp, och `omslag/` med bokens
-bilder. Nycklarna följer aldrig med. Filen laddas ned, eller sparas i läsarens egen Google
+bilder. Filen laddas ned, eller sparas i läsarens egen Google
 Drive, i en privat mapp som appen skapar («Italiano Companion – export»). Gymmets statistik
 kan också exporteras som en färdig prompt till valfri AI.
 
@@ -283,38 +283,36 @@ aldrig används eller om `deck` pekar på ett mazzo som inte finns. Egennamn st�
 
 Anropen till Claude, ElevenLabs och Gemini går via en liten Cloudflare-worker som håller
 nycklarna (`core/backend.ts`). Det är samma worker som The Driver använder, och den ligger i
-repot `the-driver` under `worker/`. Appen bygger sina anrop som förut — prompterna och scheman
+repot `apps-backend`. Appen bygger sina anrop som förut — prompterna och scheman
 ligger kvar här — och workern lägger på nyckeln och skickar vidare.
 
 - **Vem som får använda den:** sidor på appens adress. Det stoppar andra webbplatser, men
   inte den som hittar hit eller skriver ett eget skript.
 - **Vad som begränsar kostnaden:** workern släpper bara igenom de tre modellerna appen låter
   en välja bland, högst 32 000 tokens per svar, och har en dagsbudget i dollar som delas av
-  alla (`worker/src/apps.js` i `the-driver`). När den är slut säger appen det, och öppnar
+  alla (`src/apps.js` i `apps-backend`). När den är slut säger appen det, och öppnar
   igen vid midnatt UTC.
-- **Vad som går via servern:** allt Claude skriver, uppläsningen av det du trycker på — varje
-  klipp läses in en gång och sparas hos workern — och omslaget till en bok appen har skrivit
-  åt dig. Omslagen kräver att workern har en Gemini-nyckel (`GEMINI_API_KEY`).
-- **Vad som fortfarande kräver egen nyckel:** att läsa in allt som saknar ljud på en gång,
-  välja röster, och rita om omslag under Bibliotek. Det är den som publicerar som gör det.
+- **Vad som går via servern:** allt — Claude, uppläsningen (varje klipp läses in en gång och
+  sparas hos workern), att läsa in allt som saknas under Bibliotek, och omslagen. Omslagen
+  kräver att workern har en Gemini-nyckel (`GEMINI_API_KEY`).
 
-**En egen nyckel går före servern**, tjänst för tjänst. Den läggs in under Inställningar,
-sparas i webbläsarens lagring och används bara i anrop direkt till Anthropic, ElevenLabs
-eller Google. Lägg inte in en nyckel på en dator du delar med andra. Tom `BACKEND_URL` stänger
-av servern; då är appen som den var innan, med egna nycklar för allt.
+**Appen har inga egna nycklar** och inget fält att lägga in någon i, och visar inga kostnader;
+budgeten hålls av servern. En egen nyckel som ligger kvar i webbläsaren sedan förr skrivs bort
+när appen startar, och en nyckel i en gammal delad länk (`#nycklar=…`) tas bort ur adressen
+utan att användas (`core/share-keys.ts`). Tom `BACKEND_URL` stänger av servern; då går det
+inte att skriva texter, läsa in ljud eller rita omslag.
 
-Där det står «med nyckel» om Claude i resten av den här texten gäller det alltså alla, så
-länge servern finns.
+**Skicka till servern.** Under Inställningar → Data står hur många ljudklipp och omslag som
+ligger i webbläsaren, med knappen «Skicka till servern» (`core/server-upload.service.ts`). Ett
+klipp hamnar i workerns ljudlager (`PUT /tts/italiano/v1/clips/<röst>`) under samma röst,
+modell och text som en inläsning skulle ha fått, så att nästa begäran om det kommer därifrån,
+gratis; ett klipp som redan finns där rörs inte. Ett omslag läggs under bokens id
+(`PUT /files/italiano/covers/<bok>`) och ersätter ett äldre. Inget tas bort ur webbläsaren —
+det är nästa steg, när appen läser allt från servern.
 
 ### Fler texter
 
 Anropen görs med `@anthropic-ai/sdk`, som laddas först när det behövs.
-
-**Dela med nycklar.** Under Inställningar finns en länk som öppnar appen med Claude- och
-ElevenLabs-nyckeln redan inlagda (ElevenLabs med rösterna och modellen). Nycklarna ligger som
-base64url-JSON i `#nycklar=…` (`core/share-keys.ts`). Delen efter # skickas inte till servern,
-och uppstarten tar bort den ur adressen innan något annat körs. Mottagarens nycklar skrivs
-över, utan att prövas först. Dela bara nycklar som är tidsbegränsade och har en kostnadsgräns.
 
 **Exportera användningsdata.** Under Inställningar laddas allt i lagringen som säger hur appen
 används ned som en JSON-fil (`core/usage-export.ts`): statistik, uppslag, texter, böcker och
@@ -359,7 +357,7 @@ framsteg.
 
 ### Påfyllning
 
-Med en nyckel inlagd och rutan «Fyll på av sig själv» ikryssad (förvalt) gör
+Med appens server och rutan «Fyll på av sig själv» ikryssad (förvalt) gör
 `SupplyService` två saker i bakgrunden, en i taget, medan appen är öppen:
 
 - **Två texter på lager.** Så fort färre än två texter från Claude är olästa beställs en
@@ -374,10 +372,9 @@ Med en nyckel inlagd och rutan «Fyll på av sig själv» ikryssad (förvalt) g�
   och ett mazzo får högst 40 tillskrivna frågor. De märks «ny · Claude» i rundan, sparas
   lokalt och går att ta bort under Inställningar.
 
-Det här drar pengar från kontot utan att någon trycker på något, så det finns spärrar: ett
+Det här drar från serverns dagsbudget utan att någon trycker på något, så det finns spärrar: ett
 fel stoppar påfyllningen tills en text till har lästs eller läsaren ber den försöka igen,
-ett besök får högst tolv beställningar i bakgrunden, och Inställningar visar vad som förbrukats
-härifrån. Frågorna som skrivs till är inte granskade av någon människa.
+och ett besök får högst tolv beställningar i bakgrunden. Frågorna som skrivs till är inte granskade av någon människa.
 
 ### Ljud och bibliotek
 
@@ -396,8 +393,7 @@ ordlistorna (`AudioService.wanted`); en form som slutar på apostrof, som «l'»
 
 - **Uppslaget går billigast först.** `AudioService.clip()` tar klippet ur webbläsaren
   (`AudioStore`, IndexedDB) om det finns där — hämtat ur biblioteket eller inläst tidigare.
-  Först därefter läser `VoiceService` in det hos ElevenLabs, via appens server eller med
-  egen nyckel.
+  Först därefter läser `VoiceService` in det hos ElevenLabs, via appens server.
   Ett eget klipp går före ett hämtat.
 - **Läsvyn.** «Lyssna» spelar texten mening för mening med riktigt ljud om hela texten har
   det, annars med webbläsarens egen italienska röst som förut. Uppslaget har knappar för
@@ -406,10 +402,6 @@ ordlistorna (`AudioService.wanted`); en form som slutar på apostrof, som «l'»
   från kontot, och bara modeller som kan italienska visas. Samanta och Daniele väljs av sig
   själva om de finns bland kontots röster. Språket låses till italienska i anropet där
   modellen tar emot det, så att ett ensamt «come» inte läses på engelska.
-- **Krediter.** Inställningar visar vad som lästs in härifrån, räknat på modellens pris per
-  tecken (`model_rates` från ElevenLabs), kontots förbrukning den här perioden
-  (`/v1/user/subscription`, om nyckeln får läsa den) och ungefär vad det som saknas skulle
-  kosta. Claude-sidan visar på samma ställe vad texterna har kostat i dollar.
 - **Paket.** Det som delas ut ligger i paket (`audio-pack.ts`): en fil med klipp och texter
   som beskriver sig själv. Paket läggs till och skrivs aldrig om, så den som redan hämtat
   får bara det nya. Ett paket är högst 4 MB, eftersom Drive tar 5 MB i en enkel uppladdning.
@@ -455,10 +447,9 @@ Gemini får tre delar i följd (`coverPrompt()` i `core/cover.ts`):
   att den skrivs en gång per bok; under Bibliotek kan Claude be om en ny. Går Claude inte att
   nå används bokens egen.
 
-- **Nyckeln** kommer från Google AI Studio och läggs in under Inställningar, där också
-  modellen väljs: Nano Banana 2.1 är förvald, Nano Banana 2 Lite är billigast och Nano
-  Banana Pro dyrast. `GeminiService` anropar `generateContent` direkt från webbläsaren,
-  med bilden i formatet 3:4. Utan egen nyckel går omslagen via appens server.
+- **Modellen** väljs under Inställningar: Nano Banana 2.1 är förvald, Nano Banana 2 Lite är
+  billigast och Nano Banana Pro dyrast. `GeminiService` anropar `generateContent` via appens
+  server, med bilden i formatet 3:4.
 - **Rita om** gör man under Bibliotek, en bok i taget. Ett nytt omslag ersätter det gamla. Hela
   prompten som skickas går att fälla ut under varje bok.
 - **Lagras** gör omslagen i webbläsaren (`CoverStore`, IndexedDB) och visas i bokhyllan
@@ -515,7 +506,7 @@ inloggningen behöver bara fungera för den som publicerar.
 9. Klistra in id:t som `folderId` i `cloud.config.ts` och pusha igen. Först nu hittar andra
    besökare biblioteket.
 
-Därefter: lägg in ElevenLabs-nyckeln under Inställningar och välj röster och modell. Tryck
+Därefter: välj röster och modell under Inställningar. Tryck
 sedan **Läs in allt som saknas** under Bibliotek. Logga in med Google under Inställningar och
 tryck **Publicera** under Bibliotek. Inloggningen gäller i ungefär en timme och bara tills sidan
 laddas om; efter det loggar du in igen när du ska publicera.
@@ -525,7 +516,7 @@ Lägg inget annat i mappen än det appen lägger dit, och inget du inte vill del
 
 ### Perché?
 
-`<app-perche>` (`shared/perche.ts`) syns bara när en nyckel är inlagd, och står på tre
+`<app-perche>` (`shared/perche.ts`) syns bara när appens server finns, och står på tre
 ställen: i uppslaget under läsningen, och under facit i gymmet och repetitionen (inte på
 para ihop-frågor). Den tar en färdig prompt — `wordPrompt()` med formen, meningen och det
 uppslaget redan sagt, eller `answerPrompt()` med frågan, det rätta svaret och det läsaren

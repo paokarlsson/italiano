@@ -2,7 +2,7 @@
  * Appens server: en liten Cloudflare-worker som håller nycklarna till Claude, ElevenLabs och
  * Gemini, så att läsaren inte behöver några egna.
  *
- * Det är samma worker som The Driver använder (`worker/` i repot `the-driver`). Appen bygger
+ * Det är samma worker som The Driver använder (repot `apps-backend`). Appen bygger
  * sina anrop precis som förut och skickar dem dit i stället för till Anthropic, ElevenLabs och
  * Google; workern lägger på nyckeln och skickar vidare. Prompterna och scheman ligger kvar här.
  *
@@ -10,10 +10,11 @@
  * använder, och har en dagsbudget som delas av alla. När den är slut svarar den 429 till
  * midnatt (UTC), med `BUDGET_ERROR` som felets sort.
  *
- * Den som har lagt in en egen nyckel under Inställningar går förbi servern för just den
- * tjänsten: då går anropen direkt, som innan servern fanns.
+ * Appen har inga egna nycklar. Ljud och omslag som bara finns i webbläsaren kan skickas upp
+ * till servern (`server-upload.service.ts`), där de ligger åt alla.
  *
- * Tom adress stänger av servern. Då krävs egna nycklar, som förut.
+ * Tom adress stänger av servern. Då går det inte att skriva texter, läsa in ljud eller rita
+ * omslag; det som redan finns går att använda.
  */
 export const BACKEND_URL: string = 'https://the-driver-voice.passanger-voice.workers.dev';
 
@@ -28,6 +29,8 @@ export const CLAUDE_URL = route('claude');
 export const VOICE_URL = route('tts');
 /** Dit anropen till Gemini går, i stället för `…/v1beta` hos Google. Tom utan server. */
 export const GEMINI_URL = BACKEND_URL ? `${route('gemini')}/v1beta` : '';
+/** Appens egna filer på servern: `${FILES_URL}/covers/<bok>`. Tom utan server. */
+export const FILES_URL = route('files');
 
 /**
  * Det som står i nyckelns ställe när anropen till Claude går via servern. SDK:t kräver en
