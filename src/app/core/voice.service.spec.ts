@@ -146,6 +146,24 @@ describe('VoiceService', () => {
     expect(calls.every((c) => c.url.includes('/tts/italiano/'))).toBe(true);
   });
 
+  it('tar ett klipp som servern har från v3, under v3, och räknar det inte som inläst', async () => {
+    fakeApi();
+    await voice.refresh();
+    vi.stubGlobal(
+      'fetch',
+      async () =>
+        new Response(new Uint8Array([7]), {
+          headers: { 'X-Source': 'cache', 'X-Clip-Model': 'eleven_v3' },
+        }),
+    );
+    expect(await voice.speak('Ciao!', 'f')).toEqual({
+      bytes: new Uint8Array([7]),
+      tag: 'f:v1/eleven_v3',
+    });
+    expect(voice.characters()).toBe(0);
+    expect(voice.tags('f')).toEqual(['f:v1/eleven_v4', 'f:v1/eleven_v3']);
+  });
+
   it('räknar en kredit per tecken, och säger det, när priset inte är känt', async () => {
     fakeApi();
     await voice.refresh();

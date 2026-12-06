@@ -16,6 +16,11 @@ const PREFERRED: Record<Voice, string> = { f: 'samanta', m: 'daniele' };
  * ljud med en annan modell är en annan inläsning och skulle inte återanvändas.
  */
 export const VOICE_MODEL = 'eleven_v4';
+/**
+ * Äldre modeller vars klipp behålls och används i stället för att läsas in igen. Servern
+ * lämnar ut ett sådant klipp när det inte finns något med `VOICE_MODEL`.
+ */
+export const OLDER_MODELS: readonly string[] = ['eleven_v3'];
 
 /** Behörigheterna appen läser med, utöver inläsningen själv. */
 export type Permission = 'voices_read' | 'models_read' | 'user_read';
@@ -28,6 +33,12 @@ export interface VoiceOption {
 export interface ModelOption extends VoiceOption {
   /** Krediter per tecken — null när ElevenLabs inte säger det. */
   rate: number | null;
+}
+
+/** Ett inläst klipp och etiketten det sparas under — med modellen det faktiskt är läst med. */
+export interface Spoken {
+  bytes: Uint8Array;
+  tag: string;
 }
 
 /** Hur det gick att skicka upp ett klipp: nytt på servern, eller redan där. */
@@ -141,6 +152,12 @@ export class VoiceService {
     return voiceTag(voice, s[voice], VOICE_MODEL);
   }
 
+  /** Etiketterna för en röst med modellen och de äldre modellerna vars klipp används. */
+  tags(voice: Voice): string[] {
+    const id = this.settings()[voice];
+    return [VOICE_MODEL, ...OLDER_MODELS].map((model) => voiceTag(voice, id, model));
+  }
+
   setVoice(voice: Voice, voiceId: string): void {
     this.update({ [voice]: voiceId });
   }
@@ -204,8 +221,12 @@ export class VoiceService {
     this.missing.set(missing);
   }
 
-  /** Läser in en text med en röst och ger tillbaka ljudet som MP3. */
-  async speak(text: string, voice: Voice): Promise<Uint8Array> {
+  /**
+   * Läser in en text med en röst och ger tillbaka ljudet som MP3, med etiketten det hör
+   * till. Finns texten redan på servern med en äldre modell kommer det klippet, och
+   * etiketten säger den modellen — det läses inte in igen.
+   */
+  async speak(text: string, voice: Voice): Promise<Spoken> {
     const s = this.settings();
     const voiceId = s[voice];
     if (!this.viaBackend() || !voiceId) {
@@ -224,6 +245,11 @@ export class VoiceService {
     );
     const bytes = new Uint8Array(await res.arrayBuffer());
     if (!bytes.byteLength) throw new VoiceError('ElevenLabs svarade utan ljud.');
+    const said = res.headers.get('X-Clip-Model') ?? '';
+    const model = OLDER_MODELS.includes(said) ? said : VOICE_MODEL;
+    const tag = voiceTag(voice, voiceId, model);
+    // Det som kom ur serverns lager har redan betalats.
+    if (res.headers.get('X-Source') === 'cache') return { bytes, tag };
     const rate = this.rate();
     const now = this.settings();
     this.update({
@@ -231,7 +257,7 @@ export class VoiceService {
       credits: now.credits + text.length * (rate ?? 1),
       guessed: now.guessed || rate === null,
     });
-    return bytes;
+    return { bytes, tag };
   }
 
   /** Den önskade rösten om den finns på kontot, annars den första som inte är `taken`. */

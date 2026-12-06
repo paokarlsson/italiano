@@ -162,8 +162,11 @@ export class LibraryService {
     );
   });
   /** Egna klipp som inte ligger i något paket än, med båda rösterna. */
-  readonly pendingClips = computed(
-    () => this.store.pending(this.voice.tag('f')) + this.store.pending(this.voice.tag('m')),
+  readonly pendingClips = computed(() =>
+    [...this.voice.tags('f'), ...this.voice.tags('m')].reduce(
+      (n, tag) => n + this.store.pending(tag),
+      0,
+    ),
   );
 
   async load(): Promise<void> {
@@ -261,8 +264,8 @@ export class LibraryService {
       // Ett paket har en röst. Texterna följer med det första paketet.
       let texts = this.pendingTexts();
       const packs: Pack[] = [];
-      for (const voice of ['f', 'm'] as const) {
-        const tag = this.voice.tag(voice);
+      // Klipp inlästa med en äldre modell publiceras under sin egen etikett.
+      for (const tag of [...this.voice.tags('f'), ...this.voice.tags('m')]) {
         const clips = await this.store.unpublished(tag);
         if (!clips.length) continue;
         packs.push(...splitPacks(tag, clips, texts));

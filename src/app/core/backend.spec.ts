@@ -130,7 +130,10 @@ describe('appens server', () => {
       calls = [];
       answer = () => new Response(new Uint8Array([1, 2, 3]));
 
-      expect(await voice.speak('Ciao!', 'f')).toEqual(new Uint8Array([1, 2, 3]));
+      expect(await voice.speak('Ciao!', 'f')).toEqual({
+        bytes: new Uint8Array([1, 2, 3]),
+        tag: 'f:s1/eleven_v4',
+      });
       expect(calls).toEqual([
         {
           url: `${VOICE_URL}/v1/text-to-speech/s1?output_format=mp3_44100_64`,
