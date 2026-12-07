@@ -111,6 +111,23 @@
     </details>
   </div>
 
+  <div class="stat-section-title">Om appen</div>
+  <div class="ai-card" id="om">
+    <p>
+      Italiano Companion drivs av {{ about.owner || 'en privatperson' }}. Texterna, omslagen och
+      rösterna är gjorda med AI: Claude skriver, Gemini ritar och ElevenLabs läser upp.
+    </p>
+    @if (about.email) {
+      <p>
+        Frågor, eller något som delats och borde tas bort:
+        <a [href]="'mailto:' + about.email">{{ about.email }}</a>
+      </p>
+    }
+    <p class="ai-fine">
+      <a href="integritet.html">Integritet: vad som sparas och vart det går →</a>
+    </p>
+  </div>
+
   <div class="stat-section-title">Börja om</div>
   <div class="ai-card">
     <p>Raderar alla framsteg, uppslag och all statistik i den här webbläsaren.</p>

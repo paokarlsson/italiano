@@ -21,6 +21,7 @@ import {
 import { zip } from '../../core/zip';
 import { megabytes } from '../../core/utils';
 import { Topbar } from '../../shared/topbar';
+import { ABOUT } from '../../core/about';
 
 /** Inställningar: nivån, framstegen i Google Drive, det som ligger i webbläsaren och exporten. */
 @Component({
@@ -30,6 +31,8 @@ import { Topbar } from '../../shared/topbar';
   templateUrl: './settings.html',
 })
 export class Settings {
+  /** Vem som driver appen, för «Om appen». */
+  protected readonly about = ABOUT;
   private readonly toast = inject(ToastService);
   private readonly storage = inject(StorageService);
   protected readonly audio = inject(AudioService);

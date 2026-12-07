@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
 import { DataService } from '../../core/data.service';
 import { recommend } from '../../core/recommend';
@@ -33,6 +33,7 @@ export class Fine {
   private readonly leggi = inject(LeggiService);
   private readonly covers = inject(CoverStore);
   private readonly toast = inject(ToastService);
+  private readonly router = inject(Router);
   private readonly data = inject(DataService);
   private readonly stats = inject(StatsService);
   protected readonly shared = inject(SharedService);
@@ -181,11 +182,35 @@ export class Fine {
     const book = this.book();
     if (!book) return;
     const ok = confirm(
-      `Publicera «${book.title}» åt alla? Alla som använder appen får boken, och den går inte att ta tillbaka.`,
+      `Publicera «${book.title}» åt alla? Den granskas först. Sedan får alla som använder appen boken, och du kan inte ta tillbaka den själv.`,
     );
     if (ok && (await this.shared.publishBook(book.id))) {
-      this.toast.show(`«${book.title}» är publicerad`);
+      this.toast.show(this.shared.sentMessage(book.id, book.title));
     } else if (ok && this.shared.error()) {
+      this.toast.show(this.shared.error());
+    }
+  }
+
+  /** Vem som skrev boken: Claude åt läsaren, Claude åt någon annan, eller appen. */
+  protected readonly origin = computed(() => {
+    const own = this.book()?.own;
+    if (!own) return 'Skriven med hjälp av AI';
+    return own.shared ? 'Skriven av Claude · delad av någon' : 'Skriven av Claude åt dig';
+  });
+
+  /** Anmäler en bok som någon annan har delat. Den tas bort här, och granskas på servern. */
+  protected async report(): Promise<void> {
+    const book = this.book();
+    if (!book?.own?.shared) return;
+    const reason = prompt(
+      `Vad är fel med «${book.title}»? Skriv gärna en rad (frivilligt). Boken tas bort här och granskas.`,
+      '',
+    );
+    if (reason === null) return;
+    if (await this.shared.report('books', book.id, reason)) {
+      this.toast.show('Tack. Boken är anmäld och borttagen här.');
+      void this.router.navigateByUrl('/');
+    } else if (this.shared.error()) {
       this.toast.show(this.shared.error());
     }
   }

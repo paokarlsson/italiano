@@ -116,7 +116,12 @@
 
         <div class="lt-tools">
           @if (canListen()) {
-            <button type="button" [class.on]="speaking()" (click)="toggleSpeech()">
+            <button
+              type="button"
+              [class.on]="speaking()"
+              title="Uppläst med AI-röst"
+              (click)="toggleSpeech()"
+            >
               {{ speaking() ? '■ Tyst' : '▶ Lyssna' }}
             </button>
           }

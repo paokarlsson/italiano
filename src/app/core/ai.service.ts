@@ -28,7 +28,7 @@ import {
   RawDeckQuestions,
 } from './ai-deck';
 import { EXPLAIN_SYSTEM } from './ai-explain';
-import { BUDGET_ERROR, CLAUDE_URL, VIA_BACKEND } from './backend';
+import { BUDGET_ERROR, budgetMessage, CLAUDE_URL, VIA_BACKEND } from './backend';
 import { areasOf, Lean, leanOf } from './placement';
 import { PlacementService } from './placement.service';
 import {
@@ -72,13 +72,13 @@ export const AI_MODELS: readonly {
   note: string;
   price: [number, number];
 }[] = [
-  { id: 'claude-opus-5-5', label: 'Opus 5.5', note: 'den som används', price: [4, 20] },
-  { id: 'claude-sonnet-5-5', label: 'Sonnet 5.5', note: 'ungefär halva priset', price: [2, 10] },
+  { id: 'claude-opus-5-5', label: 'Opus 5.5', note: 'dubbla priset', price: [4, 20] },
+  { id: 'claude-sonnet-5-5', label: 'Sonnet 5.5', note: 'den som används', price: [2, 10] },
   { id: 'claude-haiku-5-5', label: 'Haiku 5.5', note: 'billigast', price: [0.1, 0.5] },
 ];
 
 /** Modellen allt skrivs med. Den väljs inte i appen. */
-const DEFAULT_MODEL: AiModel = 'claude-opus-5-5';
+const DEFAULT_MODEL: AiModel = 'claude-sonnet-5-5';
 
 interface AiSettings {
   model: AiModel;
@@ -740,10 +740,7 @@ export async function describe(error: unknown): Promise<AiError> {
   }
   // Serverns eget besked, inte ett av Anthropics — därför utanför SDK:ts typer.
   if (error instanceof Anthropic.RateLimitError && (error.type as string | null) === BUDGET_ERROR) {
-    return new AiError(
-      'rate-limit',
-      'Appens dagsbudget för Claude är slut. Den öppnar igen vid midnatt (UTC). Med en egen nyckel under Inställningar går det att fortsätta nu.',
-    );
+    return new AiError('rate-limit', budgetMessage(error.message, ' för Claude'));
   }
   if (error instanceof Anthropic.RateLimitError) {
     return new AiError('rate-limit', 'För många anrop just nu. Vänta en stund och försök igen.');

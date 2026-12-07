@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Voice } from '../models/leggi.models';
 import { voiceTag } from './clip';
-import { BUDGET_ERROR, VOICE_URL } from './backend';
+import { BUDGET_ERROR, budgetMessage, VOICE_URL } from './backend';
 import { StorageService } from './storage.service';
 
 const VOICE_KEY = 'it_companion_voice_v1';
@@ -295,9 +295,7 @@ export class VoiceService {
       /* inget läsbart svar */
     }
     if (status === BUDGET_ERROR) {
-      throw new VoiceError(
-        'Appens dagsbudget för ljud är slut. Den öppnar igen vid midnatt (UTC).',
-      );
+      throw new VoiceError(budgetMessage(detail, ' för ljud'));
     }
     const said = detail ? ` ElevenLabs säger: «${detail}»` : '';
     if (/permission/i.test(status + ' ' + detail)) {

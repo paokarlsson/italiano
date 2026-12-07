@@ -176,16 +176,16 @@ Detta görs i apps-backend och på kontona, men hör till lanseringen:
 
 **För utvärderingen (liten grupp):**
 
-- [ ] Steg 2: typsnitten i appen
-- [ ] Steg 3: `integritet.html`, länkar och «Om appen»
-- [ ] Steg 1.1–1.4: Branding ifylld, appen publicerad eller testanvändare inlagda, README
-- [ ] Steg 5, nu: välj a eller b för delningen
-- [ ] Steg 4: AI-märkningen
+- [x] Steg 2: typsnitten i appen
+- [x] Steg 3: `integritet.html`, länkar och «Om appen» (namn och e-post fylls i i `integritet.html` och `core/about.ts`)
+- [ ] Steg 1.1–1.4: Branding ifylld, appen publicerad eller testanvändare inlagda (README är klar)
+- [x] Steg 5, nu: behövs inte, granskningen är byggd
+- [x] Steg 4: AI-märkningen
 
 **Före en bred lansering:**
 
 - [ ] Steg 0: egen domän bestämd och flyttad
 - [ ] Steg 1.5: varumärkesverifiering
-- [ ] Steg 5, efter granskning: väntande, Anmäl, `removed`
-- [ ] Steg 6: modell, påfyllning och kvot per besökare
+- [x] Steg 5, efter granskning: väntande, Anmäl, `removed`
+- [x] Steg 6: Sonnet förvald, högst fyra beställningar per besök, $1,50 per besökare och dag
 - [ ] Steg 7: Gemini och ElevenLabs kontrollerade

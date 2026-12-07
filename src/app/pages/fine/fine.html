@@ -7,6 +7,7 @@
     <div class="fine-back" [class.unfinished]="!s.done">
       @if (cover(); as c) {
         <img class="fine-cover" [src]="c" [alt]="'Omslaget till ' + b.title" />
+        <p class="fine-ai">Omslag ritat med AI</p>
       }
       @if (s.read) {
         <div class="fine-word" lang="it">{{ s.done ? 'Fine.' : 'Quasi…' }}</div>
@@ -15,6 +16,7 @@
       @if (b.sv) {
         <p class="fine-blurb">{{ b.sv }}</p>
       }
+      <p class="fine-meta">{{ origin() }}</p>
       @if (b.own?.sequel; as q) {
         <p class="fine-meta">
           Uppföljare till <i lang="it">{{ q.title }}</i>
@@ -122,6 +124,9 @@
           <a [routerLink]="n.link">Nästa bok: {{ n.title }}</a> ·
         }
         <button type="button" (click)="share()">Dela att du har läst den</button>
+        @if (b.own?.shared && shared.canShare) {
+          · <button type="button" (click)="report()">Anmäl boken</button>
+        }
       </p>
     }
 

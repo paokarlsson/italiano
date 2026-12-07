@@ -9,7 +9,7 @@ import { StatsService } from './stats.service';
 /** Så många olästa texter från Claude som ska ligga färdiga. */
 export const STOCK_TARGET = 2;
 /** Tak för beställningar i bakgrunden per besök — ett skydd om något skulle gå i ring. */
-export const MAX_JOBS = 12;
+export const MAX_JOBS = 4;
 /** Det som sägs före statusraden när beställningen inte är läsarens egen. */
 const LABEL = 'Fyller på · ';
 
