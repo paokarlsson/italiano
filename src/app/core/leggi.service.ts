@@ -44,7 +44,7 @@ export class LeggiService {
   private readonly _progress = signal<LeggiProgress>(EMPTY);
   private _lexicon: Record<string, LexEntry> = {};
   private names: string[] = [];
-  /** Texten som delades och bitarna den gav — en omskriven sida är en annan text. */
+  /** Texten som delades och bitarna den gav — en ny text med samma id ger nya bitar. */
   private readonly tokenCache = new Map<string, { text: Lettura; tokens: Token[][] }>();
 
   /** De inbyggda texterna, i läsordning. */
@@ -100,7 +100,6 @@ export class LeggiService {
     this._texts();
     const own = this._userTexts();
     const stories = this.storyStore.stories();
-    const adapted = Object.values(this.storyStore.adapted());
     const load: Record<PillarId, { seen: number; looked: number }> = {
       D1: { seen: 0, looked: 0 },
       D2: { seen: 0, looked: 0 },
@@ -112,7 +111,7 @@ export class LeggiService {
       // Den inbyggda ordlistan först; annars den egna text där formen står.
       const entry = Object.hasOwn(this._lexicon, key)
         ? this._lexicon[key]
-        : [...stories, ...own, ...adapted].find((t) => Object.hasOwn(t.lexicon, key))?.lexicon[key];
+        : [...stories, ...own].find((t) => Object.hasOwn(t.lexicon, key))?.lexicon[key];
       if (!entry || !load[entry.p]) continue;
       load[entry.p].seen += word.seen;
       load[entry.p].looked += word.looked;
@@ -304,11 +303,10 @@ export class LeggiService {
     return this.names;
   }
 
-  /** En text — inbyggd, en sida i följetongen (omskriven åt läsaren om den är det), eller egen. */
+  /** En text — inbyggd, en sida i följetongen, eller egen. */
   text(id: string): Lettura | undefined {
     return (
       this._texts().find((t) => t.id === id) ??
-      this.storyStore.adaptation(id) ??
       this.storyStore.page(id) ??
       this._userTexts().find((t) => t.id === id)
     );
@@ -370,6 +368,7 @@ export class LeggiService {
         words: keys.length,
         looked: lookedCount,
         times: (before.texts[id]?.times ?? 0) + 1,
+        ...this.edition(id),
       },
     };
     this.saveProgress({ texts, words, level });
@@ -390,9 +389,41 @@ export class LeggiService {
     const prev = before.texts[id];
     const texts = {
       ...before.texts,
-      [id]: { at: Date.now(), words: 0, looked: 0, times: (prev?.times ?? 0) + 1 },
+      [id]: {
+        at: Date.now(),
+        words: 0,
+        looked: 0,
+        times: (prev?.times ?? 0) + 1,
+        ...this.edition(id),
+      },
     };
     this.saveProgress({ ...before, texts });
+  }
+
+  /**
+   * Tar bort det som lästes och hördes i en äldre utgåva av en bok som följer med appen —
+   * också sidor som inte finns kvar. Anropas vid uppstarten, när böckerna är inlästa.
+   */
+  forgetOldEditions(): void {
+    const before = this._progress();
+    const texts = { ...before.texts };
+    let changed = false;
+    for (const story of this.storyStore.stories()) {
+      if (!story.edition || story.own) continue;
+      for (const [id, state] of Object.entries(texts)) {
+        if (id.startsWith(`${story.id}-`) && (state.edition ?? 1) < story.edition) {
+          delete texts[id];
+          changed = true;
+        }
+      }
+    }
+    if (changed) this.saveProgress({ ...before, texts });
+  }
+
+  /** Utgåvan att bokföra en läsning i, om texten hör till en bok med utgåva. */
+  private edition(id: string): { edition?: number } {
+    const item = this.storyStore.item(id);
+    return item?.story.edition ? { edition: item.story.edition } : {};
   }
 
   /** De öppna orden med uppslag och sammanhang, mest uppslagna först. */
@@ -465,7 +496,7 @@ export class LeggiService {
    * ord förklarat i sitt sammanhang, och «l'» kan vara ett pronomen i stället för en artikel.
    */
   private lexiconFor(id: string): Record<string, LexEntry> {
-    const own = this._userTexts().find((t) => t.id === id) ?? this.storyStore.adaptation(id);
+    const own = this._userTexts().find((t) => t.id === id);
     if (own) return own.lexicon;
     const item = this.storyStore.item(id);
     return item?.kind === 'page'

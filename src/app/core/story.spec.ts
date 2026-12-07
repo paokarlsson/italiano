@@ -5,6 +5,8 @@ import story from '../../../public/data/storie/alba-luca.json';
 import valigia from '../../../public/data/storie/valigia-blu.json';
 import cane from '../../../public/data/storie/cane-di-nessuno.json';
 import bella from '../../../public/data/storie/ciao-bella.json';
+import hjalmarBook from '../../../public/data/storie/hjalmar.json';
+import tommasoBook from '../../../public/data/storie/tommaso.json';
 import { LettureData, StoryData, Voice } from '../models/leggi.models';
 import { Pillar } from '../models/quiz.models';
 import { checkPage, plainText } from './story-check';
@@ -15,8 +17,17 @@ const data = story as StoryData;
 const short = valigia as StoryData;
 const dog = cane as StoryData;
 const bar = bella as StoryData;
+const hjalmar = hjalmarBook as StoryData;
+const tommaso = tommasoBook as StoryData;
 const base = letture as LettureData;
 const pillars = appData as Pillar[];
+
+describe('böckerna som följer med appen', () => {
+  it('är fasta texter: ingen kanon att skriva om sidorna efter', () => {
+    for (const book of [data, short, dog, bar, hjalmar, tommaso])
+      expect(Object.keys(book), book.id).not.toContain('canon');
+  });
+});
 
 /**
  * Sidplanen ur docs/alba-luca/alba-luca-leggi.md (avsnitt 4 och 5): vem som berättar, på
@@ -24,9 +35,9 @@ const pillars = appData as Pillar[];
  * här planen — testet fångar det som glider.
  */
 const PLAN: Record<string, { voice: Voice; level: number; locked?: string[] }> = {
-  'alba-luca-00-1': { voice: 'f', level: 1 },
-  'alba-luca-00-2': { voice: 'm', level: 1 },
-  'alba-luca-00-3': { voice: 'f', level: 2 },
+  'alba-luca-00-1': { voice: 'f', level: 3 },
+  'alba-luca-00-2': { voice: 'm', level: 3 },
+  'alba-luca-00-3': { voice: 'f', level: 3 },
   'alba-luca-01-1': { voice: 'f', level: 3 },
   'alba-luca-01-2': { voice: 'f', level: 3, locked: ['Sto bene'] },
   'alba-luca-01-3': { voice: 'f', level: 3 },
@@ -90,15 +101,15 @@ const PLAN: Record<string, { voice: Voice; level: number; locked?: string[] }> =
     level: 5,
     locked: ['Non sono brava in questo.', 'Ma voglio imparare.', 'Con te.'],
   },
-  'alba-luca-12-1': { voice: 'm', level: 6 },
-  'alba-luca-12-2': { voice: 'm', level: 6 },
-  'alba-luca-13-1': { voice: 'm', level: 6, locked: ['Non siamo quelli di settembre.'] },
-  'alba-luca-13-2': { voice: 'm', level: 6 },
+  'alba-luca-12-1': { voice: 'm', level: 5 },
+  'alba-luca-12-2': { voice: 'm', level: 5 },
+  'alba-luca-13-1': { voice: 'm', level: 5, locked: ['Non siamo quelli di settembre.'] },
+  'alba-luca-13-2': { voice: 'm', level: 5 },
   'alba-luca-13-3': {
     voice: 'f',
-    level: 6,
+    level: 5,
     locked: [
-      'La dimenticherò il lunedì.',
+      'La dimentico il lunedì.',
       'Lo so.',
       'Ho ancora paura.',
       'Ma non di te.',
@@ -106,11 +117,11 @@ const PLAN: Record<string, { voice: Voice; level: number; locked?: string[] }> =
       'Sto bene',
     ],
   },
-  'alba-luca-14-1': { voice: 'f', level: 6 },
+  'alba-luca-14-1': { voice: 'f', level: 5 },
   'alba-luca-14-2': {
     voice: 'm',
-    level: 6,
-    locked: ['Potrei dire che ti amo, ma stasera è meglio così.', 'Sei qui.'],
+    level: 5,
+    locked: ['Posso dire che ti amo, ma stasera è meglio così.', 'Sei qui.'],
   },
 };
 
@@ -160,6 +171,8 @@ describe.each([
   { name: 'La valigia blu', data: short },
   { name: 'Il cane di nessuno', data: dog },
   { name: 'Ciao, bella!', data: bar },
+  { name: 'Io sono qui', data: hjalmar },
+  { name: 'Il treno delle nove', data: tommaso },
 ])('$name', ({ data }) => {
   const pages = data.chapters.flatMap((c) => c.pages);
   const songs = data.chapters.flatMap((c) => c.songs);
@@ -225,6 +238,10 @@ describe.each([
         expect(line.sv.trim(), `${song.id}: ${line.it}`).toBeTruthy();
       }
       if (song.spotify) expect(song.spotify).toMatch(/^https:\/\/open\.spotify\.com\/track\//);
+      if (song.cantabile)
+        expect(song.cantabile).toMatch(
+          /^https:\/\/paokarlsson\.github\.io\/cantabile\/\?lat=[a-z0-9-]+$/,
+        );
     }
   });
 });
@@ -238,7 +255,6 @@ describe.each([
 
   it('föreslås tidigt i grundkursen och ligger på de två första nivåerna', () => {
     expect(short.course).toBe(true);
-    expect(short.canon ?? []).toEqual([]);
     for (const page of pages) expect([1, 2], page.id).toContain(page.level);
     const levels = pages.map((p) => p.level);
     expect(levels, 'nivån stiger aldrig tillbaka').toEqual([...levels].sort());
@@ -254,6 +270,119 @@ describe.each([
         expect(page.part).toBe(j + 1);
       });
     });
+  });
+
+  it('varierar vilket svar som är rätt', () => {
+    expect(new Set(pages.map((p) => p.question.answer)).size).toBe(3);
+  });
+});
+
+/**
+ * Albumets låtar i albumordning: kapitlen heter som låtarna och följer skivan. Se
+ * docs/hjalmar/hjalmar-plan.md.
+ */
+const ALBUM_1 = [
+  ['buonasera-citta', 'Buonasera città'],
+  ['che-cosa-fai', 'Che cosa fai'],
+  ['ancora-qui', 'Ancora qui'],
+  ['telefono-muto', 'Telefono muto'],
+  ['non-parlo', 'Non parlo'],
+  ['buongiorno', 'Buongiorno'],
+  ['casa-mia', 'Casa mia'],
+  ['lei-non-e-qui', 'Lei non è qui'],
+  ['la-bambina-e-la-mela', 'La bambina e la mela'],
+  ['questo-giorno', 'Questo giorno'],
+  ['bar-vuoto', 'Bar vuoto'],
+  ['voi-non-capite', 'Voi non capite'],
+];
+
+describe('Io sono qui', () => {
+  const pages = hjalmar.chapters.flatMap((c) => c.pages);
+
+  it('följer albumet: ett kapitel per låt, i albumordning, med låttiteln som rubrik', () => {
+    hjalmar.chapters.forEach((chapter, i) => {
+      const [lat, title] = ALBUM_1[i];
+      expect(chapter.n).toBe(i + 1);
+      expect(chapter.title).toBe(title);
+      expect(chapter.songs.map((s) => s.title)).toEqual([title]);
+      expect(chapter.songs[0].cantabile).toBe(
+        `https://paokarlsson.github.io/cantabile/?lat=${lat}`,
+      );
+      expect(chapter.songs[0].spotify).toBeTruthy();
+    });
+  });
+
+  it('har sidorna i ordning, utan luckor', () => {
+    for (const chapter of hjalmar.chapters) {
+      chapter.pages.forEach((page, j) => {
+        expect(page.id).toBe(`hjalmar-${String(chapter.n).padStart(2, '0')}-${j + 1}`);
+        expect(page.chapter).toBe(chapter.n);
+        expect(page.part).toBe(j + 1);
+      });
+    }
+  });
+
+  it('stiger från nivå 1 till 3 och går aldrig tillbaka', () => {
+    const levels = pages.map((p) => p.level);
+    expect(levels[0]).toBe(1);
+    for (const n of levels) expect([1, 2, 3]).toContain(n);
+    expect(levels, 'nivån stiger aldrig tillbaka').toEqual([...levels].sort());
+  });
+
+  it('varierar vilket svar som är rätt', () => {
+    expect(new Set(pages.map((p) => p.question.answer)).size).toBe(3);
+  });
+});
+
+/** Pop per ogni momento 2 i albumordning — se docs/lontano-2/plan.md. */
+const ALBUM_2 = [
+  ['tavolo-blu', 'Tavolo blu'],
+  ['pizza-e-pane', 'Pizza e pane'],
+  ['la-notte-va-via', 'La notte va via'],
+  ['quindici', 'Quindici'],
+  ['al-ristorante', 'Al ristorante'],
+  ['treni-nella-notte', 'Treni nella notte'],
+  ['caffe-in-stazione', 'Caffè in stazione'],
+  ['vecchia-maglietta-blu', 'Vecchia maglietta blu'],
+  ['come-quella-sera', 'Come quella sera'],
+  ['luci-sopra-me', 'Luci sopra me'],
+  ['amico-tuo', 'Amico tuo'],
+  ['treno-delle-nove', 'Treno delle nove'],
+  ['due-luci-nella-notte', 'Due luci nella notte'],
+];
+
+describe('Il treno delle nove', () => {
+  const pages = tommaso.chapters.flatMap((c) => c.pages);
+
+  it('följer albumet: ett kapitel per låt, i albumordning, med låttiteln som rubrik', () => {
+    expect(tommaso.chapters.map((c) => c.title)).toEqual(ALBUM_2.map(([, title]) => title));
+    tommaso.chapters.forEach((chapter, i) => {
+      const [lat, title] = ALBUM_2[i];
+      expect(chapter.n).toBe(i + 1);
+      expect(chapter.songs.map((s) => s.title)).toEqual([title]);
+      expect(chapter.songs[0].cantabile).toBe(
+        `https://paokarlsson.github.io/cantabile/?lat=${lat}`,
+      );
+      expect(chapter.songs[0].spotify).toBeTruthy();
+    });
+  });
+
+  it('har sidorna i ordning, utan luckor', () => {
+    for (const chapter of tommaso.chapters) {
+      chapter.pages.forEach((page, j) => {
+        expect(page.id).toBe(`tommaso-${String(chapter.n).padStart(2, '0')}-${j + 1}`);
+        expect(page.chapter).toBe(chapter.n);
+        expect(page.part).toBe(j + 1);
+      });
+    }
+  });
+
+  it('stiger från nivå 2 till 4 och går aldrig tillbaka', () => {
+    const levels = pages.map((p) => p.level);
+    expect(levels[0]).toBe(2);
+    expect(levels.at(-1)).toBe(4);
+    for (const n of levels) expect([2, 3, 4]).toContain(n);
+    expect(levels, 'nivån stiger aldrig tillbaka').toEqual([...levels].sort());
   });
 
   it('varierar vilket svar som är rätt', () => {

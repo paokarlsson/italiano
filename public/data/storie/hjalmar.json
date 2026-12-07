@@ -1,0 +1,4418 @@
+{
+  "id": "hjalmar",
+  "title": "Io sono qui",
+  "sv": "En svensk tjugoåring med nästan ingen italienska, ett år ensam i Rom — en följetong i tolv låtar ur Lontanos «Pop per ogni momento 1».",
+  "cover": "Rom i skymningen sett från terrassen på Gianicolo: ett hav av tak och kupoler, gatorna som tänds en efter en under en sönderriven orange himmel. Vid stenbalustraden, liten och sedd bakifrån, står en lång, gänglig ung man med ljust hår i grön parkas och liten svart ryggsäck, med en mörk telefon i handen. En gammal gatlykta har just tänts bredvid honom. Romantisk, lite ensam stämning.",
+  "names": [
+    "hjalmar",
+    "viktor",
+    "gianicolo",
+    "tevere",
+    "svezia",
+    "ialmar",
+    "matteo",
+    "ostia",
+    "marta",
+    "italia"
+  ],
+  "lexicon": {
+    "adesso": {
+      "p": "D1",
+      "sv": "nu",
+      "deck": "D1.9"
+    },
+    "ancora": {
+      "p": "D1",
+      "sv": "fortfarande, ännu",
+      "deck": "D1.9"
+    },
+    "come": {
+      "p": "D1",
+      "sv": "hur? hur sa?",
+      "note": "«Come?» = va? hur sa?",
+      "deck": "D1.8"
+    },
+    "dal": {
+      "p": "D1",
+      "sv": "från",
+      "note": "da + il · lontana dal centro = långt från centrum",
+      "deck": "D1.6"
+    },
+    "delle": {
+      "p": "D1",
+      "sv": "-s, av",
+      "note": "di + le · le luci delle strade = gatornas ljus",
+      "deck": "D1.6"
+    },
+    "gli": {
+      "p": "D1",
+      "sv": "bestämd artikel, maskulin plural",
+      "note": "gli före vokal och s+konsonant: gli occhiali, gli altri",
+      "deck": "D1.4"
+    },
+    "le": {
+      "p": "D1",
+      "sv": "bestämd artikel, feminin plural",
+      "note": "le luci = ljusen",
+      "deck": "D1.4"
+    },
+    "lì": {
+      "p": "D1",
+      "sv": "där",
+      "note": "qui = här, lì = där",
+      "deck": "D1.9"
+    },
+    "loro": {
+      "p": "D1",
+      "sv": "de, dem",
+      "deck": "D1.3"
+    },
+    "mi dispiace": {
+      "p": "D1",
+      "sv": "förlåt, jag är ledsen",
+      "note": "fast fras",
+      "deck": "D1.11"
+    },
+    "no": {
+      "p": "D1",
+      "sv": "nej, inte",
+      "note": "Io no = inte jag",
+      "deck": "D1.14"
+    },
+    "noi": {
+      "p": "D1",
+      "sv": "vi",
+      "deck": "D1.3"
+    },
+    "più": {
+      "p": "D1",
+      "sv": "plus; mest",
+      "note": "dieci più uno = tio plus en · il più giovane = den yngste",
+      "deck": "D1.9"
+    },
+    "solo": {
+      "p": "D1",
+      "sv": "bara; ensam",
+      "note": "sono solo = jag är ensam · solo due mesi = bara två månader",
+      "deck": "D1.9"
+    },
+    "sotto di me": {
+      "p": "D1",
+      "sv": "nedanför mig",
+      "note": "sotto = under",
+      "deck": "D1.5"
+    },
+    "su": {
+      "p": "D1",
+      "sv": "på",
+      "deck": "D1.5"
+    },
+    "sul": {
+      "p": "D1",
+      "sv": "på",
+      "note": "su + il · sul Gianicolo = uppe på Gianicolo",
+      "deck": "D1.6"
+    },
+    "tu": {
+      "p": "D1",
+      "sv": "du",
+      "deck": "D1.3"
+    },
+    "tutti": {
+      "p": "D1",
+      "sv": "alla",
+      "deck": "D1.9"
+    },
+    "un po'": {
+      "p": "D1",
+      "sv": "lite",
+      "note": "un po' fredda = lite kall",
+      "deck": "D1.11"
+    },
+    "va bene": {
+      "p": "D1",
+      "sv": "det går bra, okej",
+      "note": "fast fras",
+      "deck": "D1.11"
+    },
+    "in alto": {
+      "p": "D1",
+      "sv": "högt upp, uppe",
+      "deck": "D1.5"
+    },
+    "di fretta": {
+      "p": "D1",
+      "sv": "bråttom",
+      "note": "essere di fretta = ha bråttom",
+      "deck": "D1.5"
+    },
+    "in fila": {
+      "p": "D1",
+      "sv": "på rad",
+      "deck": "D1.5"
+    },
+    "piacere": {
+      "p": "D1",
+      "sv": "trevligt att träffas",
+      "note": "säger man när man hälsar första gången",
+      "deck": "D1.11"
+    },
+    "mi chiamo": {
+      "p": "D3",
+      "sv": "jag heter",
+      "note": "chiamarsi · ordagrant: jag kallar mig",
+      "deck": "D3.13"
+    },
+    "che cosa fai": {
+      "p": "D1",
+      "sv": "vad gör du?",
+      "note": "fai = du gör (fare) · ofta: vad jobbar du med?",
+      "deck": "D1.8"
+    },
+    "sei": {
+      "p": "D1",
+      "sv": "du är",
+      "note": "essere · tu sei",
+      "deck": "D1.2"
+    },
+    "siamo": {
+      "p": "D1",
+      "sv": "vi är",
+      "note": "essere · noi siamo · siamo in dieci = vi är tio",
+      "deck": "D1.2"
+    },
+    "hanno": {
+      "p": "D1",
+      "sv": "de har",
+      "note": "avere · loro hanno — h:et hörs inte",
+      "deck": "D1.2"
+    },
+    "anni": {
+      "p": "D3",
+      "sv": "år",
+      "note": "ann·i — plural av anno · avere … anni = vara … år",
+      "deck": "D3.2"
+    },
+    "fredda": {
+      "p": "D3",
+      "sv": "kall",
+      "note": "fredd·a — feminin av freddo",
+      "deck": "D3.3"
+    },
+    "lontana": {
+      "p": "D3",
+      "sv": "långt borta",
+      "note": "lontan·a — feminin av lontano",
+      "deck": "D3.3"
+    },
+    "lontani": {
+      "p": "D3",
+      "sv": "långt borta",
+      "note": "lontan·i — maskulin plural av lontano",
+      "deck": "D3.3"
+    },
+    "luci": {
+      "p": "D3",
+      "sv": "ljus, lampor",
+      "note": "luc·i — plural av la luce",
+      "deck": "D3.2"
+    },
+    "strade": {
+      "p": "D3",
+      "sv": "gator",
+      "note": "strad·e — plural av strada: -a blir -e",
+      "deck": "D3.2"
+    },
+    "gialle": {
+      "p": "D3",
+      "sv": "gula",
+      "note": "giall·e — feminin plural av giallo",
+      "deck": "D3.3"
+    },
+    "nero": {
+      "p": "D3",
+      "sv": "svart",
+      "note": "ner·o — maskulin · nera om en feminin sak",
+      "deck": "D3.3"
+    },
+    "grandi": {
+      "p": "D3",
+      "sv": "stora; vuxna",
+      "note": "grand·i — plural av grande · noi siamo grandi = vi är vuxna",
+      "deck": "D3.3"
+    },
+    "primo": {
+      "p": "D3",
+      "sv": "första",
+      "note": "prim·o — maskulin · prima om en feminin sak: la prima sera",
+      "deck": "D3.3"
+    },
+    "prima": {
+      "p": "D3",
+      "sv": "första",
+      "note": "prim·a — feminin av primo: la prima sera",
+      "deck": "D3.3"
+    },
+    "vecchia": {
+      "p": "D3",
+      "sv": "gammal",
+      "note": "vecchi·a — feminin av vecchio",
+      "deck": "D3.3"
+    },
+    "vecchio": {
+      "p": "D3",
+      "sv": "gammal",
+      "note": "vecchi·o — maskulin · vecchia om en feminin sak",
+      "deck": "D3.3"
+    },
+    "calda": {
+      "p": "D3",
+      "sv": "varm",
+      "note": "cald·a — feminin av caldo",
+      "deck": "D3.3"
+    },
+    "altri": {
+      "p": "D3",
+      "sv": "andra",
+      "note": "altr·i — maskulin plural av altro · gli altri = de andra",
+      "deck": "D3.3"
+    },
+    "stranieri": {
+      "p": "D3",
+      "sv": "utlänningar",
+      "note": "stranier·i — plural av straniero",
+      "deck": "D3.2"
+    },
+    "simpatica": {
+      "p": "D3",
+      "sv": "trevlig",
+      "note": "simpatic·a — feminin av simpatico",
+      "deck": "D3.3"
+    },
+    "muta": {
+      "p": "D3",
+      "sv": "stum",
+      "note": "mut·a — feminin av muto · una lettera muta = en bokstav som inte hörs",
+      "deck": "D3.3"
+    },
+    "mesi": {
+      "p": "D3",
+      "sv": "månader",
+      "note": "mes·i — plural av il mese",
+      "deck": "D3.2"
+    },
+    "giorni": {
+      "p": "D3",
+      "sv": "dagar",
+      "note": "giorn·i — plural av giorno",
+      "deck": "D3.2"
+    },
+    "lunghi": {
+      "p": "D3",
+      "sv": "långa",
+      "note": "lungh·i — plural av lungo: h:et behåller g-ljudet",
+      "deck": "D3.3"
+    },
+    "lunga": {
+      "p": "D3",
+      "sv": "lång",
+      "note": "lung·a — feminin av lungo",
+      "deck": "D3.3"
+    },
+    "lungo": {
+      "p": "D3",
+      "sv": "lång",
+      "note": "lung·o — maskulin · lunga om en feminin sak",
+      "deck": "D3.3"
+    },
+    "vuoti": {
+      "p": "D3",
+      "sv": "tomma",
+      "note": "vuot·i — plural av vuoto",
+      "deck": "D3.3"
+    },
+    "grigia": {
+      "p": "D3",
+      "sv": "grå",
+      "note": "grigi·a — feminin av grigio",
+      "deck": "D3.3"
+    },
+    "grigio": {
+      "p": "D3",
+      "sv": "grå",
+      "note": "grigi·o — maskulin · grigia om en feminin sak",
+      "deck": "D3.3"
+    },
+    "bambini": {
+      "p": "D3",
+      "sv": "barn",
+      "note": "bambin·i — plural av bambino",
+      "deck": "D3.2"
+    },
+    "fermo": {
+      "p": "D3",
+      "sv": "stilla",
+      "note": "ferm·o — som står still · ferma om en kvinna",
+      "deck": "D3.3"
+    },
+    "lento": {
+      "p": "D3",
+      "sv": "långsam",
+      "note": "lent·o — maskulin · lenta om en feminin sak",
+      "deck": "D3.3"
+    },
+    "silenzioso": {
+      "p": "D2",
+      "sv": "tyst",
+      "note": "silent → silenzioso: -oso = -ous",
+      "deck": "D2.4"
+    },
+    "arancione": {
+      "p": "D2",
+      "sv": "orange",
+      "note": "arancia = apelsin → arancione",
+      "deck": "D2.10"
+    },
+    "telefono": {
+      "p": "D2",
+      "sv": "telefon",
+      "deck": "D2.10"
+    },
+    "italiano": {
+      "p": "D2",
+      "sv": "italienska; italiensk",
+      "deck": "D2.10"
+    },
+    "classe": {
+      "p": "D2",
+      "sv": "klass, klassrum",
+      "deck": "D2.10"
+    },
+    "infermiera": {
+      "p": "D2",
+      "sv": "sjuksköterska",
+      "note": "infirmary → infermiera",
+      "deck": "D2.10"
+    },
+    "medico": {
+      "p": "D2",
+      "sv": "läkare",
+      "note": "medic → medico",
+      "deck": "D2.8"
+    },
+    "corso": {
+      "p": "D2",
+      "sv": "kurs",
+      "note": "course → corso",
+      "deck": "D2.10"
+    },
+    "novembre": {
+      "p": "D2",
+      "sv": "november",
+      "deck": "D2.10"
+    },
+    "lettera": {
+      "p": "D2",
+      "sv": "bokstav",
+      "note": "letter → lettera",
+      "deck": "D2.10"
+    },
+    "bicicletta": {
+      "p": "D2",
+      "sv": "cykel",
+      "note": "bicycle → bicicletta",
+      "deck": "D2.10"
+    },
+    "svedese": {
+      "p": "D2",
+      "sv": "svensk",
+      "note": "-ese = -isk: svedese, inglese, francese",
+      "deck": "D2.10"
+    },
+    "nord": {
+      "p": "D2",
+      "sv": "norr",
+      "note": "al nord = i norr",
+      "deck": "D2.10"
+    },
+    "venti": {
+      "p": "D4",
+      "sv": "tjugo",
+      "deck": "D4.12"
+    },
+    "dieci": {
+      "p": "D4",
+      "sv": "tio",
+      "note": "siamo in dieci = vi är tio stycken",
+      "deck": "D4.12"
+    },
+    "anno": {
+      "p": "D4",
+      "sv": "år",
+      "note": "per un anno = i ett år",
+      "deck": "D4.5"
+    },
+    "camera": {
+      "p": "D4",
+      "sv": "rum",
+      "note": "falsk vän: inte kamera",
+      "deck": "D4.7"
+    },
+    "sesto": {
+      "p": "D4",
+      "sv": "sjätte",
+      "note": "al sesto piano = på sjätte våningen",
+      "deck": "D4.12"
+    },
+    "piano": {
+      "p": "D4",
+      "sv": "våning",
+      "note": "piano = våning (och: långsamt, tyst)",
+      "deck": "D4.6"
+    },
+    "cielo": {
+      "p": "D4",
+      "sv": "himmel",
+      "deck": "D4.9"
+    },
+    "mano": {
+      "p": "D4",
+      "sv": "hand",
+      "note": "la mano — feminin trots -o · in mano = i handen",
+      "deck": "D4.4"
+    },
+    "lunedì": {
+      "p": "D4",
+      "sv": "måndag",
+      "deck": "D4.5"
+    },
+    "scuola": {
+      "p": "D4",
+      "sv": "skola",
+      "deck": "D4.7"
+    },
+    "insegnante": {
+      "p": "D4",
+      "sv": "lärare",
+      "note": "l'insegnante = läraren, både om en man och en kvinna",
+      "deck": "D4.3"
+    },
+    "signora": {
+      "p": "D4",
+      "sv": "dam, fru",
+      "deck": "D4.3"
+    },
+    "occhiali": {
+      "p": "D4",
+      "sv": "glasögon",
+      "note": "alltid plural: gli occhiali",
+      "deck": "D4.7"
+    },
+    "giovane": {
+      "p": "D4",
+      "sv": "ung",
+      "note": "il più giovane = den yngste",
+      "deck": "D4.10"
+    },
+    "domanda": {
+      "p": "D4",
+      "sv": "fråga",
+      "deck": "D4.7"
+    },
+    "figlia": {
+      "p": "D4",
+      "sv": "dotter",
+      "deck": "D4.3"
+    },
+    "figlio": {
+      "p": "D4",
+      "sv": "son",
+      "deck": "D4.3"
+    },
+    "sorriso": {
+      "p": "D4",
+      "sv": "leende",
+      "deck": "D4.4"
+    },
+    "turno": {
+      "p": "D4",
+      "sv": "tur",
+      "note": "è il mio turno = det är min tur",
+      "deck": "D4.5"
+    },
+    "nome": {
+      "p": "D4",
+      "sv": "namn",
+      "deck": "D4.3"
+    },
+    "facile": {
+      "p": "D4",
+      "sv": "lätt",
+      "note": "motsats: difficile",
+      "deck": "D4.10"
+    },
+    "h": {
+      "p": "D4",
+      "sv": "h (bokstaven)",
+      "note": "heter «acca» på italienska",
+      "deck": "D4.7"
+    },
+    "mattina": {
+      "p": "D4",
+      "sv": "morgon, förmiddag",
+      "deck": "D4.5"
+    },
+    "pomeriggio": {
+      "p": "D4",
+      "sv": "eftermiddag",
+      "deck": "D4.5"
+    },
+    "ponte": {
+      "p": "D4",
+      "sv": "bro",
+      "deck": "D4.6"
+    },
+    "verde": {
+      "p": "D4",
+      "sv": "grön",
+      "deck": "D4.11"
+    },
+    "aria": {
+      "p": "D4",
+      "sv": "luft",
+      "deck": "D4.9"
+    },
+    "ragazzo": {
+      "p": "D4",
+      "sv": "kille, pojke",
+      "deck": "D4.3"
+    },
+    "fratello": {
+      "p": "D4",
+      "sv": "bror",
+      "deck": "D4.3"
+    },
+    "mamma": {
+      "p": "D4",
+      "sv": "mamma",
+      "deck": "D4.3"
+    },
+    "papà": {
+      "p": "D4",
+      "sv": "pappa",
+      "deck": "D4.3"
+    },
+    "brutto": {
+      "p": "D4",
+      "sv": "ful",
+      "note": "motsats: bello",
+      "deck": "D4.10"
+    },
+    "nel": {
+      "p": "D1",
+      "sv": "i",
+      "note": "in + il · nel mio telefono = i min telefon",
+      "deck": "D1.6"
+    },
+    "nella": {
+      "p": "D1",
+      "sv": "i",
+      "note": "in + la · nella mia casa = i mitt hus",
+      "deck": "D1.6"
+    },
+    "nello": {
+      "p": "D1",
+      "sv": "i",
+      "note": "in + lo · nello schermo = i skärmen",
+      "deck": "D1.6"
+    },
+    "alla": {
+      "p": "D1",
+      "sv": "vid, på, till",
+      "note": "a + la · alla fermata = vid hållplatsen",
+      "deck": "D1.6"
+    },
+    "all'": {
+      "p": "D1",
+      "sv": "i, vid",
+      "note": "a + l' · all'angolo = i hörnet",
+      "deck": "D1.6"
+    },
+    "del": {
+      "p": "D1",
+      "sv": "-s, av, från",
+      "note": "di + il · la fermata del tram = spårvagnshållplatsen",
+      "deck": "D1.6"
+    },
+    "sulla": {
+      "p": "D1",
+      "sv": "på",
+      "note": "su + la · sulla panchina = på bänken",
+      "deck": "D1.6"
+    },
+    "sulle": {
+      "p": "D1",
+      "sv": "på",
+      "note": "su + le · sulle ginocchia = på knäna",
+      "deck": "D1.6"
+    },
+    "dalla": {
+      "p": "D1",
+      "sv": "från",
+      "note": "da + la · dalla Svezia = från Sverige",
+      "deck": "D1.6"
+    },
+    "dall'": {
+      "p": "D1",
+      "sv": "från",
+      "note": "da + l' · dall'altra parte = från andra sidan",
+      "deck": "D1.6"
+    },
+    "quando": {
+      "p": "D1",
+      "sv": "när",
+      "deck": "D1.8"
+    },
+    "quanti": {
+      "p": "D1",
+      "sv": "hur många",
+      "note": "quanti giorni · quante sere",
+      "deck": "D1.8"
+    },
+    "dove": {
+      "p": "D1",
+      "sv": "var",
+      "note": "di dove sei? = var kommer du ifrån?",
+      "deck": "D1.8"
+    },
+    "perché": {
+      "p": "D1",
+      "sv": "varför; för att",
+      "note": "samma ord frågar och svarar",
+      "deck": "D1.8"
+    },
+    "chi": {
+      "p": "D1",
+      "sv": "vem",
+      "deck": "D1.8"
+    },
+    "senza": {
+      "p": "D1",
+      "sv": "utan",
+      "deck": "D1.5"
+    },
+    "sotto": {
+      "p": "D1",
+      "sv": "under",
+      "deck": "D1.5"
+    },
+    "oltre": {
+      "p": "D1",
+      "sv": "bortom",
+      "deck": "D1.5"
+    },
+    "verso": {
+      "p": "D1",
+      "sv": "mot",
+      "note": "verso nord = mot norr",
+      "deck": "D1.5"
+    },
+    "verso di me": {
+      "p": "D1",
+      "sv": "mot mig",
+      "deck": "D1.5"
+    },
+    "dentro di me": {
+      "p": "D1",
+      "sv": "inom mig",
+      "deck": "D1.5"
+    },
+    "sopra di me": {
+      "p": "D1",
+      "sv": "ovanför mig",
+      "deck": "D1.5"
+    },
+    "accanto a me": {
+      "p": "D1",
+      "sv": "bredvid mig",
+      "deck": "D1.5"
+    },
+    "davanti a me": {
+      "p": "D1",
+      "sv": "framför mig, mittemot mig",
+      "deck": "D1.5"
+    },
+    "in piedi": {
+      "p": "D1",
+      "sv": "stående",
+      "note": "ordagrant: på fötter",
+      "deck": "D1.5"
+    },
+    "dopo": {
+      "p": "D1",
+      "sv": "efter",
+      "deck": "D1.5"
+    },
+    "fuori": {
+      "p": "D1",
+      "sv": "ute, utanför",
+      "deck": "D1.9"
+    },
+    "forse": {
+      "p": "D1",
+      "sv": "kanske",
+      "deck": "D1.9"
+    },
+    "nessuno": {
+      "p": "D1",
+      "sv": "ingen, någon",
+      "note": "non … a nessuno = inte till någon",
+      "deck": "D1.9"
+    },
+    "finalmente": {
+      "p": "D2",
+      "sv": "äntligen",
+      "note": "final + -mente — -mente = -ly",
+      "deck": "D2.12"
+    },
+    "suo": {
+      "p": "D1",
+      "sv": "hans, hennes",
+      "note": "il suo numero = hans nummer",
+      "deck": "D1.3"
+    },
+    "suoi": {
+      "p": "D1",
+      "sv": "hans, hennes",
+      "note": "plural av suo · i suoi capelli = hans hår",
+      "deck": "D1.3"
+    },
+    "tua": {
+      "p": "D1",
+      "sv": "din",
+      "note": "feminin av tuo · la tua festa = din dag",
+      "deck": "D1.3"
+    },
+    "lei": {
+      "p": "D1",
+      "sv": "hon",
+      "deck": "D1.3"
+    },
+    "voi": {
+      "p": "D1",
+      "sv": "ni",
+      "deck": "D1.3"
+    },
+    "questo": {
+      "p": "D1",
+      "sv": "den här, det här",
+      "deck": "D1.1"
+    },
+    "mi": {
+      "p": "D1",
+      "sv": "mig",
+      "note": "står före verbet: mi guarda = tittar på mig",
+      "deck": "D1.10"
+    },
+    "mi dà": {
+      "p": "D1",
+      "sv": "ger mig",
+      "note": "mi = mig · dà = ger (dare)",
+      "deck": "D1.10"
+    },
+    "lo conosco": {
+      "p": "D1",
+      "sv": "jag känner honom",
+      "note": "lo = honom, före verbet",
+      "deck": "D1.10"
+    },
+    "lo aspetto": {
+      "p": "D1",
+      "sv": "jag väntar på honom",
+      "note": "lo = honom · aspettare = vänta på",
+      "deck": "D1.10"
+    },
+    "lo so": {
+      "p": "D1",
+      "sv": "jag vet (det)",
+      "note": "so = jag vet (sapere, oregelbundet)",
+      "deck": "D1.10"
+    },
+    "la mangio": {
+      "p": "D1",
+      "sv": "jag äter det",
+      "note": "la = det, om la mela",
+      "deck": "D1.10"
+    },
+    "la guardo": {
+      "p": "D1",
+      "sv": "jag tittar på det",
+      "note": "la = det, om la mela",
+      "deck": "D1.10"
+    },
+    "la capisco": {
+      "p": "D1",
+      "sv": "jag förstår henne",
+      "note": "la = henne, före verbet",
+      "deck": "D1.10"
+    },
+    "la porta via": {
+      "p": "D1",
+      "sv": "bär bort den",
+      "note": "la = den, om koppen · portare via = bära bort",
+      "deck": "D1.10"
+    },
+    "le rispondo": {
+      "p": "D1",
+      "sv": "jag svarar den",
+      "note": "le = (till) henne, den · rispondere a qualcuno",
+      "deck": "D1.10"
+    },
+    "ti penso": {
+      "p": "D1",
+      "sv": "jag tänker på dig",
+      "note": "ti = (på) dig, före verbet",
+      "deck": "D1.10"
+    },
+    "per favore": {
+      "p": "D1",
+      "sv": "snälla, tack",
+      "note": "när man ber om något",
+      "deck": "D1.11"
+    },
+    "come stai": {
+      "p": "D1",
+      "sv": "hur mår du?",
+      "note": "stare om hur man mår",
+      "deck": "D1.11"
+    },
+    "sto bene": {
+      "p": "D1",
+      "sv": "jag mår bra",
+      "note": "stare om hur man mår · motsats: sto male",
+      "deck": "D1.11"
+    },
+    "sto male": {
+      "p": "D1",
+      "sv": "jag mår dåligt",
+      "note": "motsats: sto bene",
+      "deck": "D1.11"
+    },
+    "e basta": {
+      "p": "D1",
+      "sv": "bara, inget mer",
+      "note": "la guardo e basta = jag bara tittar på det",
+      "deck": "D1.11"
+    },
+    "quello che": {
+      "p": "D1",
+      "sv": "det som",
+      "deck": "D1.7"
+    },
+    "ha bisogno di": {
+      "p": "D1",
+      "sv": "behöver",
+      "note": "avere bisogno di = behöva",
+      "deck": "D1.11"
+    },
+    "vi voglio bene": {
+      "p": "D1",
+      "sv": "jag älskar er",
+      "note": "voler bene a = tycka om, älska — om familj och vänner",
+      "deck": "D1.11"
+    },
+    "buongiorno": {
+      "p": "D1",
+      "sv": "god morgon, god dag",
+      "deck": "D1.14"
+    },
+    "ciao": {
+      "p": "D1",
+      "sv": "hej; hej då",
+      "deck": "D1.14"
+    },
+    "scusa": {
+      "p": "D1",
+      "sv": "förlåt",
+      "note": "till en du säger du till · scusi artigt",
+      "deck": "D1.14"
+    },
+    "grazie": {
+      "p": "D1",
+      "sv": "tack",
+      "deck": "D1.14"
+    },
+    "arrivederci": {
+      "p": "D1",
+      "sv": "adjö",
+      "note": "lite artigare än ciao",
+      "deck": "D1.14"
+    },
+    "un'": {
+      "p": "D1",
+      "sv": "en, ett",
+      "note": "un' före ett feminint ord på vokal: un'ora, un'idea",
+      "deck": "D1.4"
+    },
+    "vieni": {
+      "p": "D3",
+      "sv": "du kommer",
+      "note": "venire — oregelbundet: vengo, vieni, viene",
+      "deck": "D3.10"
+    },
+    "vengo": {
+      "p": "D3",
+      "sv": "jag kommer",
+      "note": "venire — oregelbundet: vengo, vieni, viene",
+      "deck": "D3.10"
+    },
+    "viene": {
+      "p": "D3",
+      "sv": "kommer",
+      "note": "venire — oregelbundet: vengo, vieni, viene",
+      "deck": "D3.10"
+    },
+    "studia": {
+      "p": "D3",
+      "sv": "pluggar",
+      "note": "studi·a — -a = han/hon (studiare)",
+      "deck": "D3.7"
+    },
+    "studio": {
+      "p": "D3",
+      "sv": "jag pluggar",
+      "note": "stud·io — -o = jag (studiare)",
+      "deck": "D3.5"
+    },
+    "parla": {
+      "p": "D3",
+      "sv": "pratar",
+      "note": "parl·a — -a = han/hon (parlare)",
+      "deck": "D3.7"
+    },
+    "parlo": {
+      "p": "D3",
+      "sv": "jag pratar",
+      "note": "parl·o — -o = jag (parlare)",
+      "deck": "D3.5"
+    },
+    "parli": {
+      "p": "D3",
+      "sv": "du pratar",
+      "note": "parl·i — -i = du (parlare)",
+      "deck": "D3.5"
+    },
+    "ascolto": {
+      "p": "D3",
+      "sv": "jag lyssnar",
+      "note": "ascolt·o — -o = jag (ascoltare)",
+      "deck": "D3.5"
+    },
+    "ascolta": {
+      "p": "D3",
+      "sv": "lyssnar",
+      "note": "ascolt·a — -a = han/hon (ascoltare)",
+      "deck": "D3.7"
+    },
+    "camminiamo": {
+      "p": "D3",
+      "sv": "vi går",
+      "note": "cammin·iamo — -iamo = vi (camminare)",
+      "deck": "D3.5"
+    },
+    "guardo": {
+      "p": "D3",
+      "sv": "jag tittar",
+      "note": "guard·o — -o = jag (guardare)",
+      "deck": "D3.5"
+    },
+    "guarda": {
+      "p": "D3",
+      "sv": "tittar",
+      "note": "guard·a — -a = han/hon (guardare)",
+      "deck": "D3.7"
+    },
+    "aspetta": {
+      "p": "D3",
+      "sv": "väntar",
+      "note": "aspett·a — -a = han/hon (aspettare)",
+      "deck": "D3.7"
+    },
+    "capisce": {
+      "p": "D3",
+      "sv": "förstår",
+      "note": "cap·isce — capire: capisco, capisci, capisce",
+      "deck": "D3.8"
+    },
+    "capite": {
+      "p": "D3",
+      "sv": "ni förstår",
+      "note": "cap·ite — -ite = ni (capire)",
+      "deck": "D3.8"
+    },
+    "brilla": {
+      "p": "D3",
+      "sv": "lyser, glänser",
+      "note": "brill·a — -a = han/hon/den (brillare)",
+      "deck": "D3.7"
+    },
+    "brillano": {
+      "p": "D3",
+      "sv": "glänser",
+      "note": "brill·ano — -ano = de (brillare)",
+      "deck": "D3.5"
+    },
+    "apre": {
+      "p": "D3",
+      "sv": "öppnar",
+      "note": "apr·e — -e = han/hon/den (aprire)",
+      "deck": "D3.8"
+    },
+    "ride": {
+      "p": "D3",
+      "sv": "skrattar",
+      "note": "rid·e — -e = han/hon (ridere)",
+      "deck": "D3.8"
+    },
+    "rido": {
+      "p": "D3",
+      "sv": "jag skrattar",
+      "note": "rid·o — -o = jag (ridere)",
+      "deck": "D3.5"
+    },
+    "sorride": {
+      "p": "D3",
+      "sv": "ler",
+      "note": "sorrid·e — -e = han/hon (sorridere)",
+      "deck": "D3.8"
+    },
+    "paga": {
+      "p": "D3",
+      "sv": "betalar",
+      "note": "pag·a — -a = han/hon (pagare)",
+      "deck": "D3.7"
+    },
+    "saluta": {
+      "p": "D3",
+      "sv": "hälsar, säger hej då",
+      "note": "salut·a — -a = han/hon (salutare)",
+      "deck": "D3.7"
+    },
+    "attraversa": {
+      "p": "D3",
+      "sv": "går över",
+      "note": "attravers·a — -a = han/hon (attraversare)",
+      "deck": "D3.7"
+    },
+    "gira": {
+      "p": "D3",
+      "sv": "vänder",
+      "note": "gir·a — -a = han/hon (girare) · gira la testa = vänder på huvudet",
+      "deck": "D3.7"
+    },
+    "chiedo": {
+      "p": "D3",
+      "sv": "jag frågar",
+      "note": "chied·o — -o = jag (chiedere)",
+      "deck": "D3.5"
+    },
+    "come ti chiami": {
+      "p": "D3",
+      "sv": "vad heter du?",
+      "note": "chiamarsi · svaret: mi chiamo …",
+      "deck": "D3.13"
+    },
+    "suona": {
+      "p": "D3",
+      "sv": "ringer",
+      "note": "suon·a — -a = den (suonare): il telefono suona",
+      "deck": "D3.7"
+    },
+    "porto": {
+      "p": "D3",
+      "sv": "jag bär",
+      "note": "port·o — -o = jag (portare)",
+      "deck": "D3.5"
+    },
+    "abito": {
+      "p": "D3",
+      "sv": "jag bor",
+      "note": "abit·o — -o = jag (abitare)",
+      "deck": "D3.5"
+    },
+    "abita": {
+      "p": "D3",
+      "sv": "bor",
+      "note": "abit·a — -a = han/hon (abitare)",
+      "deck": "D3.7"
+    },
+    "passa": {
+      "p": "D3",
+      "sv": "räcker, ger",
+      "note": "pass·a — -a = han/hon (passare)",
+      "deck": "D3.7"
+    },
+    "tocca": {
+      "p": "D3",
+      "sv": "rör vid",
+      "note": "tocc·a — -a = han/hon (toccare)",
+      "deck": "D3.7"
+    },
+    "chiamo": {
+      "p": "D3",
+      "sv": "jag ringer",
+      "note": "chiam·o — -o = jag (chiamare)",
+      "deck": "D3.5"
+    },
+    "si dividono": {
+      "p": "D3",
+      "sv": "de delar på",
+      "note": "dividersi — si = sig: de delar på ett äpple",
+      "deck": "D3.13"
+    },
+    "mi ricordo": {
+      "p": "D3",
+      "sv": "jag minns",
+      "note": "ricordarsi · mi ricordo di te = jag minns dig",
+      "deck": "D3.13"
+    },
+    "entra": {
+      "p": "D3",
+      "sv": "kommer in",
+      "note": "entr·a — -a = han/hon (entrare)",
+      "deck": "D3.7"
+    },
+    "si siede": {
+      "p": "D3",
+      "sv": "han sätter sig",
+      "note": "sedersi — oregelbundet: mi siedo, ti siedi, si siede",
+      "deck": "D3.13"
+    },
+    "mi alzo": {
+      "p": "D3",
+      "sv": "jag reser mig",
+      "note": "alzarsi — mi = mig",
+      "deck": "D3.13"
+    },
+    "busso": {
+      "p": "D3",
+      "sv": "jag knackar",
+      "note": "buss·o — -o = jag (bussare)",
+      "deck": "D3.5"
+    },
+    "sale": {
+      "p": "D3",
+      "sv": "stiger",
+      "note": "salire: salgo, sali, sale · obs: il sale = salt",
+      "deck": "D3.10"
+    },
+    "salgo": {
+      "p": "D3",
+      "sv": "jag går upp",
+      "note": "salire: salgo, sali, sale",
+      "deck": "D3.10"
+    },
+    "canta": {
+      "p": "D3",
+      "sv": "sjunger",
+      "note": "cant·a — -a = han/hon/den (cantare)",
+      "deck": "D3.7"
+    },
+    "taglia": {
+      "p": "D3",
+      "sv": "skär",
+      "note": "tagli·a — -a = han/hon (tagliare)",
+      "deck": "D3.7"
+    },
+    "piove": {
+      "p": "D3",
+      "sv": "det regnar",
+      "note": "piovere — bara i tredje person",
+      "deck": "D3.8"
+    },
+    "torna": {
+      "p": "D3",
+      "sv": "åker tillbaka",
+      "note": "torn·a — -a = han/hon (tornare)",
+      "deck": "D3.7"
+    },
+    "penso": {
+      "p": "D3",
+      "sv": "jag tänker",
+      "note": "pens·o — -o = jag (pensare) · penso a = tänker på",
+      "deck": "D3.5"
+    },
+    "metto": {
+      "p": "D3",
+      "sv": "jag lägger, stoppar",
+      "note": "mett·o — -o = jag (mettere)",
+      "deck": "D3.5"
+    },
+    "arriva": {
+      "p": "D3",
+      "sv": "kommer",
+      "note": "arriv·a — -a = han/hon (arrivare)",
+      "deck": "D3.7"
+    },
+    "ordino": {
+      "p": "D3",
+      "sv": "jag beställer",
+      "note": "ordin·o — -o = jag (ordinare)",
+      "deck": "D3.5"
+    },
+    "asciuga": {
+      "p": "D3",
+      "sv": "torkar",
+      "note": "asciug·a — -a = han/hon (asciugare)",
+      "deck": "D3.7"
+    },
+    "bevo": {
+      "p": "D3",
+      "sv": "jag dricker",
+      "note": "bere — oregelbundet: bevo, bevi, beve",
+      "deck": "D3.10"
+    },
+    "finisce": {
+      "p": "D3",
+      "sv": "tar slut",
+      "note": "fin·isce — finire: finisco, finisci, finisce",
+      "deck": "D3.8"
+    },
+    "batte le mani": {
+      "p": "D4",
+      "sv": "klappar händerna",
+      "note": "battere = slå · le mani = händerna",
+      "deck": "D4.4"
+    },
+    "resto": {
+      "p": "D3",
+      "sv": "jag stannar",
+      "note": "rest·o — -o = jag (restare)",
+      "deck": "D3.5"
+    },
+    "si accende": {
+      "p": "D3",
+      "sv": "tänds",
+      "note": "accendersi — la città si accende = staden tänds",
+      "deck": "D3.13"
+    },
+    "pieno": {
+      "p": "D3",
+      "sv": "full",
+      "note": "pien·o — maskulin · piena om en feminin sak",
+      "deck": "D3.3"
+    },
+    "piena": {
+      "p": "D3",
+      "sv": "full",
+      "note": "pien·a — feminin av pieno",
+      "deck": "D3.3"
+    },
+    "lontano": {
+      "p": "D3",
+      "sv": "långt borta",
+      "note": "lontan·o — maskulin · också artistens namn",
+      "deck": "D3.3"
+    },
+    "soli": {
+      "p": "D3",
+      "sv": "ensamma",
+      "note": "sol·i — plural av solo",
+      "deck": "D3.3"
+    },
+    "corto": {
+      "p": "D3",
+      "sv": "kort",
+      "note": "cort·o — maskulin · corta om en feminin sak",
+      "deck": "D3.3"
+    },
+    "nera": {
+      "p": "D3",
+      "sv": "svart",
+      "note": "ner·a — feminin av nero",
+      "deck": "D3.3"
+    },
+    "vuota": {
+      "p": "D3",
+      "sv": "tom",
+      "note": "vuot·a — feminin av vuoto",
+      "deck": "D3.3"
+    },
+    "vuoto": {
+      "p": "D3",
+      "sv": "tom",
+      "note": "vuot·o — maskulin · vuota om en feminin sak",
+      "deck": "D3.3"
+    },
+    "vuote": {
+      "p": "D3",
+      "sv": "tomma",
+      "note": "vuot·e — feminin plural av vuoto",
+      "deck": "D3.3"
+    },
+    "cabine": {
+      "p": "D3",
+      "sv": "strandbodar",
+      "note": "cabin·e — plural av cabina",
+      "deck": "D3.2"
+    },
+    "chiuse": {
+      "p": "D3",
+      "sv": "stängda",
+      "note": "chius·e — chiuso, particip av chiudere, som adjektiv: feminin plural",
+      "deck": "D3.11"
+    },
+    "chiuso": {
+      "p": "D3",
+      "sv": "stängd",
+      "note": "chius·o — particip av chiudere, som adjektiv",
+      "deck": "D3.11"
+    },
+    "vicini": {
+      "p": "D3",
+      "sv": "nära",
+      "note": "vicin·i — plural av vicino",
+      "deck": "D3.3"
+    },
+    "tante": {
+      "p": "D3",
+      "sv": "många",
+      "note": "tant·e — feminin plural av tanto",
+      "deck": "D3.3"
+    },
+    "tanti": {
+      "p": "D3",
+      "sv": "många",
+      "note": "tant·i — maskulin plural av tanto",
+      "deck": "D3.3"
+    },
+    "cose": {
+      "p": "D3",
+      "sv": "saker",
+      "note": "cos·e — plural av cosa",
+      "deck": "D3.2"
+    },
+    "parole": {
+      "p": "D3",
+      "sv": "ord",
+      "note": "parol·e — plural av parola",
+      "deck": "D3.2"
+    },
+    "pietre": {
+      "p": "D3",
+      "sv": "stenar",
+      "note": "pietr·e — plural av pietra",
+      "deck": "D3.2"
+    },
+    "scuri": {
+      "p": "D3",
+      "sv": "mörka",
+      "note": "scur·i — maskulin plural av scuro",
+      "deck": "D3.3"
+    },
+    "scure": {
+      "p": "D3",
+      "sv": "mörka",
+      "note": "scur·e — feminin plural av scuro",
+      "deck": "D3.3"
+    },
+    "allegri": {
+      "p": "D3",
+      "sv": "glada",
+      "note": "allegr·i — plural av allegro",
+      "deck": "D3.3"
+    },
+    "tazzine": {
+      "p": "D3",
+      "sv": "små koppar",
+      "note": "tazzin·e — plural av tazzina",
+      "deck": "D3.2"
+    },
+    "tetti": {
+      "p": "D3",
+      "sv": "tak",
+      "note": "tett·i — plural av tetto",
+      "deck": "D3.2"
+    },
+    "antenne": {
+      "p": "D3",
+      "sv": "antenner",
+      "note": "antenn·e — plural av antenna",
+      "deck": "D3.2"
+    },
+    "rosse": {
+      "p": "D3",
+      "sv": "röda",
+      "note": "ross·e — feminin plural av rosso",
+      "deck": "D3.3"
+    },
+    "rossa": {
+      "p": "D3",
+      "sv": "röd",
+      "note": "ross·a — feminin av rosso",
+      "deck": "D3.3"
+    },
+    "colline": {
+      "p": "D3",
+      "sv": "kullar",
+      "note": "collin·e — plural av collina",
+      "deck": "D3.2"
+    },
+    "visi": {
+      "p": "D3",
+      "sv": "ansikten",
+      "note": "vis·i — plural av viso",
+      "deck": "D3.2"
+    },
+    "piccoli": {
+      "p": "D3",
+      "sv": "små",
+      "note": "piccol·i — plural av piccolo",
+      "deck": "D3.3"
+    },
+    "seconda": {
+      "p": "D3",
+      "sv": "andra",
+      "note": "second·a — feminin av secondo",
+      "deck": "D3.3"
+    },
+    "fiori": {
+      "p": "D3",
+      "sv": "blommor",
+      "note": "fior·i — plural av fiore",
+      "deck": "D3.2"
+    },
+    "stretta": {
+      "p": "D3",
+      "sv": "smal",
+      "note": "strett·a — feminin av stretto",
+      "deck": "D3.3"
+    },
+    "stanca": {
+      "p": "D3",
+      "sv": "trött",
+      "note": "stanc·a — feminin av stanco",
+      "deck": "D3.3"
+    },
+    "stanco": {
+      "p": "D3",
+      "sv": "trött",
+      "note": "stanc·o — maskulin · stanca om en kvinna",
+      "deck": "D3.3"
+    },
+    "altra": {
+      "p": "D3",
+      "sv": "andra",
+      "note": "altr·a — feminin av altro · dall'altra parte = från andra sidan",
+      "deck": "D3.3"
+    },
+    "altro": {
+      "p": "D3",
+      "sv": "annan",
+      "note": "altr·o — un altro anno = ett år till",
+      "deck": "D3.3"
+    },
+    "stesi": {
+      "p": "D3",
+      "sv": "upphängda",
+      "note": "stes·i — particip av stendere: i panni stesi = tvätten på tork",
+      "deck": "D3.11"
+    },
+    "accesa": {
+      "p": "D3",
+      "sv": "tänd",
+      "note": "acces·a — feminin av acceso",
+      "deck": "D3.3"
+    },
+    "bambine": {
+      "p": "D3",
+      "sv": "små flickor",
+      "note": "bambin·e — plural av bambina",
+      "deck": "D3.2"
+    },
+    "alto": {
+      "p": "D3",
+      "sv": "lång",
+      "note": "alt·o — maskulin · alta om en kvinna",
+      "deck": "D3.3"
+    },
+    "biondo": {
+      "p": "D3",
+      "sv": "blond",
+      "note": "biond·o — maskulin · bionda om en kvinna",
+      "deck": "D3.3"
+    },
+    "pronto": {
+      "p": "D3",
+      "sv": "klar, färdig",
+      "note": "pront·o — maskulin · pronta om en feminin sak",
+      "deck": "D3.3"
+    },
+    "gialla": {
+      "p": "D3",
+      "sv": "gul",
+      "note": "giall·a — feminin av giallo",
+      "deck": "D3.3"
+    },
+    "giallo": {
+      "p": "D3",
+      "sv": "gul",
+      "note": "giall·o — maskulin · gialla om en feminin sak",
+      "deck": "D3.3"
+    },
+    "piante": {
+      "p": "D3",
+      "sv": "växter",
+      "note": "piant·e — plural av pianta",
+      "deck": "D3.2"
+    },
+    "unica": {
+      "p": "D3",
+      "sv": "enda",
+      "note": "unic·a — feminin av unico · l'unica = den enda",
+      "deck": "D3.3"
+    },
+    "anziana": {
+      "p": "D3",
+      "sv": "gammal, äldre",
+      "note": "anzian·a — feminin av anziano",
+      "deck": "D3.3"
+    },
+    "sicuro": {
+      "p": "D3",
+      "sv": "säker",
+      "note": "sicur·o — maskulin · sicura om en kvinna",
+      "deck": "D3.3"
+    },
+    "settembre": {
+      "p": "D2",
+      "sv": "september",
+      "deck": "D2.10"
+    },
+    "numero": {
+      "p": "D2",
+      "sv": "nummer",
+      "deck": "D2.10"
+    },
+    "idea": {
+      "p": "D2",
+      "sv": "idé",
+      "deck": "D2.10"
+    },
+    "silenzio": {
+      "p": "D2",
+      "sv": "tystnad",
+      "note": "silence → silenzio · in silenzio = under tystnad",
+      "deck": "D2.10"
+    },
+    "sud": {
+      "p": "D2",
+      "sv": "söder",
+      "note": "del sud = från söder · al sud = söderut",
+      "deck": "D2.10"
+    },
+    "barista": {
+      "p": "D2",
+      "sv": "bartender",
+      "note": "-ista = den som arbetar med något",
+      "deck": "D2.9"
+    },
+    "videochiamata": {
+      "p": "D2",
+      "sv": "videosamtal",
+      "note": "video + chiamata",
+      "deck": "D2.10"
+    },
+    "fermata": {
+      "p": "D4",
+      "sv": "hållplats",
+      "deck": "D4.6"
+    },
+    "tram": {
+      "p": "D4",
+      "sv": "spårvagn",
+      "deck": "D4.7"
+    },
+    "panchina": {
+      "p": "D4",
+      "sv": "bänk",
+      "deck": "D4.7"
+    },
+    "ginocchia": {
+      "p": "D4",
+      "sv": "knän",
+      "note": "il ginocchio, le ginocchia — oregelbunden plural",
+      "deck": "D4.4"
+    },
+    "schermo": {
+      "p": "D4",
+      "sv": "skärm",
+      "deck": "D4.7"
+    },
+    "signore": {
+      "p": "D4",
+      "sv": "herre, äldre man",
+      "deck": "D4.3"
+    },
+    "cappello": {
+      "p": "D4",
+      "sv": "hatt",
+      "deck": "D4.7"
+    },
+    "quattro": {
+      "p": "D4",
+      "sv": "fyra",
+      "deck": "D4.12"
+    },
+    "cinque": {
+      "p": "D4",
+      "sv": "fem",
+      "deck": "D4.12"
+    },
+    "mercoledì": {
+      "p": "D4",
+      "sv": "onsdag",
+      "note": "il mercoledì = på onsdagarna",
+      "deck": "D4.5"
+    },
+    "ora": {
+      "p": "D4",
+      "sv": "timme",
+      "deck": "D4.5"
+    },
+    "porta": {
+      "p": "D4",
+      "sv": "dörr; bär",
+      "note": "la porta = dörren · porta = bär, har på sig (portare)",
+      "deck": "D4.18"
+    },
+    "giacca": {
+      "p": "D4",
+      "sv": "jacka",
+      "deck": "D4.7"
+    },
+    "poco": {
+      "p": "D4",
+      "sv": "lite",
+      "deck": "D4.16"
+    },
+    "troppo": {
+      "p": "D4",
+      "sv": "för mycket, för",
+      "deck": "D4.16"
+    },
+    "gennaio": {
+      "p": "D4",
+      "sv": "januari",
+      "deck": "D4.5"
+    },
+    "febbraio": {
+      "p": "D4",
+      "sv": "februari",
+      "deck": "D4.5"
+    },
+    "maggio": {
+      "p": "D4",
+      "sv": "maj",
+      "deck": "D4.5"
+    },
+    "ottobre": {
+      "p": "D4",
+      "sv": "oktober",
+      "deck": "D4.5"
+    },
+    "sabato": {
+      "p": "D4",
+      "sv": "lördag",
+      "deck": "D4.5"
+    },
+    "venerdì": {
+      "p": "D4",
+      "sv": "fredag",
+      "deck": "D4.5"
+    },
+    "vento": {
+      "p": "D4",
+      "sv": "vind",
+      "deck": "D4.9"
+    },
+    "forte": {
+      "p": "D4",
+      "sv": "stark, hård",
+      "deck": "D4.10"
+    },
+    "spiaggia": {
+      "p": "D4",
+      "sv": "strand",
+      "deck": "D4.9"
+    },
+    "lungomare": {
+      "p": "D4",
+      "sv": "strandpromenad",
+      "note": "lungo + mare = längs havet",
+      "deck": "D4.6"
+    },
+    "calcio": {
+      "p": "D4",
+      "sv": "fotboll",
+      "deck": "D4.7"
+    },
+    "finestra": {
+      "p": "D4",
+      "sv": "fönster",
+      "deck": "D4.7"
+    },
+    "chiosco": {
+      "p": "D4",
+      "sv": "kiosk",
+      "deck": "D4.7"
+    },
+    "sole": {
+      "p": "D4",
+      "sv": "sol",
+      "note": "al sole = i solen",
+      "deck": "D4.9"
+    },
+    "strada": {
+      "p": "D4",
+      "sv": "gata",
+      "deck": "D4.6"
+    },
+    "angolo": {
+      "p": "D4",
+      "sv": "hörn",
+      "deck": "D4.6"
+    },
+    "tavolino": {
+      "p": "D4",
+      "sv": "litet bord",
+      "note": "tavolo + -ino = litet",
+      "deck": "D4.7"
+    },
+    "ragazza": {
+      "p": "D4",
+      "sv": "tjej, ung kvinna",
+      "deck": "D4.3"
+    },
+    "cappotto": {
+      "p": "D4",
+      "sv": "kappa, rock",
+      "deck": "D4.7"
+    },
+    "rosso": {
+      "p": "D4",
+      "sv": "röd",
+      "note": "rossa om en feminin sak",
+      "deck": "D4.11"
+    },
+    "capelli": {
+      "p": "D4",
+      "sv": "hår",
+      "note": "alltid plural: i capelli",
+      "deck": "D4.4"
+    },
+    "occhi": {
+      "p": "D4",
+      "sv": "ögon",
+      "note": "l'occhio, gli occhi",
+      "deck": "D4.4"
+    },
+    "veloce": {
+      "p": "D4",
+      "sv": "snabb, fort",
+      "deck": "D4.10"
+    },
+    "mani": {
+      "p": "D4",
+      "sv": "händer",
+      "note": "la mano, le mani",
+      "deck": "D4.4"
+    },
+    "parola": {
+      "p": "D4",
+      "sv": "ord",
+      "note": "una parola su tre = ett ord av tre",
+      "deck": "D4.12"
+    },
+    "orologio": {
+      "p": "D4",
+      "sv": "klocka",
+      "deck": "D4.7"
+    },
+    "tardi": {
+      "p": "D4",
+      "sv": "sent",
+      "deck": "D4.5"
+    },
+    "testa": {
+      "p": "D4",
+      "sv": "huvud",
+      "deck": "D4.4"
+    },
+    "balcone": {
+      "p": "D4",
+      "sv": "balkong",
+      "deck": "D4.6"
+    },
+    "cassetta": {
+      "p": "D4",
+      "sv": "back, låda",
+      "deck": "D4.7"
+    },
+    "sedia": {
+      "p": "D4",
+      "sv": "stol",
+      "deck": "D4.7"
+    },
+    "ringhiera": {
+      "p": "D4",
+      "sv": "räcke",
+      "deck": "D4.6"
+    },
+    "guanti": {
+      "p": "D4",
+      "sv": "vantar, handskar",
+      "deck": "D4.7"
+    },
+    "lana": {
+      "p": "D4",
+      "sv": "ylle",
+      "note": "di lana = av ylle",
+      "deck": "D4.7"
+    },
+    "nuovo": {
+      "p": "D4",
+      "sv": "ny",
+      "note": "motsats: vecchio",
+      "deck": "D4.10"
+    },
+    "vero": {
+      "p": "D4",
+      "sv": "sant",
+      "note": "non è vero = det är inte sant",
+      "deck": "D4.10"
+    },
+    "festa": {
+      "p": "D4",
+      "sv": "fest, högtid",
+      "note": "la festa della mamma = mors dag",
+      "deck": "D4.5"
+    },
+    "fine": {
+      "p": "D4",
+      "sv": "slut",
+      "note": "alla fine di maggio = i slutet av maj",
+      "deck": "D4.5"
+    },
+    "bambino": {
+      "p": "D4",
+      "sv": "barn, pojke",
+      "deck": "D4.3"
+    },
+    "rosa": {
+      "p": "D4",
+      "sv": "ros",
+      "deck": "D4.9"
+    },
+    "forno": {
+      "p": "D4",
+      "sv": "ugn; bageri",
+      "deck": "D4.8"
+    },
+    "vetrina": {
+      "p": "D4",
+      "sv": "skyltfönster",
+      "deck": "D4.7"
+    },
+    "grembiule": {
+      "p": "D4",
+      "sv": "förkläde",
+      "deck": "D4.7"
+    },
+    "parte": {
+      "p": "D4",
+      "sv": "sida, del",
+      "deck": "D4.6"
+    },
+    "tesoro": {
+      "p": "D4",
+      "sv": "skatt, älskling",
+      "deck": "D4.3"
+    },
+    "trent'": {
+      "p": "D4",
+      "sv": "trettio",
+      "note": "trenta blir trent' före anni",
+      "deck": "D4.12"
+    },
+    "cortile": {
+      "p": "D4",
+      "sv": "gård",
+      "deck": "D4.6"
+    },
+    "muretto": {
+      "p": "D4",
+      "sv": "låg mur",
+      "note": "muro + -etto = liten",
+      "deck": "D4.6"
+    },
+    "panni": {
+      "p": "D4",
+      "sv": "tvätt, kläder",
+      "deck": "D4.7"
+    },
+    "mela": {
+      "p": "D4",
+      "sv": "äpple",
+      "deck": "D4.8"
+    },
+    "cucina": {
+      "p": "D4",
+      "sv": "kök",
+      "deck": "D4.7"
+    },
+    "lampada": {
+      "p": "D4",
+      "sv": "lampa",
+      "deck": "D4.7"
+    },
+    "amica": {
+      "p": "D4",
+      "sv": "väninna, vän",
+      "deck": "D4.3"
+    },
+    "latte": {
+      "p": "D4",
+      "sv": "mjölk",
+      "deck": "D4.8"
+    },
+    "zucchero": {
+      "p": "D4",
+      "sv": "socker",
+      "deck": "D4.8"
+    },
+    "ricordo": {
+      "p": "D4",
+      "sv": "minne",
+      "note": "il ricordo = minnet · mi ricordo = jag minns",
+      "deck": "D4.18"
+    },
+    "scala": {
+      "p": "D4",
+      "sv": "trappa",
+      "deck": "D4.6"
+    },
+    "blu": {
+      "p": "D4",
+      "sv": "blå",
+      "note": "böjs inte",
+      "deck": "D4.11"
+    },
+    "terzo": {
+      "p": "D4",
+      "sv": "tredje",
+      "deck": "D4.12"
+    },
+    "albero": {
+      "p": "D4",
+      "sv": "träd",
+      "deck": "D4.9"
+    },
+    "fornello": {
+      "p": "D4",
+      "sv": "spis, spisplatta",
+      "deck": "D4.7"
+    },
+    "moka": {
+      "p": "D4",
+      "sv": "mokabryggare",
+      "note": "kaffebryggaren som står på spisen",
+      "deck": "D4.7"
+    },
+    "pezzo": {
+      "p": "D4",
+      "sv": "bit",
+      "deck": "D4.12"
+    },
+    "bugia": {
+      "p": "D4",
+      "sv": "lögn",
+      "deck": "D4.7"
+    },
+    "biglietto": {
+      "p": "D4",
+      "sv": "biljett; lapp",
+      "deck": "D4.7"
+    },
+    "tasca": {
+      "p": "D4",
+      "sv": "ficka",
+      "deck": "D4.7"
+    },
+    "tazzina": {
+      "p": "D4",
+      "sv": "kaffekopp",
+      "note": "tazza + -ina = liten kopp",
+      "deck": "D4.7"
+    },
+    "acqua": {
+      "p": "D4",
+      "sv": "vatten",
+      "deck": "D4.8"
+    },
+    "fretta": {
+      "p": "D4",
+      "sv": "brådska",
+      "note": "non ho fretta = jag har ingen brådska",
+      "deck": "D4.5"
+    },
+    "conto": {
+      "p": "D4",
+      "sv": "nota, räkning",
+      "note": "il conto, per favore = notan, tack",
+      "deck": "D4.8"
+    },
+    "cattivo": {
+      "p": "D4",
+      "sv": "elak",
+      "note": "motsats: buono",
+      "deck": "D4.10"
+    },
+    "chiamata": {
+      "p": "D4",
+      "sv": "samtal",
+      "note": "chiamare → chiamata",
+      "deck": "D4.7"
+    },
+    "rumore": {
+      "p": "D4",
+      "sv": "oljud, buller",
+      "deck": "D4.7"
+    }
+  },
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Buonasera città",
+      "sv": "God kväll, staden",
+      "pages": [
+        {
+          "id": "hjalmar-01-1",
+          "chapter": 1,
+          "part": 1,
+          "title": "Io sono Hjalmar",
+          "sv": "Jag är Hjalmar",
+          "nota": "Bara essere och avere. «Ho venti anni» — på italienska har man sin ålder. «Sono di…» = jag kommer från…",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Hjalmar, 20, från en liten stad i norra Sverige, ska bo ett år i Rom. Ett litet rum högt upp i ett hyreshus långt från centrum. Han är ensam.",
+          "sentences": [
+            {
+              "it": "Io sono Hjalmar.",
+              "sv": "Jag är Hjalmar."
+            },
+            {
+              "it": "Ho venti anni e sono svedese.",
+              "sv": "Jag är tjugo år och svensk."
+            },
+            {
+              "it": "Sono di una piccola città, al nord.",
+              "sv": "Jag kommer från en liten stad, i norr."
+            },
+            {
+              "it": "Adesso sono a Roma, per un anno.",
+              "sv": "Nu är jag i Rom, i ett år."
+            },
+            {
+              "it": "Ho una camera al sesto piano.",
+              "sv": "Jag har ett rum på sjätte våningen."
+            },
+            {
+              "it": "La camera è piccola e un po' fredda.",
+              "sv": "Rummet är litet och lite kallt."
+            },
+            {
+              "it": "La casa è lontana dal centro.",
+              "sv": "Huset ligger långt från centrum."
+            },
+            {
+              "it": "Sono qui. Sono solo.",
+              "sv": "Jag är här. Jag är ensam."
+            }
+          ],
+          "question": {
+            "sv": "Hur länge ska Hjalmar bo i Rom?",
+            "options": ["En månad", "Ett år", "Tio år"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-01-2",
+          "chapter": 1,
+          "part": 2,
+          "title": "Buonasera, città",
+          "sv": "God kväll, staden",
+          "nota": "«Sul» = su + il, på. «Buonasera» säger man från eftermiddagen och framåt.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Första kvällen. Han står vid balustraden på Gianicolo och ser ut över taken och kupolerna. Gatorna tänds en efter en under en orange himmel.",
+          "sentences": [
+            {
+              "it": "È sera, la prima sera a Roma.",
+              "sv": "Det är kväll, första kvällen i Rom."
+            },
+            {
+              "it": "Sono sul Gianicolo, in alto.",
+              "sv": "Jag står uppe på Gianicolo."
+            },
+            {
+              "it": "La città è sotto di me.",
+              "sv": "Staden ligger nedanför mig."
+            },
+            {
+              "it": "È grande, molto grande.",
+              "sv": "Den är stor, väldigt stor."
+            },
+            {
+              "it": "Il cielo è arancione.",
+              "sv": "Himlen är orange."
+            },
+            {
+              "it": "Le luci delle strade sono gialle.",
+              "sv": "Gatlyktorna är gula."
+            },
+            {
+              "it": "Ho il telefono in mano.",
+              "sv": "Jag har telefonen i handen."
+            },
+            {
+              "it": "Buonasera, città. Io sono qui.",
+              "sv": "God kväll, staden. Jag är här."
+            }
+          ],
+          "question": {
+            "sv": "Var är Hjalmar första kvällen?",
+            "options": ["Uppe på Gianicolo", "Vid floden", "På en bar"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-01-3",
+          "chapter": 1,
+          "part": 3,
+          "title": "Amico mio",
+          "sv": "Min vän",
+          "nota": "«Tu sei» = du är, «io sono» = jag är. «Mi dispiace» är en fast fras: förlåt, jag är ledsen.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Telefonen är tyst. Bästa vännen Viktor är hemma i Sverige och ringer inte, och Hjalmar ringer inte heller. Ett år går, och de är vuxna nu.",
+          "locked": ["Io sono qui. Tu sei lì."],
+          "sentences": [
+            {
+              "it": "Il mio amico è Viktor.",
+              "sv": "Min vän heter Viktor."
+            },
+            {
+              "it": "Viktor è in Svezia, a casa.",
+              "sv": "Viktor är i Sverige, hemma."
+            },
+            {
+              "it": "Il telefono è nero e silenzioso.",
+              "sv": "Telefonen är svart och tyst."
+            },
+            {
+              "it": "Anche io sono silenzioso.",
+              "sv": "Jag är också tyst."
+            },
+            {
+              "it": "Io sono qui. Tu sei lì.",
+              "sv": "Jag är här. Du är där."
+            },
+            {
+              "it": "Un anno è lungo.",
+              "sv": "Ett år är långt."
+            },
+            {
+              "it": "Noi siamo grandi, adesso.",
+              "sv": "Vi är vuxna nu."
+            },
+            {
+              "it": "Mi dispiace, amico mio.",
+              "sv": "Förlåt, min vän."
+            }
+          ],
+          "question": {
+            "sv": "Var är Viktor?",
+            "options": ["I Rom", "På Gianicolo", "Hemma i Sverige"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-01-canzone",
+          "chapter": 1,
+          "part": 4,
+          "title": "Buonasera città",
+          "sv": "God kväll, staden",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/6U5LUcFHshEH8lNmgYwFTk",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=buonasera-citta",
+          "lines": [
+            {
+              "it": "Oh-oh, amico mio",
+              "sv": "Oh-oh, min vän"
+            },
+            {
+              "it": "Oh-oh, io sono qui",
+              "sv": "Oh-oh, jag är här"
+            },
+            {
+              "it": "Oh-oh, tu sei lì",
+              "sv": "Oh-oh, du är där"
+            },
+            {
+              "it": "Oh-oh, amico mio",
+              "sv": "Oh-oh, min vän"
+            },
+            {
+              "it": "Oh-oh, un giorno va",
+              "sv": "Oh-oh, en dag går"
+            },
+            {
+              "it": "Oh-oh, un anno va",
+              "sv": "Oh-oh, ett år går"
+            },
+            {
+              "it": "Oh-oh, noi siamo grandi",
+              "sv": "Oh-oh, vi är vuxna"
+            },
+            {
+              "it": "Oh-oh, andiamo",
+              "sv": "Oh-oh, nu går vi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Che cosa fai",
+      "sv": "Vad gör du",
+      "pages": [
+        {
+          "id": "hjalmar-02-1",
+          "chapter": 2,
+          "part": 1,
+          "title": "La scuola",
+          "sv": "Skolan",
+          "nota": "«Siamo in dieci» = vi är tio stycken. «Il più giovane» = den yngste.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Språkkursens första dag, i en gammal skola i centrum. Ett litet varmt klassrum, en lärare med glasögon och tio vuxna elever. Hjalmar är yngst.",
+          "sentences": [
+            {
+              "it": "Oggi è lunedì, il primo giorno di scuola.",
+              "sv": "I dag är det måndag, första skoldagen."
+            },
+            {
+              "it": "È una scuola di italiano per stranieri.",
+              "sv": "Det är en italienskskola för utlänningar."
+            },
+            {
+              "it": "La scuola è vecchia, in centro.",
+              "sv": "Skolan är gammal och ligger i centrum."
+            },
+            {
+              "it": "La classe è piccola e calda.",
+              "sv": "Klassrummet är litet och varmt."
+            },
+            {
+              "it": "Siamo in dieci, più l'insegnante.",
+              "sv": "Vi är tio, plus läraren."
+            },
+            {
+              "it": "L'insegnante è una signora con gli occhiali.",
+              "sv": "Läraren är en dam med glasögon."
+            },
+            {
+              "it": "Gli altri sono grandi.",
+              "sv": "De andra är vuxna."
+            },
+            {
+              "it": "Io sono il più giovane.",
+              "sv": "Jag är yngst."
+            }
+          ],
+          "question": {
+            "sv": "Hur många elever är de i klassen?",
+            "options": ["Tio", "Tre", "Tjugo"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-02-2",
+          "chapter": 2,
+          "part": 2,
+          "title": "Che cosa fai?",
+          "sv": "Vad gör du?",
+          "nota": "«Che cosa fai?» = vad gör du? — här: vad jobbar du med? «Fai» kommer från fare; frågan går att lära sig som den är.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Läraren låter eleverna fråga varandra vad de gör. En kvinna har en dotter, en man har en son. Hjalmar har inget jobb, bara ett rum och ett år.",
+          "locked": ["Io ho venti anni. E tu?"],
+          "sentences": [
+            {
+              "it": "L'insegnante ha una domanda.",
+              "sv": "Läraren har en fråga."
+            },
+            {
+              "it": "La domanda è: «Che cosa fai?»",
+              "sv": "Frågan är: «Vad gör du?»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Una donna è infermiera. Ha una figlia.",
+              "sv": "En kvinna är sjuksköterska. Hon har en dotter."
+            },
+            {
+              "it": "Un uomo è medico. Ha un figlio.",
+              "sv": "En man är läkare. Han har en son."
+            },
+            {
+              "it": "E io? Io non ho un lavoro.",
+              "sv": "Och jag? Jag har inget jobb."
+            },
+            {
+              "it": "Ho solo una camera e un anno.",
+              "sv": "Jag har bara ett rum och ett år."
+            },
+            {
+              "it": "«Io ho venti anni. E tu?»",
+              "sv": "«Jag är tjugo år. Och du?»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "La donna ha un sorriso grande.",
+              "sv": "Kvinnan ler stort."
+            }
+          ],
+          "question": {
+            "sv": "Vad har mannen i klassen?",
+            "options": ["En dotter", "En hund", "En son"],
+            "answer": 2
+          }
+        },
+        {
+          "id": "hjalmar-02-3",
+          "chapter": 2,
+          "part": 3,
+          "title": "Piacere",
+          "sv": "Trevligt att träffas",
+          "nota": "«Piacere» = trevligt att träffas. «Mi chiamo» = jag heter — här en fast fras. Italienskans h hörs aldrig: ho, hai, ha.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Hjalmar presenterar sig. Ingen i klassen kan säga hans namn, för h:et hörs inte på italienska. För första gången i Rom är han inte ensam.",
+          "sentences": [
+            {
+              "it": "Adesso è il mio turno.",
+              "sv": "Nu är det min tur."
+            },
+            {
+              "it": "«Piacere, mi chiamo Hjalmar.»",
+              "sv": "«Trevligt att träffas, jag heter Hjalmar.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "«Hjalmar? Come?»",
+              "sv": "«Hjalmar? Hur sa?»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Il mio nome non è facile per loro.",
+              "sv": "Mitt namn är inte lätt för dem."
+            },
+            {
+              "it": "In italiano la «h» è una lettera muta.",
+              "sv": "På italienska är h en stum bokstav."
+            },
+            {
+              "it": "Allora io sono «Ialmar». Va bene.",
+              "sv": "Så jag är «Ialmar». Det går bra."
+            },
+            {
+              "it": "La classe è simpatica.",
+              "sv": "Klassen är trevlig."
+            },
+            {
+              "it": "Oggi non sono solo.",
+              "sv": "I dag är jag inte ensam."
+            }
+          ],
+          "question": {
+            "sv": "Varför är Hjalmars namn svårt för de andra?",
+            "options": [
+              "Det är för långt",
+              "H:et hörs inte på italienska",
+              "De hör inte vad han säger"
+            ],
+            "answer": 1
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-02-canzone",
+          "chapter": 2,
+          "part": 4,
+          "title": "Che cosa fai",
+          "sv": "Vad gör du",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/4Ar3c7xaiSKbFzr3554GL2",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=che-cosa-fai",
+          "lines": [
+            {
+              "it": "Che cosa fai, che cosa fai?",
+              "sv": "Vad gör du, vad gör du?"
+            },
+            {
+              "it": "Dove sei, come stai?",
+              "sv": "Var är du, hur mår du?"
+            },
+            {
+              "it": "Che cosa fai, che cosa fai?",
+              "sv": "Vad gör du, vad gör du?"
+            },
+            {
+              "it": "Oh-oh, oh-oh, non è come prima",
+              "sv": "Oh-oh, oh-oh, det är inte som förut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Ancora qui",
+      "sv": "Fortfarande här",
+      "pages": [
+        {
+          "id": "hjalmar-03-1",
+          "chapter": 3,
+          "part": 1,
+          "title": "Novembre",
+          "sv": "November",
+          "nota": "Adjektivet böjs efter ordet: la mattina è grigia, il pomeriggio è grigio. «Lungo» blir «lunghi» i plural — h:et behåller g-ljudet.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Kursen var bara två månader lång. Klasskamraterna har sina hem och familjer. Hjalmar har bara långa, tomma, grå dagar.",
+          "sentences": [
+            {
+              "it": "Il corso è solo di due mesi.",
+              "sv": "Kursen är bara två månader lång."
+            },
+            {
+              "it": "Adesso è novembre.",
+              "sv": "Nu är det november."
+            },
+            {
+              "it": "Gli altri hanno una casa e una famiglia.",
+              "sv": "De andra har ett hem och en familj."
+            },
+            {
+              "it": "La donna ha la figlia, l'uomo il figlio.",
+              "sv": "Kvinnan har sin dotter, mannen sin son."
+            },
+            {
+              "it": "Io ho i giorni, lunghi e vuoti.",
+              "sv": "Jag har dagarna, långa och tomma."
+            },
+            {
+              "it": "La mattina è grigia.",
+              "sv": "Morgonen är grå."
+            },
+            {
+              "it": "Il pomeriggio è grigio.",
+              "sv": "Eftermiddagen är grå."
+            },
+            {
+              "it": "E la sera è lunga.",
+              "sv": "Och kvällen är lång."
+            }
+          ],
+          "question": {
+            "sv": "Hur lång var italienskkursen?",
+            "options": ["Två månader", "Ett år", "En vecka"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-03-2",
+          "chapter": 3,
+          "part": 2,
+          "title": "Il ponte",
+          "sv": "Bron",
+          "nota": "«Essere di fretta» = ha bråttom. «Fermo» = stilla, som står still.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "En grå vintermorgon på en gammal stenbro över Tibern. Folk skyndar förbi: en cyklist, en skolklass på rad. Hjalmar står stilla vid räcket.",
+          "locked": ["Sono ancora qui."],
+          "sentences": [
+            {
+              "it": "È mattina. Sono su un ponte vecchio.",
+              "sv": "Det är morgon. Jag står på en gammal bro."
+            },
+            {
+              "it": "Il Tevere è verde e lento.",
+              "sv": "Tibern är grön och långsam."
+            },
+            {
+              "it": "L'aria è fredda.",
+              "sv": "Luften är kall."
+            },
+            {
+              "it": "Un ragazzo è in bicicletta.",
+              "sv": "En kille cyklar förbi."
+            },
+            {
+              "it": "Una classe di bambini è in fila.",
+              "sv": "En skolklass går på rad."
+            },
+            {
+              "it": "Tutti sono di fretta. Io no.",
+              "sv": "Alla har bråttom. Inte jag."
+            },
+            {
+              "it": "Io sono fermo.",
+              "sv": "Jag står stilla."
+            },
+            {
+              "it": "Sono ancora qui.",
+              "sv": "Jag är fortfarande här."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör Hjalmar på bron?",
+            "options": ["Han cyklar", "Han står stilla", "Han springer till skolan"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-03-3",
+          "chapter": 3,
+          "part": 3,
+          "title": "Un nome, un paese",
+          "sv": "Ett namn, ett land",
+          "nota": "«Lontano» = långt borta, «lontani» i plural. Det är också artistens namn: Lontano.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Han tänker på familjen hemma: mamma, pappa, en bror och en syster. De är långt borta. Han är fortfarande här.",
+          "sentences": [
+            {
+              "it": "Ho un nome: Hjalmar.",
+              "sv": "Jag har ett namn: Hjalmar."
+            },
+            {
+              "it": "Ho un paese: la Svezia.",
+              "sv": "Jag har ett land: Sverige."
+            },
+            {
+              "it": "Ho un fratello e una sorella.",
+              "sv": "Jag har en bror och en syster."
+            },
+            {
+              "it": "Ho anche una mamma e un papà.",
+              "sv": "Jag har också en mamma och en pappa."
+            },
+            {
+              "it": "Ma loro non sono qui.",
+              "sv": "Men de är inte här."
+            },
+            {
+              "it": "Sono lontani, molto lontani.",
+              "sv": "De är långt borta, väldigt långt borta."
+            },
+            {
+              "it": "Non è bello. Non è brutto.",
+              "sv": "Det är inte fint. Det är inte fult."
+            },
+            {
+              "it": "Sono qui. Sono ancora qui.",
+              "sv": "Jag är här. Jag är fortfarande här."
+            }
+          ],
+          "question": {
+            "sv": "Vilka finns i Hjalmars familj, förutom mamma och pappa?",
+            "options": ["Två bröder", "Bara en syster", "En bror och en syster"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-03-canzone",
+          "chapter": 3,
+          "part": 4,
+          "title": "Ancora qui",
+          "sv": "Fortfarande här",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/5AvoIhTDdroa1EtSWA0hKV",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=ancora-qui",
+          "lines": [
+            {
+              "it": "Ancora qui, ancora qui",
+              "sv": "Fortfarande här, fortfarande här"
+            },
+            {
+              "it": "Tu dove sei? Io sono qui",
+              "sv": "Var är du? Jag är här"
+            },
+            {
+              "it": "Ancora qui, ancora qui",
+              "sv": "Fortfarande här, fortfarande här"
+            },
+            {
+              "it": "Non è bello, non è brutto",
+              "sv": "Det är inte fint, det är inte fult"
+            },
+            {
+              "it": "Sono qui",
+              "sv": "Jag är här"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Telefono muto",
+      "sv": "Tyst telefon",
+      "pages": [
+        {
+          "id": "hjalmar-04-1",
+          "chapter": 4,
+          "part": 1,
+          "title": "Una promessa",
+          "sv": "Ett löfte",
+          "nota": "Månaderna skrivs med liten bokstav: settembre, novembre. «A novembre» = i november.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Viktor lovade i september att komma till Rom i november. Nu är det sent i november, och meddelandet ligger kvar i telefonen.",
+          "locked": ["Quando vieni?"],
+          "sentences": [
+            {
+              "it": "È novembre. La sera è fredda.",
+              "sv": "Det är november. Kvällen är kall."
+            },
+            {
+              "it": "Ho un messaggio di Viktor, di settembre.",
+              "sv": "Jag har ett meddelande från Viktor, från september."
+            },
+            {
+              "it": "«A novembre sono a Roma!»",
+              "sv": "«I november är jag i Rom!»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Adesso è il venti novembre.",
+              "sv": "Nu är det den tjugonde november."
+            },
+            {
+              "it": "Viktor non è qui.",
+              "sv": "Viktor är inte här."
+            },
+            {
+              "it": "Il messaggio è vecchio.",
+              "sv": "Meddelandet är gammalt."
+            },
+            {
+              "it": "Ma è ancora nel mio telefono.",
+              "sv": "Men det finns kvar i min telefon."
+            },
+            {
+              "it": "Viktor, quando vieni?",
+              "sv": "Viktor, när kommer du?"
+            }
+          ],
+          "question": {
+            "sv": "Vad skrev Viktor i september?",
+            "options": [
+              "Att han är sjuk",
+              "Att han kommer till Rom i november",
+              "Att han har ett nytt jobb"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-04-2",
+          "chapter": 4,
+          "part": 2,
+          "title": "La fermata",
+          "sv": "Hållplatsen",
+          "nota": "«Sulla» = su + la, «sulle» = su + le: sulla panchina, sulle ginocchia.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "En kall, torr novemberkväll vid en spårvagnshållplats. Spårvagnen åker, full av främlingar. Hjalmar sitter kvar på bänken med telefonen på knäna; i andra änden en gammal man i hatt.",
+          "sentences": [
+            {
+              "it": "Sono alla fermata del tram.",
+              "sv": "Jag är vid spårvagnshållplatsen."
+            },
+            {
+              "it": "Il tram è pieno di persone.",
+              "sv": "Spårvagnen är full av folk."
+            },
+            {
+              "it": "Adesso il tram è lontano.",
+              "sv": "Nu är spårvagnen långt borta."
+            },
+            {
+              "it": "Io sono ancora qui, sulla panchina.",
+              "sv": "Jag sitter kvar här, på bänken."
+            },
+            {
+              "it": "Ho il telefono sulle ginocchia.",
+              "sv": "Jag har telefonen på knäna."
+            },
+            {
+              "it": "Lo schermo è nero.",
+              "sv": "Skärmen är svart."
+            },
+            {
+              "it": "Anche un signore è qui, con il cappello.",
+              "sv": "En äldre herre är också här, i hatt."
+            },
+            {
+              "it": "Lui è vecchio. Io sono giovane. Siamo soli.",
+              "sv": "Han är gammal. Jag är ung. Vi är ensamma."
+            }
+          ],
+          "question": {
+            "sv": "Var sitter Hjalmar?",
+            "options": ["I spårvagnen", "På en bar", "På en bänk vid hållplatsen"],
+            "answer": 2
+          }
+        },
+        {
+          "id": "hjalmar-04-3",
+          "chapter": 4,
+          "part": 3,
+          "title": "Quanti giorni?",
+          "sv": "Hur många dagar?",
+          "nota": "Siffrorna: uno, due, tre, quattro, cinque. «Quanti?» = hur många? — quanti giorni, quante sere.",
+          "level": 1,
+          "narrator": "m",
+          "scene": "Han räknar dagarna. Han har Viktors nummer men ringer inte. Staden är stor, och han är liten.",
+          "sentences": [
+            {
+              "it": "Uno, due, tre, quattro, cinque.",
+              "sv": "Ett, två, tre, fyra, fem."
+            },
+            {
+              "it": "Quanti giorni senza Viktor?",
+              "sv": "Hur många dagar utan Viktor?"
+            },
+            {
+              "it": "Ho il suo numero.",
+              "sv": "Jag har hans nummer."
+            },
+            {
+              "it": "Ma io sono silenzioso, come il telefono.",
+              "sv": "Men jag är tyst, som telefonen."
+            },
+            {
+              "it": "La città è grande e io sono piccolo.",
+              "sv": "Staden är stor och jag är liten."
+            },
+            {
+              "it": "Il giorno è corto, la sera è lunga.",
+              "sv": "Dagen är kort, kvällen är lång."
+            },
+            {
+              "it": "Per favore, Viktor.",
+              "sv": "Snälla, Viktor."
+            },
+            {
+              "it": "Io sono qui, anche questa sera.",
+              "sv": "Jag är här, i kväll också."
+            }
+          ],
+          "question": {
+            "sv": "Vad har Hjalmar men använder inte?",
+            "options": ["Viktors nummer", "En biljett hem", "En karta"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-04-canzone",
+          "chapter": 4,
+          "part": 4,
+          "title": "Telefono muto",
+          "sv": "Tyst telefon",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/0j772eBgvmb5oQX0mVF9DP",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=telefono-muto",
+          "lines": [
+            {
+              "it": "Quando vieni, quando vieni?",
+              "sv": "När kommer du, när kommer du?"
+            },
+            {
+              "it": "La città è grande e io sono piccolo",
+              "sv": "Staden är stor och jag är liten"
+            },
+            {
+              "it": "Quando vieni, quando vieni?",
+              "sv": "När kommer du, när kommer du?"
+            },
+            {
+              "it": "Il giorno va, la sera viene",
+              "sv": "Dagen går, kvällen kommer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Non parlo",
+      "sv": "Jag säger ingenting",
+      "pages": [
+        {
+          "id": "hjalmar-05-1",
+          "chapter": 5,
+          "part": 1,
+          "title": "Matteo",
+          "sv": "Matteo",
+          "nota": "Regelbundna verb i presens: studio, studia (studiare) · parlo, parla, parliamo (parlare).",
+          "level": 2,
+          "narrator": "m",
+          "scene": "Matteo är Hjalmars italienska vän från språkkursens tandemutbyte. Han lär sig svenska, Hjalmar italienska. På onsdagarna pratar de en timme på varje språk.",
+          "sentences": [
+            {
+              "it": "Matteo è il mio amico italiano.",
+              "sv": "Matteo är min italienska vän."
+            },
+            {
+              "it": "Studia lo svedese, e io studio l'italiano.",
+              "sv": "Han pluggar svenska, och jag pluggar italienska."
+            },
+            {
+              "it": "Il mercoledì parliamo insieme.",
+              "sv": "På onsdagarna pratar vi med varandra."
+            },
+            {
+              "it": "Un'ora in italiano, un'ora in svedese.",
+              "sv": "En timme på italienska, en timme på svenska."
+            },
+            {
+              "it": "Matteo è grande e porta una giacca nera.",
+              "sv": "Matteo är stor och har en svart jacka."
+            },
+            {
+              "it": "Parla molto, anche in svedese.",
+              "sv": "Han pratar mycket, även på svenska."
+            },
+            {
+              "it": "Io ascolto e parlo poco.",
+              "sv": "Jag lyssnar och pratar lite."
+            },
+            {
+              "it": "Oggi Matteo ha un'idea: il mare, a Ostia.",
+              "sv": "I dag har Matteo en idé: havet, i Ostia."
+            }
+          ],
+          "question": {
+            "sv": "Vilket språk lär sig Matteo?",
+            "options": ["Svenska", "Engelska", "Tyska"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-05-2",
+          "chapter": 5,
+          "part": 2,
+          "title": "Ostia",
+          "sv": "Ostia",
+          "nota": "«Ci sono» = det finns (flera). «Dentro di me» = inom mig.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "En blåsig grå januaridag på den tomma strandpromenaden i Ostia: stängda strandbodar, en pir, ett grått hav. De går bredvid varandra, en armlängd isär.",
+          "sentences": [
+            {
+              "it": "È gennaio e Ostia è vuota.",
+              "sv": "Det är januari och Ostia är tomt."
+            },
+            {
+              "it": "Il mare è grigio, il vento è forte.",
+              "sv": "Havet är grått, vinden är hård."
+            },
+            {
+              "it": "Le cabine sulla spiaggia sono chiuse.",
+              "sv": "Strandbodarna är stängda."
+            },
+            {
+              "it": "Camminiamo sul lungomare, vicini ma non troppo.",
+              "sv": "Vi går längs strandpromenaden, nära men inte för nära."
+            },
+            {
+              "it": "Matteo parla del lavoro, della famiglia, del calcio.",
+              "sv": "Matteo pratar om jobbet, om familjen, om fotboll."
+            },
+            {
+              "it": "Io guardo il mare.",
+              "sv": "Jag tittar på havet."
+            },
+            {
+              "it": "Ci sono tante cose dentro di me.",
+              "sv": "Det finns så mycket inom mig."
+            },
+            {
+              "it": "Ma non parlo.",
+              "sv": "Men jag säger ingenting."
+            }
+          ],
+          "question": {
+            "sv": "Hur är vädret i Ostia?",
+            "options": ["Varmt och soligt", "Grått och blåsigt", "Det snöar"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-05-3",
+          "chapter": 5,
+          "part": 3,
+          "title": "Perché?",
+          "sv": "Varför?",
+          "nota": "«Perché?» = varför? — och «perché» = för att. Samma ord frågar och svarar.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "Matteo vänder sig mot honom och väntar på svar. Hjalmar har många ord på svenska men nästan inga på italienska, och säger ingenting. Ett varmt fönster i en stängd kiosk.",
+          "locked": ["Perché non parlo?"],
+          "sentences": [
+            {
+              "it": "Matteo guarda verso di me e aspetta.",
+              "sv": "Matteo tittar mot mig och väntar."
+            },
+            {
+              "it": "«E tu, Hjalmar? Come stai?»",
+              "sv": "«Och du, Hjalmar? Hur mår du?»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Io ho tante parole, in svedese.",
+              "sv": "Jag har många ord, på svenska."
+            },
+            {
+              "it": "In italiano ho solo «bene».",
+              "sv": "På italienska har jag bara «bra»."
+            },
+            {
+              "it": "Perché non parlo?",
+              "sv": "Varför säger jag ingenting?"
+            },
+            {
+              "it": "Matteo capisce poco. Io capisco poco.",
+              "sv": "Matteo förstår lite. Jag förstår lite."
+            },
+            {
+              "it": "Una piccola finestra brilla in un chiosco chiuso.",
+              "sv": "Ett litet fönster lyser i en stängd kiosk."
+            },
+            {
+              "it": "Camminiamo ancora, in silenzio.",
+              "sv": "Vi går vidare, under tystnad."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Hjalmar till Matteo?",
+            "options": ["Att han längtar hem", "Att han är trött", "Ingenting"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-05-canzone",
+          "chapter": 5,
+          "part": 4,
+          "title": "Non parlo",
+          "sv": "Jag säger ingenting",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/1m9lUIBL45KF1irMw7YuqT",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=non-parlo",
+          "lines": [
+            {
+              "it": "Perché non parlo?",
+              "sv": "Varför säger jag ingenting?"
+            },
+            {
+              "it": "Perché non parlo?",
+              "sv": "Varför säger jag ingenting?"
+            },
+            {
+              "it": "Tu sei qui. Io sono qui",
+              "sv": "Du är här. Jag är här"
+            },
+            {
+              "it": "Ma io non parlo, non parlo",
+              "sv": "Men jag säger ingenting, ingenting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Buongiorno",
+      "sv": "God morgon",
+      "pages": [
+        {
+          "id": "hjalmar-06-1",
+          "chapter": 6,
+          "part": 1,
+          "title": "Il bar all'angolo",
+          "sv": "Baren i hörnet",
+          "nota": "«Porta» = bär, har på sig (portare). «Al sole» = i solen.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "En klar februarimorgon, våta gatstenar som glänser i solen. Vid en liten bar i hörnet dricker Hjalmar espresso vid ett litet runt bord. Bredvid honom en ung kvinna i röd kappa.",
+          "sentences": [
+            {
+              "it": "È febbraio, ma oggi c'è il sole.",
+              "sv": "Det är februari, men i dag skiner solen."
+            },
+            {
+              "it": "Le pietre della strada brillano al sole.",
+              "sv": "Gatstenarna glänser i solen."
+            },
+            {
+              "it": "Il bar all'angolo apre presto.",
+              "sv": "Baren i hörnet öppnar tidigt."
+            },
+            {
+              "it": "Prendo un caffè a un tavolino fuori.",
+              "sv": "Jag tar en kaffe vid ett litet bord ute."
+            },
+            {
+              "it": "Accanto a me c'è una ragazza.",
+              "sv": "Bredvid mig står en ung kvinna."
+            },
+            {
+              "it": "Porta un cappotto rosso.",
+              "sv": "Hon har en röd kappa."
+            },
+            {
+              "it": "Ha i capelli scuri e gli occhi allegri.",
+              "sv": "Hon har mörkt hår och glada ögon."
+            },
+            {
+              "it": "Anche lei prende un caffè, in piedi.",
+              "sv": "Hon dricker också en kaffe, stående."
+            }
+          ],
+          "question": {
+            "sv": "Vilken färg har kvinnans kappa?",
+            "options": ["Blå", "Svart", "Röd"],
+            "answer": 2
+          }
+        },
+        {
+          "id": "hjalmar-06-2",
+          "chapter": 6,
+          "part": 2,
+          "title": "Buongiorno",
+          "sv": "God morgon",
+          "nota": "«Ti capisco» = jag förstår dig. «Ti» = dig, och står före verbet. Mer om sådana småord kommer senare.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "De pratar lite. Hon frågar om han talar italienska och var han kommer ifrån. Han förstår inte allt, men han förstår henne.",
+          "locked": ["Non capisco, ma ti capisco."],
+          "sentences": [
+            {
+              "it": "«Buongiorno! Parli italiano?»",
+              "sv": "«God morgon! Talar du italienska?»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "«Sì. Un po'.»",
+              "sv": "«Ja. Lite.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "«Di dove sei?» «Sono svedese.»",
+              "sv": "«Var kommer du ifrån?» «Jag är svensk.»",
+              "speakers": ["f", "m"]
+            },
+            {
+              "it": "Lei parla veloce, con le mani.",
+              "sv": "Hon pratar fort, med händerna."
+            },
+            {
+              "it": "Io capisco una parola su tre.",
+              "sv": "Jag förstår ett ord av tre."
+            },
+            {
+              "it": "Ma il suo sorriso è facile.",
+              "sv": "Men hennes leende är lätt att förstå."
+            },
+            {
+              "it": "Non capisco, ma ti capisco.",
+              "sv": "Jag förstår inte, men jag förstår dig."
+            },
+            {
+              "it": "Lei ride. Il sole è caldo sul tavolino.",
+              "sv": "Hon skrattar. Solen är varm på bordet."
+            }
+          ],
+          "question": {
+            "sv": "Hur mycket förstår Hjalmar av det hon säger?",
+            "options": ["Allt", "Ett ord av tre", "Ingenting"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-06-3",
+          "chapter": 6,
+          "part": 3,
+          "title": "Come ti chiami?",
+          "sv": "Vad heter du?",
+          "nota": "«Come ti chiami?» = vad heter du? Svaret: «mi chiamo…». En fast fråga — man lär sig den hel.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "Hon tittar på klockan, betalar för båda och går över den soliga gatan. Hon vänder sig om och ler. Han frågade aldrig vad hon heter.",
+          "sentences": [
+            {
+              "it": "Lei guarda l'orologio. «È tardi!»",
+              "sv": "Hon tittar på klockan. «Det är sent!»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Paga i due caffè e saluta.",
+              "sv": "Hon betalar båda kaffena och säger hej då."
+            },
+            {
+              "it": "«Ciao, svedese!»",
+              "sv": "«Hej då, svensken!»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Attraversa la strada nel sole.",
+              "sv": "Hon går över gatan i solen."
+            },
+            {
+              "it": "Poi gira la testa e sorride.",
+              "sv": "Sedan vänder hon på huvudet och ler."
+            },
+            {
+              "it": "E il suo nome? Non chiedo.",
+              "sv": "Och hennes namn? Jag frågar inte."
+            },
+            {
+              "it": "«Come ti chiami?» Ma la strada è vuota.",
+              "sv": "«Vad heter du?» Men gatan är tom.",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Sul tavolino ci sono due tazzine vuote.",
+              "sv": "På det lilla bordet står två tomma koppar."
+            }
+          ],
+          "question": {
+            "sv": "Vad vet Hjalmar inte om kvinnan?",
+            "options": ["Vad hon heter", "Var baren ligger", "Vad kaffet kostar"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-06-canzone",
+          "chapter": 6,
+          "part": 4,
+          "title": "Buongiorno",
+          "sv": "God morgon",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/3dcuMPJrDkbSG2WfeDBOSi",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=buongiorno",
+          "lines": [
+            {
+              "it": "Come ti chiami, come ti chiami?",
+              "sv": "Vad heter du, vad heter du?"
+            },
+            {
+              "it": "Un buongiorno e poi, non sei qui",
+              "sv": "Ett god morgon, och sedan är du inte här"
+            },
+            {
+              "it": "Come ti chiami, come ti chiami?",
+              "sv": "Vad heter du, vad heter du?"
+            },
+            {
+              "it": "Ti parlo, ti parlo, ma dove sei?",
+              "sv": "Jag pratar med dig, pratar med dig, men var är du?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Casa mia",
+      "sv": "Mitt hem",
+      "pages": [
+        {
+          "id": "hjalmar-07-1",
+          "chapter": 7,
+          "part": 1,
+          "title": "Il balcone",
+          "sv": "Balkongen",
+          "nota": "«Verso nord» = mot norr. «Di lana» = av ylle: i guanti di lana.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "En klar, kall marskväll i utkanten av Rom. Hjalmar sitter på balkongen till sitt rum med en kopp kaffe och tittar norrut över tak och antenner, mot mörka kullar. Vantarna hemifrån ligger på räcket.",
+          "sentences": [
+            {
+              "it": "È sera. Sono sul balcone della mia camera.",
+              "sv": "Det är kväll. Jag är på balkongen till mitt rum."
+            },
+            {
+              "it": "Ho una cassetta come sedia.",
+              "sv": "Jag har en back som stol."
+            },
+            {
+              "it": "Ho un caffè caldo in mano.",
+              "sv": "Jag har en varm kaffe i handen."
+            },
+            {
+              "it": "Guardo verso nord, oltre i tetti.",
+              "sv": "Jag tittar mot norr, bortom taken."
+            },
+            {
+              "it": "Ci sono antenne, strade e luci rosse.",
+              "sv": "Där finns antenner, vägar och röda ljus."
+            },
+            {
+              "it": "Lontano ci sono colline scure.",
+              "sv": "Långt borta finns mörka kullar."
+            },
+            {
+              "it": "Sulla ringhiera ci sono i guanti di lana.",
+              "sv": "På räcket ligger yllevantarna."
+            },
+            {
+              "it": "Sono della mamma, dalla Svezia.",
+              "sv": "De är från mamma, från Sverige."
+            }
+          ],
+          "question": {
+            "sv": "Vad ligger på räcket?",
+            "options": ["En bok", "Telefonen", "Yllevantar från mamma"],
+            "answer": 2
+          }
+        },
+        {
+          "id": "hjalmar-07-2",
+          "chapter": 7,
+          "part": 2,
+          "title": "Dove è casa mia?",
+          "sv": "Var är mitt hem?",
+          "nota": "«Mio fratello, mia sorella» — framför släktord i singular står ingen artikel. Men: «il mio amico», «la mia camera».",
+          "level": 2,
+          "narrator": "m",
+          "scene": "Han tänker på det lilla huset hemma, där mamma, pappa och syskonen är. Här har han kaffe, en gata och ett nytt namn. Men hemmet är inte här.",
+          "sentences": [
+            {
+              "it": "Casa mia è piccola, in Svezia.",
+              "sv": "Mitt hem är litet, i Sverige."
+            },
+            {
+              "it": "La mamma è lì. Il papà è lì.",
+              "sv": "Mamma är där. Pappa är där."
+            },
+            {
+              "it": "Mio fratello e mia sorella sono lì.",
+              "sv": "Min bror och min syster är där."
+            },
+            {
+              "it": "Io sono qui, a Roma.",
+              "sv": "Jag är här, i Rom."
+            },
+            {
+              "it": "Qui ho un caffè, una strada, un nome nuovo.",
+              "sv": "Här har jag en kaffe, en gata, ett nytt namn."
+            },
+            {
+              "it": "Qui sono «Ialmar», senza la h.",
+              "sv": "Här är jag «Ialmar», utan h."
+            },
+            {
+              "it": "Ma la casa non è qui.",
+              "sv": "Men hemmet är inte här."
+            },
+            {
+              "it": "Dove è casa mia?",
+              "sv": "Var är mitt hem?"
+            }
+          ],
+          "question": {
+            "sv": "Vad kallas Hjalmar i Rom?",
+            "options": ["Ialmar", "Hjalle", "Halmar"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-07-3",
+          "chapter": 7,
+          "part": 3,
+          "title": "Sto bene",
+          "sv": "Jag mår bra",
+          "nota": "«Sto bene» = jag mår bra. «Stare» används om hur man mår: come stai? — sto bene. «Vero» = sant.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "Telefonen ringer: mamma och pappa på video. De frågar hur han mår. Han säger «sto bene». Det är inte sant.",
+          "locked": ["Sto bene."],
+          "sentences": [
+            {
+              "it": "Il telefono suona. È la mamma.",
+              "sv": "Telefonen ringer. Det är mamma."
+            },
+            {
+              "it": "Anche il papà è lì, nello schermo.",
+              "sv": "Pappa är också där, i skärmen."
+            },
+            {
+              "it": "«Ciao, Hjalmar! Come stai?»",
+              "sv": "«Hej, Hjalmar! Hur mår du?»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Guardo i loro visi, piccoli e lontani.",
+              "sv": "Jag tittar på deras ansikten, små och långt borta."
+            },
+            {
+              "it": "«Sto bene. Sto bene.»",
+              "sv": "«Jag mår bra. Jag mår bra.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Non è vero.",
+              "sv": "Det är inte sant."
+            },
+            {
+              "it": "Ma la mamma sorride, e il papà anche.",
+              "sv": "Men mamma ler, och pappa också."
+            },
+            {
+              "it": "A presto, mamma. A presto.",
+              "sv": "Vi hörs snart, mamma. Vi hörs."
+            }
+          ],
+          "question": {
+            "sv": "Vem ringer Hjalmar?",
+            "options": ["Viktor", "Mamma och pappa", "Matteo"],
+            "answer": 1
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-07-canzone",
+          "chapter": 7,
+          "part": 4,
+          "title": "Casa mia",
+          "sv": "Mitt hem",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/6eOjwGUXzx76NC88Hhnonl",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=casa-mia",
+          "lines": [
+            {
+              "it": "Casa mia, casa mia",
+              "sv": "Mitt hem, mitt hem"
+            },
+            {
+              "it": "Io sono lì, ma sono qui",
+              "sv": "Jag är där, men jag är här"
+            },
+            {
+              "it": "Casa mia, casa mia",
+              "sv": "Mitt hem, mitt hem"
+            },
+            {
+              "it": "È piccola, ma è mia",
+              "sv": "Det är litet, men det är mitt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Lei non è qui",
+      "sv": "Hon är inte här",
+      "pages": [
+        {
+          "id": "hjalmar-08-1",
+          "chapter": 8,
+          "part": 1,
+          "title": "Festa della mamma",
+          "sv": "Mors dag",
+          "nota": "I Italien är mors dag andra söndagen i maj, i Sverige sista söndagen i maj.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "En mulen söndag i maj, den andra: mors dag i Italien. Blommor överallt på gatorna. I Sverige firas den i slutet av maj. Han tänker på mamma.",
+          "sentences": [
+            {
+              "it": "Oggi è domenica, la seconda di maggio.",
+              "sv": "I dag är det söndag, den andra i maj."
+            },
+            {
+              "it": "In Italia è la festa della mamma.",
+              "sv": "I Italien är det mors dag."
+            },
+            {
+              "it": "In Svezia la festa è alla fine di maggio.",
+              "sv": "I Sverige är det i slutet av maj."
+            },
+            {
+              "it": "Per strada ci sono tanti fiori.",
+              "sv": "På gatorna finns det massor av blommor."
+            },
+            {
+              "it": "Un bambino porta una rosa rossa.",
+              "sv": "Ett barn bär på en röd ros."
+            },
+            {
+              "it": "Io non porto fiori a nessuno.",
+              "sv": "Jag har inga blommor att ge någon."
+            },
+            {
+              "it": "Mia madre è lontana, molto lontana.",
+              "sv": "Min mamma är långt borta, väldigt långt borta."
+            },
+            {
+              "it": "Lei è lì. Io abito qui.",
+              "sv": "Hon är där. Jag bor här."
+            }
+          ],
+          "question": {
+            "sv": "När är det mors dag i Italien?",
+            "options": ["Andra söndagen i maj", "Sista söndagen i maj", "Första maj"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-08-2",
+          "chapter": 8,
+          "part": 2,
+          "title": "Il forno",
+          "sv": "Bageriet",
+          "nota": "«Il forno» = ugnen — och bageriet. «Piano» = långsamt, försiktigt.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "En smal gata. Ett litet bageri med varmt upplyst fönster. I dörren ger en trött men stark mamma i förkläde ett varmt bröd till sin femårige son och stryker honom över håret. Hjalmar stannar på andra sidan gatan.",
+          "sentences": [
+            {
+              "it": "In una strada stretta c'è un piccolo forno.",
+              "sv": "På en smal gata finns ett litet bageri."
+            },
+            {
+              "it": "La vetrina è calda e piena di pane.",
+              "sv": "Skyltfönstret är varmt och fullt av bröd."
+            },
+            {
+              "it": "Sulla porta c'è una donna con il grembiule.",
+              "sv": "I dörren står en kvinna med förkläde."
+            },
+            {
+              "it": "È stanca, ma è forte.",
+              "sv": "Hon är trött, men hon är stark."
+            },
+            {
+              "it": "Passa un pane caldo al suo bambino.",
+              "sv": "Hon räcker ett varmt bröd till sin pojke."
+            },
+            {
+              "it": "Il bambino ha cinque anni, forse.",
+              "sv": "Pojken är kanske fem år."
+            },
+            {
+              "it": "Lei tocca i suoi capelli, piano.",
+              "sv": "Hon stryker honom försiktigt över håret."
+            },
+            {
+              "it": "Io guardo dall'altra parte della strada.",
+              "sv": "Jag tittar från andra sidan gatan."
+            }
+          ],
+          "question": {
+            "sv": "Hur gammal är pojken, kanske?",
+            "options": ["Tio år", "Fem år", "Två år"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-08-3",
+          "chapter": 8,
+          "part": 3,
+          "title": "Sto male",
+          "sv": "Jag mår dåligt",
+          "nota": "«Sto male» = jag mår dåligt, motsatsen till «sto bene». «Tesoro» = skatt, älskling.",
+          "level": 2,
+          "narrator": "m",
+          "scene": "Han är tjugo men känner sig som fem. Han ringer mamma och säger «sto bene» — och sedan sanningen.",
+          "locked": ["Sto bene. Sto male."],
+          "sentences": [
+            {
+              "it": "Ho venti anni, ma adesso ho cinque anni.",
+              "sv": "Jag är tjugo år, men nu är jag fem."
+            },
+            {
+              "it": "Chiamo la mamma.",
+              "sv": "Jag ringer mamma."
+            },
+            {
+              "it": "«Ciao, mamma. In Italia oggi è la tua festa.»",
+              "sv": "«Hej, mamma. I Italien är det din dag i dag.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Lei ride. «Come stai, tesoro?»",
+              "sv": "Hon skrattar. «Hur mår du, älskling?»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "«Sto bene. Sto male.»",
+              "sv": "«Jag mår bra. Jag mår dåligt.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Lei non parla. Lei ascolta.",
+              "sv": "Hon säger ingenting. Hon lyssnar."
+            },
+            {
+              "it": "Io sono grande, ma sono anche bambino.",
+              "sv": "Jag är vuxen, men jag är också ett barn."
+            },
+            {
+              "it": "Lei non è qui, ma è qui.",
+              "sv": "Hon är inte här, men hon är här."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör mamma när Hjalmar säger hur han mår?",
+            "options": ["Hon skrattar", "Hon lägger på", "Hon lyssnar"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-08-canzone",
+          "chapter": 8,
+          "part": 4,
+          "title": "Lei non è qui",
+          "sv": "Hon är inte här",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/6UlLG89ZykTvs3nc0GsMau",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=lei-non-e-qui",
+          "lines": [
+            {
+              "it": "Lei non è qui, lei non è qui",
+              "sv": "Hon är inte här, hon är inte här"
+            },
+            {
+              "it": "Mi dispiace, mamma, mi dispiace",
+              "sv": "Förlåt, mamma, förlåt"
+            },
+            {
+              "it": "Lei non è qui, lei non è qui",
+              "sv": "Hon är inte här, hon är inte här"
+            },
+            {
+              "it": "Ma io sono suo figlio, anche qui",
+              "sv": "Men jag är hennes son, även här"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "La bambina e la mela",
+      "sv": "Flickan och äpplet",
+      "pages": [
+        {
+          "id": "hjalmar-09-1",
+          "chapter": 9,
+          "part": 1,
+          "title": "Marta",
+          "sv": "Marta",
+          "nota": "«Mi chiamo» = jag heter, «vengo» = jag kommer (venire, oregelbundet). «Da tre anni» = sedan tre år — italienskan säger presens.",
+          "level": 3,
+          "narrator": "f",
+          "scene": "Marta, omkring trettio, från en stad i söder, bor sedan tre år i Rom. Blå timmen på innergården, tvättlinor och krukväxter. Hon sitter på en låg mur med ett rött äpple.",
+          "sentences": [
+            {
+              "it": "Mi chiamo Marta e ho trent'anni.",
+              "sv": "Jag heter Marta och är trettio år."
+            },
+            {
+              "it": "Vengo da una piccola città del sud.",
+              "sv": "Jag kommer från en liten stad i söder."
+            },
+            {
+              "it": "Abito a Roma da tre anni.",
+              "sv": "Jag har bott i Rom i tre år."
+            },
+            {
+              "it": "Stasera sono in cortile, sul muretto.",
+              "sv": "I kväll sitter jag på gården, på den låga muren."
+            },
+            {
+              "it": "Sopra di me ci sono i panni stesi.",
+              "sv": "Ovanför mig hänger tvätten på tork."
+            },
+            {
+              "it": "Ho una mela rossa in mano.",
+              "sv": "Jag har ett rött äpple i handen."
+            },
+            {
+              "it": "Non la mangio. La guardo e basta.",
+              "sv": "Jag äter det inte. Jag bara tittar på det."
+            },
+            {
+              "it": "Al secondo piano c'è una cucina accesa.",
+              "sv": "På andra våningen lyser ett kök."
+            }
+          ],
+          "question": {
+            "sv": "Vad har Marta i handen?",
+            "options": ["Ett rött äpple", "En kopp", "En bok"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-09-2",
+          "chapter": 9,
+          "part": 2,
+          "title": "La mia amica",
+          "sv": "Min väninna",
+          "nota": "«Mi ricordo» = jag minns — ett reflexivt verb (ricordarsi). Marta minns i presens, som om det händer nu.",
+          "level": 3,
+          "narrator": "f",
+          "scene": "På andra sidan gården delar två små flickor ett äpple under en lampa. Marta minns sin barndomsväninna och mammas varma mjölk. Båda är långt borta nu.",
+          "sentences": [
+            {
+              "it": "Dall'altra parte del cortile ci sono due bambine.",
+              "sv": "På andra sidan gården sitter två små flickor."
+            },
+            {
+              "it": "Si dividono una mela sotto una piccola lampada.",
+              "sv": "De delar på ett äpple under en liten lampa."
+            },
+            {
+              "it": "Mi ricordo di me e della mia amica.",
+              "sv": "Jag minns mig själv och min väninna."
+            },
+            {
+              "it": "Nel mio ricordo, anche noi abbiamo una mela per due.",
+              "sv": "I mitt minne har också vi ett äpple för två."
+            },
+            {
+              "it": "Mi ricordo la camera calda e il latte caldo.",
+              "sv": "Jag minns det varma rummet och den varma mjölken."
+            },
+            {
+              "it": "La mamma fa il latte con lo zucchero.",
+              "sv": "Mamma värmer mjölk med socker."
+            },
+            {
+              "it": "Adesso la mia amica è lontana, e anche la mamma.",
+              "sv": "Nu är min väninna långt borta, och mamma också."
+            },
+            {
+              "it": "Amica, dove sei?",
+              "sv": "Väninna, var är du?"
+            }
+          ],
+          "question": {
+            "sv": "Vad delar de två flickorna?",
+            "options": ["Ett glas mjölk", "Ett äpple", "En kaka"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-09-3",
+          "chapter": 9,
+          "part": 3,
+          "title": "Il ragazzo biondo",
+          "sv": "Den blonde killen",
+          "nota": "«Si siede» = han sätter sig, «mi alzo» = jag reser mig — reflexiva verb. «Lo conosco» = jag känner honom; lo = honom.",
+          "level": 3,
+          "narrator": "f",
+          "scene": "En lång blond kille i grön jacka kommer in på gården och sätter sig på trappan. Marta känner igen honom: svensken från baren i februari. Han bor i hennes hus.",
+          "sentences": [
+            {
+              "it": "Adesso entra nel cortile un ragazzo alto.",
+              "sv": "Nu kommer en lång kille in på gården."
+            },
+            {
+              "it": "È biondo e porta una giacca verde.",
+              "sv": "Han är blond och har en grön jacka."
+            },
+            {
+              "it": "Si siede sulla scala, con il telefono in mano.",
+              "sv": "Han sätter sig på trappan, med telefonen i handen."
+            },
+            {
+              "it": "Io lo conosco. Ma da dove?",
+              "sv": "Jag känner honom. Men varifrån?"
+            },
+            {
+              "it": "Poi mi ricordo: il bar, il sole, febbraio!",
+              "sv": "Sedan minns jag: baren, solen, februari!"
+            },
+            {
+              "it": "È lo svedese del caffè.",
+              "sv": "Det är svensken från kaffet."
+            },
+            {
+              "it": "Allora abita qui, nella mia casa.",
+              "sv": "Så han bor här, i mitt hus."
+            },
+            {
+              "it": "Mi alzo e vado da lui con la mela.",
+              "sv": "Jag reser mig och går fram till honom med äpplet."
+            }
+          ],
+          "question": {
+            "sv": "Var har Marta sett killen förut?",
+            "options": ["På en bar i februari", "I skolan", "På tåget"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-09-canzone",
+          "chapter": 9,
+          "part": 4,
+          "title": "La bambina e la mela",
+          "sv": "Flickan och äpplet",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/7MEBJASTl1zXBQ5ThilkKX",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=la-bambina-e-la-mela",
+          "lines": [
+            {
+              "it": "La bambina e la mela,",
+              "sv": "Flickan och äpplet,"
+            },
+            {
+              "it": "La bambina e la mela",
+              "sv": "flickan och äpplet"
+            },
+            {
+              "it": "È poco, è piccolo, è bello",
+              "sv": "Det är lite, det är litet, det är fint"
+            },
+            {
+              "it": "La bambina e la mela",
+              "sv": "Flickan och äpplet"
+            },
+            {
+              "it": "Dove sei? Dove sei?",
+              "sv": "Var är du? Var är du?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Questo giorno",
+      "sv": "Den här dagen",
+      "pages": [
+        {
+          "id": "hjalmar-10-1",
+          "chapter": 10,
+          "part": 1,
+          "title": "Ciao, svedese",
+          "sv": "Hej, svensken",
+          "nota": "«Sono a Roma da un anno» = jag har varit i Rom i ett år — presens med da. «Mi piace» = jag tycker om.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "En solig höstdag, ett år efter första kvällen. Marta bor på tredje våningen, Hjalmar på sjätte. På eftermiddagen knackar han på hennes dörr.",
+          "sentences": [
+            {
+              "it": "È settembre, e il cielo è blu.",
+              "sv": "Det är september, och himlen är blå."
+            },
+            {
+              "it": "Oggi sono a Roma da un anno.",
+              "sv": "I dag har jag varit i Rom i ett år."
+            },
+            {
+              "it": "Marta abita al terzo piano, io al sesto.",
+              "sv": "Marta bor på tredje våningen, jag på sjätte."
+            },
+            {
+              "it": "Il pomeriggio busso alla sua porta.",
+              "sv": "På eftermiddagen knackar jag på hennes dörr."
+            },
+            {
+              "it": "«Ciao, svedese! Il caffè è pronto.»",
+              "sv": "«Hej, svensken! Kaffet är klart.»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Mi piace la sua cucina.",
+              "sv": "Jag tycker om hennes kök."
+            },
+            {
+              "it": "È piccola e gialla, piena di piante.",
+              "sv": "Det är litet och gult, fullt av växter."
+            },
+            {
+              "it": "Dalla finestra vedo un albero giallo.",
+              "sv": "Genom fönstret ser jag ett gult träd."
+            }
+          ],
+          "question": {
+            "sv": "Hur länge har Hjalmar varit i Rom?",
+            "options": ["Två år", "Ett halvår", "Ett år"],
+            "answer": 2
+          }
+        },
+        {
+          "id": "hjalmar-10-2",
+          "chapter": 10,
+          "part": 2,
+          "title": "La moka",
+          "sv": "Mokabryggaren",
+          "nota": "«Mi dà» = ger mig (dare). «La capisco» = jag förstår henne — la = henne, före verbet.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Mokabryggaren på spisen, två koppar, ett halvt bröd. Marta pratar med händerna och Hjalmar förstår. De skrattar.",
+          "sentences": [
+            {
+              "it": "Sul fornello c'è la moka.",
+              "sv": "På spisen står mokabryggaren."
+            },
+            {
+              "it": "Il caffè sale e canta piano.",
+              "sv": "Kaffet stiger och sjunger tyst."
+            },
+            {
+              "it": "Marta taglia il pane e mi dà un pezzo.",
+              "sv": "Marta skär brödet och ger mig en bit."
+            },
+            {
+              "it": "Parla veloce, con le mani, come sempre.",
+              "sv": "Hon pratar fort, med händerna, som alltid."
+            },
+            {
+              "it": "E io la capisco.",
+              "sv": "Och jag förstår henne."
+            },
+            {
+              "it": "Capisco le parole, e anche quello che non dice.",
+              "sv": "Jag förstår orden, och också det hon inte säger."
+            },
+            {
+              "it": "Rido. Anche lei ride.",
+              "sv": "Jag skrattar. Hon skrattar också."
+            },
+            {
+              "it": "Questo giorno non è molto, ma è bello.",
+              "sv": "Den här dagen är inte mycket, men den är fin."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör Marta med brödet?",
+            "options": [
+              "Hon skär det och ger honom en bit",
+              "Hon äter upp det",
+              "Hon glömmer det i ugnen"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-10-3",
+          "chapter": 10,
+          "part": 3,
+          "title": "Adesso",
+          "sv": "Nu",
+          "nota": "«Bugia» = lögn. «Di sempre» = den vanliga, som alltid. «Lo so» = jag vet (det).",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Marta frågar hur han mår och säger hans namn med h. «Sto bene» har varit hans lögn hela året. Nu är det sant.",
+          "locked": ["Io sto bene, adesso."],
+          "sentences": [
+            {
+              "it": "Marta mi guarda. «Come stai, Hjalmar?»",
+              "sv": "Marta tittar på mig. «Hur mår du, Hjalmar?»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Lei dice il mio nome con la «h».",
+              "sv": "Hon säger mitt namn med h."
+            },
+            {
+              "it": "È l'unica in Italia.",
+              "sv": "Hon är den enda i Italien."
+            },
+            {
+              "it": "«Sto bene» è la mia bugia di sempre.",
+              "sv": "«Jag mår bra» är min vanliga lögn."
+            },
+            {
+              "it": "Oggi no.",
+              "sv": "Inte i dag."
+            },
+            {
+              "it": "«Io sto bene, adesso.»",
+              "sv": "«Jag mår bra, nu.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "E lo so: è vero.",
+              "sv": "Och jag vet: det är sant."
+            },
+            {
+              "it": "Fuori, l'albero giallo brilla nel sole.",
+              "sv": "Ute glänser det gula trädet i solen."
+            }
+          ],
+          "question": {
+            "sv": "Hur säger Marta Hjalmars namn?",
+            "options": ["Ialmar", "Med h", "Svensken"],
+            "answer": 1
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-10-canzone",
+          "chapter": 10,
+          "part": 4,
+          "title": "Questo giorno",
+          "sv": "Den här dagen",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/62FJpWTVUsDapP6iZGduJ5",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=questo-giorno",
+          "lines": [
+            {
+              "it": "Questo giorno, questo giorno",
+              "sv": "Den här dagen, den här dagen"
+            },
+            {
+              "it": "Tu e io, qui",
+              "sv": "Du och jag, här"
+            },
+            {
+              "it": "Questo giorno, questo giorno",
+              "sv": "Den här dagen, den här dagen"
+            },
+            {
+              "it": "Non è molto, ma è bello",
+              "sv": "Det är inte mycket, men det är fint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Bar vuoto",
+      "sv": "Tom bar",
+      "pages": [
+        {
+          "id": "hjalmar-11-1",
+          "chapter": 11,
+          "part": 1,
+          "title": "Un biglietto",
+          "sv": "En lapp",
+          "nota": "«Piove da tre giorni» = det har regnat i tre dagar — presens med da igen. «Ti penso» = jag tänker på dig.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Oktober och regn. Marta flyttar hem till sin stad i söder, för att hennes mamma behöver henne. Under Hjalmars dörr ligger en lapp.",
+          "sentences": [
+            {
+              "it": "È ottobre, e piove da tre giorni.",
+              "sv": "Det är oktober, och det har regnat i tre dagar."
+            },
+            {
+              "it": "Marta non abita più qui.",
+              "sv": "Marta bor inte här längre."
+            },
+            {
+              "it": "Torna a casa sua, al sud.",
+              "sv": "Hon flyttar hem, söderut."
+            },
+            {
+              "it": "Sua madre è anziana e ha bisogno di lei.",
+              "sv": "Hennes mamma är gammal och behöver henne."
+            },
+            {
+              "it": "Sotto la mia porta c'è un biglietto.",
+              "sv": "Under min dörr ligger en lapp."
+            },
+            {
+              "it": "«Ciao, svedese. Ti penso. A presto. Marta»",
+              "sv": "«Hej, svensken. Jag tänker på dig. Vi ses. Marta»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "A presto. Ma quando?",
+              "sv": "Vi ses. Men när?"
+            },
+            {
+              "it": "Metto il biglietto in tasca.",
+              "sv": "Jag stoppar lappen i fickan."
+            }
+          ],
+          "question": {
+            "sv": "Varför flyttar Marta hem?",
+            "options": [
+              "Hennes mamma behöver henne",
+              "Hon har fått ett nytt jobb",
+              "Hon tycker inte om Rom"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-11-2",
+          "chapter": 11,
+          "part": 2,
+          "title": "Viktor",
+          "sv": "Viktor",
+          "nota": "«Lo aspetto» = jag väntar på honom; «la porta via» = bär bort den. Lo och la står före verbet.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Äntligen ska Viktor komma, på lördag. Hjalmar väntar på baren och beställer två kaffe. Ett meddelande: Viktor kommer inte.",
+          "sentences": [
+            {
+              "it": "Sabato arriva Viktor. Finalmente!",
+              "sv": "På lördag kommer Viktor. Äntligen!"
+            },
+            {
+              "it": "Lo aspetto al bar sotto casa.",
+              "sv": "Jag väntar på honom i baren under huset."
+            },
+            {
+              "it": "Ordino due caffè, uno per me e uno per lui.",
+              "sv": "Jag beställer två kaffe, en till mig och en till honom."
+            },
+            {
+              "it": "Poi il telefono suona: un messaggio.",
+              "sv": "Sedan plingar telefonen: ett meddelande."
+            },
+            {
+              "it": "«Scusa, Hjalmar. Non vengo. Ho troppo lavoro.»",
+              "sv": "«Förlåt, Hjalmar. Jag kommer inte. Jag har för mycket jobb.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "La barista prende una tazzina e la porta via.",
+              "sv": "Bartendern tar en kopp och bär bort den."
+            },
+            {
+              "it": "Due caffè? No. Solo uno.",
+              "sv": "Två kaffe? Nej. Bara en."
+            },
+            {
+              "it": "Fuori piove sulla strada vuota.",
+              "sv": "Ute regnar det på den tomma gatan."
+            }
+          ],
+          "question": {
+            "sv": "Varför kommer inte Viktor?",
+            "options": ["Han är sjuk", "Han har för mycket jobb", "Han har missat planet"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-11-3",
+          "chapter": 11,
+          "part": 3,
+          "title": "Il conto",
+          "sv": "Notan",
+          "nota": "«Il conto» = notan. «Arrivederci» = adjö, lite artigare än ciao. «Mi alzo» = jag reser mig.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Hjalmar sitter ensam med en espresso och ett glas vatten, stolen mittemot är tom. Kvinnan bakom disken torkar koppar. Han ber om notan. Vem kommer nu?",
+          "locked": ["Il conto, per favore."],
+          "sentences": [
+            {
+              "it": "Il bar è vuoto. Ci sono io e la barista.",
+              "sv": "Baren är tom. Det är bara jag och bartendern."
+            },
+            {
+              "it": "Lei asciuga le tazzine e non mi guarda.",
+              "sv": "Hon torkar kopparna och tittar inte på mig."
+            },
+            {
+              "it": "Davanti a me c'è una sedia vuota.",
+              "sv": "Mittemot mig står en tom stol."
+            },
+            {
+              "it": "«Un'acqua, per favore.»",
+              "sv": "«Ett vatten, tack.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Bevo piano. Non ho fretta.",
+              "sv": "Jag dricker långsamt. Jag har ingen brådska."
+            },
+            {
+              "it": "Poi mi alzo. «Il conto, per favore.»",
+              "sv": "Sedan reser jag mig. «Notan, tack.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "«Grazie, arrivederci.» «A presto.»",
+              "sv": "«Tack, adjö.» «Vi ses.»",
+              "speakers": ["m", "f"]
+            },
+            {
+              "it": "A presto. Ma chi viene, adesso?",
+              "sv": "Vi ses. Men vem kommer nu?"
+            }
+          ],
+          "question": {
+            "sv": "Vad ber Hjalmar om innan han går?",
+            "options": ["En kaffe till", "En smörgås", "Notan"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-11-canzone",
+          "chapter": 11,
+          "part": 4,
+          "title": "Bar vuoto",
+          "sv": "Tom bar",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/6qCkDJNitgffzXPGmv7Mjj",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=bar-vuoto",
+          "lines": [
+            {
+              "it": "Il bar è vuoto, il bar è vuoto",
+              "sv": "Baren är tom, baren är tom"
+            },
+            {
+              "it": "Tu non vieni. Lei non viene",
+              "sv": "Du kommer inte. Hon kommer inte"
+            },
+            {
+              "it": "Il bar è vuoto, il bar è vuoto",
+              "sv": "Baren är tom, baren är tom"
+            },
+            {
+              "it": "E io prendo un caffè, solo",
+              "sv": "Och jag tar en kaffe, ensam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Voi non capite",
+      "sv": "Ni förstår inte",
+      "pages": [
+        {
+          "id": "hjalmar-12-1",
+          "chapter": 12,
+          "part": 1,
+          "title": "Il biglietto di papà",
+          "sv": "Pappas biljett",
+          "nota": "«Videochiamata» = videosamtal (video + chiamata). «Venerdì sei a casa» — presens om något som snart ska hända.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Hjalmars år i Rom är slut. Familjen ringer på video, alla är med. Pappa har en biljett hem åt honom, till fredag.",
+          "sentences": [
+            {
+              "it": "Il mio anno a Roma finisce domani.",
+              "sv": "Mitt år i Rom tar slut i morgon."
+            },
+            {
+              "it": "Stasera c'è una videochiamata con la famiglia.",
+              "sv": "I kväll har vi videosamtal med familjen."
+            },
+            {
+              "it": "Ci sono tutti: mamma, papà, mio fratello, mia sorella.",
+              "sv": "Alla är med: mamma, pappa, min bror, min syster."
+            },
+            {
+              "it": "Il papà ha un biglietto per me.",
+              "sv": "Pappa har en biljett till mig."
+            },
+            {
+              "it": "«Venerdì sei a casa, Hjalmar!»",
+              "sv": "«På fredag är du hemma, Hjalmar!»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Mia sorella batte le mani.",
+              "sv": "Min syster klappar händerna."
+            },
+            {
+              "it": "Io guardo i loro visi felici.",
+              "sv": "Jag tittar på deras glada ansikten."
+            },
+            {
+              "it": "E non parlo.",
+              "sv": "Och jag säger ingenting."
+            }
+          ],
+          "question": {
+            "sv": "Vad har pappa till Hjalmar?",
+            "options": ["En biljett hem", "En present", "Ett nytt jobb"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "hjalmar-12-2",
+          "chapter": 12,
+          "part": 2,
+          "title": "Resto qui",
+          "sv": "Jag stannar här",
+          "nota": "«Resto» = jag stannar (restare). «Un altro anno» = ett år till.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Han säger att han stannar ett år till. Familjen förstår inte. Han är inte elak, bara trött och säker. Här har han en gata, en bar, en vän i söder — och sig själv.",
+          "sentences": [
+            {
+              "it": "Poi parlo. «Io resto qui. Un altro anno.»",
+              "sv": "Sedan säger jag det. «Jag stannar här. Ett år till.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Silenzio. La mamma non capisce.",
+              "sv": "Tystnad. Mamma förstår inte."
+            },
+            {
+              "it": "«Perché? Sei solo, lì!»",
+              "sv": "«Varför? Du är ensam där!»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Mio fratello non capisce. Viktor non capisce.",
+              "sv": "Min bror förstår inte. Viktor förstår inte."
+            },
+            {
+              "it": "Sono cattivo? No. Sono stanco, ma sono sicuro.",
+              "sv": "Är jag elak? Nej. Jag är trött, men jag är säker."
+            },
+            {
+              "it": "Qui ho una strada, un bar, un'amica al sud.",
+              "sv": "Här har jag en gata, en bar, en vän i söder."
+            },
+            {
+              "it": "Qui ho anche me.",
+              "sv": "Här har jag också mig själv."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Hjalmar till familjen?",
+            "options": [
+              "Att han kommer hem på fredag",
+              "Att han stannar ett år till",
+              "Att han flyttar till Marta"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "hjalmar-12-3",
+          "chapter": 12,
+          "part": 3,
+          "title": "Io capisco",
+          "sv": "Jag förstår",
+          "nota": "«Vi voglio bene» = jag tycker om er, jag älskar er — så säger man till familj och vänner. «Voi» = ni.",
+          "level": 3,
+          "narrator": "m",
+          "scene": "Efter samtalet går han upp på Gianicolo igen, i samma kvällsljus som första kvällen. Då var italienskan bara oljud. Nu förstår han.",
+          "locked": ["Voi non capite. Ma io capisco."],
+          "sentences": [
+            {
+              "it": "Dopo la chiamata salgo sul Gianicolo.",
+              "sv": "Efter samtalet går jag upp på Gianicolo."
+            },
+            {
+              "it": "È sera, come la prima sera.",
+              "sv": "Det är kväll, som den första kvällen."
+            },
+            {
+              "it": "Sotto di me la città si accende, piano.",
+              "sv": "Nedanför mig tänds staden, långsamt."
+            },
+            {
+              "it": "Il primo giorno, per me l'italiano è solo rumore.",
+              "sv": "Första dagen är italienskan bara oljud för mig."
+            },
+            {
+              "it": "Adesso la città mi parla, e io le rispondo.",
+              "sv": "Nu pratar staden med mig, och jag svarar den."
+            },
+            {
+              "it": "Penso alla mamma, al papà, a Viktor.",
+              "sv": "Jag tänker på mamma, på pappa, på Viktor."
+            },
+            {
+              "it": "Mi dispiace. Vi voglio bene.",
+              "sv": "Förlåt. Jag älskar er."
+            },
+            {
+              "it": "Voi non capite. Ma io capisco.",
+              "sv": "Ni förstår inte. Men jag förstår."
+            }
+          ],
+          "question": {
+            "sv": "Vart går Hjalmar efter samtalet?",
+            "options": ["Upp på Gianicolo", "Till baren", "Hem till Marta"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "hjalmar-12-canzone",
+          "chapter": 12,
+          "part": 4,
+          "title": "Voi non capite",
+          "sv": "Ni förstår inte",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/2JZtR9SUhV0p2u1ftLAdMi",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=voi-non-capite",
+          "lines": [
+            {
+              "it": "Voi non capite, voi non capite",
+              "sv": "Ni förstår inte, ni förstår inte"
+            },
+            {
+              "it": "Io non sono cattivo, solo stanco",
+              "sv": "Jag är inte elak, bara trött"
+            },
+            {
+              "it": "Voi non capite, voi non capite",
+              "sv": "Ni förstår inte, ni förstår inte"
+            },
+            {
+              "it": "Ma io capisco. Io capisco",
+              "sv": "Men jag förstår. Jag förstår"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

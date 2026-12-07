@@ -31,7 +31,6 @@ import { EXPLAIN_SYSTEM } from './ai-explain';
 import { BUDGET_ERROR, CLAUDE_URL, VIA_BACKEND } from './backend';
 import { areasOf, Lean, leanOf } from './placement';
 import { PlacementService } from './placement.service';
-import { adaptProblems, adaptPrompt, storySystem } from './ai-story';
 import {
   AiError,
   assembleText,
@@ -217,68 +216,6 @@ export class AiService {
       weave.map((w) => w.form),
       label,
     );
-  }
-
-  /**
-   * Skriver om en sida i följetongen åt läsaren: på läsarens nivå, med de öppna orden
-   * invävda och tät på pelaren där uppslagen hopar sig — men med samma scen, berättare,
-   * låsta repliker och grammatik som sidan har i planen. Håller omskrivningen inte efter ett
-   * andra försök läses sidan som den står, och ingen ny beställs för den.
-   */
-  async adapt(pageId: string, label = ''): Promise<{ text: UserText | null; cost: number }> {
-    const item = this.story.item(pageId);
-    if (item?.kind !== 'page') throw new AiError('bad-shape', 'Sidan finns inte i berättelsen.');
-    const { page, chapter, story } = item;
-    if (!story.canon?.length) throw new AiError('bad-shape', 'Berättelsen skrivs inte om.');
-    const canon = await this.story.loadCanon(story).catch(() => {
-      throw new AiError('network', 'Berättelsens kanon gick inte att hämta.');
-    });
-    const reader = this.leggi.level();
-    const weave = this.weave();
-    const items = this.story.itemsOf(story);
-    const before = items
-      .slice(
-        0,
-        items.findIndex((i) => i.id === pageId),
-      )
-      .reverse()
-      .find((i) => i.kind === 'page');
-    const prev = before && this.leggi.text(before.id);
-    const request = {
-      page,
-      chapter,
-      reader,
-      weave,
-      focus: this.focusRequest(),
-      previous: prev && { title: prev.title, sentences: prev.sentences.map((s) => s.it) },
-    };
-    const system = storySystem(this.system(null, [], true), canon);
-    const meta = { source: 'ai' as const, level: reader, part: page.part };
-    const forms = weave.map((w) => w.form);
-
-    let cost = 0;
-    let problems: string[] = [];
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const result = await this.compose(
-        adaptPrompt({ ...request, problems }),
-        'medium',
-        meta,
-        forms,
-        `${label}${attempt ? 'Försöker igen · ' : ''}`,
-        system,
-      );
-      cost += result.cost;
-      const text: UserText = { ...result.text, id: pageId, narrator: page.narrator };
-      delete text.recap;
-      problems = adaptProblems(text, page, reader);
-      if (!problems.length && !result.missing.length) {
-        this.story.setAdapted(pageId, text);
-        return { text, cost };
-      }
-      if (result.missing.length) problems.push(`ord utan uppslag: ${result.missing.join(', ')}`);
-    }
-    this.story.markFailed(pageId);
-    return { text: null, cost };
   }
 
   /**
@@ -723,16 +660,8 @@ export class AiService {
    * som möjligt utan att gå över, och helst utan orden som ska vävas in — annars skriver
    * Claude gärna om mallen i stället för att hitta på något nytt.
    */
-  private system(level: number | null, weave: readonly string[], fixed = false): string {
+  private system(level: number | null, weave: readonly string[]): string {
     const all = this.leggi.texts();
-    // Följetongen har en fast mall, så att systemprompten med kanon cachas mellan sidorna.
-    if (fixed) {
-      const text = all.at(-1)!;
-      return systemPrompt(
-        this.data.pillars(),
-        exampleFrom(text, this.leggi.tokens(text.id), this.leggi.knownNames()),
-      );
-    }
     const within = all.filter((t) => level === null || (t.level ?? 1) <= level);
     const pool = within.length ? within : all;
     const forms = new Set(weave);

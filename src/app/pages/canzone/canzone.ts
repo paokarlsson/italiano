@@ -11,7 +11,6 @@ import { RouterLink } from '@angular/router';
 import { LeggiService } from '../../core/leggi.service';
 import { chapterLabel } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
-import { SupplyService } from '../../core/supply.service';
 import { Topbar } from '../../shared/topbar';
 
 /**
@@ -30,7 +29,6 @@ export class Canzone {
 
   private readonly story = inject(StoryStore);
   private readonly leggi = inject(LeggiService);
-  protected readonly supply = inject(SupplyService);
 
   protected readonly item = computed(() => {
     const item = this.story.item(this.songId());
