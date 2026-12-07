@@ -336,8 +336,15 @@ export class LeggiService {
   /**
    * Bokför en läst text: vilka ord som stod i den och vilka av dem som slogs upp. `tokens`
    * är texten som den lästes — en sida i följetongen kan ha skrivits om sedan dess.
+   * `understood` är om frågan efter texten besvarades rätt: utan förståelse flyttas nivån
+   * aldrig uppåt, hur få ord som än slogs upp.
    */
-  complete(id: string, looked: ReadonlySet<string>, tokens?: Token[][]): ReadSummary {
+  complete(
+    id: string,
+    looked: ReadonlySet<string>,
+    tokens?: Token[][],
+    understood = true,
+  ): ReadSummary {
     const keys = tokens ? keysOf(tokens) : this.keys(id);
     const distinct = [...new Set(keys)];
     const before = this._progress();
@@ -350,7 +357,11 @@ export class LeggiService {
 
     // Bara första läsningen flyttar nivån — en omläsning går alltid lättare.
     const steers = !!text?.level && !before.texts[id];
-    const shift = steers ? levelShift(own) : null;
+    const shift = steers
+      ? understood
+        ? levelShift(own)
+        : (Math.min(0, levelShift(own)) as -1 | 0)
+      : null;
     const level = steers
       ? Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, text!.level! + shift!))
       : before.level;
