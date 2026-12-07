@@ -73,12 +73,17 @@ delar som bygger på samma fyra pelare:
   tidigare boken tas bort.
   Omslaget ritas via appens server när boken är klar. En bok som är skriven klart
   publiceras åt alla när du väljer det, med en knapp per bok under _Dina böcker_ och vid
-  bokens slut, med sitt omslag. Andra får den bland sina böcker, märkt «delad av någon».
+  bokens slut, med sitt omslag. När den är granskad får andra den bland sina böcker, märkt
+  «delad av någon».
 - **Ljud** — varje mening och varje ord kan ha ett inläst klipp, med en kvinnlig och en
   manlig röst efter vem som talar. Ett klipp läses in via appens server första gången någon
   behöver det och sparas där, åt alla.
 - **Dela** — vem som helst kan publicera en egen text från Claude eller en färdig bok, utan
-  att logga in. Det som andra har publicerat hämtas av sig självt.
+  att logga in. Det granskas innan andra får det, och det som andra har publicerat hämtas av
+  sig självt. Det som delats kan anmälas.
+- **Om appen och integritet** — `public/integritet.html` är en statisk sida om vad som sparas
+  och vart det går, länkad från startsidan och Inställningar. Vem som driver appen och
+  kontaktadressen står i `core/about.ts` och i sidan.
 
 - **Omslag** — valfritt. Via appens server ritar Googles «Nano Banana» en framsida till
   varje bok som saknar en, av sig själv. Prompten är en mall som är densamma för alla böcker,
@@ -151,8 +156,10 @@ Appen går att installera från webbläsaren (_Lägg till på hemskärmen_).
 `public/manifest.webmanifest` ger namn och ikoner, och `public/sw.js` är en
 handskriven service worker som `main.ts` registrerar i produktionsbygget: nätverk först
 och cache som reserv, så att appen alltid är färsk med nät och ändå startar utan.
-`app-data.json` och `letture.json` förcachas. Anropen till Claude, ElevenLabs, Gemini och
-Google går till andra origins och rörs aldrig. Allt i manifestet och workern är relativt,
+`app-data.json`, `letture.json` och typsnitten förcachas. Typsnitten (Fraunces, Inter och
+Space Mono) ligger i `public/fonts/` med sin licens, så att ingen läsares IP-adress går till
+Google Fonts. Anropen till Claude, ElevenLabs, Gemini och Google Drive går till andra origins
+och rörs aldrig. Allt i manifestet och workern är relativt,
 och därför fungerar samma bygge under `/italiano/` på Pages. Höj cachenamnet i `sw.js`
 om förcachelistan ändras.
 
@@ -298,10 +305,10 @@ ligger kvar här — och workern lägger på nyckeln och skickar vidare.
 
 - **Vem som får använda den:** sidor på appens adress. Det stoppar andra webbplatser, men
   inte den som hittar hit eller skriver ett eget skript.
-- **Vad som begränsar kostnaden:** workern släpper bara igenom de tre modellerna appen låter
-  en välja bland, högst 32 000 tokens per svar, och har en dagsbudget i dollar som delas av
-  alla (`src/apps.js` i `apps-backend`). När den är slut säger appen det, och öppnar
-  igen vid midnatt UTC.
+- **Vad som begränsar kostnaden:** workern släpper bara igenom de tre modellerna, högst
+  32 000 tokens per svar, och har en dagsbudget i dollar som delas av alla, med en del per
+  besökare (`src/apps.js` i `apps-backend`). När någon av dem är slut säger appen vilken
+  (`budgetMessage()` i `core/backend.ts`), och öppnar igen vid midnatt UTC.
 - **Vad som går via servern:** allt — Claude, uppläsningen (varje klipp läses in en gång och
   sparas hos workern), att läsa in allt som saknas under Bibliotek, omslagen, och det läsarna
   delar med varandra. Omslagen kräver att workern har en Gemini-nyckel (`GEMINI_API_KEY`).
@@ -347,9 +354,11 @@ förbrukningen hos Claude, ElevenLabs och Gemini. Fält som heter `apiKey` tas b
   eller vara ett egennamn. Saknas något begärs en komplettering, en gång. Det som ändå
   saknas blir ord utan uppslag, och antalet visas. En egen text läses bara med sin egen
   ordlista, så varje ord är förklarat i sitt sammanhang.
-- **Modell.** Opus 5.5 är förvald; Sonnet 5.5 och Haiku 5.5 går att välja. För Opus och
-  Sonnet är Anthropics reservmodell på serversidan påslagen (`fallbacks: "default"`), så
-  en avböjd begäran prövas på en annan modell i stället för att bara stanna.
+- **Modell.** Sonnet 5.5 skriver allt (`DEFAULT_MODEL` i `core/ai.service.ts`); den går
+  inte att välja i appen. Opus kostar dubbelt så mycket och tar därför slut på dagsbudgeten
+  dubbelt så fort. För Opus och Sonnet är Anthropics reservmodell på serversidan påslagen
+  (`fallbacks: "default"`), så en avböjd begäran prövas på en annan modell i stället för att
+  bara stanna.
 - **Kostnad.** Efter varje text visas en ungefärlig kostnad, räknad på listpriserna i
   `AI_MODELS`. Ändras priserna behöver tabellen uppdateras för hand. Förklaringarna under
   _Perché?_ är små och visar ingen kostnad.
@@ -376,7 +385,7 @@ Med appens server och rutan «Fyll på av sig själv» ikryssad (förvalt) gör
 
 Det här drar från serverns dagsbudget utan att någon trycker på något, så det finns spärrar: ett
 fel stoppar påfyllningen tills en text till har lästs eller läsaren ber den försöka igen,
-och ett besök får högst tolv beställningar i bakgrunden. Frågorna som skrivs till är inte granskade av någon människa.
+och ett besök får högst fyra beställningar i bakgrunden (`MAX_JOBS`). Frågorna som skrivs till är inte granskade av någon människa.
 
 ### Ljud
 
@@ -408,7 +417,8 @@ ordlistorna (`AudioService.wanted`); en form som slutar på apostrof, som «l'»
 
 Allt som läsarna delar ligger hos appens server (`SharedService`, `FILES_URL` i
 `core/backend.ts`), i workerns R2: texter under `texts`, böcker under `books` och omslag
-under `covers`. Vem som helst kan publicera, utan att logga in.
+under `covers`. Vem som helst kan publicera, utan att logga in, och det granskas innan
+andra får det.
 
 - **Publicera.** En egen text från Claude med en nivå, eller en egen bok som är skriven
   klart, får en knapp _Publicera_ under Fler texter (och vid bokens slut). En inklistrad text
@@ -422,9 +432,15 @@ under `covers`. Vem som helst kan publicera, utan att logga in.
   bok som saknar ett.
 - **Kontrollen.** Appen läser bara det som har formen av en text eller bok
   (`core/shared-check.ts`), och workern tar bara emot samma form, med en nivå 1–7.
-- **Granskning, senare.** Med `review: true` för italiano i workerns `apps.js` sparas det som
-  publiceras som väntande och visas inte för någon förrän det har godkänts. Godkännandet är
-  inte byggt än.
+- **Granskning.** Workern har `review: true` för italiano: det som publiceras sparas som
+  väntande och visas inte för någon förrän det har godkänts. Servern svarar med status, så
+  appen säger «skickad, syns när den är godkänd» och märker texten «väntar på granskning»
+  tills den står i listan. Godkännandet görs med `scripts/review.mjs` i apps-backend.
+- **Anmäl.** En text eller bok märkt «delad av någon» har en knapp _Anmäl_ (under Fler texter
+  och vid bokens slut). Anmälan går till servern med en frivillig rad, och texten eller boken
+  tas bort här. Tre anmälningar gör att servern döljer den tills den har granskats igen.
+- **Borttaget.** Serverns lista nämner under `removed` det som ägaren har tagit bort.
+  `sync()` tar då bort de hämtade kopiorna. Det läsaren själv har skrivit rörs inte.
 
 Fram till december 2026 delades ljud, texter och omslag genom paket i en publik mapp på
 Google Drive. Det som låg där är flyttat till servern; mappen finns kvar som arkiv.
@@ -476,10 +492,14 @@ hämta dem på en annan enhet (Inställningar → Google Drive). Det här görs 
    - användartyp **External**, ett appnamn och din e-postadress;
    - under scopes (_Data access_): lägg till `https://www.googleapis.com/auth/drive.file`.
 
-   I läget **Testing** kan bara testanvändarna (_Audience_) logga in. Ska fler läsare kunna
-   spara sina framsteg behöver appen stå i läget **In production** (_Publish app_). Se under
-   _Data access_ hur konsolen klassar `drive.file` — det avgör om Google vill granska appen
-   först.
+   I läget **Testing** kan bara testanvändarna (_Audience_, upp till 100) logga in. Ska alla
+   kunna spara sina framsteg behöver appen stå i läget **In production** (_Publish app_).
+   `drive.file` är ett icke-känsligt scope, så Google granskar inte appen först. Fyll i
+   _Branding_: appens namn, e-post för support, startsidan
+   (`https://dittnamn.github.io/italiano/`) och integritetspolicyn
+   (`https://dittnamn.github.io/italiano/integritet.html`). En logga, och att appens namn
+   syns i Googles inloggningsruta, kräver varumärkesverifiering på en domän du har verifierat
+   i Search Console. Det fungerar dåligt med `github.io`; använd en egen domän för det.
 
 4. _Credentials → Create credentials → OAuth client ID_, typ **Web application**. Under
    _Authorized JavaScript origins_: `https://dittnamn.github.io` (bara adressens början,
@@ -492,7 +512,9 @@ hämta dem på en annan enhet (Inställningar → Google Drive). Det här görs 
    publiceras sidan.
 
 Inloggningen gäller i ungefär en timme och bara tills sidan laddas om. Med scopet
-`drive.file` ser appen bara filer den själv har skapat.
+`drive.file` ser appen bara filer som samma Google-projekt har skapat. **Byt därför inte
+projekt eller klient-ID** när appen flyttar: lägg bara till den nya adressen under
+_Authorized JavaScript origins_. Med ett nytt projekt hittar ingen sin sparade fil.
 
 ### Perché?
 

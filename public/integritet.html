@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <title>Integritet · Italiano Companion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ECE5D3" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #ece5d3;
+        color: #2a2520;
+        font:
+          16px/1.6 'Inter',
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 40em;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      h1,
+      h2 {
+        font-family: 'Fraunces', Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 30px;
+        margin: 8px 0 4px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 32px 0 8px;
+      }
+      .meta {
+        font-family: 'Space Mono', monospace;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      a {
+        color: #8a5a12;
+      }
+      li {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="meta"><a href="./">← Till appen</a></p>
+      <h1>Integritet</h1>
+      <p class="meta">Italiano Companion · senast ändrad 7 december 2026</p>
+
+      <p>
+        Italiano Companion är en app för att lära sig läsa italienska. Den här sidan säger vad som
+        sparas, vart det skickas och hur du når den som driver appen.
+      </p>
+
+      <h2>Vem som ansvarar</h2>
+      <p>
+        Appen drivs av
+        <!-- Samma namn och adress som i src/app/core/about.ts -->
+        <b>Ola</b>, som är personuppgiftsansvarig. Frågor, begäran enligt GDPR och anmälningar av
+        innehåll skickas till <a href="mailto:pao.karlsson@gmail.com">pao.karlsson@gmail.com</a>.
+      </p>
+
+      <h2>Det som sparas i din webbläsare</h2>
+      <p>
+        Dina framsteg, orden du slår upp, dina svar, texterna och böckerna, ljudklippen och omslagen
+        sparas i webbläsaren på din enhet. Det lämnar inte enheten om du inte själv sparar det till
+        Google Drive eller exporterar det. Du tar bort allt under Inställningar → Nollställ allt,
+        eller genom att rensa webbplatsens data i webbläsaren.
+      </p>
+      <p>
+        Appen använder inga kakor (cookies) och ingen spårning eller statistik. Webbläsarens lagring
+        används bara för att appen ska fungera.
+      </p>
+
+      <h2>Det som skickas till appens server</h2>
+      <p>
+        Appens server är en Cloudflare Worker. Den håller nycklarna till tjänsterna nedan och
+        skickar vidare det appen ber om. Den ser din IP-adress, som används för att begränsa hur
+        mycket en besökare kan använda per minut och per dag. IP-adressen sparas inte: dagens
+        förbrukning bokförs under en kod som räknas fram ur adressen och byts varje dygn.
+      </p>
+      <ul>
+        <li>
+          <b>Anthropic (Claude)</b> skriver texter, böcker, frågor och förklaringar. Med en
+          beställning följer din nivå, några ord du nyss slog upp, vad du slår upp mest, dina svar
+          på startkorten och, för en uppföljare, ditt omdöme om boken före. Inget namn och inget
+          konto.
+        </li>
+        <li>
+          <b>ElevenLabs</b> läser upp italienskan. Det som skickas är bara texten som ska läsas.
+          Klippen sparas på servern, så att samma ord bara läses in en gång, åt alla.
+        </li>
+        <li>
+          <b>Google Gemini</b> ritar omslag. Det som skickas är bokens titel och en beskrivning av
+          en scen ur boken.
+        </li>
+      </ul>
+      <p>
+        Tjänsterna drivs av företag i USA, och det som skickas behandlas enligt deras villkor för
+        betalda API:er.
+      </p>
+
+      <h2>Google Drive</h2>
+      <p>
+        Om du själv loggar in med Google under Inställningar sparas dina framsteg som en fil i din
+        egen Google Drive. Appen ber bara om behörigheten <code>drive.file</code>: den ser bara
+        filer som den själv har skapat, inget annat i din Drive. Inloggningen sker i webbläsaren och
+        gäller tills sidan laddas om. Inget om ditt Google-konto når appens server.
+      </p>
+
+      <h2>Det du publicerar</h2>
+      <p>
+        En text eller bok som Claude har skrivit åt dig kan du publicera. Den granskas först och kan
+        sedan läsas av alla som använder appen, tillsammans med det du bad Claude om. Dina framsteg
+        och omdömen följer aldrig med. Det publicerade sparas på servern tills det tas bort. Skriv
+        till adressen ovan om du vill att något du har publicerat tas bort. Den som redan har hämtat
+        det till sin enhet har en kopia, som tas bort nästa gång appen läser av servern.
+      </p>
+      <p>
+        Du kan anmäla något som någon annan har delat. Anmälan sparas med den rad du skriver, men
+        inte med något om dig.
+      </p>
+
+      <h2>AI</h2>
+      <p>
+        Texterna och böckerna i appen, även de som följer med appen, är skrivna med hjälp av AI.
+        Omslagen är ritade av AI och rösterna är AI-röster.
+      </p>
+
+      <h2>Dina rättigheter</h2>
+      <p>
+        Enligt dataskyddsförordningen (GDPR) har du rätt att få veta vad som finns om dig, att få
+        det rättat eller raderat och att invända mot hur det används. Eftersom appen inte har några
+        konton och inte sparar IP-adresser finns det i regel inget på servern som går att knyta till
+        dig. Skriv till adressen ovan om du har frågor. Du kan också vända dig till
+        <a href="https://www.imy.se">Integritetsskyddsmyndigheten</a>.
+      </p>
+    </main>
+  </body>
+</html>

@@ -301,6 +301,16 @@
             {{ shared.publishing() === text.id ? 'Publicerar…' : 'Publicera' }}
           </button>
         }
+        @if (text.source === 'shared' && shared.canShare) {
+          <button
+            type="button"
+            class="ai-row-more"
+            [attr.aria-label]="'Anmäl ' + text.title"
+            (click)="reportText(text)"
+          >
+            Anmäl
+          </button>
+        }
         <button
           type="button"
           [attr.aria-label]="'Ta bort ' + text.title"

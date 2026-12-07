@@ -215,12 +215,12 @@ export class Testi {
   /** Publicerar en bok åt alla, efter en fråga — det som är publicerat går inte att ta tillbaka. */
   protected async publishBook(book: StoryData): Promise<void> {
     const ok = confirm(
-      `Publicera «${book.title}» åt alla? Alla som använder appen får boken, och den går inte att ta tillbaka.`,
+      `Publicera «${book.title}» åt alla? Den granskas först. Sedan får alla som använder appen boken, och du kan inte ta tillbaka den själv.`,
     );
     if (!ok) return;
     this.error.set('');
     if (await this.shared.publishBook(book.id)) {
-      this.toast.show(`«${book.title}» är publicerad`);
+      this.toast.show(this.shared.sentMessage(book.id, book.title));
     } else if (this.shared.error()) {
       this.error.set(this.shared.error());
     }
@@ -229,12 +229,27 @@ export class Testi {
   /** Publicerar en egen text åt alla, efter samma fråga. */
   protected async publishText(text: UserText): Promise<void> {
     const ok = confirm(
-      `Publicera «${text.title}» åt alla? Alla som använder appen får texten på nivå ${text.level}, och den går inte att ta tillbaka.`,
+      `Publicera «${text.title}» åt alla? Den granskas först. Sedan får alla som använder appen texten på nivå ${text.level}, och du kan inte ta tillbaka den själv.`,
     );
     if (!ok) return;
     this.error.set('');
     if (await this.shared.publishText(text.id)) {
-      this.toast.show(`«${text.title}» är publicerad`);
+      this.toast.show(this.shared.sentMessage(text.id, text.title));
+    } else if (this.shared.error()) {
+      this.error.set(this.shared.error());
+    }
+  }
+
+  /** Anmäler en text som någon annan har delat. Den tas bort här, och granskas på servern. */
+  protected async reportText(text: UserText): Promise<void> {
+    const reason = prompt(
+      `Vad är fel med «${text.title}»? Skriv gärna en rad (frivilligt). Texten tas bort här och granskas.`,
+      '',
+    );
+    if (reason === null) return;
+    this.error.set('');
+    if (await this.shared.report('texts', text.id, reason)) {
+      this.toast.show('Tack. Texten är anmäld och borttagen här.');
     } else if (this.shared.error()) {
       this.error.set(this.shared.error());
     }
@@ -282,9 +297,14 @@ export class Testi {
 
   protected sourceLabel(text: UserText): string {
     if (text.source === 'paste') return 'din text';
-    const from = text.source === 'shared' ? 'delad av någon' : 'skriven åt dig';
+    const from =
+      text.source === 'shared' ? 'av Claude · delad av någon' : 'skriven av Claude åt dig';
     const published =
-      text.source === 'ai' && this.shared.isPublished(text.id) ? ' · publicerad' : '';
+      text.source === 'ai' && this.shared.isPublished(text.id)
+        ? this.shared.isWaiting(text.id)
+          ? ' · väntar på granskning'
+          : ' · publicerad'
+        : '';
     return `${from} · nivå ${text.level}${text.part && text.part > 1 ? ` · del ${text.part}` : ''}${published}`;
   }
 

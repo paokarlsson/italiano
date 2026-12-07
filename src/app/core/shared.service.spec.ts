@@ -89,12 +89,26 @@ class FakeServer {
   down = false;
   /** Sorterna servern tar emot — en äldre worker känner inte till texter och böcker. */
   kinds = ['covers', 'texts', 'books'];
+  /** Med granskning väntar det som publiceras tills det godkänns. */
+  review = false;
+  pending = new Set<string>();
+  /** Id som ägaren har tagit bort, som listan nämner under `removed`. */
+  removed: string[] = [];
+  reports: { path: string; reason: string }[] = [];
 
   handle = async (url: string, init: RequestInit = {}): Promise<Response> => {
     const method = init.method ?? 'GET';
     const path = url.slice(FILES_URL.length);
     this.calls.push({ method, path });
     if (this.down) throw new TypeError('offline');
+    if (method === 'POST' && path.startsWith('/report/')) {
+      const target = path.slice('/report'.length);
+      if (!this.files.has(target) || this.pending.has(target)) {
+        return Response.json({ error: { message: 'not found' } }, { status: 404 });
+      }
+      this.reports.push({ path: target, reason: JSON.parse(String(init.body)).reason });
+      return Response.json({ reported: true }, { status: 201 });
+    }
     if (method === 'PUT') {
       if (!this.kinds.includes(path.split('/')[1])) {
         return Response.json({ error: { message: 'not found' } }, { status: 404 });
@@ -105,16 +119,21 @@ class FakeServer {
         body,
         type: (init.headers as Record<string, string>)['Content-Type'],
       });
-      return Response.json({ stored: true }, { status: 201 });
+      const shared = !path.startsWith('/covers/');
+      if (shared && this.review) this.pending.add(path);
+      return Response.json(
+        shared ? { stored: true, status: this.review ? 'pending' : 'published' } : { stored: true },
+        { status: 201 },
+      );
     }
     const list = /^\/(texts|books)$/.exec(path);
     if (list) {
       const items = [...this.files.keys()]
-        .filter((k) => k.startsWith(`/${list[1]}/`))
+        .filter((k) => k.startsWith(`/${list[1]}/`) && !this.pending.has(k))
         .map((k) => ({ id: k.split('/')[2], level: 1, title: '', createdAt: '' }));
-      return Response.json({ items });
+      return Response.json({ items, removed: this.removed });
     }
-    const file = this.files.get(path);
+    const file = this.pending.has(path) ? undefined : this.files.get(path);
     if (!file) return Response.json({ error: { message: 'not found' } }, { status: 404 });
     return new Response(typeof file.body === 'string' ? file.body : file.body.slice(), {
       headers: { 'Content-Type': file.type },
@@ -264,6 +283,51 @@ describe('SharedService', () => {
     stories.saveBook(book('bok-klar'));
     expect(await shared.publishBook('bok-klar')).toBe(false);
     expect(shared.pendingBooks().map((b) => b.id)).toEqual(['bok-klar']);
+  });
+
+  it('säger att det som publiceras väntar på granskning, tills det står i listan', async () => {
+    server.review = true;
+    leggi.addUserText(text('ai-1'));
+    expect(await shared.publishText('ai-1')).toBe(true);
+    expect(shared.isPublished('ai-1')).toBe(true);
+    expect(shared.isWaiting('ai-1')).toBe(true);
+    expect(shared.sentMessage('ai-1', 'Uno')).toContain('när den är godkänd');
+
+    // Godkänd: den står i listan, och väntar inte längre.
+    server.pending.clear();
+    await shared.sync();
+    expect(shared.isWaiting('ai-1')).toBe(false);
+    expect(shared.sentMessage('ai-1', 'Uno')).toBe('«Uno» är publicerad');
+  });
+
+  it('tar bort hämtade texter och böcker som har tagits bort på servern, men inte egna', async () => {
+    server.publish('texts', 'shared-1', text('shared-1'));
+    server.publish('books', 'shared-b', book('shared-b'));
+    await shared.sync();
+    expect(leggi.userTexts().some((t) => t.id === 'shared-1')).toBe(true);
+    expect(stories.books().some((b) => b.id === 'shared-b')).toBe(true);
+    leggi.addUserText(text('own-1'));
+    expect(await shared.publishText('own-1')).toBe(true);
+
+    server.files.clear();
+    server.removed = ['shared-1', 'shared-b', 'own-1'];
+    await shared.sync();
+    expect(leggi.userTexts().map((t) => t.id)).toEqual(['own-1']);
+    expect(stories.books().some((b) => b.id === 'shared-b')).toBe(false);
+  });
+
+  it('anmäler en hämtad text och tar bort den här, och den kommer inte tillbaka', async () => {
+    server.publish('texts', 'shared-1', text('shared-1'));
+    await shared.sync();
+    expect(await shared.report('texts', 'shared-1', 'Den är elak.')).toBe(true);
+    expect(server.reports).toEqual([{ path: '/texts/shared-1', reason: 'Den är elak.' }]);
+    expect(leggi.userTexts().some((t) => t.id === 'shared-1')).toBe(false);
+    await shared.sync();
+    expect(leggi.userTexts().some((t) => t.id === 'shared-1')).toBe(false);
+
+    server.down = true;
+    expect(await shared.report('texts', 'shared-2', '')).toBe(false);
+    expect(shared.error()).toContain('Kom inte fram');
   });
 
   it('räknar det som publicerades i det gamla biblioteket som publicerat', async () => {

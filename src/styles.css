@@ -2248,6 +2248,12 @@ app-perche {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
   transform: rotate(-3deg);
 }
+.fine-ai {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  opacity: 0.6;
+  margin: -8px 0 10px;
+}
 .fine-word {
   font-family: 'Fraunces', serif;
   font-style: italic;

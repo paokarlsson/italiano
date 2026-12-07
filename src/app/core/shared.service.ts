@@ -19,6 +19,8 @@ interface SharedState {
   published: string[];
   /** Id för det som redan är hämtat — en hämtad text som läsaren tar bort kommer inte tillbaka. */
   fetched: string[];
+  /** Id för det som är skickat härifrån men ännu inte godkänt. */
+  waiting: string[];
 }
 
 /** En rad i serverns lista över det som är publicerat. */
@@ -27,6 +29,12 @@ interface Listed {
   level: number | null;
   title: string;
   createdAt: string;
+}
+
+/** Serverns lista: det som är publicerat, och id för det som har tagits bort. */
+interface Listing {
+  items: Listed[];
+  removed: string[];
 }
 
 /** Ett fel med en förklaring som går att visa. */
@@ -44,6 +52,9 @@ export function publishableText(text: UserText): boolean {
  * publicerat, och omslagen. Vem som helst kan publicera, utan inloggning. Det som ligger på
  * servern skrivs bara en gång — ingen kan skriva över någon annans text, bok eller omslag.
  *
+ * Det som publiceras väntar på granskning innan andra får det. Läsare kan anmäla det de har
+ * hämtat, och det som tas bort på servern tas bort här också vid nästa avläsning.
+ *
  * Det delade hämtas av sig självt när appen öppnas och när den kommer tillbaka efter en
  * stund. Ljudet behöver inte delas ut här: uppläsningen går genom servern, som har varje
  * klipp som någon redan har läst in.
@@ -55,7 +66,7 @@ export class SharedService {
   private readonly stories = inject(StoryStore);
   private readonly covers = inject(CoverStore);
 
-  private readonly state = signal<SharedState>({ published: [], fetched: [] });
+  private readonly state = signal<SharedState>({ published: [], fetched: [], waiting: [] });
   /** Böcker utan omslag på servern, i den här sessionen — de frågas inte efter igen. */
   private readonly noCover = new Set<string>();
   private lastSync = 0;
@@ -115,12 +126,25 @@ export class SharedService {
     this.state.set({
       published: [...new Set([...(own.published ?? []), ...(old.published ?? [])])],
       fetched: own.fetched ?? [],
+      waiting: own.waiting ?? [],
     });
   }
 
   /** Sant om texten eller boken är publicerad härifrån. */
   isPublished(id: string): boolean {
     return this.state().published.includes(id);
+  }
+
+  /** Sant om texten eller boken är skickad härifrån men ännu inte godkänd. */
+  isWaiting(id: string): boolean {
+    return this.state().waiting.includes(id);
+  }
+
+  /** Vad som ska sägas när något har publicerats: att det syns, eller att det väntar. */
+  sentMessage(id: string, title: string): string {
+    return this.isWaiting(id)
+      ? `«${title}» är skickad. Den syns för andra när den är godkänd.`
+      : `«${title}» är publicerad`;
   }
 
   /** Sant om texten går att publicera och inte redan är det. */
@@ -152,8 +176,10 @@ export class SharedService {
     this.lastSync = Date.now();
     try {
       const [texts, books] = await Promise.all([this.list('texts'), this.list('books')]);
-      await this.addTexts(texts);
-      await this.addBooks(books);
+      this.dropRemoved([...texts.removed, ...books.removed]);
+      this.settleWaiting([...texts.items, ...books.items].map((i) => i.id));
+      await this.addTexts(texts.items);
+      await this.addBooks(books.items);
       await this.fetchCovers();
       this.error.set('');
     } catch (e) {
@@ -168,7 +194,34 @@ export class SharedService {
   async publishText(id: string): Promise<boolean> {
     const text = this.leggi.userTexts().find((t) => t.id === id);
     if (!text || !this.canPublishText(text) || this.publishing()) return false;
-    return this.publish(id, () => this.put('texts', id, text));
+    return this.publish(id, async () => {
+      if ((await this.put('texts', id, text)) === 'pending') this.remember({ waiting: [id] });
+    });
+  }
+
+  /**
+   * Anmäler en text eller bok som någon annan har delat, och tar bort den här. Returnerar sant
+   * när anmälan har kommit fram.
+   */
+  async report(kind: 'texts' | 'books', id: string, reason: string): Promise<boolean> {
+    if (!this.canShare) return false;
+    this.error.set('');
+    try {
+      const res = await this.send(`${FILES_URL}/report/${kind}/${encodeURIComponent(id)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: reason.slice(0, 500) }),
+      });
+      // 404: den är redan borttagen eller väntar på granskning — då räcker det att ta bort den här.
+      if (res.status !== 201 && res.status !== 404) {
+        throw new SharedError('Anmälan kom inte fram. Försök igen senare.');
+      }
+    } catch (e) {
+      this.error.set(explain(e, 'Anmälan kom inte fram. Försök igen senare.'));
+      return false;
+    }
+    this.dropRemoved([id]);
+    return true;
   }
 
   /**
@@ -184,7 +237,7 @@ export class SharedService {
       ? { ...book, own: { ...book.own!, sequel: { ...sequel, review: undefined } } }
       : book;
     return this.publish(id, async () => {
-      await this.put('books', id, body);
+      if ((await this.put('books', id, body)) === 'pending') this.remember({ waiting: [id] });
       // Omslaget är en bonus: kommer det inte fram är boken ändå publicerad.
       await this.putCover(id).catch(() => undefined);
     });
@@ -201,7 +254,7 @@ export class SharedService {
     await this.putCover(book).catch(() => undefined);
   }
 
-  private async publish(id: string, task: () => Promise<void>): Promise<boolean> {
+  private async publish(id: string, task: () => Promise<unknown>): Promise<boolean> {
     this.publishing.set(id);
     this.error.set('');
     try {
@@ -214,6 +267,33 @@ export class SharedService {
     } finally {
       this.publishing.set(null);
     }
+  }
+
+  /**
+   * Tar bort hämtade texter och böcker som har tagits bort på servern, eller som läsaren har
+   * anmält. Det som är skrivet och publicerat härifrån rörs inte. Id:t står kvar bland det
+   * hämtade, så att det inte kommer tillbaka.
+   */
+  private dropRemoved(ids: readonly string[]): void {
+    if (!ids.length) return;
+    const gone = new Set(ids);
+    for (const text of this.leggi.userTexts()) {
+      if (gone.has(text.id) && text.source === 'shared') this.leggi.removeUserText(text.id);
+    }
+    for (const book of this.stories.books()) {
+      if (gone.has(book.id) && book.own?.shared) this.stories.removeBook(book.id);
+    }
+    this.remember({ fetched: ids.filter((id) => !this.isPublished(id)) });
+    this.state.update((s) => ({ ...s, waiting: s.waiting.filter((id) => !gone.has(id)) }));
+    void this.storage.set(SHARED_KEY, JSON.stringify(this.state()));
+  }
+
+  /** Det som väntade och nu står i listan är godkänt. */
+  private settleWaiting(listed: readonly string[]): void {
+    const seen = new Set(listed);
+    if (!this.state().waiting.some((id) => seen.has(id))) return;
+    this.state.update((s) => ({ ...s, waiting: s.waiting.filter((id) => !seen.has(id)) }));
+    void this.storage.set(SHARED_KEY, JSON.stringify(this.state()));
   }
 
   /** Lägger in de delade texterna som inte finns här. En text som redan finns rörs inte. */
@@ -275,10 +355,13 @@ export class SharedService {
     });
   }
 
-  private async list(kind: 'texts' | 'books'): Promise<Listed[]> {
+  private async list(kind: 'texts' | 'books'): Promise<Listing> {
     const res = await this.send(`${FILES_URL}/${kind}`);
-    const { items } = (await res.json()) as { items?: Listed[] };
-    return Array.isArray(items) ? items.filter((i) => typeof i?.id === 'string') : [];
+    const { items, removed } = (await res.json()) as { items?: Listed[]; removed?: unknown[] };
+    return {
+      items: Array.isArray(items) ? items.filter((i) => typeof i?.id === 'string') : [],
+      removed: Array.isArray(removed) ? removed.filter((id) => typeof id === 'string') : [],
+    };
   }
 
   /** En text eller bok, eller null om den inte finns (längre). */
@@ -292,8 +375,9 @@ export class SharedService {
     }
   }
 
-  private async put(kind: 'texts' | 'books', id: string, body: unknown): Promise<void> {
-    await this.write(`${FILES_URL}/${kind}/${encodeURIComponent(id)}`, {
+  /** Lägger texten eller boken på servern. Returnerar dess status där: «pending» eller «published». */
+  private async put(kind: 'texts' | 'books', id: string, body: unknown): Promise<string> {
+    return this.write(`${FILES_URL}/${kind}/${encodeURIComponent(id)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -305,10 +389,16 @@ export class SharedService {
    * att det ligger där — en 404 betyder att servern inte tar emot sorten, och då är det inte
    * publicerat.
    */
-  private async write(url: string, init: RequestInit): Promise<void> {
+  private async write(url: string, init: RequestInit): Promise<string> {
     const res = await this.send(url, { ...init, method: 'PUT' });
     if (res.status !== 200 && res.status !== 201) {
       throw new SharedError('Servern tar inte emot det just nu. Försök igen senare.');
+    }
+    try {
+      const { status } = (await res.json()) as { status?: unknown };
+      return typeof status === 'string' ? status : 'published';
+    } catch {
+      return 'published';
     }
   }
 
@@ -339,6 +429,7 @@ export class SharedService {
     this.state.update((s) => ({
       published: [...new Set([...s.published, ...(patch.published ?? [])])],
       fetched: [...new Set([...s.fetched, ...(patch.fetched ?? [])])],
+      waiting: [...new Set([...s.waiting, ...(patch.waiting ?? [])])],
     }));
     void this.storage.set(SHARED_KEY, JSON.stringify(this.state()));
   }

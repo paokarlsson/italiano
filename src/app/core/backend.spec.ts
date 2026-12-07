@@ -2,7 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import Anthropic from '@anthropic-ai/sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AiService, clientOptions, describe as describeError } from './ai.service';
-import { BUDGET_ERROR, CLAUDE_URL, GEMINI_URL, VIA_BACKEND, VOICE_URL } from './backend';
+import {
+  BUDGET_ERROR,
+  budgetMessage,
+  CLAUDE_URL,
+  GEMINI_URL,
+  VIA_BACKEND,
+  VOICE_URL,
+} from './backend';
 import { StorageService } from './storage.service';
 import { GeminiError, GeminiService } from './gemini.service';
 import { VoiceError, VoiceService } from './voice.service';
@@ -58,7 +65,7 @@ describe('appens server', () => {
       );
       const ai = TestBed.inject(AiService);
       await ai.load();
-      expect(ai.model()).toBe('claude-opus-5-5');
+      expect(ai.model()).toBe('claude-sonnet-5-5');
       expect(ai.auto()).toBe(false);
       const saved = await storage.get('it_companion_ai_v1');
       expect(saved).not.toContain('sk-ant-egen');
@@ -184,5 +191,16 @@ describe('appens server', () => {
       expect(error).toBeInstanceOf(GeminiError);
       expect((error as GeminiError).message).toContain('dagsbudget');
     });
+  });
+});
+
+describe('budgetMessage', () => {
+  it('skiljer besökarens del av budgeten från appens hela dagsbudget', () => {
+    expect(budgetMessage('your share of the daily budget for this app is used up')).toContain(
+      'Din del av dagens budget',
+    );
+    expect(budgetMessage('the daily budget for this app is used up', ' för ljud')).toBe(
+      'Appens dagsbudget för ljud är slut. Den öppnar igen vid midnatt (UTC).',
+    );
   });
 });

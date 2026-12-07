@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { BUDGET_ERROR, GEMINI_URL } from './backend';
+import { BUDGET_ERROR, budgetMessage, GEMINI_URL } from './backend';
 import { DEFAULT_IMAGE_MODEL, DEFAULT_TEMPLATE, imageFrom, imageRequest } from './cover';
 import { StorageService } from './storage.service';
 
@@ -164,7 +164,7 @@ export class GeminiService {
       /* inget att läsa */
     }
     if (status === BUDGET_ERROR) {
-      return new GeminiError('Appens dagsbudget är slut. Den öppnar igen vid midnatt (UTC).');
+      return new GeminiError(budgetMessage(said));
     }
     if (res.status === 400 && /api key/i.test(said)) {
       return new GeminiError('Google godkänner inte serverns nyckel.');

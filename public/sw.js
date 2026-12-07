@@ -4,7 +4,7 @@
    och Google Drive går till andra origins och rörs inte, och strömmar och delade
    förfrågningar (range) går förbi. Appens data förcachas, så att den kan starta utan nät.
    Höj versionen för att kasta gamla cachar. */
-const CACHE = 'italiano-v1';
+const CACHE = 'italiano-v2';
 const PRECACHE = [
   './',
   'manifest.webmanifest',
@@ -15,6 +15,11 @@ const PRECACHE = [
   'icons/apple-touch-icon.png',
   'data/app-data.json',
   'data/letture.json',
+  'fonts/fonts.css',
+  'fonts/fraunces-latin-opsz-normal.woff2',
+  'fonts/inter-latin-wght-normal.woff2',
+  'fonts/space-mono-latin-400-normal.woff2',
+  'fonts/space-mono-latin-700-normal.woff2',
 ];
 
 self.addEventListener('install', (event) => {

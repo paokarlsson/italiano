@@ -190,10 +190,13 @@
   @if (unpublished(); as n) {
     <a routerLink="/testi" fragment="dina-texter">
       {{ n === 1 ? 'En text eller bok' : n + ' texter och böcker' }} som Claude skrev åt dig kan
-      andra också läsa. Publicera →
+      andra också läsa, när den är granskad. Publicera →
     </a>
   } @else {
-    <p>Texter och böcker som Claude skriver åt dig kan du publicera, så att andra kan läsa dem.</p>
+    <p>
+      Texter och böcker som Claude skriver åt dig kan du publicera. De granskas innan andra kan läsa
+      dem.
+    </p>
   }
   <details>
     <summary>Vad lämnar webbläsaren?</summary>
@@ -208,8 +211,13 @@
       Inställningar.
     </p>
     <p>
-      Det du publicerar blir läsbart för alla: texten eller boken, med det du bad Claude om. Dina
-      framsteg och omdömen följer aldrig med.
+      Det du publicerar granskas och blir sedan läsbart för alla: texten eller boken, med det du bad
+      Claude om. Dina framsteg och omdömen följer aldrig med. Det som delas kan anmälas och tas
+      bort.
+    </p>
+    <p>
+      Texterna, omslagen och rösterna i appen är gjorda med AI.
+      <a href="integritet.html">Integritet och kontakt →</a>
     </p>
   </details>
 </section>
