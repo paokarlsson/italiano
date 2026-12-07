@@ -254,6 +254,13 @@ export interface LeggiProgress {
   words: Record<string, WordState>;
   /** Nivån nästa skrivna text ska ligga på. */
   level?: number;
+  /** Så många texter i rad som lästs för tungt första gången — under 85 % på egen hand. */
+  hard?: number;
+  /**
+   * Sant när grundkursen vilar: två texter i rad var för tunga, och nästa text i kursen
+   * ligger över läsarens nivå. Kursen tar vid av sig själv när nivån har hunnit ikapp.
+   */
+  paused?: boolean;
 }
 
 /** Det som visas när en text är läst. */
@@ -268,6 +275,8 @@ export interface ReadSummary {
   settledKeys: string[];
   /** Hur nivån rörde sig: -1 lättare, 0 samma, 1 svårare — null om texten inte styr nivån. */
   levelShift: -1 | 0 | 1 | null;
+  /** Sant när just den här läsningen fick grundkursen att vila. */
+  pausedCourse?: boolean;
 }
 
 /** Ett öppet ord med meningen där det senast stod. */

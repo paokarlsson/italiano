@@ -73,3 +73,24 @@ export function levelShift(own: number): -1 | 0 | 1 {
   if (own < TOO_HARD) return -1;
   return 0;
 }
+
+/** Hur en bok eller kurs passar läsaren: lagom, lite över, eller för svår än. */
+export type Fit = 'ok' | 'stretch' | 'hard';
+
+/** Passformen för något som börjar på nivån `start`, för en läsare på nivån `at`. */
+export function fit(start: number, at: number): Fit {
+  if (start <= at) return 'ok';
+  return start === at + 1 ? 'stretch' : 'hard';
+}
+
+/** Passformen i ord, som den står i märket. */
+export const FIT_LABEL: Record<Fit, string> = {
+  ok: 'lagom för dig',
+  stretch: 'lite över din nivå',
+  hard: 'för svår än',
+};
+
+/** Ett nivåspann som det visas: «Steg 2» eller «Steg 1–3». */
+export function spanLabel([lo, hi]: readonly [number, number]): string {
+  return lo === hi ? `Steg ${lo}` : `Steg ${lo}–${hi}`;
+}

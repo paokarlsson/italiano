@@ -25,6 +25,9 @@ const TEXTS_KEY = 'it_companion_texts_v1';
 
 const EMPTY: LeggiProgress = { texts: {}, words: {} };
 
+/** Så många texter i rad som får vara för tunga innan grundkursen vilar. */
+export const PAUSE_AFTER = 2;
+
 /** Det som står på tur: en text att läsa, eller en låt i följetongen. */
 export type Step = { kind: 'text'; text: Lettura } | { kind: 'song'; song: StorySong };
 
@@ -85,11 +88,22 @@ export class LeggiService {
    * Nivån nästa skrivna text ska ligga på — följer hur de senaste texterna gick.
    * Innan någon läsning har flyttat den: nivån på den svåraste inbyggda text som lästs.
    */
-  readonly level = computed(() => {
-    const { level, texts } = this._progress();
-    if (level) return level;
-    const read = this._texts().filter((t) => texts[t.id] && t.level);
-    return Math.max(MIN_LEVEL, ...read.map((t) => t.level!));
+  readonly level = computed(() => this.levelOf(this._progress()));
+
+  /** Grundkursens första olästa text — null när kursen är läst. */
+  readonly courseNext = computed<Lettura | null>(() => {
+    const read = this._progress().texts;
+    return this._texts().find((t) => !read[t.id]) ?? null;
+  });
+
+  /**
+   * Sant när grundkursen vilar: två texter i rad var för tunga, och nästa text i kursen
+   * ligger över läsarens nivå. Då väljs texter och böcker på läsarens nivå i stället, tills
+   * nivån har hunnit ikapp — eller läsaren väljer att fortsätta ändå.
+   */
+  readonly coursePaused = computed(() => {
+    const next = this.courseNext();
+    return !!this._progress().paused && !!next && (next.level ?? 1) > this.level();
   });
 
   /**
@@ -197,13 +211,16 @@ export class LeggiService {
   /**
    * En bok att föreslå när en text är läst: ingen bok är påbörjad, och grundkursens texter
    * upp till bokens nivå är lästa — en bok på nivå 1 föreslås när nivå 1 är läst. Böckerna som är skrivna för grundkursens första nivåer kommer först. En egen
-   * bok föreslås inte; den har läsaren redan valt.
+   * bok föreslås inte; den har läsaren redan valt. När grundkursen vilar räcker det att
+   * boken börjar på läsarens nivå eller lägre.
    */
   readonly suggestedBook = computed<StoryData | null>(() => {
     if (this.openBook()) return null;
     const read = this._progress().texts;
+    const paused = this.coursePaused();
+    const at = this.level();
     const ready = (start: number) =>
-      this._texts().every((t) => (t.level ?? 1) > start || read[t.id]);
+      (paused && start <= at) || this._texts().every((t) => (t.level ?? 1) > start || read[t.id]);
     const fresh = this.storyStore.stories().filter((s) => {
       const items = this.storyStore.itemsOf(s);
       return (
@@ -219,11 +236,13 @@ export class LeggiService {
   /**
    * Nästa lösa text: den första olästa i grundkursen, sedan den äldsta olästa i lagret. När
    * allt är läst — den inbyggda med flest öppna ord, och vid lika den som lästes för längst
-   * sedan. Böckerna står utanför: de väljs.
+   * sedan. Böckerna står utanför: de väljs. När grundkursen vilar hoppas den över: då är det
+   * lagret eller ingenting, så att det som läses ligger på läsarens nivå.
    */
   readonly next = computed<Lettura | null>(() => {
     const texts = this._texts();
     const read = this._progress().texts;
+    if (this.coursePaused()) return this.stock()[0] ?? null;
     const unread = texts.find((t) => !read[t.id]) ?? this.stock()[0];
     if (unread) return unread;
     const open = new Set(this.openWords());
@@ -241,23 +260,26 @@ export class LeggiService {
 
   /**
    * Det som står på tur: boken läsaren håller på med, om det senast lästa var en sida i
-   * den — annars nästa lösa text.
+   * den — annars nästa lösa text. När grundkursen vilar och lagret är tomt: boken, också
+   * om det senast lästa var något annat.
    */
   readonly step = computed<Step | null>(() => {
     const read = this._progress().texts;
     const book = this.openBook();
     const item = this.storyNext();
+    const text = this.next();
     if (book && item) {
       const inBook = new Set(this.storyStore.itemsOf(book).map((i) => i.id));
       const at = (ids: string[]) => Math.max(-1, ...ids.map((id) => read[id]?.at ?? -1));
       const ids = Object.keys(read);
-      if (at(ids.filter((id) => inBook.has(id))) >= at(ids.filter((id) => !inBook.has(id)))) {
+      const latest =
+        at(ids.filter((id) => inBook.has(id))) >= at(ids.filter((id) => !inBook.has(id)));
+      if (latest || (!text && this.coursePaused())) {
         return item.kind === 'song'
           ? { kind: 'song', song: item.song }
           : { kind: 'text', text: this.text(item.id) ?? item.page };
       }
     }
-    const text = this.next();
     return text ? { kind: 'text', text } : null;
   });
 
@@ -277,6 +299,8 @@ export class LeggiService {
           texts: parsed.texts ?? {},
           words: parsed.words ?? {},
           level: parsed.level,
+          ...(parsed.hard ? { hard: parsed.hard } : {}),
+          ...(parsed.paused ? { paused: true } : {}),
         });
       }
       if (texts) this._userTexts.set(JSON.parse(texts) as UserText[]);
@@ -365,6 +389,8 @@ export class LeggiService {
     const level = steers
       ? Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, text!.level! + shift!))
       : before.level;
+    // Tunga texter i rad: två får grundkursen att vila, en som inte var tung bryter raden.
+    const hard = steers ? (shift === -1 ? (before.hard ?? 0) + 1 : 0) : (before.hard ?? 0);
 
     const words = { ...before.words };
     for (const k of distinct) {
@@ -382,7 +408,20 @@ export class LeggiService {
         ...this.edition(id),
       },
     };
-    this.saveProgress({ texts, words, level });
+    // Vilan håller så länge kursens nästa text ligger över nivån; sedan är den över.
+    const courseNext = this._texts().find((t) => !texts[t.id]);
+    const paused =
+      (hard >= PAUSE_AFTER || !!before.paused) &&
+      !!courseNext &&
+      (courseNext.level ?? 1) > this.levelOf({ texts, words, level });
+    const pausedNow = paused && !before.paused;
+    this.saveProgress({
+      texts,
+      words,
+      level,
+      ...(hard ? { hard } : {}),
+      ...(paused ? { paused } : {}),
+    });
 
     return {
       words: keys.length,
@@ -391,6 +430,7 @@ export class LeggiService {
       lookedKeys,
       settledKeys,
       levelShift: shift,
+      pausedCourse: pausedNow,
     };
   }
 
@@ -491,6 +531,12 @@ export class LeggiService {
     }
   }
 
+  /** Låter grundkursen gå vidare fast nästa text ligger över nivån. */
+  resumeCourse(): void {
+    const { texts, words, level } = this._progress();
+    this.saveProgress({ texts, words, level });
+  }
+
   /** Sätter nivån nästa skrivna text ska ligga på — från placeringen. */
   setLevel(n: number): void {
     const level = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.round(n)));
@@ -513,6 +559,13 @@ export class LeggiService {
     return item?.kind === 'page'
       ? storyLexicon(this._lexicon, item.story, item.page)
       : this._lexicon;
+  }
+
+  /** Nivån i ett läge: den sparade, annars den svåraste inbyggda text som lästs. */
+  private levelOf({ level, texts }: LeggiProgress): number {
+    if (level) return level;
+    const read = this._texts().filter((t) => texts[t.id] && t.level);
+    return Math.max(MIN_LEVEL, ...read.map((t) => t.level!));
   }
 
   /** Alla uppslagbara bitar i texten, i ordning och med upprepningar. */

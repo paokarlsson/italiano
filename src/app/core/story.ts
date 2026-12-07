@@ -31,6 +31,17 @@ export function startLevel(story: StoryData): number {
   return story.chapters.flatMap((c) => c.pages)[0]?.level ?? 1;
 }
 
+/** Den lägsta och den högsta nivån bland bokens sidor. */
+export function levelSpan(story: StoryData): [number, number] {
+  const levels = story.chapters.flatMap((c) => c.pages).map((p) => p.level ?? 1);
+  return levels.length ? [Math.min(...levels), Math.max(...levels)] : [1, 1];
+}
+
+/** Antal låtar i boken. */
+export function songCount(story: StoryData): number {
+  return story.chapters.reduce((n, c) => n + c.songs.length, 0);
+}
+
 /** Kapitlets namn som det visas: «Prolog» eller «3 · Le prime parole». */
 export function chapterLabel(chapter: { n: number; title: string }): string {
   return chapter.n === 0 ? 'Prolog' : `${chapter.n} · ${chapter.title}`;

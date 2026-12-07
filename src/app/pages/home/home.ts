@@ -4,14 +4,15 @@ import { AiService } from '../../core/ai.service';
 import { CoverStore } from '../../core/cover-store';
 import { CoverSupply } from '../../core/cover-supply';
 import { LeggiService } from '../../core/leggi.service';
-import { level } from '../../core/levels';
+import { Fit, fit, FIT_LABEL, level, spanLabel } from '../../core/levels';
 import { SharedService } from '../../core/shared.service';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
-import { chapterLabel } from '../../core/story';
+import { chapterLabel, levelSpan, songCount } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { SupplyService } from '../../core/supply.service';
 import { Lettura, UserText } from '../../models/leggi.models';
+import { CoursePause } from '../../shared/course-pause';
 
 /** Så många lästa delar som syns före den du står på, och hur många delar fönstret rymmer. */
 const STORY_BEHIND = 2;
@@ -19,7 +20,7 @@ const STORY_WINDOW = 7;
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, CoursePause],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
 })
@@ -47,11 +48,13 @@ export class Home {
   /**
    * Kortet överst. En oläst text går alltid först — en inbyggd, eller en ur lagret. Är
    * allt läst visar kortet att nästa text skrivs, leder till beställningen, eller — utan
-   * nyckel — föreslår en omläsning.
+   * nyckel — föreslår en omläsning. När grundkursen vilar och inget på läsarens nivå står
+   * på tur visar kortet vad som går att läsa i stället.
    */
   protected readonly reading = computed(() => {
     const step = this.leggi.step();
     const total = this.leggi.texts().length;
+    if (!step && this.leggi.coursePaused()) return { kind: 'pause' as const, total };
     if (step?.kind === 'song') {
       const item = this.saga.item(step.song.id)!;
       return {
@@ -94,8 +97,11 @@ export class Home {
       state: read(t) ? 'read' : from + k === at ? 'current' : 'stock',
     }));
     const last = parts[parts.length - 1];
+    const levels = parts.flatMap((t) => (t.level ? [t.level] : []));
     return {
       items,
+      /** Nivåerna delarna är skrivna på, lägst och högst — null om ingen del säger det. */
+      span: levels.length ? ([Math.min(...levels), Math.max(...levels)] as [number, number]) : null,
       /** Delarna utanför fönstret. */
       before: from,
       after: parts.length - from - items.length,
@@ -145,6 +151,7 @@ export class Home {
    */
   protected readonly shelf = computed(() => {
     const texts = this.leggi.texts();
+    const levels = texts.map((t) => t.level ?? 1);
     const basics = {
       id: 'grundkurs',
       title: 'Grundkursen',
@@ -154,6 +161,11 @@ export class Home {
       note: '',
       link: null as string[] | null,
       fragment: null as string | null,
+      tags: this.tags(
+        levels.length ? [Math.min(...levels), Math.max(...levels)] : null,
+        0,
+        this.leggi.allRead() ? undefined : (this.leggi.courseNext()?.level ?? null),
+      ),
     };
     basics.note =
       basics.read === basics.total
@@ -183,6 +195,7 @@ export class Home {
           note,
           link: ['/fine', s.id],
           fragment: null as string | null,
+          tags: this.tags(levelSpan(s), songCount(s), read < items.length ? null : undefined),
         };
       });
     const parts = this.story();
@@ -197,12 +210,34 @@ export class Home {
             note: `${parts.read} av ${parts.total}`,
             link: ['/testi'],
             fragment: 'dina-texter' as string | null,
+            tags: this.tags(parts.span, 0, undefined),
           },
         ]
       : [];
     // Färgen följer boken, var i biblioteket den än står.
     return [basics, ...told, ...books].map((b, i) => ({ ...b, c: i % 4 }));
   });
+
+  /**
+   * Märkena under en bok: nivåspannet och, för det som inte är läst, hur det passar läsaren
+   * — räknat från `from`, nivån där läsningen tar vid (null: bokens första nivå, undefined:
+   * ingen passform). Plus antalet låtar, om boken har några.
+   */
+  private tags(
+    span: [number, number] | null,
+    songs: number,
+    from: number | null | undefined,
+  ): { span: string; fit: Fit | null; label: string; songs: number } | null {
+    if (!span) return null;
+    const at = this.leggi.level();
+    const f = from === undefined ? null : fit(from ?? span[0], at);
+    const label = [
+      spanLabel(span),
+      ...(f ? [FIT_LABEL[f]] : []),
+      ...(songs ? [`${songs} ${songs === 1 ? 'låt' : 'låtar'}`] : []),
+    ].join(', ');
+    return { span: spanLabel(span), fit: f, label, songs };
+  }
 
   /** Det som är kvar att läsa: påbörjat först, sedan oläst. */
   protected readonly toRead = computed(() => {

@@ -17,7 +17,7 @@ type Job = { kind: 'text' } | { kind: 'deck'; deckId: string };
 
 /**
  * Påfyllningen. Med en nyckel inlagd ser den till att det ligger två olästa texter färdiga
- * när grundkursen är läst, och ger ett mazzo som läsaren har gått igenom utan att det sitter nya frågor. Den gör en sak i taget och väntar medan läsaren själv beställer något.
+ * när grundkursen är läst eller vilar, och ger ett mazzo som läsaren har gått igenom utan att det sitter nya frågor. Den gör en sak i taget och väntar medan läsaren själv beställer något.
  *
  * Ett fel stoppar den tills läsaren har läst en text till, ber den försöka igen eller
  * öppnar appen på nytt — den prövar inte om och om igen på ett konto som säger nej.
@@ -59,9 +59,14 @@ export class SupplyService {
     return deckId ? { kind: 'deck', deckId } : null;
   });
 
-  /** Sant när lagret behöver en text: grundkursen är läst och färre än två väntar. */
+  /**
+   * Sant när lagret behöver en text: grundkursen är läst eller vilar, och färre än två
+   * väntar. En text som skrivs medan kursen vilar ligger på läsarens nivå.
+   */
   private readonly wantsText = computed(
-    () => this.leggi.allRead() && this.leggi.stock().length < STOCK_TARGET,
+    () =>
+      (this.leggi.allRead() || this.leggi.coursePaused()) &&
+      this.leggi.stock().length < STOCK_TARGET,
   );
 
   /** Sant när en text är på väg in i lagret — skrivs nu, eller står näst på tur. */

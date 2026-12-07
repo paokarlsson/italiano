@@ -8,7 +8,9 @@
 
 @let r = reading();
 @if (r) {
-  @if (r.kind === 'coming') {
+  @if (r.kind === 'pause') {
+    <app-course-pause [full]="true" />
+  } @else if (r.kind === 'coming') {
     <div class="read-card">
       <div class="eyebrow">Leggi · på väg</div>
       <h2 lang="it">Un testo nuovo</h2>
@@ -45,6 +47,9 @@
       <button class="cta gold" type="button" [routerLink]="['/leggi', r.text.id]">Läs →</button>
     </div>
   }
+  @if (r.kind !== 'pause') {
+    <app-course-pause />
+  }
 }
 
 @if (ripasso()) {
@@ -79,6 +84,14 @@
             ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
           ></span>
           <span class="book-note">{{ b.note }}</span>
+          @if (b.tags; as t) {
+            <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
+              <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
+              @if (t.songs) {
+                <span class="book-music" aria-hidden="true">♪</span>
+              }
+            </span>
+          }
         </a>
       } @else {
         <button
@@ -95,6 +108,14 @@
             ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
           ></span>
           <span class="book-note">{{ b.note }}</span>
+          @if (b.tags; as t) {
+            <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
+              <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
+              @if (t.songs) {
+                <span class="book-music" aria-hidden="true">♪</span>
+              }
+            </span>
+          }
         </button>
       }
     }
@@ -145,6 +166,14 @@
               ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
             ></span>
             <span class="book-note">{{ b.note }}</span>
+            @if (b.tags; as t) {
+              <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
+                <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
+                @if (t.songs) {
+                  <span class="book-music" aria-hidden="true">♪</span>
+                }
+              </span>
+            }
           </a>
         } @else {
           <button
@@ -161,6 +190,14 @@
               ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
             ></span>
             <span class="book-note">{{ b.note }}</span>
+            @if (b.tags; as t) {
+              <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
+                <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
+                @if (t.songs) {
+                  <span class="book-music" aria-hidden="true">♪</span>
+                }
+              </span>
+            }
           </button>
         }
       }
