@@ -8,7 +8,7 @@ import { level } from '../../core/levels';
 import { SharedService } from '../../core/shared.service';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
-import { chapterLabel, PathItem } from '../../core/story';
+import { chapterLabel } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { SupplyService } from '../../core/supply.service';
 import { Lettura, UserText } from '../../models/leggi.models';
@@ -132,40 +132,19 @@ export class Home {
     return i > 0 ? (parts[i - 1].recap ?? null) : null;
   });
 
-  /** Var en plats i läsordningen hör hemma: «Grundkursen · text 3», «La valigia blu · 1 · Due valigie». */
-  private where(item: PathItem): string {
-    if (item.kind === 'text') return `Grundkursen · text ${this.leggi.number(item.id)}`;
-    if (item.kind === 'song') return `${item.story.title} · låten`;
-    return `${item.story.title} · ${chapterLabel(item.chapter)}`;
-  }
-
-  /** De tre platserna efter den som står på tur — så att varvningen syns. */
+  /** Texten eller låten kortet överst visar. */
   protected readonly currentId = computed(() => {
     const r = this.reading();
     return r?.kind === 'text' ? r.text.id : r?.kind === 'song' ? r.song.id : null;
-  });
-
-  protected readonly upcoming = computed(() => {
-    const current = this.currentId();
-    return this.leggi
-      .path()
-      .filter((i) => i.id !== current && !this.leggi.isRead(i.id))
-      .slice(0, 3)
-      .map((i) => ({
-        id: i.id,
-        title:
-          i.kind === 'song' ? `♪ ${i.song.title}` : i.kind === 'page' ? i.page.title : i.text.title,
-        where: this.where(i),
-        link: [i.kind === 'song' ? '/canzone' : '/leggi', i.id],
-      }));
   });
 
   /** Grundkursens texter, som en rad prickar — fälls ut från bokhyllan. */
   protected readonly basicsOpen = signal(false);
 
   /**
-   * Bokhyllan: grundkursen, berättelsen Claude skriver, och följetongerna — var och en med
-   * omslag och hur långt den är läst.
+   * Biblioteket: grundkursen, berättelsen Claude skriver, och böckerna — var och en med
+   * omslag och hur långt den är läst. Uppdelat i det som är kvar att läsa (påbörjat först)
+   * och det som är läst.
    */
   protected readonly shelf = computed(() => {
     const texts = this.leggi.texts();
@@ -179,23 +158,25 @@ export class Home {
       link: null as string[] | null,
       fragment: null as string | null,
     };
-    basics.note = basics.read === basics.total ? 'Läst' : `${basics.read} av ${basics.total}`;
+    basics.note =
+      basics.read === basics.total
+        ? 'Läst'
+        : basics.read
+          ? `${basics.read} av ${basics.total}`
+          : `Oläst · ${basics.total} texter`;
     const books = this.saga
       .stories()
       .filter((s) => this.saga.itemsOf(s).length)
       .map((s) => {
         const items = this.saga.itemsOf(s);
         const read = items.filter((i) => this.leggi.isRead(i.id)).length;
+        const pages = s.chapters.reduce((n, c) => n + c.pages.length, 0);
         const note =
           read === items.length
             ? 'Läst'
             : read
               ? `${read} av ${items.length}`
-              : s.course
-                ? 'Varvas med grundkursen'
-                : s.own
-                  ? 'Din bok'
-                  : `${s.chapters.reduce((n, c) => n + c.pages.length, 0)} sidor`;
+              : `Oläst · ${pages} ${pages === 1 ? 'sida' : 'sidor'}${s.own && !s.own.shared ? ' · din' : ''}`;
         return {
           id: s.id,
           title: s.title,
@@ -222,8 +203,29 @@ export class Home {
           },
         ]
       : [];
-    return [basics, ...told, ...books];
+    // Färgen följer boken, var i biblioteket den än står.
+    return [basics, ...told, ...books].map((b, i) => ({ ...b, c: i % 4 }));
   });
+
+  /** Det som är kvar att läsa: påbörjat först, sedan oläst. */
+  protected readonly toRead = computed(() => {
+    const left = this.shelf().filter((b) => b.read < b.total);
+    return [...left.filter((b) => b.read > 0), ...left.filter((b) => b.read === 0)];
+  });
+  /** Det som är läst till slut. */
+  protected readonly done = computed(() =>
+    this.shelf().filter((b) => b.total && b.read >= b.total),
+  );
+
+  /** Sant när grundkursen står bland det lästa — dess prickar fälls ut där. */
+  protected readonly basicsDone = computed(() => this.done().some((b) => b.id === 'grundkurs'));
+
+  /** Egna texter och böcker som går att publicera men inte är det. */
+  protected readonly unpublished = computed(
+    () =>
+      this.leggi.userTexts().filter((t) => this.shared.canPublishText(t)).length +
+      this.shared.pendingBooks().length,
+  );
 
   protected readonly level = computed(() => level(this.leggi.level()));
 

@@ -236,7 +236,7 @@ describe.each([
 ])('$name i grundkursen', ({ story: short }) => {
   const pages = short.chapters.flatMap((c) => c.pages);
 
-  it('läses varvat med grundkursen och ligger på de två första nivåerna', () => {
+  it('föreslås tidigt i grundkursen och ligger på de två första nivåerna', () => {
     expect(short.course).toBe(true);
     expect(short.canon ?? []).toEqual([]);
     for (const page of pages) expect([1, 2], page.id).toContain(page.level);

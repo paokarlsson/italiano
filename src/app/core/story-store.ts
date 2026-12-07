@@ -142,6 +142,11 @@ export class StoryStore {
     return item?.kind === 'song' ? item.song : undefined;
   }
 
+  /** Uppföljaren till en bok, om någon är skriven — en bok får bara en. */
+  sequel(id: string): StoryData | undefined {
+    return this.stories().find((s) => s.own?.sequel?.id === id);
+  }
+
   /** Det som kommer efter en plats i följetongen, eller null efter dess sista. */
   after(id: string): StoryItem | null {
     const item = this.item(id);

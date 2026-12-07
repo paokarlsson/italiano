@@ -127,6 +127,8 @@ describe('SupplyService', () => {
     });
     leggi = TestBed.inject(LeggiService);
     leggi.hydrate(data);
+    // Lagret fylls först när grundkursen är läst.
+    leggi.complete('uno', new Set());
     TestBed.inject(DataService).hydrate(pillars);
     stats = TestBed.inject(StatsService);
     ai = TestBed.inject(AiService) as unknown as FakeAi;

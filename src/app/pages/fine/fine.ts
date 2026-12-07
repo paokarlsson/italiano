@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
+import { DataService } from '../../core/data.service';
+import { recommend } from '../../core/recommend';
+import { StatsService } from '../../core/stats.service';
 import { CoverStore } from '../../core/cover-store';
 import { LeggiService } from '../../core/leggi.service';
 import { SharedService } from '../../core/shared.service';
@@ -12,8 +15,9 @@ import { Topbar } from '../../shared/topbar';
 const DAY = 24 * 60 * 60 * 1000;
 
 /**
- * Fine — baksidan på en bok som är läst: vad den handlade om, hur det gick, läsarens
- * omdöme, och vart man går härnäst — en uppföljare, nästa bok, eller att dela den.
+ * Bokens fram- och baksida. Obörjad är den framsidan: omslaget, vad den handlar om, och
+ * första sidan. Läst till slut är den baksidan — Fine: hur det gick, läsarens omdöme, och
+ * tre vägar vidare: uppföljaren, att öva på det som skavde, eller startsidan.
  */
 @Component({
   selector: 'app-fine',
@@ -29,6 +33,8 @@ export class Fine {
   private readonly leggi = inject(LeggiService);
   private readonly covers = inject(CoverStore);
   private readonly toast = inject(ToastService);
+  private readonly data = inject(DataService);
+  private readonly stats = inject(StatsService);
   protected readonly shared = inject(SharedService);
   protected readonly ai = inject(AiService);
 
@@ -87,14 +93,32 @@ export class Fine {
     };
   });
 
-  /** Nästa bok i läsordningen som inte är läst, med länken dit den står. */
+  /** En bok att läsa härnäst — en på läsarens nivå som inte är påbörjad. */
   protected readonly nextBook = computed(() => {
-    const item = this.leggi.storyNext();
-    if (!item || item.story.id === this.storyId()) return null;
-    return {
-      title: item.story.title,
-      link: [item.kind === 'page' ? '/leggi' : '/canzone', item.id],
-    };
+    const book = this.leggi.suggestedBook();
+    if (!book || book.id === this.storyId()) return null;
+    return { title: book.title, link: ['/fine', book.id] };
+  });
+
+  /** Uppföljaren, om den redan är skriven — då skrivs ingen till. */
+  protected readonly sequel = computed(() => this.saga.sequel(this.storyId()) ?? null);
+
+  /**
+   * Att öva på det som skavde: repetitionen när det finns öppna ord, annars mazzot som
+   * uppslagen pekar mot mest.
+   */
+  protected readonly practice = computed(() => {
+    if (this.leggi.openWords().length)
+      return { label: 'Öva på orden du slog upp', link: ['/ripasso'] };
+    const [top] = recommend(
+      {
+        pillars: this.data.pillars(),
+        lookups: this.leggi.profile().decks,
+        stats: this.stats.stats(),
+      },
+      1,
+    );
+    return top ? { label: `Öva: ${top.title}`, link: ['/deck', top.deckId] } : null;
   });
 
   /** Sant när boken är en egen som går att publicera härifrån just nu. */

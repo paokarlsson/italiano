@@ -86,11 +86,14 @@ export class Testi {
   protected readonly after = signal('');
   /** Från länken «Skriv en uppföljare» på en boks baksida: ?uppfoljare=<bok-id>. */
   readonly uppfoljare = input<string>();
-  /** Böckerna det går att skriva en uppföljare till: alla med minst en skriven sida. */
+  /**
+   * Böckerna det går att skriva en uppföljare till: alla med minst en skriven sida, utom de
+   * som redan har en.
+   */
   protected readonly sequelOptions = computed(() =>
     this.saga
       .stories()
-      .filter((s) => this.saga.itemsOf(s).length)
+      .filter((s) => this.saga.itemsOf(s).length && !this.saga.sequel(s.id))
       .map((s) => ({
         id: s.id,
         title: s.title,
@@ -120,6 +123,7 @@ export class Testi {
         published: this.shared.isPublished(book.id),
         publishable: this.shared.pendingBooks().includes(book),
         sequelTo: book.own?.sequel?.title ?? null,
+        hasSequel: !!this.saga.sequel(book.id),
         stars: this.saga.review(book.id)?.stars ?? 0,
       };
     }),
@@ -146,6 +150,8 @@ export class Testi {
 
   /** Väljer förlagan till en uppföljare — nivån följer med den tills läsaren väljer en annan. */
   protected chooseSequel(id: string): void {
+    // En bok som redan har en uppföljare får ingen till.
+    if (id && this.saga.sequel(id)) id = '';
     this.after.set(id);
     this.chosenLevel.set(null);
   }
@@ -253,8 +259,9 @@ export class Testi {
       this.toast.show(`«${book.title}» är klar · ${notes.join(' · ')}`);
     }
     void this.drawCover(book);
-    const first = this.saga.itemsOf(book)[0];
-    if (first && !result.error) void this.router.navigate(['/leggi', first.id]);
+    // En ny bok öppnas på sin framsida.
+    if (this.saga.itemsOf(book).length && !result.error)
+      void this.router.navigate(['/fine', book.id]);
   }
 
   /** Gemini ritar ett omslag till en ny bok, om det går och boken inte har något än. */

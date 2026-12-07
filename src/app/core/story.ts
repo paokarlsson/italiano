@@ -1,11 +1,4 @@
-import {
-  Lettura,
-  LexEntry,
-  ReadState,
-  StoryData,
-  StoryItem,
-  StoryPage,
-} from '../models/leggi.models';
+import { LexEntry, ReadState, StoryData, StoryItem, StoryPage } from '../models/leggi.models';
 
 /**
  * Följetongen som följer med appen — rena funktioner över dess data. Själva läsningen och
@@ -33,31 +26,9 @@ export function storyItems(story: StoryData | null): StoryItem[] {
   ]);
 }
 
-/** En plats i läsordningen: en inbyggd text, eller en sida eller låt i en följetong. */
-export type PathItem = { kind: 'text'; id: string; text: Lettura } | StoryItem;
-
-/**
- * Läsordningen: grundkursen med de följetonger som läses varvat med den, sedan de andra
- * följetongerna. En sida i grundkursens följetong kommer efter grundkursens texter på
- * samma nivå och före den första på en högre; en låt följer sidan före. Nivån räknas som
- * den högsta så långt i berättelsen, så att den aldrig hamnar i oordning.
- */
-export function readingPath(texts: readonly Lettura[], stories: readonly StoryData[]): PathItem[] {
-  const slots: StoryItem[][] = texts.map(() => []);
-  const tail: StoryItem[] = [];
-  for (const story of stories.filter((s) => s.course)) {
-    let level = 0;
-    for (const item of storyItems(story)) {
-      if (item.kind === 'page') level = Math.max(level, item.page.level);
-      const at = texts.findIndex((t) => (t.level ?? 1) > level);
-      (at < 0 ? tail : slots[at]).push(item);
-    }
-  }
-  return [
-    ...texts.flatMap((text, i) => [...slots[i], { kind: 'text' as const, id: text.id, text }]),
-    ...tail,
-    ...stories.filter((s) => !s.course).flatMap(storyItems),
-  ];
+/** Nivån en bok börjar på: dess första sidas. */
+export function startLevel(story: StoryData): number {
+  return story.chapters.flatMap((c) => c.pages)[0]?.level ?? 1;
 }
 
 /** Kapitlets namn som det visas: «Prolog» eller «3 · Le prime parole». */

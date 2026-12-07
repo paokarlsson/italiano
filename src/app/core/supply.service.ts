@@ -18,7 +18,7 @@ type Job = { kind: 'text' } | { kind: 'deck'; deckId: string } | { kind: 'story'
 
 /**
  * Påfyllningen. Med en nyckel inlagd skriver den om nästa sida i följetongen åt läsaren,
- * ser till att det ligger två olästa texter färdiga när följetongen är läst, och ger ett
+ * ser till att det ligger två olästa texter färdiga när grundkursen är läst, och ger ett
  * mazzo som läsaren har gått igenom utan att det sitter nya frågor. Den gör en sak i taget och väntar medan läsaren själv beställer något.
  *
  * Ett fel stoppar den tills läsaren har läst en text till, ber den försöka igen eller
@@ -53,21 +53,20 @@ export class SupplyService {
   );
 
   /**
-   * Sidan i en följetong som är värd att skriva om: nästa olästa, när läsaren är på väg dit —
-   * grundkursen är läst eller följetongen påbörjad. Den skrivs om först när sidan före är
-   * läst, så att den följer hur det gick där. En sida som läses just nu får vara. Bara en
-   * följetong med kanon skrivs om; en som läses varvat med grundkursen läses som den står.
+   * Sidan i en följetong som är värd att skriva om: nästa olästa i en bok läsaren har
+   * påbörjat. Den skrivs om först när sidan före är läst, så att den följer hur det gick
+   * där. En sida som läses just nu får vara. Bara en följetong med kanon skrivs om.
    */
   readonly storyPage = computed<string | null>(() => {
     const read = this.leggi.progress().texts;
     for (const story of this.story.stories()) {
-      if (!story.canon?.length || story.course) continue;
+      if (!story.canon?.length) continue;
       const items = this.story.itemsOf(story);
       const next = items.find((item) => !read[item.id]);
       if (!next) continue;
       const page = next.kind === 'page' ? next : this.story.after(next.id);
       if (page?.kind !== 'page') continue;
-      if (!this.leggi.allRead() && !items.some((item) => read[item.id])) return null;
+      if (!items.some((item) => read[item.id])) continue;
       if (this.story.adaptation(page.id) || this.story.failed().has(page.id)) return null;
       return this.story.reading() === page.id ? null : page.id;
     }
@@ -88,9 +87,9 @@ export class SupplyService {
     return deckId ? { kind: 'deck', deckId } : null;
   });
 
-  /** Sant när lagret behöver en text — följetongen går före, så länge något är oläst i den. */
+  /** Sant när lagret behöver en text: grundkursen är läst och färre än två väntar. */
   private readonly wantsText = computed(
-    () => this.leggi.stock().length < STOCK_TARGET && !this.leggi.storyNext(),
+    () => this.leggi.allRead() && this.leggi.stock().length < STOCK_TARGET,
   );
 
   /** Sant när en text är på väg in i lagret — skrivs nu, eller står näst på tur. */

@@ -36,10 +36,10 @@
         <button class="cta gold" type="button" disabled>Nästa sida skrivs om åt dig…</button>
       } @else if (page) {
         <button class="cta gold" type="button" [routerLink]="['/leggi', page.id]">
-          Nästa kapitel: {{ page.title }} →
+          {{ afterChapter() }} →
         </button>
       }
-      <button class="cta ghost" type="button" routerLink="/">Klart för nu</button>
+      <a class="lt-later" routerLink="/">Till startsidan</a>
     </div>
   </div>
 }

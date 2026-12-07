@@ -47,6 +47,12 @@ export class Canzone {
     const after = this.after();
     return after?.kind === 'page' ? after.page : null;
   });
+  /** Kapitlet nästa sida öppnar: «Kapitel 2: Qualcosa». */
+  protected readonly afterChapter = computed(() => {
+    const after = this.after();
+    if (after?.kind !== 'page') return null;
+    return after.chapter.n === 0 ? 'Prolog' : `Kapitel ${after.chapter.n}: ${after.chapter.title}`;
+  });
   protected readonly afterSong = computed(() => {
     const after = this.after();
     return after?.kind === 'song' ? after.song : null;

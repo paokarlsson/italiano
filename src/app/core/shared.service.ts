@@ -77,10 +77,17 @@ export class SharedService {
 
   /**
    * Egna böcker som är skrivna klart men inte publicerade, äldst först. En bok som hämtats
-   * från någon annan publiceras inte igen.
+   * från någon annan publiceras inte igen. En bok får bara en delad uppföljare: har någon
+   * annan redan publicerat en till samma bok, publiceras inte den egna.
    */
   readonly pendingBooks = computed(() => {
     const published = new Set(this.state().published);
+    const sharedSequels = new Set(
+      this.stories
+        .books()
+        .filter((b) => b.own?.shared && b.own.sequel)
+        .map((b) => b.own!.sequel!.id),
+    );
     return this.stories
       .books()
       .filter(
@@ -88,6 +95,7 @@ export class SharedService {
           b.own &&
           !b.own.shared &&
           !published.has(b.id) &&
+          !(b.own.sequel && sharedSequels.has(b.own.sequel.id)) &&
           b.chapters.length > 0 &&
           !pagesLeft(b).length,
       )
@@ -170,8 +178,13 @@ export class SharedService {
   async publishBook(id: string): Promise<boolean> {
     const book = this.pendingBooks().find((b) => b.id === id);
     if (!book || this.publishing()) return false;
+    // Läsarens omdöme om boken före en uppföljare är läsarens eget och följer inte med.
+    const sequel = book.own?.sequel;
+    const body = sequel
+      ? { ...book, own: { ...book.own!, sequel: { ...sequel, review: undefined } } }
+      : book;
     return this.publish(id, async () => {
-      await this.put('books', id, book);
+      await this.put('books', id, body);
       // Omslaget är en bonus: kommer det inte fram är boken ändå publicerad.
       await this.putCover(id).catch(() => undefined);
     });

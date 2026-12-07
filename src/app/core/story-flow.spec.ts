@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LettureData, StoryChapter, StoryData, StoryPage, UserText } from '../models/leggi.models';
 import { AiService } from './ai.service';
 import { adaptMaxWords, adaptProblems, adaptPrompt } from './ai-story';
@@ -96,23 +96,31 @@ describe('följetongen i läsningen', () => {
     store.hydrate([story]);
   });
 
-  it('kommer efter grundkursen, med låten på sin plats', () => {
+  it('står utanför grundkursen: föreslås, och följs när den är påbörjad', () => {
     expect(leggi.step()).toMatchObject({ kind: 'text', text: { id: 'uno' } });
+    expect(leggi.suggestedBook()).toBeNull();
     leggi.complete('uno', new Set());
-    expect(leggi.next()?.id).toBe('alba-luca-00-1');
+    // Grundkursen är läst: boken föreslås, men nästa lösa text går inte in i den.
+    expect(leggi.suggestedBook()?.id).toBe('alba-luca');
+    expect(leggi.next()?.id).not.toBe('alba-luca-00-1');
+    expect(leggi.storyNext()).toBeNull();
+
     leggi.complete('alba-luca-00-1', new Set());
+    expect(leggi.openBook()?.id).toBe('alba-luca');
+    expect(leggi.suggestedBook()).toBeNull();
+    expect(leggi.step()).toMatchObject({ kind: 'text', text: { id: 'alba-luca-01-1' } });
     leggi.complete('alba-luca-01-1', new Set());
     leggi.complete('alba-luca-01-2', new Set());
     expect(leggi.step()).toMatchObject({ kind: 'song', song: { id: 'alba-luca-01-canzone' } });
-    // Utan låtar går nästa text vidare till nästa sida.
-    expect(leggi.next()?.id).toBe('alba-luca-02-1');
 
     leggi.markHeard('alba-luca-01-canzone');
     expect(leggi.storyRead()).toBe(4);
     expect(leggi.step()).toMatchObject({ kind: 'text', text: { id: 'alba-luca-02-1' } });
+    leggi.complete('alba-luca-02-1', new Set());
+    expect(leggi.openBook()).toBeNull();
   });
 
-  it('varvar en kort följetong med grundkursen, efter texterna på samma nivå', () => {
+  it('föreslår en bok för grundkursens första nivåer först, när texterna på dess nivå är lästa', () => {
     const short = (id: string, level: number): StoryPage => ({
       ...page(1, 1, { level }),
       id,
@@ -135,27 +143,33 @@ describe('följetongen i läsningen', () => {
     const text = (id: string, level: number) => ({ ...base.texts[0], id, title: id, level });
     leggi.hydrate({
       ...base,
-      texts: [text('uno', 1), text('due', 2), text('tre', 3)],
+      texts: [text('uno', 1), text('due', 1), text('tre', 2)],
     });
-    store.hydrate([course, story]);
-    expect(leggi.path().map((i) => i.id)).toEqual([
-      'uno',
-      'kort-1',
-      'due',
-      'kort-2',
-      'tre',
-      ...store.itemsOf(story).map((i) => i.id),
-    ]);
-
-    expect(leggi.next()?.id).toBe('uno');
+    store.hydrate([story, course]);
     leggi.complete('uno', new Set());
-    expect(leggi.next()?.id).toBe('kort-1');
-    expect(leggi.storyNext()?.id).toBe('kort-1');
-    // Nästa sida i följetongen hör till samma följetong — inte till läsordningen.
+    expect(leggi.suggestedBook()).toBeNull();
+    leggi.complete('due', new Set());
+    expect(leggi.suggestedBook()?.id).toBe('kort');
+    // Grundkursen går vidare som vanligt.
+    expect(leggi.next()?.id).toBe('tre');
     expect(store.after('kort-1')?.id).toBe('kort-2');
     expect(store.after('kort-2')).toBeNull();
-    leggi.complete('kort-1', new Set());
-    expect(leggi.next()?.id).toBe('due');
+  });
+
+  it('håller sig till den lösa texten när den lästes efter boken', () => {
+    leggi.hydrate({
+      ...base,
+      texts: [base.texts[0], { ...base.texts[0], id: 'due', title: 'due' }],
+    });
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+    leggi.complete('alba-luca-00-1', new Set());
+    expect(leggi.step()).toMatchObject({ kind: 'text', text: { id: 'alba-luca-01-1' } });
+    clock.mockReturnValue(now + 1000);
+    leggi.complete('uno', new Set());
+    clock.mockRestore();
+    expect(leggi.step()).toMatchObject({ kind: 'text', text: { id: 'due' } });
+    expect(leggi.storyNext()?.id).toBe('alba-luca-01-1');
   });
 
   it('läser en sida med appens ordlista och berättelsens ovanpå', () => {
@@ -284,25 +298,20 @@ describe('påfyllningen och följetongen', () => {
     supply = TestBed.inject(SupplyService);
   });
 
-  it('skriver om nästa sida när läsaren är på väg dit, och inga fria texter under tiden', async () => {
+  it('skriver om nästa sida i en påbörjad bok, men inte den som läses just nu', async () => {
     supply.start();
     await settle();
-    // Grundkursen är inte läst och följetongen inte påbörjad.
+    // Boken är inte påbörjad: inget skrivs om.
     expect(ai.adapted).toEqual([]);
-    expect(ai.writes).toBe(0);
 
-    leggi.complete('uno', new Set());
-    await settle();
-    expect(ai.adapted).toEqual(['alba-luca-00-1']);
-
-    // En sida som läses just nu skrivs inte om.
     store.reading.set('alba-luca-01-1');
     leggi.complete('alba-luca-00-1', new Set());
     await settle();
-    expect(ai.adapted).toEqual(['alba-luca-00-1']);
+    expect(ai.adapted).toEqual([]);
     store.reading.set(null);
     await settle();
-    expect(ai.adapted).toEqual(['alba-luca-00-1', 'alba-luca-01-1']);
+    expect(ai.adapted).toEqual(['alba-luca-01-1']);
+    // Grundkursen är inte läst: inga fria texter.
     expect(ai.writes).toBe(0);
   });
 
@@ -317,8 +326,8 @@ describe('påfyllningen och följetongen', () => {
     expect(ai.adapted).toEqual(['alba-luca-02-1']);
   });
 
-  it('skriver aldrig om en följetong som läses varvat med grundkursen', async () => {
-    store.hydrate([{ ...story, course: true }]);
+  it('skriver aldrig om en följetong utan kanon', async () => {
+    store.hydrate([{ ...story, canon: undefined }]);
     leggi.complete('uno', new Set());
     leggi.complete('alba-luca-00-1', new Set());
     supply.start();
@@ -326,18 +335,11 @@ describe('påfyllningen och följetongen', () => {
     expect(ai.adapted).toEqual([]);
   });
 
-  it('fyller på med fria texter först när följetongen är läst', async () => {
-    for (const id of [
-      'uno',
-      'alba-luca-00-1',
-      'alba-luca-01-1',
-      'alba-luca-01-2',
-      'alba-luca-02-1',
-    ]) {
-      leggi.complete(id, new Set());
-    }
-    leggi.markHeard('alba-luca-01-canzone');
+  it('fyller på med fria texter när grundkursen är läst, bok eller inte', async () => {
     supply.start();
+    await settle();
+    expect(ai.writes).toBe(0);
+    leggi.complete('uno', new Set());
     await settle();
     expect(ai.writes).toBeGreaterThan(0);
   });
