@@ -66,27 +66,18 @@
   </a>
 }
 
-@if (upcoming().length) {
-  <section class="home-sec">
-    <h2 class="home-sec-title">Sedan</h2>
-    <div class="next-list">
-      @for (u of upcoming(); track u.id) {
-        <a [routerLink]="u.link">
-          <span class="next-title" lang="it">{{ u.title }}</span>
-          <span class="next-where">{{ u.where }}</span>
-        </a>
-      }
-    </div>
-  </section>
-}
-
 <section class="home-sec">
-  <h2 class="home-sec-title">Bokhyllan</h2>
+  <h2 class="home-sec-title">Biblioteket</h2>
   <div class="shelf">
-    @for (b of shelf(); track b.id; let i = $index) {
+    @for (b of toRead(); track b.id) {
       @if (b.link) {
-        <a class="book" [routerLink]="b.link" [fragment]="b.fragment ?? undefined">
-          <span class="book-cover" [attr.data-c]="i % 4">
+        <a
+          class="book"
+          [class.book-done]="b.read >= b.total"
+          [routerLink]="b.link"
+          [fragment]="b.fragment ?? undefined"
+        >
+          <span class="book-cover" [attr.data-c]="b.c">
             @if (b.cover) {
               <img [src]="b.cover" alt="" />
             } @else {
@@ -101,11 +92,12 @@
       } @else {
         <button
           class="book"
+          [class.book-done]="b.read >= b.total"
           type="button"
           [attr.aria-expanded]="basicsOpen()"
           (click)="basicsOpen.set(!basicsOpen())"
         >
-          <span class="book-cover" [attr.data-c]="i % 4"
+          <span class="book-cover" [attr.data-c]="b.c"
             ><span>{{ b.title }}</span></span
           >
           <span class="book-bar"
@@ -122,7 +114,7 @@
       </a>
     }
   </div>
-  @if (basicsOpen()) {
+  @if (basicsOpen() && !basicsDone()) {
     <div class="basics-open">
       <div class="read-row">
         @for (text of leggi.texts(); track text.id; let i = $index) {
@@ -139,6 +131,96 @@
       </div>
     </div>
   }
+
+  @if (done().length) {
+    <h3 class="home-sec-sub">Lästa</h3>
+    <div class="shelf">
+      @for (b of done(); track b.id) {
+        @if (b.link) {
+          <a
+            class="book"
+            [class.book-done]="b.read >= b.total"
+            [routerLink]="b.link"
+            [fragment]="b.fragment ?? undefined"
+          >
+            <span class="book-cover" [attr.data-c]="b.c">
+              @if (b.cover) {
+                <img [src]="b.cover" alt="" />
+              } @else {
+                <span lang="it">{{ b.title }}</span>
+              }
+            </span>
+            <span class="book-bar"
+              ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
+            ></span>
+            <span class="book-note">{{ b.note }}</span>
+          </a>
+        } @else {
+          <button
+            class="book"
+            [class.book-done]="b.read >= b.total"
+            type="button"
+            [attr.aria-expanded]="basicsOpen()"
+            (click)="basicsOpen.set(!basicsOpen())"
+          >
+            <span class="book-cover" [attr.data-c]="b.c"
+              ><span>{{ b.title }}</span></span
+            >
+            <span class="book-bar"
+              ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
+            ></span>
+            <span class="book-note">{{ b.note }}</span>
+          </button>
+        }
+      }
+    </div>
+    @if (basicsOpen() && basicsDone()) {
+      <div class="basics-open">
+        <div class="read-row">
+          @for (text of leggi.texts(); track text.id; let i = $index) {
+            <a
+              class="read-dot"
+              [class.done]="leggi.isRead(text.id)"
+              [class.next]="text.id === currentId()"
+              [routerLink]="['/leggi', text.id]"
+              [attr.aria-label]="'Text ' + (i + 1) + ': ' + text.title"
+              [title]="text.title"
+              >{{ i + 1 }}</a
+            >
+          }
+        </div>
+      </div>
+    }
+  }
+</section>
+
+<section class="home-privacy">
+  <p><b>Dina framsteg sparas bara i den här webbläsaren.</b> Inget konto, ingen inloggning.</p>
+  @if (unpublished(); as n) {
+    <a routerLink="/testi" fragment="dina-texter">
+      {{ n === 1 ? 'En text eller bok' : n + ' texter och böcker' }} som Claude skrev åt dig kan
+      andra också läsa. Publicera →
+    </a>
+  } @else {
+    <p>Texter och böcker som Claude skriver åt dig kan du publicera, så att andra kan läsa dem.</p>
+  }
+  <details>
+    <summary>Vad lämnar webbläsaren?</summary>
+    <p>
+      När Claude skriver eller skriver om en text åt dig, också av sig själv i bakgrunden, följer
+      din nivå med, några ord du nyss slog upp, vad du slår upp mest och dina svar på startkorten.
+      När du beställer en uppföljare följer ditt omdöme om boken före med. Inget namn, och appens
+      server sparar inget av det.
+    </p>
+    <p>
+      Vill du ha framstegen på en annan enhet sparar du dem själv i din Google Drive, under
+      Inställningar.
+    </p>
+    <p>
+      Det du publicerar blir läsbart för alla: texten eller boken, med det du bad Claude om. Dina
+      framsteg och omdömen följer aldrig med.
+    </p>
+  </details>
 </section>
 
 @if (supply.active() && supply.working()) {

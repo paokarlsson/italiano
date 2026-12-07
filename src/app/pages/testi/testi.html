@@ -199,7 +199,7 @@
     @for (b of books(); track b.book.id) {
       <div class="ai-row">
         @if (b.first) {
-          <a [routerLink]="['/leggi', b.first]">
+          <a [routerLink]="['/fine', b.book.id]">
             <span class="ai-row-title" lang="it">{{ b.book.title }}</span>
             <span class="ai-row-meta">
               nivå {{ b.level }} · {{ b.read }} av {{ b.written }} lästa
@@ -238,7 +238,7 @@
             Skriv klart
           </button>
         }
-        @if (b.first && !b.left && ai.hasKey()) {
+        @if (b.first && !b.left && ai.hasKey() && !b.hasSequel) {
           <button
             type="button"
             class="ai-row-more"
@@ -276,6 +276,12 @@
     <div class="stat-section-title" id="dina-texter">
       Dina texter ({{ leggi.userTexts().length }})
     </div>
+    @if (shared.canShare) {
+      <p class="ai-fine">
+        Det du låter Claude skriva kan du publicera, så att alla kan läsa det. Inklistrade texter
+        och dina framsteg delas aldrig.
+      </p>
+    }
     @for (text of leggi.userTexts(); track text.id) {
       <div class="ai-row">
         <a [routerLink]="['/leggi', text.id]">

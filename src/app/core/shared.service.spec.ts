@@ -210,6 +210,31 @@ describe('SharedService', () => {
     expect(shared.pendingBooks()).toEqual([]);
   });
 
+  it('publicerar en uppföljare utan läsarens omdöme om boken före', async () => {
+    const base = book('bok-forts');
+    const sequel = { id: 'bok-1', title: 'Ettan', sv: '', cast: '', scenes: [], ending: [] };
+    stories.saveBook({ ...base, own: { ...base.own!, sequel: { ...sequel, review: 'Hemligt' } } });
+    expect(await shared.publishBook('bok-forts')).toBe(true);
+    const sent = JSON.parse(server.files.get('/books/bok-forts')!.body as string);
+    expect(sent.own.sequel.title).toBe('Ettan');
+    expect(sent.own.sequel.review).toBeUndefined();
+    // Den egna boken behåller omdömet.
+    expect(stories.book('bok-forts')?.own?.sequel?.review).toBe('Hemligt');
+  });
+
+  it('publicerar inte en egen uppföljare när någon annan redan har delat en till samma bok', async () => {
+    const sequel = { id: 'bok-1', title: 'Ettan', sv: '', cast: '', scenes: [], ending: [] };
+    const mine = book('bok-min');
+    stories.saveBook({ ...mine, own: { ...mine.own!, sequel } });
+    expect(shared.pendingBooks().map((b) => b.id)).toEqual(['bok-min']);
+
+    const theirs = book('bok-deras');
+    server.publish('books', 'bok-deras', { ...theirs, own: { ...theirs.own!, sequel } });
+    await shared.sync();
+    expect(shared.pendingBooks()).toEqual([]);
+    expect(await shared.publishBook('bok-min')).toBe(false);
+  });
+
   it('delar ett omslag till en bok som följer med appen direkt', async () => {
     stories.hydrate([{ ...book('valigia'), own: undefined }]);
     await covers.put({ book: 'valigia', mime: 'image/png', bytes: new Uint8Array([2]) }, false);

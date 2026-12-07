@@ -125,8 +125,8 @@ export interface StoryData {
   /** En rad om berättelsen. */
   sv: string;
   /**
-   * Sant om berättelsen läses varvat med grundkursen: varje sida efter grundkursens texter
-   * på samma nivå. Annars kommer den efter grundkursen.
+   * Sant om boken är skriven för grundkursens första nivåer: den föreslås före de andra när
+   * läsaren har kommit till dess nivå. Böckerna läses aldrig varvat med grundkursen — de väljs.
    */
   course?: boolean;
   /**

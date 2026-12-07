@@ -8,6 +8,7 @@ import {
   PillarId,
   ReadingProfile,
   ReadSummary,
+  StoryData,
   StoryItem,
   StorySong,
   Token,
@@ -15,7 +16,7 @@ import {
 } from '../models/leggi.models';
 import { levelShift, MAX_LEVEL, MIN_LEVEL } from './levels';
 import { StorageService } from './storage.service';
-import { readingPath, storyLexicon } from './story';
+import { startLevel, storyLexicon } from './story';
 import { StoryStore } from './story-store';
 import { tokenize } from './tokenize';
 
@@ -161,19 +162,31 @@ export class LeggiService {
   );
 
   /**
-   * Läsordningen: grundkursen med följetongen som läses varvat med den, sedan de andra
-   * följetongerna — se readingPath().
+   * Boken läsaren håller på med: påbörjad men inte läst till slut. Har flera påbörjats är
+   * det den som lästes i senast.
    */
-  readonly path = computed(() => readingPath(this._texts(), this.storyStore.stories()));
-
-  /**
-   * Det första i följetongerna som inte är läst, i läsordning — en sida eller en låt. Null
-   * när allt är det.
-   */
-  readonly storyNext = computed<StoryItem | null>(() => {
+  readonly openBook = computed<StoryData | null>(() => {
     const read = this._progress().texts;
-    const item = this.path().find((i) => i.kind !== 'text' && !read[i.id]);
-    return item && item.kind !== 'text' ? item : null;
+    let best: StoryData | null = null;
+    let bestAt = -1;
+    for (const story of this.storyStore.stories()) {
+      const items = this.storyStore.itemsOf(story);
+      const at = Math.max(-1, ...items.map((i) => read[i.id]?.at ?? -1));
+      if (at < 0 || items.every((i) => read[i.id])) continue;
+      if (at > bestAt) {
+        best = story;
+        bestAt = at;
+      }
+    }
+    return best;
+  });
+
+  /** Det första olästa i boken läsaren håller på med — en sida eller en låt. */
+  readonly storyNext = computed<StoryItem | null>(() => {
+    const book = this.openBook();
+    if (!book) return null;
+    const read = this._progress().texts;
+    return this.storyStore.itemsOf(book).find((i) => !read[i.id]) ?? null;
   });
 
   /** Antal lästa sidor och hörda låtar i följetongerna. */
@@ -183,15 +196,36 @@ export class LeggiService {
   });
 
   /**
-   * Nästa text: den första olästa i läsordningen — grundkursen och följetongerna — sedan den
-   * äldsta olästa i lagret. När allt är läst — den inbyggda med flest öppna ord, och vid
-   * lika den som lästes för längst sedan.
+   * En bok att föreslå när en text är läst: ingen bok är påbörjad, och grundkursens texter
+   * upp till bokens nivå är lästa — en bok på nivå 1 föreslås när nivå 1 är läst. Böckerna som är skrivna för grundkursens första nivåer kommer först. En egen
+   * bok föreslås inte; den har läsaren redan valt.
+   */
+  readonly suggestedBook = computed<StoryData | null>(() => {
+    if (this.openBook()) return null;
+    const read = this._progress().texts;
+    const ready = (start: number) =>
+      this._texts().every((t) => (t.level ?? 1) > start || read[t.id]);
+    const fresh = this.storyStore.stories().filter((s) => {
+      const items = this.storyStore.itemsOf(s);
+      return (
+        items.length > 0 &&
+        !items.some((i) => read[i.id]) &&
+        !(s.own && !s.own.shared) &&
+        ready(startLevel(s))
+      );
+    });
+    return fresh.find((s) => s.course) ?? fresh[0] ?? null;
+  });
+
+  /**
+   * Nästa lösa text: den första olästa i grundkursen, sedan den äldsta olästa i lagret. När
+   * allt är läst — den inbyggda med flest öppna ord, och vid lika den som lästes för längst
+   * sedan. Böckerna står utanför: de väljs.
    */
   readonly next = computed<Lettura | null>(() => {
     const texts = this._texts();
     const read = this._progress().texts;
-    const first = this.path().find((i) => i.kind !== 'song' && !read[i.id]);
-    const unread = (first && this.text(first.id)) ?? this.stock()[0];
+    const unread = texts.find((t) => !read[t.id]) ?? this.stock()[0];
     if (unread) return unread;
     const open = new Set(this.openWords());
     let best: Lettura | null = null;
@@ -206,11 +240,24 @@ export class LeggiService {
     return best;
   });
 
-  /** Det som står på tur — som `next`, men med följetongernas låtar på sina platser. */
+  /**
+   * Det som står på tur: boken läsaren håller på med, om det senast lästa var en sida i
+   * den — annars nästa lösa text.
+   */
   readonly step = computed<Step | null>(() => {
     const read = this._progress().texts;
-    const first = this.path().find((i) => !read[i.id]);
-    if (first?.kind === 'song') return { kind: 'song', song: first.song };
+    const book = this.openBook();
+    const item = this.storyNext();
+    if (book && item) {
+      const inBook = new Set(this.storyStore.itemsOf(book).map((i) => i.id));
+      const at = (ids: string[]) => Math.max(-1, ...ids.map((id) => read[id]?.at ?? -1));
+      const ids = Object.keys(read);
+      if (at(ids.filter((id) => inBook.has(id))) >= at(ids.filter((id) => !inBook.has(id)))) {
+        return item.kind === 'song'
+          ? { kind: 'song', song: item.song }
+          : { kind: 'text', text: this.text(item.id) ?? item.page };
+      }
+    }
     const text = this.next();
     return text ? { kind: 'text', text } : null;
   });

@@ -22,12 +22,7 @@
       }
 
       @if (!s.read) {
-        <p class="fine-meta">
-          Inte påbörjad · {{ s.pages }} {{ s.pages === 1 ? 'sida' : 'sidor' }}.
-          @if (b.course) {
-            Sidorna läses varvat med grundkursen, när du har kommit till rätt nivå.
-          }
-        </p>
+        <p class="fine-meta">Oläst · {{ s.pages }} {{ s.pages === 1 ? 'sida' : 'sidor' }}</p>
       } @else {
         <div class="fine-stats">
           <div>
@@ -97,7 +92,11 @@
       </div>
 
       <div class="result-btns">
-        @if (ai.hasKey()) {
+        @if (sequel(); as q) {
+          <button class="cta gold" type="button" [routerLink]="['/fine', q.id]">
+            Läs uppföljaren: {{ q.title }} →
+          </button>
+        } @else if (ai.hasKey()) {
           <button
             class="cta gold"
             type="button"
@@ -108,18 +107,22 @@
             Skriv en uppföljare →
           </button>
         }
-        @if (nextBook(); as n) {
-          <button class="cta" [class.gold]="!ai.hasKey()" type="button" [routerLink]="n.link">
-            Nästa bok: {{ n.title }} →
-          </button>
+        @if (practice(); as p) {
+          <button class="cta" type="button" [routerLink]="p.link">{{ p.label }} →</button>
         }
-        <button class="cta ghost" type="button" (click)="share()">Dela att du har läst den</button>
         @if (publishable()) {
           <button class="cta" type="button" [disabled]="!!shared.publishing()" (click)="publish()">
             {{ shared.publishing() ? 'Publicerar…' : 'Publicera åt alla' }}
           </button>
         }
+        <a class="lt-later" routerLink="/">Till startsidan</a>
       </div>
+      <p class="fine-more">
+        @if (nextBook(); as n) {
+          <a [routerLink]="n.link">Nästa bok: {{ n.title }}</a> ·
+        }
+        <button type="button" (click)="share()">Dela att du har läst den</button>
+      </p>
     }
 
     <details class="book-pages" [open]="!s.done">

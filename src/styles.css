@@ -3203,3 +3203,146 @@ app-ciao {
 .set-body > p:first-child {
   margin-top: 0;
 }
+
+/* --- Början och slut: titeln öppnar en text, ett kapitel öppnas med sin rad, en prick stänger --- */
+.lt-opener {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--verde);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.lt-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(22px, 6.2vw, 26px);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.lt-end {
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 0.6;
+  color: var(--verde);
+  margin: 6px 0 16px;
+}
+
+/* --- Efter en lös text: boken du läser, eller en bok på din nivå --- */
+.book-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 4px 0 14px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.book-offer-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+.book-offer-sv {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.book-offer-go {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--verde);
+  margin-top: 4px;
+}
+.book-offer:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* --- Biblioteket: kvar att läsa överst, lästa under --- */
+.home-sec-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 14px 0 8px;
+}
+.book-done .book-cover {
+  position: relative;
+}
+.book-done .book-cover::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--verde);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-done .book-bar {
+  visibility: hidden;
+}
+
+/* --- Var framstegen finns, och att det egna går att dela --- */
+.home-privacy {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--line);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.home-privacy b {
+  color: var(--ink);
+}
+.home-privacy a {
+  color: var(--verde);
+  font-weight: 600;
+}
+.home-privacy summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.home-privacy details p {
+  margin-top: 6px;
+}
+
+.fine-more {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.fine-more a,
+.fine-more button {
+  color: var(--ink-soft);
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ciao-private {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--verde);
+  font-weight: 600;
+}

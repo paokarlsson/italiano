@@ -70,17 +70,35 @@ export class Leggi {
   protected readonly adapted = computed(
     () => !!this.storyPage() && this.text() !== this.story.page(this.textId()),
   );
-  protected readonly step = computed(() => {
+  /**
+   * Rubrikraden säger var texten hör hemma — boken, grundkursen eller de lösa texterna —
+   * och platsen där. Titeln står i själva texten.
+   */
+  protected readonly where = computed(() => {
     const item = this.storyPage();
     if (item) {
-      const where = `${item.story.title} · ${chapterLabel(item.chapter)}`;
-      return `${where} · ${item.page.part}/${item.chapter.pages.length}`;
+      const n = item.chapter.pages.length;
+      const at = n > 1 ? ` · sida ${item.page.part} av ${n}` : '';
+      return { step: `${chapterLabel(item.chapter)}${at}`, title: item.story.title };
     }
     const number = this.leggi.number(this.textId());
-    if (number) return `Text ${number} av ${this.leggi.texts().length}`;
+    if (number)
+      return { step: `Text ${number} av ${this.leggi.texts().length}`, title: 'Grundkursen' };
     const own = this.leggi.userTexts().find((t) => t.id === this.textId());
-    if (own?.source === 'paste') return 'Leggi · din text';
-    return own?.source === 'shared' ? 'Leggi · delad av någon' : 'Leggi · skriven åt dig';
+    const title =
+      own?.source === 'paste'
+        ? 'Din text'
+        : own?.source === 'shared'
+          ? 'Delad av någon'
+          : 'Skriven åt dig';
+    return { step: 'Lös text', title };
+  });
+
+  /** Raden som öppnar ett kapitel, på kapitlets första sida: «Capitolo 2», «Prologo». */
+  protected readonly opener = computed(() => {
+    const item = this.storyPage();
+    if (!item || item.chapter.pages[0]?.id !== item.page.id) return null;
+    return item.chapter.n === 0 ? 'Prologo' : `Capitolo ${item.chapter.n}`;
   });
 
   /** Ordet som visas i förklaringsrutan. */
@@ -146,15 +164,10 @@ export class Leggi {
     });
   });
 
-  /**
-   * Det som kommer efter en sida i följetongen: nästa sida eller låten. Null utanför
-   * följetongen och efter dess sista sida — och i en följetong som läses varvat med
-   * grundkursen, där nästa text följer läsordningen i stället.
-   */
-  protected readonly storyAfter = computed(() => {
-    const item = this.storyPage();
-    return item && !item.story.course ? this.story.after(this.textId()) : null;
-  });
+  /** Det som kommer efter en sida i en bok: nästa sida eller låten. Null efter den sista. */
+  protected readonly storyAfter = computed(() =>
+    this.storyPage() ? this.story.after(this.textId()) : null,
+  );
   protected readonly afterSong = computed(() => {
     const after = this.storyAfter();
     return after?.kind === 'song' ? after.song : null;
@@ -162,6 +175,35 @@ export class Leggi {
   protected readonly afterPage = computed(() => {
     const after = this.storyAfter();
     return after?.kind === 'page' ? after.page : null;
+  });
+  /** Kapitlet nästa sida öppnar, när den inte hör till samma kapitel som den här. */
+  protected readonly afterChapter = computed(() => {
+    const after = this.storyAfter();
+    const item = this.storyPage();
+    if (after?.kind !== 'page' || !item || after.chapter === item.chapter) return null;
+    return after.chapter.n === 0 ? 'Prolog' : `Kapitel ${after.chapter.n}: ${after.chapter.title}`;
+  });
+
+  /**
+   * Efter en lös text: boken läsaren håller på med, eller en bok på läsarens nivå som inte
+   * är påbörjad. Inget under läsningen av en bok.
+   */
+  protected readonly bookOffer = computed(() => {
+    if (this.storyPage()) return null;
+    const open = this.leggi.openBook();
+    const item = this.leggi.storyNext();
+    if (open && item) {
+      return {
+        resume: true,
+        title: open.title,
+        sv: '',
+        link: [item.kind === 'song' ? '/canzone' : '/leggi', item.id],
+      };
+    }
+    const book = this.leggi.suggestedBook();
+    return book
+      ? { resume: false, title: book.title, sv: book.sv, link: ['/fine', book.id] }
+      : null;
   });
 
   /**

@@ -1,7 +1,7 @@
 @let t = text();
 @let s = summary();
 @if (t) {
-  <app-topbar [step]="step()" [title]="t.title" />
+  <app-topbar [step]="where().step" [title]="where().title" />
 
   <div class="stage" [class.with-sheet]="sheet()">
     @if (s) {
@@ -58,6 +58,17 @@
           </div>
         }
 
+        @if (bookOffer(); as o) {
+          <a class="book-offer" [routerLink]="o.link">
+            <span class="eyebrow">{{ o.resume ? 'Boken du läser' : 'En bok på din nivå' }}</span>
+            <span class="book-offer-title" lang="it">{{ o.title }}</span>
+            @if (o.sv) {
+              <span class="book-offer-sv">{{ o.sv }}</span>
+            }
+            <span class="book-offer-go">{{ o.resume ? 'Läs vidare →' : 'Öppna boken →' }}</span>
+          </a>
+        }
+
         <div class="result-btns">
           @let next = nextText();
           @let song = afterSong();
@@ -74,7 +85,12 @@
             <button class="cta gold" type="button" disabled>Nästa sida skrivs om åt dig…</button>
           } @else if (page) {
             <button class="cta gold" type="button" [routerLink]="['/leggi', page.id]">
-              Nästa sida: {{ page.title }} →
+              {{ afterChapter() ?? 'Nästa sida: ' + page.title }} →
+            </button>
+          } @else if (storyPage()) {
+            <!-- Sista sidan i en bok som inte är läst till slut: baksidan visar vad som fattas. -->
+            <button class="cta gold" type="button" [routerLink]="['/fine', storyPage()!.story.id]">
+              Till boken →
             </button>
           } @else if (next && nextIsNew()) {
             <button class="cta gold" type="button" [routerLink]="['/leggi', next.id]">
@@ -94,7 +110,7 @@
               {{ withText() ? 'Dölj texten' : 'Läs igen med svenskan' }}
             </button>
           }
-          <a class="lt-later" routerLink="/">Klart för nu</a>
+          <a class="lt-later" routerLink="/">Till startsidan</a>
         </div>
       </div>
     }
@@ -139,6 +155,10 @@
         (pointerup)="swipeUp($event)"
         (pointercancel)="swipeUp($event)"
       >
+        @if (opener(); as o) {
+          <div class="lt-opener" lang="it">{{ o }}</div>
+        }
+        <h2 class="lt-title" lang="it">{{ t.title }}</h2>
         @for (sentence of tokens(); track $index; let i = $index) {
           <p class="lt-s" lang="it" [class.playing]="playingSentence() === i">
             @for (tok of sentence; track $index) {
@@ -168,6 +188,7 @@
             <p class="lt-sv">{{ t.sentences[i].sv }}</p>
           }
         }
+        <p class="lt-end" aria-hidden="true">·</p>
       </div>
     }
 
