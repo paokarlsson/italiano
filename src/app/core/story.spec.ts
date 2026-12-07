@@ -7,6 +7,7 @@ import cane from '../../../public/data/storie/cane-di-nessuno.json';
 import bella from '../../../public/data/storie/ciao-bella.json';
 import hjalmarBook from '../../../public/data/storie/hjalmar.json';
 import tommasoBook from '../../../public/data/storie/tommaso.json';
+import andataBook from '../../../public/data/storie/andata.json';
 import { LettureData, StoryData, Voice } from '../models/leggi.models';
 import { Pillar } from '../models/quiz.models';
 import { checkPage, plainText } from './story-check';
@@ -19,12 +20,13 @@ const dog = cane as StoryData;
 const bar = bella as StoryData;
 const hjalmar = hjalmarBook as StoryData;
 const tommaso = tommasoBook as StoryData;
+const andata = andataBook as StoryData;
 const base = letture as LettureData;
 const pillars = appData as Pillar[];
 
 describe('böckerna som följer med appen', () => {
   it('är fasta texter: ingen kanon att skriva om sidorna efter', () => {
-    for (const book of [data, short, dog, bar, hjalmar, tommaso])
+    for (const book of [data, short, dog, bar, hjalmar, tommaso, andata])
       expect(Object.keys(book), book.id).not.toContain('canon');
   });
 });
@@ -173,6 +175,7 @@ describe.each([
   { name: 'Ciao, bella!', data: bar },
   { name: 'Io sono qui', data: hjalmar },
   { name: 'Il treno delle nove', data: tommaso },
+  { name: 'Andata', data: andata },
 ])('$name', ({ data }) => {
   const pages = data.chapters.flatMap((c) => c.pages);
   const songs = data.chapters.flatMap((c) => c.songs);
@@ -382,6 +385,72 @@ describe('Il treno delle nove', () => {
     expect(levels[0]).toBe(2);
     expect(levels.at(-1)).toBe(4);
     for (const n of levels) expect([2, 3, 4]).toContain(n);
+    expect(levels, 'nivån stiger aldrig tillbaka').toEqual([...levels].sort());
+  });
+
+  it('varierar vilket svar som är rätt', () => {
+    expect(new Set(pages.map((p) => p.question.answer)).size).toBe(3);
+  });
+});
+
+/**
+ * Andata i albumordning, med berättaren för varje kapitel — se docs/andata/plan.md. Varje
+ * kapitel berättas av en av de fem vännerna, vald efter låten.
+ */
+const ANDATA: [string, string, Voice][] = [
+  ['cinque', 'Cinque', 'f'],
+  ['a1', 'A1', 'm'],
+  ['quello-che-non-ho-detto-a-mia-madre', 'Quello che non ho detto a mia madre', 'm'],
+  ['stazione-23-40', 'Stazione 23:40', 'f'],
+  ['marco', 'Marco', 'm'],
+  ['periferia', 'Periferia', 'f'],
+  ['niente-da-fare', 'Niente da fare', 'm'],
+  ['festa-dario', 'Festa Dario', 'm'],
+  ['giulia-non-risponde', 'Giulia non risponde', 'f'],
+  ['mezzogiorno', 'Mezzogiorno', 'f'],
+  ['la-cosa-che-hai-detto', 'La cosa che hai detto', 'm'],
+  ['da-soli', 'Da soli', 'm'],
+  ['bottiglia-dacqua', "Bottiglia d'acqua", 'm'],
+  ['spiaggia-libera', 'Spiaggia libera', 'm'],
+  ['tre-di-notte', 'Tre di notte', 'm'],
+  ['quanto-manca', 'Quanto manca', 'f'],
+  ['cose-che-non-torneranno', 'Cose che non torneranno', 'm'],
+  ['foto-sfocate', 'Foto sfocate', 'f'],
+  ['ritorno', 'Ritorno', 'f'],
+  ['siamo-tornati', 'Siamo tornati', 'm'],
+];
+
+describe('Andata', () => {
+  const pages = andata.chapters.flatMap((c) => c.pages);
+
+  it('följer albumet: ett kapitel per låt, i albumordning, med låttiteln som rubrik', () => {
+    andata.chapters.forEach((chapter, i) => {
+      const [lat, title, voice] = ANDATA[i];
+      expect(chapter.n).toBe(i + 1);
+      expect(chapter.title).toBe(title);
+      expect(chapter.songs.map((s) => s.title)).toEqual([title]);
+      expect(chapter.songs[0].cantabile).toBe(
+        `https://paokarlsson.github.io/cantabile/?lat=${lat}`,
+      );
+      expect(chapter.songs[0].spotify).toBeTruthy();
+      for (const page of chapter.pages) expect(page.narrator, page.id).toBe(voice);
+    });
+  });
+
+  it('har sidorna i ordning, utan luckor', () => {
+    for (const chapter of andata.chapters) {
+      chapter.pages.forEach((page, j) => {
+        expect(page.id).toBe(`andata-${String(chapter.n).padStart(2, '0')}-${j + 1}`);
+        expect(page.chapter).toBe(chapter.n);
+        expect(page.part).toBe(j + 1);
+      });
+    }
+  });
+
+  it('stiger från nivå 3 till 5 och går aldrig tillbaka', () => {
+    const levels = pages.map((p) => p.level);
+    expect(levels[0]).toBe(3);
+    for (const n of levels) expect([3, 4, 5]).toContain(n);
     expect(levels, 'nivån stiger aldrig tillbaka').toEqual([...levels].sort());
   });
 

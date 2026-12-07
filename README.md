@@ -37,6 +37,9 @@ delar som bygger på samma fyra pelare:
 - **Il treno delle nove** — Tommaso från en kuststad i Kalabrien, som jobbar i Milano långt hemifrån. Tretton
   kapitel, ett per låt på Lontanos _Pop per ogni momento 2_ i albumordning, från nivå 2 till 4: passato
   prossimo kommer när det förflutna inte går att göra om. Planen ligger i `docs/lontano-2/`.
+- **Andata** — fem vänner i en liten blå bil från Genua mot Sicilien en sommar. Tjugo kapitel, ett per
+  låt på Lontanos _Andata_ i albumordning, på nivå 3–5 som _Alba & Luca_: imperfetto kommer med Marcos
+  minne. Varje kapitel berättas av en av de fem. Planen ligger i `docs/andata/`.
 - **La valigia blu**, **Il cane di nessuno** och **Ciao, bella!** — tre korta berättelser
   på de två första nivåerna. I den första kommer Sofia till Bologna och tar fel blå
   resväska; i den andra får bagaren Nina på Sicilien en smutsig hund som kund, som ingen
