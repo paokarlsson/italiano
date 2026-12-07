@@ -63,9 +63,6 @@ export class Home {
     }
     const next = step?.text;
     if (!next) return null;
-    if (this.saga.page(next.id) && this.supply.pageComing(next.id)) {
-      return { kind: 'adapting' as const, total, label: this.label(next, false) };
-    }
     const text = (again: boolean) => ({
       kind: 'text' as const,
       text: next,
@@ -240,8 +237,7 @@ export class Home {
   private label(text: Lettura, again: boolean): string {
     const item = this.saga.item(text.id);
     if (item?.kind === 'page') {
-      const own = this.saga.adaptation(text.id) ? ' · omskriven åt dig' : '';
-      return `${again ? 'Läs om' : 'Leggi'} · ${item.story.title} · ${chapterLabel(item.chapter)}${own}`;
+      return `${again ? 'Läs om' : 'Leggi'} · ${item.story.title} · ${chapterLabel(item.chapter)}`;
     }
     const number = this.leggi.number(text.id);
     if (number) {

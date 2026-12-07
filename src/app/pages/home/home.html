@@ -24,15 +24,6 @@
         Lyssna →
       </button>
     </div>
-  } @else if (r.kind === 'adapting') {
-    <div class="read-card">
-      <div class="eyebrow">{{ r.label }}</div>
-      <h2 lang="it">Un momento</h2>
-      <p role="status">
-        {{ ai.status() || 'Claude skriver om nästa sida efter hur det gick nyss.' }}
-      </p>
-      <button class="cta gold" type="button" disabled>Skrivs om åt dig…</button>
-    </div>
   } @else if (r.kind === 'write') {
     <div class="read-card">
       <div class="eyebrow">Leggi · alla {{ r.total }} lästa</div>

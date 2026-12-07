@@ -51,8 +51,7 @@ export class Leggi {
   protected readonly audio = inject(AudioService);
   private readonly story = inject(StoryStore);
 
-  // Texten som den var när den öppnades: en sida i följetongen som skrivs om under tiden
-  // byts inte ut mitt i läsningen.
+  // Texten som den var när den öppnades — den byts inte ut mitt i läsningen.
   protected readonly text = computed(() => {
     const id = this.textId();
     return untracked(() => this.leggi.text(id)) ?? null;
@@ -66,10 +65,6 @@ export class Leggi {
     const item = this.story.item(this.textId());
     return item?.kind === 'page' ? item : null;
   });
-  /** Sant om sidan är omskriven åt läsaren. */
-  protected readonly adapted = computed(
-    () => !!this.storyPage() && this.text() !== this.story.page(this.textId()),
-  );
   /**
    * Rubrikraden säger var texten hör hemma — boken, grundkursen eller de lösa texterna —
    * och platsen där. Titeln står i själva texten.
@@ -276,10 +271,6 @@ export class Leggi {
   });
 
   constructor() {
-    // Sidan som läses skrivs inte om under tiden.
-    effect(() => this.story.reading.set(this.storyPage() ? this.textId() : null));
-    inject(DestroyRef).onDestroy(() => this.story.reading.set(null));
-
     // Ny text (även via «Nästa text») — börja om från början.
     effect(() => {
       const text = this.text();

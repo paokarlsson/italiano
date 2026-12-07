@@ -74,6 +74,8 @@ export const appConfig: ApplicationConfig = {
         gemini.load(),
         placement.load(),
       ]);
+      // Det som lästes i en äldre utgåva av en bok hör inte till den som finns nu.
+      leggi.forgetOldEditions();
       // Först nu vet påfyllningen vad som finns på lager.
       supply.start();
       // Hämtar det som andra har delat — utan att uppstarten väntar på svaret.

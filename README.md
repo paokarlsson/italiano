@@ -22,13 +22,17 @@ delar som bygger på samma fyra pelare:
   ett val — utom när svaret blev fel, då ligger den där direkt. Det enda appen mäter är hur
   stor del du läste på egen hand.
 - **Alba & Luca** — följetongen. En kärlekshistoria i Genua i 14 kapitel, ett per låt på
-  albumet _Alba & Luca_ (Lontano), där grammatiken följer handlingen: dåtid när personerna
-  börjar minnas, framtid när de vågar tänka framåt. Efter varje kapitel kommer låtens
-  refräng med svenska under. Följetongen följer med appen, utan ljud. Med Claude, via appens
-  server, skrivs varje sida om efter hur det gick på den förra — samma scen och repliker, men
-  språket på din nivå och med dina öppna ord invävda. Med ElevenLabs läses den
-  upp. Planen, kanon och låttexterna ligger i `docs/alba-luca/` och
-  `public/data/storie/alba-luca/`.
+  albumet _Alba & Luca_ (Lontano), på nivå 3–5, där grammatiken följer handlingen: dåtid när
+  personerna börjar minnas. Efter varje kapitel kommer låtens refräng med svenska under, med
+  länk till Spotify och till Cantabile, karaokespelaren. Följetongen följer med appen, utan
+  ljud, och är en fast text: alla läser samma sidor, så att den går att använda med flera
+  elever. Med ElevenLabs läses den upp. Planen, kanon och låttexterna ligger i `docs/alba-luca/`.
+- **Io sono qui** — Hjalmar, tjugo år och svensk, ett år ensam i Rom. En följetong i tolv
+  kapitel, ett per låt på Lontanos _Pop per ogni momento 1_ i albumordning, från nivå 1 till 3:
+  Hjalmars italienska växer med läsarens. Planen ligger i `docs/hjalmar/`.
+- **Il treno delle nove** — Tommaso från en kuststad i Kalabrien, som jobbar i Milano långt hemifrån. Tretton
+  kapitel, ett per låt på Lontanos _Pop per ogni momento 2_ i albumordning, från nivå 2 till 4: passato
+  prossimo kommer när det förflutna inte går att göra om. Planen ligger i `docs/lontano-2/`.
 - **La valigia blu**, **Il cane di nessuno** och **Ciao, bella!** — tre korta berättelser
   på de två första nivåerna. I den första kommer Sofia till Bologna och tar fel blå
   resväska; i den andra får bagaren Nina på Sicilien en smutsig hund som kund, som ingen
@@ -199,10 +203,10 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   eller sitter i en repetition. Nästa text är den första olästa inbyggda, sedan den äldsta
   olästa i lagret; när allt är läst den inbyggda med flest öppna ord.
 - **Läsordningen** (`readingPath()` i `story.ts`) är grundkursen med _La valigia blu_,
-  _Il cane di nessuno_ och _Ciao, bella!_ insprängda, sedan _Alba & Luca_. En följetong med `"course": true` läses varvat med
+  _Il cane di nessuno_ och _Ciao, bella!_ insprängda, sedan _Io sono qui_, _Il treno delle nove_ och _Alba & Luca_. En följetong med `"course": true` läses varvat med
   grundkursen: varje sida kommer efter grundkursens texter på sidans nivå. Följetongerna
-  ligger i `public/data/storie/` och räknas upp i `StoryStore`. Bara en följetong med
-  `canon` skrivs om åt läsaren.
+  ligger i `public/data/storie/` och räknas upp i `StoryStore`. De är fasta texter och skrivs
+  aldrig om åt läsaren.
 - **Startsidan** (fliken Läs) visar ett nästa steg, inte allt. Överst läskortet med det
   som står på tur, med «Förra gången» — sammanfattningen av förra sidan eller delen,
   bakom ett tryck. Under det Ripasso när något skaver, och «Sedan»: de tre platserna

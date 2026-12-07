@@ -1,12 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import {
-  BookReview,
-  StoryData,
-  StoryItem,
-  StoryPage,
-  StorySong,
-  UserText,
-} from '../models/leggi.models';
+import { BookReview, StoryData, StoryItem, StoryPage, StorySong } from '../models/leggi.models';
 import { StorageService } from './storage.service';
 import { storyItems } from './story';
 
@@ -18,21 +11,19 @@ const STORY_URLS = [
   'data/storie/valigia-blu.json',
   'data/storie/cane-di-nessuno.json',
   'data/storie/ciao-bella.json',
+  'data/storie/hjalmar.json',
+  'data/storie/tommaso.json',
   'data/storie/alba-luca.json',
 ];
 
 interface StoredStory {
-  /** Sidor som Claude skrivit om åt läsaren, per sid-id. */
-  adapted?: Record<string, UserText>;
-  /** Sidor där omskrivningen inte höll — de läses som de är. */
-  failed?: string[];
   /** Läsarens omdömen om böckerna, per bok-id. */
   reviews?: Record<string, BookReview>;
 }
 
 /**
- * Följetongerna som följer med appen: sidorna och låtarna som de står, och de sidor som
- * Claude har skrivit om åt läsaren. Utan nyckel finns bara de förra, och det räcker.
+ * Följetongerna som följer med appen: sidorna och låtarna som de står — samma text för varje
+ * läsare — och böckerna läsaren själv har beställt av Claude.
  */
 @Injectable({ providedIn: 'root' })
 export class StoryStore {
@@ -40,21 +31,14 @@ export class StoryStore {
 
   private readonly _stories = signal<readonly StoryData[]>([]);
   private readonly _books = signal<readonly StoryData[]>([]);
-  private readonly _adapted = signal<Record<string, UserText>>({});
-  private readonly _failed = signal<ReadonlySet<string>>(new Set());
   private readonly _reviews = signal<Record<string, BookReview>>({});
   /** Läsarens omdömen om böckerna, per bok-id. */
   readonly reviews = this._reviews.asReadonly();
-  private readonly canon = new Map<string, Promise<string>>();
 
   /** Följetongerna, i läsordning: de som följer med appen, sedan de egna böckerna. */
   readonly stories = computed(() => [...this._stories(), ...this._books()]);
   /** De egna böckerna, den senaste först. */
   readonly books = computed(() => [...this._books()].reverse());
-  readonly adapted = this._adapted.asReadonly();
-  readonly failed = this._failed.asReadonly();
-  /** Sidan som är öppen just nu — den skrivs inte om under läsningen. */
-  readonly reading = signal<string | null>(null);
   /** Allt i alla följetonger: per följetong kapitlets sidor, sedan dess låtar. */
   readonly items = computed(() => this.stories().flatMap(storyItems));
   private readonly index = computed(() => new Map(this.items().map((item) => [item.id, item])));
@@ -73,13 +57,31 @@ export class StoryStore {
       /* trasig data ignoreras */
     }
     try {
-      const stored = JSON.parse(raw ?? '{}') as StoredStory;
-      this._adapted.set(stored.adapted ?? {});
-      this._failed.set(new Set(stored.failed ?? []));
+      const stored = JSON.parse(raw ?? '{}') as StoredStory & Record<string, unknown>;
       this._reviews.set(stored.reviews ?? {});
+      // Omskrivna sidor från tiden då böckerna skrevs om åt läsaren hör till gamla utgåvor.
+      if (this.forgetOldEditions() || 'adapted' in stored || 'failed' in stored) this.save();
     } catch {
       /* trasig data ignoreras */
     }
+  }
+
+  /**
+   * Tar bort omdömen om en äldre utgåva av en bok som följer med appen. Sant om något
+   * togs bort.
+   */
+  forgetOldEditions(): boolean {
+    const reviews = { ...this._reviews() };
+    let changed = false;
+    for (const story of this._stories()) {
+      const review = reviews[story.id];
+      if (story.edition && review && (review.edition ?? 1) < story.edition) {
+        delete reviews[story.id];
+        changed = true;
+      }
+    }
+    if (changed) this._reviews.set(reviews);
+    return changed;
   }
 
   /** Lägger in följetongerna. Anropas av load() — och direkt av tester. */
@@ -98,9 +100,14 @@ export class StoryStore {
       stars: Math.min(5, Math.max(1, Math.round(stars))),
       note: note.trim().slice(0, 280),
       at: Date.now(),
+      ...(this.storyEdition(id) ? { edition: this.storyEdition(id) } : {}),
     };
     this._reviews.update((all) => ({ ...all, [id]: review }));
     this.save();
+  }
+
+  private storyEdition(id: string): number | undefined {
+    return this._stories().find((s) => s.id === id)?.edition;
   }
 
   /** En egen bok, efter id. */
@@ -155,43 +162,6 @@ export class StoryStore {
     return items[items.indexOf(item) + 1] ?? null;
   }
 
-  /** Den omskrivna sidan, om det finns en. */
-  adaptation(id: string): UserText | undefined {
-    return this._adapted()[id];
-  }
-
-  setAdapted(id: string, text: UserText): void {
-    this._adapted.update((all) => ({ ...all, [id]: { ...text, id } }));
-    this.save();
-  }
-
-  /** Omskrivningen höll inte — sidan läses som den är, och ingen ny beställs. */
-  markFailed(id: string): void {
-    this._failed.update((set) => new Set(set).add(id));
-    this.save();
-  }
-
-  /** En följetongs kanon — världen och handlingen — som en text att ge Claude. Hämtas en gång. */
-  loadCanon(story: StoryData): Promise<string> {
-    let canon = this.canon.get(story.id);
-    if (!canon) {
-      canon = Promise.all(
-        (story.canon ?? []).map(async (url) => {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`Kunde inte läsa ${url} (${res.status})`);
-          return res.text();
-        }),
-      )
-        .then((parts) => parts.join('\n\n'))
-        .catch((e) => {
-          this.canon.delete(story.id);
-          throw e;
-        });
-      this.canon.set(story.id, canon);
-    }
-    return canon;
-  }
-
   /** En följetong är ett tillägg — saknas den läser appen vidare utan. */
   private async fetchStory(url: string): Promise<StoryData | null> {
     try {
@@ -204,8 +174,6 @@ export class StoryStore {
 
   private save(): void {
     const stored: StoredStory = {
-      adapted: this._adapted(),
-      failed: [...this._failed()],
       reviews: this._reviews(),
     };
     void this.storage.set(STORY_KEY, JSON.stringify(stored));

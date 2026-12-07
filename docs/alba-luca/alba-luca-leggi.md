@@ -3,7 +3,7 @@
 Det här dokumentet beskriver hur kärlekshistorien *Alba & Luca* ska in i Leggi som en följetong i 45 sidor, med nivåer som stiger med berättelsen. Det är skrivet för AI:n som arbetar i det här projektet. Läs hela dokumentet innan du börjar. Följ arbetsordningen längst ner.
 
 **Källor som ska ligga bredvid den här filen:**
-- `varld.md` – kanon: personer, platser, motiv, den låsta sångtexten "La Lanterna".
+- `varld.md` (i samma mapp) – kanon: personer, platser, motiv, den låsta sångtexten "La Lanterna".
 - `handling.md` – kanon: scen för scen, med låsta repliker.
 - Albumets låttexter (*Lontano – Alba & Luca*, 14 spår), som behövs för låtsidorna.
 
@@ -45,13 +45,14 @@ Observera att imperativ inte står med i någon nivå före 7. Undvik det (se ta
 
 | Del | Nivå | Varför |
 |---|---|---|
-| Prolog | 1–2 | Bara presentationer av personer och platser. |
+| Prolog | 3 | Presentationer av personer och platser: *si chiama*, *gli piace*. |
 | Kapitel 1 | 3 | Nuet. Alba är fast i ett ständigt presens. |
 | Kapitel 2–4 | 4 | Det som just har hänt: *ha bruciato il risotto*, *Martin ha detto*. |
-| Kapitel 5–11 | 5 | **Imperfetto kommer när de börjar berätta om sina liv.** I Bogliasco: *la mamma cantava*. |
-| Kapitel 12–14 | 6 | **Futurum och konditionalis kommer när de börjar tänka framåt.** *La dimenticherò il lunedì*, *potrei dire…* |
+| Kapitel 5–14 | 5 | **Imperfetto kommer när de börjar berätta om sina liv.** I Bogliasco: *la mamma cantava*. När de börjar tänka framåt (kapitel 12–14) sker det i presens, som italienskan ofta gör: *la dimentico il lunedì*, *posso dire…* |
 
-Läsaren lär sig dåtid när personerna börjar minnas och framtid när de börjar våga tänka framåt. Rubba inte den här ordningen.
+Boken spänner över nivå 3–5 (beslut 2026-12-07). Läsaren lär sig dåtid när personerna börjar minnas. Rubba inte den här ordningen.
+
+Texterna är fasta: alla läsare får samma sidor, så att de går att använda med flera elever. Ingen sida skrivs om åt läsaren.
 
 ---
 
@@ -78,7 +79,7 @@ Berättelse: Alba & Luca (id-prefix: alba-luca)
 8. **`nota`** innehåller en grammatikpunkt som sidan visar upp, eller en kulturnotis. Exempel: *maniman* är genuesiska, trattorior har ofta stängt på måndagar, svenskans *stanna* motsvarar både *restare* och *fermarsi*.
 9. **Högst 5–8 ord per sida** som inte redan finns i appens ordlista. Nya ord läggs till enligt avsnitt 7.
 10. **Kanonen gäller.** Hitta inte på nya namngivna personer, platser eller händelser. Det är tillåtet att utelämna saker och att lägga till väder, gäster och småprat, men inget som motsäger kanonfilerna.
-11. **Ingen säger "ti amo" högt.** Undantaget är Lucas tanke i sista kapitlet (*potrei dire che ti amo, ma stasera è meglio così*), som inte sägs högt.
+11. **Ingen säger "ti amo" högt.** Undantaget är Lucas tanke i sista kapitlet (*posso dire che ti amo, ma stasera è meglio così*), som inte sägs högt.
 
 ### Regler för frågan
 
@@ -115,8 +116,9 @@ Repliken är låst i **betydelse**. Om en sida ligger på en nivå som inte klar
 | *Chi resta non si ferma. Torna.* (Varaldo) | 11 | 3 | som den är |
 | *Non sono brava in questo. Ma voglio imparare. Con te.* | 11 | 3 | som den är |
 | *Non siamo quelli di settembre.* | 13 | 1 | som den är |
-| *La dimenticherò il lunedì. – Lo so.* | 13 | 6 | som den är |
+| *La dimenticherò il lunedì. – Lo so.* | 13 | 6 | **nivå 5:** *La dimentico il lunedì. – Lo so.* |
 | *Ho ancora paura. – Ho ancora paura. – Ma non di te. Di perderti.* | 13 | 3 | som den är |
+| *Potrei dire che ti amo, ma stasera è meglio così.* (tanke) | 14 | 6 | **nivå 5:** *Posso dire che ti amo, ma stasera è meglio così.* |
 | *Sei qui. – Sei qui.* (berättelsens sista ord) | 14 | 1 | som den är |
 
 Sången "La Lanterna" (texten finns i `varld.md`) är en **autentisk text**. Den förenklas aldrig och visas på en egen låtsida med ordförklaringar.
@@ -131,9 +133,9 @@ Varje rad är en sida. `id` följer mönstret `alba-luca-KK-S`, där KK är kapi
 
 | id | Titel | Nivå | Röst | Innehåll | Måste med |
 |---|---|---|---|---|---|
-| alba-luca-00-1 | Alba | 1 | f | 31 år, översättare, från Göteborg, mamman från Genua, liten lägenhet i Boccadasse, katten Sill | – |
-| alba-luca-00-2 | Luca | 1 | m | 34 år, kock, Trattoria da Rino i Nervi, trattorian var hans farbror Rinos | – |
-| alba-luca-00-3 | La costa | 2 | f | Boccadasse och Nervi, havet, tåget som tar tio minuter, fyren Lanterna långt borta | Lanterna |
+| alba-luca-00-1 | Alba | 3 | f | 31 år, översättare, från Göteborg, mamman från Genua, liten lägenhet i Boccadasse, katten Sill | – |
+| alba-luca-00-2 | Luca | 3 | m | 34 år, kock, Trattoria da Rino i Nervi, trattorian var hans farbror Rinos | – |
+| alba-luca-00-3 | La costa | 3 | f | Boccadasse och Nervi, havet, tåget som tar tio minuter, fyren Lanterna långt borta | Lanterna |
 
 ### Kapitel 1 – Prima di te (nivå 3, Alba)
 
@@ -227,27 +229,27 @@ Efter kapitel 5 kommer en låtsida med **"La Lanterna"**, i två delar om texten
 | alba-luca-11-2 | La sua faccia | f | Hon känner igen mönstret. Hans ansikte var sårat, inte argt. | – |
 | alba-luca-11-3 | La porta | f | Tåget, dörren under kvällsservicen. Han ställer ner tallriken. | *Non sono brava in questo. Ma voglio imparare. Con te.* |
 
-### Kapitel 12 – Mattina (nivå 6, Luca)
+### Kapitel 12 – Mattina (nivå 5, Luca)
 
 | id | Titel | Röst | Innehåll | Måste med |
 |---|---|---|---|---|
 | alba-luca-12-1 | Il soffitto | m | En stilla morgon med mjukt ljus. Hon sover. Något har förändrats för alltid. | – |
-| alba-luca-12-2 | Caffè e tè | m | Han kokar kaffe och te, sätter sig på balkongen och andas. Första tanken framåt (futurum). | – |
+| alba-luca-12-2 | Caffè e tè | m | Han kokar kaffe och te, sätter sig på balkongen och andas. Första tanken framåt, i presens. | – |
 
-### Kapitel 13 – Tutto questo (nivå 6, växelvis)
+### Kapitel 13 – Tutto questo (nivå 5, växelvis)
 
 | id | Titel | Röst | Innehåll | Måste med |
 |---|---|---|---|---|
 | alba-luca-13-1 | Febbraio | m | Söndagspromenad, misstagen som gamla foton | *Non siamo quelli di settembre.* |
 | alba-luca-13-2 | Stanna | m | Han frågar vad ordet betyder. Hon förklarar både *restare* och *fermarsi*, och mamman. Nu förstår han vad han hörde i november. | – |
-| alba-luca-13-3 | La chiave | f | Nyckeln, rädslan, och Elin på kvällen: nu är det sant | *La dimenticherò il lunedì. – Lo so.* · *Ho ancora paura…* · *Sto bene* |
+| alba-luca-13-3 | La chiave | f | Nyckeln, rädslan, och Elin på kvällen: nu är det sant | *La dimentico il lunedì. – Lo so.* · *Ho ancora paura…* · *Sto bene* |
 
-### Kapitel 14 – Noi (nivå 6, växelvis)
+### Kapitel 14 – Noi (nivå 5, växelvis)
 
 | id | Titel | Röst | Innehåll | Måste med |
 |---|---|---|---|---|
 | alba-luca-14-1 | Marzo | f | Öppna fönster, disken som det vackraste ljudet. Hon hittar lösningen på meningen och skriver den i marginalen. | lösningen i `nota`: *"Den som stannar står inte still. Den kommer tillbaka."* |
-| alba-luca-14-2 | Sei qui | m | Han nynnar på "La Lanterna" och hon nynnar med. Han tänker att han kunde säga att han älskar henne. | *Potrei dire che ti amo, ma stasera è meglio così.* · *Sei qui. – Sei qui.* (sista meningen, ingen fråga om slutet behöver det) |
+| alba-luca-14-2 | Sei qui | m | Han nynnar på "La Lanterna" och hon nynnar med. Han tänker att han kunde säga att han älskar henne. | *Posso dire che ti amo, ma stasera è meglio così.* · *Sei qui. – Sei qui.* (sista meningen, ingen fråga om slutet behöver det) |
 
 ### Låtsidor (efter varje kapitel)
 
@@ -369,8 +371,8 @@ Du väljer om berättelsen ska ligga i `letture.json` eller i en egen fil (till 
 1. **Berättelsevy.** Sidorna i en berättelse visas i ordning, med kapitelrubriker (låttitlar). Nästa sida öppnas när den förra är läst. Appens befintliga "Förra gången"-sammanfattning bör användas om den passar.
 2. **Sidtypen `canzone`.** Refrängen it/sv med Spotify-länk, utan fråga och utan nivå. Låtsidan visas efter kapitlets sista lässida.
 3. **Röster.** `narrator: "f"` är Alba och `"m"` är Luca genom hela berättelsen. Samma ElevenLabs-röster ska användas konsekvent (i dag Samanta och Daniele).
-4. **Nivåfilter.** Berättelsen spänner över nivå 1–6. Bestäm hur den visas i förhållande till läsarens nivå. Förslaget är att hela berättelsen visas som en följetong, där varje sida visar sin nivå.
-5. **Följetongsläget med Claude** (valfritt, senare): när Claude skriver nya texter "i Alba & Lucas värld" ska `varld.md` och `handling.md` skickas med som ram, med samma regel: utelämna gärna, men motsäg aldrig.
+4. **Nivåfilter.** Berättelsen spänner över nivå 3–5. Bestäm hur den visas i förhållande till läsarens nivå. Förslaget är att hela berättelsen visas som en följetong, där varje sida visar sin nivå.
+5. **Fasta texter.** Sidorna skrivs aldrig om åt den enskilda läsaren. `varld.md` och `handling.md` är underlag för den som skriver sidorna, inte data i appen.
 
 ---
 

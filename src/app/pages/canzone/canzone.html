@@ -4,11 +4,18 @@
 
   <div class="stage">
     <p class="lt-nota">{{ i.song.nota }}</p>
-    @if (i.song.spotify) {
+    @if (i.song.spotify || i.song.cantabile) {
       <div class="lt-tools">
-        <a class="song-link" [href]="i.song.spotify" target="_blank" rel="noopener"
-          >▶ Lyssna på Spotify ↗</a
-        >
+        @if (i.song.spotify) {
+          <a class="song-link" [href]="i.song.spotify" target="_blank" rel="noopener"
+            >▶ Lyssna på Spotify ↗</a
+          >
+        }
+        @if (i.song.cantabile) {
+          <a class="song-link" [href]="i.song.cantabile" target="_blank" rel="noopener"
+            >♪ Sjung med i Cantabile ↗</a
+          >
+        }
       </div>
     }
 
@@ -32,8 +39,6 @@
         <button class="cta gold" type="button" [routerLink]="['/canzone', song.id]">
           Låten: {{ song.title }} →
         </button>
-      } @else if (page && supply.pageComing(page.id)) {
-        <button class="cta gold" type="button" disabled>Nästa sida skrivs om åt dig…</button>
       } @else if (page) {
         <button class="cta gold" type="button" [routerLink]="['/leggi', page.id]">
           {{ afterChapter() }} →

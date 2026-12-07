@@ -77,9 +77,10 @@ export interface LettureData {
 }
 
 /**
- * En sida i en följetong som följer med appen — Alba & Luca eller La valigia blu. En vanlig text, med sin plats
- * i berättelsen och planen den skrevs efter: scenen och replikerna som inte får tappas.
- * Planen följer med så att Claude kan skriva om sidan åt läsaren utan att rubba handlingen.
+ * En sida i en följetong som följer med appen — Alba & Luca eller La valigia blu. En fast text,
+ * densamma för varje läsare, med sin plats i berättelsen och planen den skrevs efter: scenen
+ * och replikerna som inte får tappas. Planen följer med så att sidan går att kontrollera mot
+ * den — se core/story-check.ts.
  */
 export interface StoryPage extends Lettura {
   /** Kapitel, 0 för prologen. */
@@ -106,6 +107,8 @@ export interface StorySong {
   nota: string;
   /** Länk till låten, när den finns. */
   spotify?: string;
+  /** Låten i Cantabile, karaokespelaren — texten rullar i takt med Spotify. */
+  cantabile?: string;
   lines: { it: string; sv: string }[];
 }
 
@@ -130,15 +133,15 @@ export interface StoryData {
    */
   course?: boolean;
   /**
-   * Kanon — världen och handlingen — som Claude får när en sida skrivs om åt läsaren.
-   * Utan kanon skrivs sidorna inte om.
-   */
-  canon?: string[];
-  /**
    * Bildprompten till bokens framsida: vad omslaget ska visa. Läggs efter mallen när Gemini
    * ritar omslaget — se core/cover.ts.
    */
   cover?: string;
+  /**
+   * Bokens utgåva, från 1. När en bok skrivs om räknas den upp, och vid uppstarten tas allt
+   * läsaren har läst, hört och tyckt om en äldre utgåva bort: sidorna är andra nu.
+   */
+  edition?: number;
   names: string[];
   /** Berättelsens ordlista — läggs över appens. */
   lexicon: Record<string, LexEntry>;
@@ -204,6 +207,8 @@ export interface BookReview {
   stars: number;
   note: string;
   at: number;
+  /** Utgåvan av boken omdömet gäller — se StoryData.edition. */
+  edition?: number;
 }
 
 /** En plats i följetongen: en sida att läsa eller en låt att lyssna på. */
@@ -236,6 +241,8 @@ export interface WordState {
 
 export interface ReadState {
   at: number;
+  /** Utgåvan av boken sidan eller låten lästes i — bara i böcker med utgåva. */
+  edition?: number;
   /** Antal ord i texten och hur många av dem som slogs upp, senaste läsningen. */
   words: number;
   looked: number;
