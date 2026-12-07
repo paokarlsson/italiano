@@ -177,7 +177,7 @@ Detta görs i apps-backend och på kontona, men hör till lanseringen:
 **För utvärderingen (liten grupp):**
 
 - [x] Steg 2: typsnitten i appen
-- [x] Steg 3: `integritet.html`, länkar och «Om appen» (namn och e-post fylls i i `integritet.html` och `core/about.ts`)
+- [x] Steg 3: `integritet.html`, länkar och «Om appen»
 - [ ] Steg 1.1–1.4: Branding ifylld, appen publicerad eller testanvändare inlagda (README är klar)
 - [x] Steg 5, nu: behövs inte, granskningen är byggd
 - [x] Steg 4: AI-märkningen

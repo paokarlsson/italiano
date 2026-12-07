@@ -3,11 +3,11 @@
  * och ska stå likadant i `public/integritet.html`. Adressen är också kontaktpunkten för
  * anmälningar av det som läsarna delar.
  *
- * Tom adress: raden om kontakt visas inte. Fyll i båda innan appen öppnas för fler.
+ * Tom adress: raden om kontakt visas inte.
  */
 export const ABOUT = {
   /** Namnet på den som driver appen, eller tomt för «en privatperson». */
-  owner: '',
+  owner: 'Ola',
   /** E-postadress för frågor, begäran enligt GDPR och anmälningar av innehåll. */
-  email: '',
+  email: 'pao.karlsson@gmail.com',
 };
