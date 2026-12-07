@@ -362,7 +362,9 @@ export class Leggi {
     if (this.chosen()) return;
     this.chosen.set(option);
     this.selected.set(null);
-    this.summary.set(this.leggi.complete(this.textId(), this.looked(), this.tokens()));
+    this.summary.set(
+      this.leggi.complete(this.textId(), this.looked(), this.tokens(), option.correct),
+    );
     window.scrollTo({ top: 0 });
   }
 

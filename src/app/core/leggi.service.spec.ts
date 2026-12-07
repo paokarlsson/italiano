@@ -145,6 +145,15 @@ describe('LeggiService', () => {
     expect(leggi.level()).toBe(1);
   });
 
+  it('flyttar aldrig nivån uppåt när frågan besvaras fel', () => {
+    // Inga uppslag men fel svar: nivån står still på textens nivå.
+    expect(leggi.complete('uno', new Set(), undefined, false).levelShift).toBe(0);
+    expect(leggi.level()).toBe(2);
+    // Ett fel svar på en för tung text sänker fortfarande.
+    expect(leggi.complete('due', new Set(['casa', 'la']), undefined, false).levelShift).toBe(-1);
+    expect(leggi.level()).toBe(1);
+  });
+
   it('läser en egen text med dess egen ordlista, inte den inbyggda', () => {
     const own: UserText = {
       ...text('ai-1', 'Il gatto è grande.', 4),

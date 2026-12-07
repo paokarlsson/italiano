@@ -36,7 +36,7 @@
           <div class="lt-own-meta">{{ s.words }} ord · {{ s.looked }} uppslag</div>
         </div>
 
-        @if (s.lookedKeys.length || s.settledKeys.length || (ai.hasKey() && s.levelShift)) {
+        @if (s.lookedKeys.length || s.settledKeys.length) {
           <div class="lt-notes">
             @if (s.lookedKeys.length) {
               <p>
@@ -48,9 +48,6 @@
               <p>
                 Satt den här gången: <i lang="it">{{ s.settledKeys.join(' · ') }}</i>
               </p>
-            }
-            @if (ai.hasKey() && s.levelShift) {
-              <p>Nästa skrivna text blir lite {{ s.levelShift > 0 ? 'svårare' : 'lättare' }}.</p>
             }
           </div>
         }
