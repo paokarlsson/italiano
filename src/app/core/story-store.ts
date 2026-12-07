@@ -14,6 +14,7 @@ const STORY_URLS = [
   'data/storie/hjalmar.json',
   'data/storie/tommaso.json',
   'data/storie/alba-luca.json',
+  'data/storie/andata.json',
 ];
 
 interface StoredStory {
