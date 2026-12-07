@@ -16,6 +16,17 @@
       @if (b.sv) {
         <p class="fine-blurb">{{ b.sv }}</p>
       }
+      @if (tags(); as t) {
+        <p class="fine-tags">
+          <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
+          @if (t.fitLabel) {
+            <span>{{ t.fitLabel }}</span>
+          }
+          @if (t.songs) {
+            <span class="book-music">♪ {{ t.songs }}</span>
+          }
+        </p>
+      }
       <p class="fine-meta">{{ origin() }}</p>
       @if (b.own?.sequel; as q) {
         <p class="fine-meta">

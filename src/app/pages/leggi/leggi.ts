@@ -22,6 +22,7 @@ import { PILLAR_NAMES } from '../../core/profile';
 import { SupplyService } from '../../core/supply.service';
 import { shuffle } from '../../core/utils';
 import { PillarId, ReadSummary, Token } from '../../models/leggi.models';
+import { CoursePause } from '../../shared/course-pause';
 import { Perche } from '../../shared/perche';
 import { Topbar } from '../../shared/topbar';
 
@@ -36,7 +37,7 @@ interface Option {
 /** Läs en text: tryck på det du inte ser igenom, svara på en fråga om innehållet. */
 @Component({
   selector: 'app-leggi',
-  imports: [RouterLink, Topbar, Perche],
+  imports: [RouterLink, Topbar, Perche, CoursePause],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './leggi.html',
 })
@@ -222,8 +223,10 @@ export class Leggi {
     const next = this.nextText();
     return !!next && !this.leggi.isRead(next.id);
   });
-  /** Sant när nästa text bör beställas: allt är läst och en nyckel finns. */
-  protected readonly writeNext = computed(() => this.leggi.allRead() && this.ai.hasKey());
+  /** Sant när nästa text bör beställas: allt är läst, eller kursen vilar, och servern finns. */
+  protected readonly writeNext = computed(
+    () => (this.leggi.allRead() || this.leggi.coursePaused()) && this.ai.hasKey(),
+  );
 
   // Webbläsarens egen röst — reserven när en mening saknar ljud. Finns bara där
   // webbläsaren faktiskt har en italiensk röst.

@@ -7,7 +7,8 @@ import { StatsService } from '../../core/stats.service';
 import { CoverStore } from '../../core/cover-store';
 import { LeggiService } from '../../core/leggi.service';
 import { SharedService } from '../../core/shared.service';
-import { bookSummary, chapterLabel } from '../../core/story';
+import { fit, FIT_LABEL, spanLabel } from '../../core/levels';
+import { bookSummary, chapterLabel, levelSpan, songCount } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { ToastService } from '../../core/toast.service';
 import { Topbar } from '../../shared/topbar';
@@ -91,6 +92,25 @@ export class Fine {
     return {
       link: [item.kind === 'page' ? '/leggi' : '/canzone', item.id],
       label: `${chapterLabel(item.chapter)} · ${item.kind === 'page' ? item.page.title : item.song.title}`,
+    };
+  });
+
+  /**
+   * Märkena: nivåspannet, hur boken passar läsaren innan den är läst till slut, och
+   * antalet låtar.
+   */
+  protected readonly tags = computed(() => {
+    const book = this.book();
+    const s = this.summary();
+    if (!book || !s) return null;
+    const span = levelSpan(book);
+    const f = s.done ? null : fit(span[0], this.leggi.level());
+    const songs = songCount(book);
+    return {
+      span: spanLabel(span),
+      fit: f,
+      fitLabel: f ? FIT_LABEL[f] : '',
+      songs: songs ? `${songs} ${songs === 1 ? 'låt' : 'låtar'}` : '',
     };
   });
 

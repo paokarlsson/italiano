@@ -20,7 +20,11 @@ delar som bygger på samma fyra pelare:
   tummen når både ordet och «Jag har läst». En fråga om innehållet avslutar texten, och
   svaret, andelen och uppslagen visas sedan på en egen skärm. Svenskan under raderna är
   ett val — utom när svaret blev fel, då ligger den där direkt. Det enda appen mäter är hur
-  stor del du läste på egen hand.
+  stor del du läste på egen hand. Texterna i grundkursen läses i ordning tills det blir för
+  tungt: två texter i rad under 85 % på egen hand, och nästa kurstext ligger över din nivå,
+  så **vilar grundkursen**. Då föreslås en bok som börjar på din nivå, nya texter från
+  Claude på den nivån och det i gymmet som passar uppslagen. Kursen tar vid av sig själv när
+  en text går lätt och nivån har hunnit ikapp — eller med «Fortsätt grundkursen ändå».
 - **Alba & Luca** — följetongen. En kärlekshistoria i Genua i 14 kapitel, ett per låt på
   albumet _Alba & Luca_ (Lontano), på nivå 3–5, där grammatiken följer handlingen: dåtid när
   personerna börjar minnas. Efter varje kapitel kommer låtens refräng med svenska under, med
@@ -38,9 +42,13 @@ delar som bygger på samma fyra pelare:
   resväska; i den andra får bagaren Nina på Sicilien en smutsig hund som kund, som ingen
   vill kännas vid; i den tredje försöker Marco — guldkedja, uppknäppt skjorta,
   solglasögon mitt i natten — ragga på en svensk ingenjör i en bar i Rimini, med varenda
-  kliché han kan, tills mamma ringer. Sju sidor var, som läses varvat med grundkursen —
-  varje sida efter grundkursens texter på samma nivå — så att den som börjar har något att
-  följa redan från början. De läses alltid som de står och skrivs inte om.
+  kliché han kan, tills mamma ringer. Sju sidor var, så att den som börjar har något att
+  följa redan från början. De föreslås när grundkursens texter på deras nivå är lästa, men
+  varvas inte med den — böckerna väljs. De läses alltid som de står och skrivs inte om.
+- **Märkena** — varje bok i bokhyllan, och grundkursen, har ett märke med nivåspannet
+  («Steg 1–3»), färgat efter hur det passar dig innan det är läst: grönt lagom, guld lite
+  över, rött för svårt än. En bok med låtar har en ♪. Bokens sida säger samma sak i ord,
+  med antalet låtar.
 - **Fine** — när en bok är läst till slut säger appen det: efter sista sidan kommer
   bokens baksida, med vad den handlade om, hur många sidor och ord det blev, hur stor del
   som lästes på egen hand och hur länge läsningen pågick. Där ger du boken ett omdöme —
@@ -209,11 +217,17 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   uppslag är inget fel: ordet är «öppet» tills det står i en text och läses utan hjälp,
   eller sitter i en repetition. Nästa text är den första olästa inbyggda, sedan den äldsta
   olästa i lagret; när allt är läst den inbyggda med flest öppna ord.
-- **Läsordningen** (`readingPath()` i `story.ts`) är grundkursen med _La valigia blu_,
-  _Il cane di nessuno_ och _Ciao, bella!_ insprängda, sedan _Io sono qui_, _Il treno delle nove_ och _Alba & Luca_. En följetong med `"course": true` läses varvat med
-  grundkursen: varje sida kommer efter grundkursens texter på sidans nivå. Följetongerna
-  ligger i `public/data/storie/` och räknas upp i `StoryStore`. De är fasta texter och skrivs
-  aldrig om åt läsaren.
+- **Läsordningen** är grundkursen, och vid sidan av den böckerna, som väljs. En bok
+  föreslås (`suggestedBook`) när grundkursens texter upp till bokens första nivå är lästa;
+  en följetong med `"course": true` föreslås före de andra. En påbörjad bok står på tur så
+  länge det senast lästa var en sida i den. Följetongerna ligger i `public/data/storie/` och
+  räknas upp i `StoryStore`. De är fasta texter och skrivs aldrig om åt läsaren.
+- **Vilan.** `complete()` räknar tunga texter i rad (`hard`: första läsningen under 85 %).
+  Vid två (`PAUSE_AFTER`), när nästa kurstext ligger över nivån, sätts `paused`, och
+  `coursePaused` hoppar över grundkursen: nästa text kommer ur lagret, annars den påbörjade
+  boken, annars visar startsidan `<app-course-pause>` med en bok som börjar på nivån
+  (`suggestedBook` släpper då kravet på lästa kurstexter), en ny text och en övning. Vilan
+  släpper när nivån når kurstextens, eller med `resumeCourse()`.
 - **Startsidan** (fliken Läs) visar ett nästa steg, inte allt. Överst läskortet med det
   som står på tur, med «Förra gången» — sammanfattningen av förra sidan eller delen,
   bakom ett tryck. Under det Ripasso när något skaver, och «Sedan»: de tre platserna
@@ -371,9 +385,9 @@ framsteg.
 Med appens server och rutan «Fyll på av sig själv» ikryssad (förvalt) gör
 `SupplyService` två saker i bakgrunden, en i taget, medan appen är öppen:
 
-- **Två texter på lager.** Så fort färre än två texter från Claude är olästa beställs en
-  till, som nästa del i berättelsen. Läskortet och «Nästa text» går vidare till lagret när
-  de inbyggda är lästa. Är lagret tomt står det att nästa text skrivs, och knappen blir
+- **Två texter på lager.** När grundkursen är läst eller vilar, och färre än två texter från
+  Claude är olästa, beställs en till, som nästa del i berättelsen. Läskortet och «Nästa
+  text» går vidare till lagret när de inbyggda är lästa eller kursen vilar. Är lagret tomt står det att nästa text skrivs, och knappen blir
   levande när den är klar. En text i lagret är skriven på nivån som gällde när den
   beställdes, så en nivåändring slår igenom först ett par texter senare.
 - **Mazzin som byggs ut.** `decksToExtend()` pekar ut ett mazzo när det har övats en och en

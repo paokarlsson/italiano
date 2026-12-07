@@ -3265,6 +3265,115 @@ app-ciao {
   outline-offset: 2px;
 }
 
+/* --- Märkena på böckerna: nivåspannet, passformen och musiken --- */
+.book-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -2px;
+}
+.book-lvl {
+  display: inline-block;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.book-lvl[data-fit='ok'] {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+.book-lvl[data-fit='stretch'] {
+  border-color: var(--p2);
+  color: var(--p2);
+}
+.book-lvl[data-fit='hard'] {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.book-music {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--p4);
+}
+.fine-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+/* På baksidan av en läst bok är bakgrunden grön. */
+.fine-back:not(.unfinished) .fine-tags,
+.fine-back:not(.unfinished) .book-lvl,
+.fine-back:not(.unfinished) .book-music {
+  color: var(--paper);
+  border-color: var(--paper);
+}
+
+/* --- Grundkursen vilar: varför, och vad som går att läsa i stället --- */
+.course-pause {
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 4px 0 14px;
+}
+.course-pause h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  margin: 4px 0 6px;
+}
+.course-pause p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 4px 0 10px;
+}
+.course-pause-ways {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.course-pause-ways a,
+.course-pause-busy {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.course-pause-ways a::after {
+  content: '›';
+  color: var(--verde);
+}
+.course-pause-busy {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.course-pause-meta {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.course-pause .cta {
+  width: 100%;
+}
+
 /* --- Biblioteket: kvar att läsa överst, lästa under --- */
 .home-sec-sub {
   font-size: 13px;

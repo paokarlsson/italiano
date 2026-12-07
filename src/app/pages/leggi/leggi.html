@@ -52,6 +52,10 @@
           </div>
         }
 
+        @if (!storyPage()) {
+          <app-course-pause />
+        }
+
         @if (bookOffer(); as o) {
           <a class="book-offer" [routerLink]="o.link">
             <span class="eyebrow">{{ o.resume ? 'Boken du läser' : 'En bok på din nivå' }}</span>
