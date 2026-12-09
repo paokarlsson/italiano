@@ -6,7 +6,7 @@ Personbeskrivningarna i `karaoke-rigg/bibliotek/lontano/rollista/*.prompt.txt` g
 Kapitlen följer albumordningen, och varje kapitel heter som sin låt. Texterna är fasta: alla läsare får samma sidor.
 Namn och repliker markerade _(arbetsförslag)_ går att byta.
 
-Bok-id: `andata`. Titel: «Andata» _(arbetstitel)_.
+Bok-id: `andata`. Titel: «Andata» (beslut 2026-12-09).
 
 ## Berättelsen på en halv sida
 
@@ -101,7 +101,7 @@ Marco berättar resans början och slut som den som bar den.
 - **Kap 13, låttext mot `scen.json`.** Låten låter Marco komma sist, men i scenen sitter han redan på
   trottoarkanten med Luca. Planen följer scenen: Marco är där när Luca kommer, och han säger _«Ho fame»_ när
   de andra har kommit. Raden om att han kom sist tas inte med.
-- **Det Marco sa för tre år sedan** _(arbetsförslag)_. Låten säger aldrig vad det var, bara _«Non era niente,
+- **Det Marco sa för tre år sedan** (beslut 2026-12-09). Låten säger aldrig vad det var, bara _«Non era niente,
   hai detto.»_ Förslag: när Luca hoppade av något och började om, sa Marco _«Tu scappi sempre.»_ (Du flyr
   alltid.) Repliken är liten och vardaglig, och den passar Lucas mönster utan att låsa något mot _Alba & Luca_.
 - **Lucas samtal.** Flickvännen gör slut i telefon på bensinstationen (kap 4). Enligt rollistan förklarar Luca
@@ -111,7 +111,6 @@ Marco berättar resans början och slut som den som bar den.
   över en bro åt andra hållet. Planen låter Marco gå längs floden och sedan över bron, och därifrån ser han Luca.
 - **Vägen.** A1 går Milano–Bologna–Firenze–Roma–Napoli och passerar inte Genua. Bilen når A1 efter en
   stund, via A12 eller A15. Sidorna säger bara _prendiamo l'autostrada_, och kapitlet heter A1 efter låten.
-- **Titeln.** «Andata» är albumets namn. Alternativ: «Siamo in cinque».
 - **Plats i biblioteket.** Boken ligger efter _Alba & Luca_ i `STORY_URLS`.
 
 ## Sidor

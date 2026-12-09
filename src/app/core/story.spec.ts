@@ -424,6 +424,7 @@ describe('Andata', () => {
   const pages = andata.chapters.flatMap((c) => c.pages);
 
   it('följer albumet: ett kapitel per låt, i albumordning, med låttiteln som rubrik', () => {
+    expect(andata.chapters).toHaveLength(ANDATA.length);
     andata.chapters.forEach((chapter, i) => {
       const [lat, title, voice] = ANDATA[i];
       expect(chapter.n).toBe(i + 1);
@@ -450,6 +451,7 @@ describe('Andata', () => {
   it('stiger från nivå 3 till 5 och går aldrig tillbaka', () => {
     const levels = pages.map((p) => p.level);
     expect(levels[0]).toBe(3);
+    expect(levels.at(-1)).toBe(5);
     for (const n of levels) expect([3, 4, 5]).toContain(n);
     expect(levels, 'nivån stiger aldrig tillbaka').toEqual([...levels].sort());
   });
