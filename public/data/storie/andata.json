@@ -807,6 +807,2754 @@
       "p": "D3",
       "sv": "vag, oklar",
       "deck": "D3.3"
+    },
+    "gli": {
+      "p": "D1",
+      "sv": "de (artikel); åt honom",
+      "note": "gli occhi = ögonen · gli parlo = jag pratar med honom",
+      "deck": "D1.4"
+    },
+    "noi": {
+      "p": "D1",
+      "sv": "vi; oss",
+      "deck": "D1.3"
+    },
+    "chi": {
+      "p": "D1",
+      "sv": "vem; den som",
+      "note": "chi è lei? = vem är hon? · chi resta = den som stannar",
+      "deck": "D1.8"
+    },
+    "cosa": {
+      "p": "D1",
+      "sv": "vad; sak",
+      "note": "cosa leggo = vad jag läser · una cosa strana = en konstig sak",
+      "deck": "D1.8"
+    },
+    "perché": {
+      "p": "D1",
+      "sv": "eftersom, för att; varför",
+      "deck": "D1.7"
+    },
+    "o": {
+      "p": "D1",
+      "sv": "eller",
+      "deck": "D1.1"
+    },
+    "ed": {
+      "p": "D1",
+      "sv": "och",
+      "note": "e blir ed före vokal: ed è",
+      "deck": "D1.1"
+    },
+    "invece": {
+      "p": "D1",
+      "sv": "däremot, i stället",
+      "deck": "D1.9"
+    },
+    "quasi": {
+      "p": "D1",
+      "sv": "nästan",
+      "deck": "D1.9"
+    },
+    "mai": {
+      "p": "D1",
+      "sv": "aldrig",
+      "note": "non … mai = aldrig",
+      "deck": "D1.9"
+    },
+    "abbastanza": {
+      "p": "D1",
+      "sv": "tillräckligt",
+      "deck": "D1.9"
+    },
+    "piano": {
+      "p": "D1",
+      "sv": "långsamt, tyst; våning",
+      "note": "parlare piano = prata tyst · il terzo piano = tredje våningen",
+      "deck": "D1.9"
+    },
+    "forte": {
+      "p": "D1",
+      "sv": "högt, starkt",
+      "note": "rido forte = jag skrattar till",
+      "deck": "D1.9"
+    },
+    "troppo": {
+      "p": "D1",
+      "sv": "för mycket",
+      "deck": "D4.16"
+    },
+    "ogni tanto": {
+      "p": "D1",
+      "sv": "då och då",
+      "deck": "D1.11"
+    },
+    "qualche": {
+      "p": "D1",
+      "sv": "några",
+      "note": "följs av singular: qualche barca = några båtar",
+      "deck": "D4.12"
+    },
+    "qualcuno": {
+      "p": "D1",
+      "sv": "någon",
+      "deck": "D1.3"
+    },
+    "niente": {
+      "p": "D1",
+      "sv": "ingenting",
+      "note": "non … niente = ingenting",
+      "deck": "D1.3"
+    },
+    "ognuno": {
+      "p": "D1",
+      "sv": "var och en",
+      "deck": "D1.3"
+    },
+    "tutti": {
+      "p": "D1",
+      "sv": "alla",
+      "note": "tutti e due = båda två",
+      "deck": "D1.3"
+    },
+    "sotto": {
+      "p": "D1",
+      "sv": "under, nedanför",
+      "deck": "D1.5"
+    },
+    "sopra": {
+      "p": "D1",
+      "sv": "över, ovanför",
+      "note": "sopra di noi = ovanför oss",
+      "deck": "D1.5"
+    },
+    "su": {
+      "p": "D1",
+      "sv": "på, om",
+      "note": "su di me = om mig",
+      "deck": "D1.5"
+    },
+    "dentro": {
+      "p": "D1",
+      "sv": "inne i, inom",
+      "note": "dentro di me = inom mig",
+      "deck": "D1.5"
+    },
+    "fuori": {
+      "p": "D1",
+      "sv": "ute, utanför",
+      "deck": "D1.5"
+    },
+    "davanti": {
+      "p": "D1",
+      "sv": "framför",
+      "note": "davanti a = framför",
+      "deck": "D1.5"
+    },
+    "vicino": {
+      "p": "D1",
+      "sv": "nära",
+      "note": "vicino a = nära · vicino al porto = nära hamnen",
+      "deck": "D1.5"
+    },
+    "accanto": {
+      "p": "D1",
+      "sv": "bredvid",
+      "note": "accanto a me = bredvid mig",
+      "deck": "D1.5"
+    },
+    "tra": {
+      "p": "D1",
+      "sv": "mellan",
+      "deck": "D1.5"
+    },
+    "senza": {
+      "p": "D1",
+      "sv": "utan",
+      "deck": "D1.5"
+    },
+    "dopo": {
+      "p": "D1",
+      "sv": "efter; efteråt",
+      "note": "il giorno dopo = dagen efter",
+      "deck": "D1.5"
+    },
+    "lì": {
+      "p": "D1",
+      "sv": "där",
+      "deck": "D1.9"
+    },
+    "via": {
+      "p": "D1",
+      "sv": "bort, iväg",
+      "note": "andare via = gå därifrån",
+      "deck": "D1.9"
+    },
+    "sulla": {
+      "p": "D1",
+      "sv": "på",
+      "note": "su + la",
+      "deck": "D1.6"
+    },
+    "sui": {
+      "p": "D1",
+      "sv": "på",
+      "note": "su + i",
+      "deck": "D1.6"
+    },
+    "del": {
+      "p": "D1",
+      "sv": "-s, av, från",
+      "note": "di + il · una ragazza del posto = en tjej härifrån",
+      "deck": "D1.6"
+    },
+    "delle": {
+      "p": "D1",
+      "sv": "-s, av",
+      "note": "di + le",
+      "deck": "D1.6"
+    },
+    "dal": {
+      "p": "D1",
+      "sv": "från",
+      "note": "da + il",
+      "deck": "D1.6"
+    },
+    "nel": {
+      "p": "D1",
+      "sv": "i",
+      "note": "in + il",
+      "deck": "D1.6"
+    },
+    "d'": {
+      "p": "D1",
+      "sv": "av, om",
+      "note": "di före vokal · d'inverno = på vintern",
+      "deck": "D1.5"
+    },
+    "un'": {
+      "p": "D1",
+      "sv": "en",
+      "note": "una före vokal: un'osteria",
+      "deck": "D1.4"
+    },
+    "stessa": {
+      "p": "D3",
+      "sv": "samma",
+      "note": "stess·a — feminin av stesso",
+      "deck": "D3.3"
+    },
+    "stesso": {
+      "p": "D3",
+      "sv": "samma",
+      "note": "lo stesso errore = samma misstag",
+      "deck": "D3.3"
+    },
+    "altra": {
+      "p": "D3",
+      "sv": "andra",
+      "note": "altr·a — feminin: dall'altra parte",
+      "deck": "D3.3"
+    },
+    "sto bene": {
+      "p": "D1",
+      "sv": "jag mår bra",
+      "note": "stare bene = må bra",
+      "deck": "D1.11"
+    },
+    "grazie": {
+      "p": "D1",
+      "sv": "tack",
+      "deck": "D1.14"
+    },
+    "basta": {
+      "p": "D1",
+      "sv": "räcker; bara",
+      "note": "ascolto e basta = jag bara lyssnar",
+      "deck": "D1.14"
+    },
+    "sei": {
+      "p": "D1",
+      "sv": "du är; sex",
+      "note": "tu sei = du är · sei settimane = sex veckor",
+      "deck": "D1.2"
+    },
+    "ero": {
+      "p": "D3",
+      "sv": "jag var",
+      "note": "imperfetto av essere",
+      "deck": "D3.14"
+    },
+    "avevo": {
+      "p": "D3",
+      "sv": "jag hade",
+      "note": "imperfetto av avere",
+      "deck": "D3.14"
+    },
+    "hai": {
+      "p": "D1",
+      "sv": "du har",
+      "note": "avere · tu hai — h:et hörs inte",
+      "deck": "D1.2"
+    },
+    "lontano": {
+      "p": "D1",
+      "sv": "långt borta",
+      "deck": "D1.9"
+    },
+    "abita": {
+      "p": "D3",
+      "sv": "bor",
+      "note": "abitare",
+      "deck": "D3.7"
+    },
+    "ride": {
+      "p": "D3",
+      "sv": "skrattar",
+      "note": "ridere",
+      "deck": "D3.8"
+    },
+    "diventa": {
+      "p": "D3",
+      "sv": "blir",
+      "note": "diventare",
+      "deck": "D3.7"
+    },
+    "scrivo": {
+      "p": "D3",
+      "sv": "jag skriver",
+      "note": "scrivere",
+      "deck": "D3.8"
+    },
+    "sento": {
+      "p": "D3",
+      "sv": "jag känner, hör",
+      "note": "sentire",
+      "deck": "D3.8"
+    },
+    "chiede": {
+      "p": "D3",
+      "sv": "frågar",
+      "note": "chiedere",
+      "deck": "D3.8"
+    },
+    "apre": {
+      "p": "D3",
+      "sv": "öppnar",
+      "note": "aprire",
+      "deck": "D3.8"
+    },
+    "chiude": {
+      "p": "D3",
+      "sv": "stänger",
+      "note": "chiude gli occhi = blundar (chiudere)",
+      "deck": "D3.8"
+    },
+    "sente": {
+      "p": "D3",
+      "sv": "hör, känner",
+      "note": "sentire",
+      "deck": "D3.8"
+    },
+    "penso": {
+      "p": "D3",
+      "sv": "jag tänker",
+      "note": "penso a = jag tänker på (pensare)",
+      "deck": "D3.7"
+    },
+    "so": {
+      "p": "D3",
+      "sv": "jag vet",
+      "note": "sapere: so, sai, sa",
+      "deck": "D3.10"
+    },
+    "porta": {
+      "p": "D4",
+      "sv": "dörr; bär, tar med",
+      "note": "la porta = dörren · porta (portare) = bär · mi porta a cena = tar mig på middag",
+      "deck": "D4.7"
+    },
+    "mangia": {
+      "p": "D3",
+      "sv": "äter",
+      "note": "mangiare",
+      "deck": "D3.7"
+    },
+    "bevo": {
+      "p": "D3",
+      "sv": "jag dricker",
+      "note": "bere: bevo, bevi, beve",
+      "deck": "D3.10"
+    },
+    "sorride": {
+      "p": "D3",
+      "sv": "ler",
+      "note": "sorridere",
+      "deck": "D3.8"
+    },
+    "spiega": {
+      "p": "D3",
+      "sv": "förklarar",
+      "note": "spiegare",
+      "deck": "D3.7"
+    },
+    "finisce": {
+      "p": "D3",
+      "sv": "slutar",
+      "note": "finire: finisco, finisci, finisce",
+      "deck": "D3.8"
+    },
+    "scendiamo": {
+      "p": "D3",
+      "sv": "vi går ner",
+      "note": "scendere",
+      "deck": "D3.5"
+    },
+    "conosco": {
+      "p": "D3",
+      "sv": "jag känner, kan",
+      "note": "conoscere",
+      "deck": "D4.13"
+    },
+    "comincia": {
+      "p": "D3",
+      "sv": "börjar",
+      "note": "cominciare",
+      "deck": "D3.7"
+    },
+    "sta": {
+      "p": "D3",
+      "sv": "mår",
+      "note": "sta male = mår dåligt (stare)",
+      "deck": "D3.10"
+    },
+    "ascolto": {
+      "p": "D3",
+      "sv": "jag lyssnar",
+      "note": "ascoltare",
+      "deck": "D3.7"
+    },
+    "restiamo": {
+      "p": "D3",
+      "sv": "vi stannar, blir",
+      "note": "restare",
+      "deck": "D3.5"
+    },
+    "stiamo": {
+      "p": "D3",
+      "sv": "vi är",
+      "note": "stare insieme = vara tillsammans (stare)",
+      "deck": "D3.10"
+    },
+    "mette": {
+      "p": "D3",
+      "sv": "lägger, tar i",
+      "note": "mettere",
+      "deck": "D3.8"
+    },
+    "ferma": {
+      "p": "D3",
+      "sv": "stilla",
+      "note": "ferm·a — feminin av fermo · è ferma = står stilla",
+      "deck": "D3.3"
+    },
+    "torna": {
+      "p": "D3",
+      "sv": "kommer tillbaka",
+      "note": "tornare",
+      "deck": "D3.7"
+    },
+    "vuole": {
+      "p": "D3",
+      "sv": "vill",
+      "note": "volere: voglio, vuoi, vuole",
+      "deck": "D3.10"
+    },
+    "voglio": {
+      "p": "D3",
+      "sv": "jag vill",
+      "note": "volere",
+      "deck": "D3.10"
+    },
+    "guardiamo": {
+      "p": "D3",
+      "sv": "vi tittar",
+      "note": "guardare",
+      "deck": "D3.5"
+    },
+    "ridono": {
+      "p": "D3",
+      "sv": "skrattar",
+      "note": "loro (ridere)",
+      "deck": "D3.8"
+    },
+    "aspetta": {
+      "p": "D3",
+      "sv": "väntar",
+      "note": "aspettare",
+      "deck": "D3.7"
+    },
+    "ricordo": {
+      "p": "D3",
+      "sv": "jag minns",
+      "note": "ricordare",
+      "deck": "D3.7"
+    },
+    "entra": {
+      "p": "D3",
+      "sv": "kommer in",
+      "note": "entrare",
+      "deck": "D3.7"
+    },
+    "scritto": {
+      "p": "D3",
+      "sv": "skrivet",
+      "note": "scrivere → scritto · cosa c'è scritto = vad det står",
+      "deck": "D3.11"
+    },
+    "guardato": {
+      "p": "D3",
+      "sv": "tittat",
+      "note": "guardare → guardato",
+      "deck": "D3.11"
+    },
+    "capito": {
+      "p": "D3",
+      "sv": "förstått",
+      "note": "capire → capito",
+      "deck": "D3.11"
+    },
+    "chiusa": {
+      "p": "D3",
+      "sv": "stängd",
+      "note": "chiudere → chiuso/chiusa",
+      "deck": "D3.11"
+    },
+    "fatto": {
+      "p": "D3",
+      "sv": "gjort",
+      "note": "fare → fatto",
+      "deck": "D3.11"
+    },
+    "cambiato": {
+      "p": "D3",
+      "sv": "bytt; förändrat",
+      "note": "cambiare → cambiato · ha cambiato argomento = han bytte ämne",
+      "deck": "D3.11"
+    },
+    "andata": {
+      "p": "D3",
+      "sv": "gått",
+      "note": "andare → andato/andata · è andata così = det gick så",
+      "deck": "D3.12"
+    },
+    "andato": {
+      "p": "D3",
+      "sv": "gått",
+      "note": "andare → andato · è andato a prendere = har gått för att hämta",
+      "deck": "D3.12"
+    },
+    "sapevo": {
+      "p": "D3",
+      "sv": "jag visste",
+      "note": "imperfetto av sapere · lo sapevo = jag visste det",
+      "deck": "D3.14"
+    },
+    "sentivo": {
+      "p": "D3",
+      "sv": "jag hörde",
+      "note": "imperfetto av sentire",
+      "deck": "D3.14"
+    },
+    "fare": {
+      "p": "D3",
+      "sv": "att göra",
+      "note": "cosa fare = vad man ska göra",
+      "deck": "D3.4"
+    },
+    "dire": {
+      "p": "D3",
+      "sv": "att säga",
+      "deck": "D3.4"
+    },
+    "vederla": {
+      "p": "D3",
+      "sv": "att se henne",
+      "note": "vedere + la",
+      "deck": "D3.9"
+    },
+    "prendere": {
+      "p": "D3",
+      "sv": "att hämta, ta",
+      "note": "andare a prendere = gå och hämta",
+      "deck": "D3.4"
+    },
+    "andare": {
+      "p": "D3",
+      "sv": "att gå",
+      "deck": "D3.4"
+    },
+    "spiegare": {
+      "p": "D3",
+      "sv": "att förklara",
+      "deck": "D3.4"
+    },
+    "dirlo": {
+      "p": "D3",
+      "sv": "att säga det",
+      "note": "dire + lo",
+      "deck": "D3.9"
+    },
+    "chiedere": {
+      "p": "D3",
+      "sv": "att fråga",
+      "deck": "D3.4"
+    },
+    "restare": {
+      "p": "D3",
+      "sv": "att stanna kvar",
+      "note": "jämför fermarsi = stanna upp",
+      "deck": "D3.4"
+    },
+    "leggere": {
+      "p": "D3",
+      "sv": "att läsa",
+      "deck": "D3.4"
+    },
+    "grigi": {
+      "p": "D3",
+      "sv": "grå",
+      "note": "grig·i — plural av grigio",
+      "deck": "D3.3"
+    },
+    "vecchio": {
+      "p": "D3",
+      "sv": "gammal; gammal man",
+      "note": "un vecchio = en gammal man",
+      "deck": "D3.3"
+    },
+    "minuti": {
+      "p": "D3",
+      "sv": "minuter",
+      "note": "minut·i — plural av minuto",
+      "deck": "D3.2"
+    },
+    "ultima": {
+      "p": "D3",
+      "sv": "sista",
+      "note": "ultim·a — feminin av ultimo",
+      "deck": "D3.3"
+    },
+    "settimane": {
+      "p": "D3",
+      "sv": "veckor",
+      "note": "settiman·e — plural av settimana",
+      "deck": "D3.2"
+    },
+    "strana": {
+      "p": "D3",
+      "sv": "konstig",
+      "note": "stran·a — feminin av strano",
+      "deck": "D3.3"
+    },
+    "occhi": {
+      "p": "D3",
+      "sv": "ögon",
+      "note": "occh·i — plural av occhio",
+      "deck": "D3.2"
+    },
+    "volte": {
+      "p": "D3",
+      "sv": "gånger",
+      "note": "volt·e — plural av volta",
+      "deck": "D3.2"
+    },
+    "gentile": {
+      "p": "D3",
+      "sv": "vänlig",
+      "deck": "D3.3"
+    },
+    "cose": {
+      "p": "D3",
+      "sv": "saker",
+      "note": "cos·e — plural av cosa",
+      "deck": "D3.2"
+    },
+    "vere": {
+      "p": "D3",
+      "sv": "sanna",
+      "note": "ver·e — feminin plural av vero",
+      "deck": "D3.3"
+    },
+    "leggero": {
+      "p": "D3",
+      "sv": "lätt",
+      "deck": "D3.3"
+    },
+    "luci": {
+      "p": "D3",
+      "sv": "ljus, lampor",
+      "note": "luc·i — plural av luce",
+      "deck": "D3.2"
+    },
+    "accesa": {
+      "p": "D3",
+      "sv": "påslagen, tänd",
+      "note": "acces·a — feminin av acceso",
+      "deck": "D3.3"
+    },
+    "fredda": {
+      "p": "D3",
+      "sv": "kall",
+      "note": "fredd·a — feminin av freddo",
+      "deck": "D3.3"
+    },
+    "stanca": {
+      "p": "D3",
+      "sv": "trött",
+      "note": "stanc·a — feminin av stanco",
+      "deck": "D3.3"
+    },
+    "parole": {
+      "p": "D3",
+      "sv": "ord",
+      "note": "parol·e — plural av parola",
+      "deck": "D3.2"
+    },
+    "pesante": {
+      "p": "D3",
+      "sv": "tung",
+      "note": "la più pesante = den tyngsta",
+      "deck": "D3.3"
+    },
+    "arrabbiato": {
+      "p": "D3",
+      "sv": "arg",
+      "deck": "D3.3"
+    },
+    "basso": {
+      "p": "D3",
+      "sv": "låg",
+      "deck": "D3.3"
+    },
+    "foto": {
+      "p": "D4",
+      "sv": "foto",
+      "note": "la foto, le foto — samma i plural",
+      "deck": "D4.7"
+    },
+    "trattoria": {
+      "p": "D4",
+      "sv": "enkel restaurang",
+      "note": "ofta familjedriven",
+      "deck": "D4.6"
+    },
+    "costa": {
+      "p": "D2",
+      "sv": "kust",
+      "note": "coast → costa",
+      "deck": "D2.10"
+    },
+    "coraggio": {
+      "p": "D2",
+      "sv": "mod",
+      "note": "courage → coraggio · avere il coraggio = våga",
+      "deck": "D2.10"
+    },
+    "momento": {
+      "p": "D2",
+      "sv": "ögonblick, stund",
+      "deck": "D2.7"
+    },
+    "pomeriggio": {
+      "p": "D4",
+      "sv": "eftermiddag",
+      "deck": "D4.5"
+    },
+    "mezzanotte": {
+      "p": "D4",
+      "sv": "midnatt",
+      "deck": "D4.5"
+    },
+    "notte": {
+      "p": "D4",
+      "sv": "natt",
+      "note": "di notte = på natten",
+      "deck": "D4.5"
+    },
+    "anno": {
+      "p": "D4",
+      "sv": "år",
+      "deck": "D4.5"
+    },
+    "ora": {
+      "p": "D4",
+      "sv": "timme; tid",
+      "note": "un'ora = en timme · per un'ora = i en timme",
+      "deck": "D4.5"
+    },
+    "tempo": {
+      "p": "D4",
+      "sv": "tid",
+      "deck": "D4.5"
+    },
+    "luce": {
+      "p": "D4",
+      "sv": "ljus",
+      "deck": "D4.9"
+    },
+    "stanchezza": {
+      "p": "D4",
+      "sv": "trötthet",
+      "deck": "D4.7"
+    },
+    "vero": {
+      "p": "D4",
+      "sv": "sant",
+      "deck": "D4.10"
+    },
+    "spiaggia": {
+      "p": "D4",
+      "sv": "strand",
+      "deck": "D4.9"
+    },
+    "panchina": {
+      "p": "D4",
+      "sv": "bänk",
+      "deck": "D4.7"
+    },
+    "riso": {
+      "p": "D3",
+      "sv": "skrattat",
+      "note": "ridere → riso · ha riso = skrattade",
+      "deck": "D3.11"
+    },
+    "mano": {
+      "p": "D4",
+      "sv": "hand",
+      "note": "la mano — feminin trots -o",
+      "deck": "D4.4"
+    },
+    "voce": {
+      "p": "D4",
+      "sv": "röst",
+      "deck": "D4.4"
+    },
+    "faccia": {
+      "p": "D4",
+      "sv": "ansikte",
+      "deck": "D4.4"
+    },
+    "muro": {
+      "p": "D4",
+      "sv": "mur, vägg",
+      "deck": "D4.6"
+    },
+    "carta": {
+      "p": "D4",
+      "sv": "karta; papper",
+      "note": "här = la cartina, kartan",
+      "deck": "D4.7"
+    },
+    "parola": {
+      "p": "D4",
+      "sv": "ord",
+      "deck": "D4.7"
+    },
+    "aria": {
+      "p": "D4",
+      "sv": "luft",
+      "deck": "D4.9"
+    },
+    "finestrino": {
+      "p": "D4",
+      "sv": "sidoruta, fönster (i bil, tåg)",
+      "deck": "D4.7"
+    },
+    "ragione": {
+      "p": "D4",
+      "sv": "rätt; skäl",
+      "note": "avere ragione = ha rätt",
+      "deck": "D4.7"
+    },
+    "errore": {
+      "p": "D4",
+      "sv": "misstag",
+      "deck": "D4.7"
+    },
+    "triste": {
+      "p": "D4",
+      "sv": "ledsen",
+      "deck": "D4.10"
+    },
+    "male": {
+      "p": "D4",
+      "sv": "ont, dåligt",
+      "note": "fare male = göra ont · stare male = må dåligt",
+      "deck": "D4.15"
+    },
+    "borsa": {
+      "p": "D4",
+      "sv": "väska",
+      "deck": "D4.7"
+    },
+    "tasca": {
+      "p": "D4",
+      "sv": "ficka",
+      "deck": "D4.7"
+    },
+    "volta": {
+      "p": "D4",
+      "sv": "gång",
+      "note": "questa volta = den här gången",
+      "deck": "D4.5"
+    },
+    "soffitto": {
+      "p": "D4",
+      "sv": "tak (inomhus)",
+      "deck": "D4.7"
+    },
+    "no": {
+      "p": "D1",
+      "sv": "nej, inte",
+      "note": "Io no = inte jag",
+      "deck": "D1.14"
+    },
+    "tu": {
+      "p": "D1",
+      "sv": "du",
+      "deck": "D1.3"
+    },
+    "va bene": {
+      "p": "D1",
+      "sv": "det går bra, okej",
+      "note": "fast fras",
+      "deck": "D1.11"
+    },
+    "primo": {
+      "p": "D3",
+      "sv": "första",
+      "note": "prim·o — maskulin · prima om en feminin sak: la prima sera",
+      "deck": "D3.3"
+    },
+    "lungo": {
+      "p": "D3",
+      "sv": "lång",
+      "note": "lung·o — maskulin · lunga om en feminin sak",
+      "deck": "D3.3"
+    },
+    "nord": {
+      "p": "D2",
+      "sv": "norr",
+      "note": "al nord = i norr",
+      "deck": "D2.10"
+    },
+    "scuola": {
+      "p": "D4",
+      "sv": "skola",
+      "deck": "D4.7"
+    },
+    "ponte": {
+      "p": "D4",
+      "sv": "bro",
+      "deck": "D4.6"
+    },
+    "dove": {
+      "p": "D1",
+      "sv": "var",
+      "note": "di dove sei? = var kommer du ifrån?",
+      "deck": "D1.8"
+    },
+    "dentro di me": {
+      "p": "D1",
+      "sv": "inom mig",
+      "deck": "D1.5"
+    },
+    "in piedi": {
+      "p": "D1",
+      "sv": "stående",
+      "note": "ordagrant: på fötter",
+      "deck": "D1.5"
+    },
+    "lo so": {
+      "p": "D1",
+      "sv": "jag vet (det)",
+      "note": "so = jag vet (sapere, oregelbundet)",
+      "deck": "D1.10"
+    },
+    "la mangio": {
+      "p": "D1",
+      "sv": "jag äter den",
+      "note": "la = den, om la cosa",
+      "deck": "D1.10"
+    },
+    "quello che": {
+      "p": "D1",
+      "sv": "det som",
+      "deck": "D1.7"
+    },
+    "capisce": {
+      "p": "D3",
+      "sv": "förstår",
+      "note": "cap·isce — capire: capisco, capisci, capisce",
+      "deck": "D3.8"
+    },
+    "passa": {
+      "p": "D3",
+      "sv": "räcker, ger",
+      "note": "pass·a — -a = han/hon (passare)",
+      "deck": "D3.7"
+    },
+    "chiuso": {
+      "p": "D3",
+      "sv": "stängt",
+      "note": "chiudere → chiuso · ha chiuso gli occhi = hon har blundat",
+      "deck": "D3.11"
+    },
+    "vicini": {
+      "p": "D3",
+      "sv": "nära",
+      "note": "vicin·i — plural av vicino",
+      "deck": "D3.3"
+    },
+    "piccoli": {
+      "p": "D3",
+      "sv": "små",
+      "note": "piccol·i — plural av piccolo",
+      "deck": "D3.3"
+    },
+    "stanco": {
+      "p": "D3",
+      "sv": "trött",
+      "note": "stanc·o — maskulin · stanca om en kvinna",
+      "deck": "D3.3"
+    },
+    "idea": {
+      "p": "D2",
+      "sv": "idé",
+      "deck": "D2.10"
+    },
+    "barista": {
+      "p": "D2",
+      "sv": "bartender",
+      "note": "-ista = den som arbetar med något",
+      "deck": "D2.9"
+    },
+    "chiosco": {
+      "p": "D4",
+      "sv": "kiosk",
+      "deck": "D4.7"
+    },
+    "angolo": {
+      "p": "D4",
+      "sv": "hörn",
+      "deck": "D4.6"
+    },
+    "ragazza": {
+      "p": "D4",
+      "sv": "tjej, ung kvinna",
+      "deck": "D4.3"
+    },
+    "festa": {
+      "p": "D4",
+      "sv": "fest, högtid",
+      "note": "la festa della mamma = mors dag",
+      "deck": "D4.5"
+    },
+    "terzo": {
+      "p": "D4",
+      "sv": "tredje",
+      "deck": "D4.12"
+    },
+    "acqua": {
+      "p": "D4",
+      "sv": "vatten",
+      "deck": "D4.8"
+    },
+    "dell'": {
+      "p": "D1",
+      "sv": "om, från",
+      "note": "di + l' · una canzone dell'estate = en sång om sommaren",
+      "deck": "D1.6"
+    },
+    "ad": {
+      "p": "D1",
+      "sv": "i, till",
+      "note": "a blir ad före vokal: ad agosto",
+      "deck": "D1.5"
+    },
+    "si vede": {
+      "p": "D1",
+      "sv": "syns, man ser",
+      "note": "si + verb = man: da qui si vede il ponte",
+      "deck": "D1.10"
+    },
+    "lo prendo": {
+      "p": "D1",
+      "sv": "jag tar den",
+      "note": "lo = den, om telefonen",
+      "deck": "D1.10"
+    },
+    "le dico": {
+      "p": "D1",
+      "sv": "säger till henne",
+      "note": "le = till henne",
+      "deck": "D1.10"
+    },
+    "gli dico": {
+      "p": "D1",
+      "sv": "säger till honom",
+      "note": "gli = till honom · dico = jag säger (dire)",
+      "deck": "D1.10"
+    },
+    "nostra": {
+      "p": "D1",
+      "sv": "vår",
+      "deck": "D1.3"
+    },
+    "nostre": {
+      "p": "D1",
+      "sv": "våra",
+      "note": "feminin plural: le nostre fotografie",
+      "deck": "D1.3"
+    },
+    "tutte": {
+      "p": "D3",
+      "sv": "alla",
+      "note": "tutt·e — feminin plural: le sedie sono tutte fuori",
+      "deck": "D3.3"
+    },
+    "tutta": {
+      "p": "D3",
+      "sv": "hela",
+      "note": "tutta la notte = hela natten",
+      "deck": "D3.3"
+    },
+    "da solo": {
+      "p": "D1",
+      "sv": "ensam, själv",
+      "deck": "D1.11"
+    },
+    "neanche": {
+      "p": "D1",
+      "sv": "inte heller",
+      "note": "e io neanche = och inte jag heller",
+      "deck": "D1.9"
+    },
+    "giù": {
+      "p": "D1",
+      "sv": "ner",
+      "note": "giù per la strada = nerför gatan",
+      "deck": "D1.9"
+    },
+    "di nuovo": {
+      "p": "D1",
+      "sv": "igen",
+      "deck": "D1.11"
+    },
+    "non so": {
+      "p": "D1",
+      "sv": "jag vet inte",
+      "note": "sapere · io so — en fast fras",
+      "deck": "D1.11"
+    },
+    "sto": {
+      "p": "D3",
+      "sv": "jag mår; jag är",
+      "note": "stare · sto bene = jag mår bra · sto tornando = jag är på väg hem",
+      "deck": "D3.10"
+    },
+    "pensa": {
+      "p": "D3",
+      "sv": "tänker",
+      "note": "pens·a — -a = han/hon (pensare)",
+      "deck": "D3.7"
+    },
+    "cantano": {
+      "p": "D3",
+      "sv": "de sjunger",
+      "note": "cant·ano — -ano = de (cantare)",
+      "deck": "D3.7"
+    },
+    "arriviamo": {
+      "p": "D3",
+      "sv": "vi kommer fram",
+      "note": "arriv·iamo — -iamo = vi (arrivare)",
+      "deck": "D3.7"
+    },
+    "cammino": {
+      "p": "D3",
+      "sv": "jag går",
+      "note": "cammin·o — -o = jag (camminare)",
+      "deck": "D3.7"
+    },
+    "beve": {
+      "p": "D3",
+      "sv": "dricker",
+      "note": "bev·e — -e = han/hon (bere)",
+      "deck": "D3.8"
+    },
+    "dormono": {
+      "p": "D3",
+      "sv": "de sover",
+      "note": "dorm·ono — -ono = de (dormire)",
+      "deck": "D3.8"
+    },
+    "mi siedo": {
+      "p": "D3",
+      "sv": "jag sätter mig",
+      "note": "sedersi — oregelbundet: mi siedo, ti siedi, si siede",
+      "deck": "D3.13"
+    },
+    "ti ricordi": {
+      "p": "D3",
+      "sv": "minns du",
+      "note": "ricordarsi · ti ricordi? = minns du?",
+      "deck": "D3.13"
+    },
+    "ho lasciato": {
+      "p": "D3",
+      "sv": "jag har lämnat",
+      "note": "lasciare → lasciato",
+      "deck": "D3.11"
+    },
+    "bianche": {
+      "p": "D3",
+      "sv": "vita",
+      "note": "bianch·e — feminin plural av bianco · h:et behåller k-ljudet",
+      "deck": "D3.3"
+    },
+    "brutta": {
+      "p": "D3",
+      "sv": "ful",
+      "note": "brutt·a — feminin av brutto",
+      "deck": "D3.3"
+    },
+    "enorme": {
+      "p": "D2",
+      "sv": "enorm",
+      "deck": "D2.10"
+    },
+    "felice": {
+      "p": "D4",
+      "sv": "lycklig, glad",
+      "deck": "D4.10"
+    },
+    "accese": {
+      "p": "D3",
+      "sv": "tända",
+      "note": "acces·e — feminin plural av acceso",
+      "deck": "D3.11"
+    },
+    "tavoli": {
+      "p": "D3",
+      "sv": "bord",
+      "note": "tavol·i — plural av tavolo",
+      "deck": "D3.2"
+    },
+    "sedie": {
+      "p": "D3",
+      "sv": "stolar",
+      "note": "sedi·e — plural av sedia",
+      "deck": "D3.2"
+    },
+    "gradini": {
+      "p": "D3",
+      "sv": "trappsteg",
+      "note": "gradin·i — plural av gradino",
+      "deck": "D3.2"
+    },
+    "scale": {
+      "p": "D3",
+      "sv": "trappa",
+      "note": "le scale = trappan — alltid plural",
+      "deck": "D3.2"
+    },
+    "campi": {
+      "p": "D3",
+      "sv": "fält",
+      "note": "camp·i — plural av campo",
+      "deck": "D3.2"
+    },
+    "fotografie": {
+      "p": "D3",
+      "sv": "fotografier",
+      "note": "fotografi·e — plural av fotografia",
+      "deck": "D3.2"
+    },
+    "maglietta": {
+      "p": "D4",
+      "sv": "T-shirt",
+      "deck": "D4.7"
+    },
+    "zaino": {
+      "p": "D4",
+      "sv": "ryggsäck",
+      "deck": "D4.7"
+    },
+    "marciapiede": {
+      "p": "D4",
+      "sv": "trottoar",
+      "deck": "D4.6"
+    },
+    "fiume": {
+      "p": "D4",
+      "sv": "flod",
+      "deck": "D4.9"
+    },
+    "futuro": {
+      "p": "D2",
+      "sv": "framtid",
+      "note": "future → futuro",
+      "deck": "D2.13"
+    },
+    "pioggia": {
+      "p": "D4",
+      "sv": "regn",
+      "deck": "D4.9"
+    },
+    "stanza": {
+      "p": "D4",
+      "sv": "rum",
+      "deck": "D4.7"
+    },
+    "colpa": {
+      "p": "D4",
+      "sv": "fel, skuld",
+      "note": "non è colpa mia = det är inte mitt fel",
+      "deck": "D4.10"
+    },
+    "undici": {
+      "p": "D4",
+      "sv": "elva",
+      "deck": "D4.12"
+    },
+    "quaranta": {
+      "p": "D4",
+      "sv": "fyrtio",
+      "deck": "D4.12"
+    },
+    "parcheggiato": {
+      "p": "D3",
+      "sv": "parkerat",
+      "note": "parcheggiare → parcheggiato",
+      "deck": "D3.11"
+    },
+    "servizio": {
+      "p": "D2",
+      "sv": "service",
+      "note": "stazione di servizio = bensinstation",
+      "deck": "D2.10"
+    },
+    "sappiamo": {
+      "p": "D3",
+      "sv": "vi vet",
+      "note": "sapere — so, sai, sa, sappiamo",
+      "deck": "D3.10"
+    },
+    "dormiamo": {
+      "p": "D3",
+      "sv": "sover",
+      "note": "dorm·iamo — -iamo = vi (dormire)",
+      "deck": "D3.8"
+    },
+    "bere": {
+      "p": "D3",
+      "sv": "att dricka",
+      "note": "qualcosa da bere = något att dricka",
+      "deck": "D3.4"
+    },
+    "messo": {
+      "p": "D3",
+      "sv": "stoppat, lagt",
+      "note": "mettere → messo",
+      "deck": "D3.11"
+    },
+    "euro": {
+      "p": "D4",
+      "sv": "euro",
+      "note": "böjs inte: due euro",
+      "deck": "D4.12"
+    },
+    "macchinetta": {
+      "p": "D4",
+      "sv": "automat",
+      "note": "macchina + -etta = liten maskin",
+      "deck": "D4.7"
+    },
+    "mangiato": {
+      "p": "D3",
+      "sv": "ätit",
+      "note": "mangiare → mangiato",
+      "deck": "D3.11"
+    },
+    "soldi": {
+      "p": "D4",
+      "sv": "pengar",
+      "note": "alltid plural: i soldi",
+      "deck": "D4.7"
+    },
+    "provato": {
+      "p": "D3",
+      "sv": "försökt",
+      "note": "provare → provato · ci ho provato = jag har försökt",
+      "deck": "D3.11"
+    },
+    "comprato": {
+      "p": "D3",
+      "sv": "köpt",
+      "note": "comprare → comprato",
+      "deck": "D3.11"
+    },
+    "sbagliata": {
+      "p": "D3",
+      "sv": "fel",
+      "note": "sbagliat·a — feminin · la cosa sbagliata = fel sak",
+      "deck": "D3.3"
+    },
+    "allontanato": {
+      "p": "D3",
+      "sv": "gått en bit bort",
+      "note": "si è allontanato = han har gått en bit bort (allontanarsi)",
+      "deck": "D3.12"
+    },
+    "là": {
+      "p": "D1",
+      "sv": "där",
+      "note": "là dove = där där",
+      "deck": "D1.9"
+    },
+    "tono": {
+      "p": "D4",
+      "sv": "ton, tonfall",
+      "deck": "D4.7"
+    },
+    "camionista": {
+      "p": "D2",
+      "sv": "lastbilschaufför",
+      "note": "camion + -ista",
+      "deck": "D2.9"
+    },
+    "nessun": {
+      "p": "D1",
+      "sv": "inget, ingen",
+      "note": "nessun messaggio = inget meddelande",
+      "deck": "D1.3"
+    },
+    "altrove": {
+      "p": "D1",
+      "sv": "någon annanstans",
+      "note": "guardare altrove = titta bort",
+      "deck": "D1.9"
+    },
+    "piazzola": {
+      "p": "D4",
+      "sv": "rastficka",
+      "note": "liten plats vid vägen där man kan stanna",
+      "deck": "D4.6"
+    },
+    "seduto": {
+      "p": "D3",
+      "sv": "sittande",
+      "note": "sedersi → seduto · sono seduto = jag sitter",
+      "deck": "D3.11"
+    },
+    "cofano": {
+      "p": "D4",
+      "sv": "motorhuv",
+      "deck": "D4.7"
+    },
+    "cartina": {
+      "p": "D4",
+      "sv": "karta",
+      "note": "carta + -ina",
+      "deck": "D4.7"
+    },
+    "biglietti": {
+      "p": "D3",
+      "sv": "biljetter",
+      "note": "bigliett·i — plural av il biglietto",
+      "deck": "D3.2"
+    },
+    "stato": {
+      "p": "D3",
+      "sv": "varit",
+      "note": "essere → stato · sono stato io = det var jag",
+      "deck": "D3.12"
+    },
+    "comprare": {
+      "p": "D3",
+      "sv": "att köpa",
+      "deck": "D3.4"
+    },
+    "traghetto": {
+      "p": "D4",
+      "sv": "färja",
+      "note": "färjan till Sicilien går över sundet vid Messina",
+      "deck": "D4.6"
+    },
+    "scelto": {
+      "p": "D3",
+      "sv": "valt",
+      "note": "scegliere → scelto",
+      "deck": "D3.11"
+    },
+    "aspettato": {
+      "p": "D3",
+      "sv": "väntat",
+      "note": "aspettare → aspettato",
+      "deck": "D3.11"
+    },
+    "risposte": {
+      "p": "D3",
+      "sv": "svar",
+      "note": "rispost·e — plural av la risposta",
+      "deck": "D3.2"
+    },
+    "pensavo": {
+      "p": "D3",
+      "sv": "jag trodde, tänkte",
+      "note": "pens·avo — -avo = jag (pensare)",
+      "deck": "D3.14"
+    },
+    "volevano": {
+      "p": "D3",
+      "sv": "de ville",
+      "note": "vol·evano — -evano = de (volere)",
+      "deck": "D3.14"
+    },
+    "bellissima": {
+      "p": "D3",
+      "sv": "jättefin",
+      "note": "bella + -issima",
+      "deck": "D3.3"
+    },
+    "laggiù": {
+      "p": "D1",
+      "sv": "där borta, där nere",
+      "deck": "D1.9"
+    },
+    "guardrail": {
+      "p": "D4",
+      "sv": "vägräcke",
+      "note": "lånord från engelskan",
+      "deck": "D4.6"
+    },
+    "valle": {
+      "p": "D4",
+      "sv": "dal",
+      "deck": "D4.9"
+    },
+    "buia": {
+      "p": "D3",
+      "sv": "mörk",
+      "note": "bui·a — feminin av buio",
+      "deck": "D3.3"
+    },
+    "abitavamo": {
+      "p": "D3",
+      "sv": "vi bodde",
+      "note": "abit·avamo — -avamo = vi (abitare)",
+      "deck": "D3.14"
+    },
+    "sapeva": {
+      "p": "D3",
+      "sv": "han visste",
+      "note": "sap·eva — -eva = han/hon (sapere)",
+      "deck": "D3.14"
+    },
+    "argomento": {
+      "p": "D2",
+      "sv": "ämne",
+      "note": "cambiare argomento = byta ämne",
+      "deck": "D2.7"
+    },
+    "organizzato": {
+      "p": "D3",
+      "sv": "ordnat",
+      "note": "organizzare → organizzato",
+      "deck": "D3.11"
+    },
+    "dicono": {
+      "p": "D3",
+      "sv": "de säger",
+      "note": "dire — dico, dici, dice, dicono",
+      "deck": "D3.10"
+    },
+    "volevo": {
+      "p": "D3",
+      "sv": "jag ville",
+      "note": "vol·evo — -evo = jag (volere)",
+      "deck": "D3.14"
+    },
+    "salvare": {
+      "p": "D3",
+      "sv": "att rädda",
+      "deck": "D3.4"
+    },
+    "stava": {
+      "p": "D3",
+      "sv": "höll på",
+      "note": "st·ava — stare i imperfetto · stava cambiando = höll på att förändras",
+      "deck": "D3.14"
+    },
+    "cambiando": {
+      "p": "D3",
+      "sv": "förändras",
+      "note": "gerundium av cambiare: -ando",
+      "deck": "D3.18"
+    },
+    "trovare": {
+      "p": "D3",
+      "sv": "att hitta, finna",
+      "deck": "D3.4"
+    },
+    "preso": {
+      "p": "D3",
+      "sv": "tagit",
+      "note": "prendere → preso",
+      "deck": "D3.11"
+    },
+    "uscita": {
+      "p": "D4",
+      "sv": "avfart; utgång",
+      "note": "av uscire = gå ut",
+      "deck": "D4.6"
+    },
+    "periferia": {
+      "p": "D4",
+      "sv": "förort",
+      "deck": "D4.6"
+    },
+    "conosciamo": {
+      "p": "D3",
+      "sv": "känner",
+      "note": "conosc·iamo — -iamo = vi (conoscere)",
+      "deck": "D3.8"
+    },
+    "programma": {
+      "p": "D4",
+      "sv": "plan, program",
+      "note": "il programma — maskulin trots -a",
+      "deck": "D4.7"
+    },
+    "palazzi": {
+      "p": "D3",
+      "sv": "hus, byggnader",
+      "note": "palazz·i — plural av il palazzo",
+      "deck": "D3.2"
+    },
+    "supermercato": {
+      "p": "D4",
+      "sv": "mataffär",
+      "deck": "D4.6"
+    },
+    "chiesa": {
+      "p": "D4",
+      "sv": "kyrka",
+      "deck": "D4.6"
+    },
+    "aperto": {
+      "p": "D3",
+      "sv": "öppen",
+      "note": "apert·o — maskulin",
+      "deck": "D3.3"
+    },
+    "bianca": {
+      "p": "D4",
+      "sv": "vit",
+      "note": "bianc·a — feminin av bianco",
+      "deck": "D4.11"
+    },
+    "passare": {
+      "p": "D3",
+      "sv": "att passera",
+      "note": "guarda passare le macchine = ser bilarna passera",
+      "deck": "D3.4"
+    },
+    "macchine": {
+      "p": "D3",
+      "sv": "bilar",
+      "note": "macchin·e — plural av la macchina",
+      "deck": "D3.2"
+    },
+    "decidiamo": {
+      "p": "D3",
+      "sv": "bestämmer",
+      "note": "decid·iamo — -iamo = vi (decidere)",
+      "deck": "D3.8"
+    },
+    "vera": {
+      "p": "D3",
+      "sv": "verklig, sann",
+      "note": "ver·a — feminin av vero",
+      "deck": "D3.3"
+    },
+    "ordiniamo": {
+      "p": "D3",
+      "sv": "beställer",
+      "note": "ordin·iamo — -iamo = vi (ordinare)",
+      "deck": "D3.7"
+    },
+    "partita": {
+      "p": "D4",
+      "sv": "match",
+      "note": "una partita di calcio = en fotbollsmatch",
+      "deck": "D4.7"
+    },
+    "segue": {
+      "p": "D3",
+      "sv": "följer",
+      "note": "segu·e — -e = han/hon (seguire)",
+      "deck": "D3.8"
+    },
+    "filmo": {
+      "p": "D3",
+      "sv": "filmar",
+      "note": "film·o — -o = jag (filmare)",
+      "deck": "D3.7"
+    },
+    "scrostato": {
+      "p": "D3",
+      "sv": "med flagnande puts",
+      "note": "un muro scrostato = en mur där putsen faller av",
+      "deck": "D3.3"
+    },
+    "onesto": {
+      "p": "D3",
+      "sv": "ärlig",
+      "deck": "D3.3"
+    },
+    "cartolina": {
+      "p": "D4",
+      "sv": "vykort",
+      "deck": "D4.7"
+    },
+    "immaginavo": {
+      "p": "D3",
+      "sv": "jag föreställde mig",
+      "note": "immagin·avo — -avo = jag (immaginare)",
+      "deck": "D3.14"
+    },
+    "esiste": {
+      "p": "D3",
+      "sv": "finns",
+      "note": "esist·e — -e = han/hon (esistere)",
+      "deck": "D3.8"
+    },
+    "motore": {
+      "p": "D4",
+      "sv": "motor",
+      "deck": "D4.7"
+    },
+    "spento": {
+      "p": "D3",
+      "sv": "avstängd, släckt",
+      "note": "spegnere → spento · motsats: acceso",
+      "deck": "D3.11"
+    },
+    "prova": {
+      "p": "D3",
+      "sv": "försöker",
+      "note": "prov·a — -a = han/hon (provare)",
+      "deck": "D3.7"
+    },
+    "aprire": {
+      "p": "D3",
+      "sv": "att öppna",
+      "deck": "D3.4"
+    },
+    "bevuto": {
+      "p": "D3",
+      "sv": "druckit",
+      "note": "bere → bevuto",
+      "deck": "D3.11"
+    },
+    "muoversi": {
+      "p": "D3",
+      "sv": "att röra sig",
+      "note": "muovere + si",
+      "deck": "D3.13"
+    },
+    "colore": {
+      "p": "D4",
+      "sv": "färg",
+      "deck": "D4.11"
+    },
+    "arrivando": {
+      "p": "D3",
+      "sv": "på väg",
+      "note": "sta arrivando = är på väg: stare + gerundium",
+      "deck": "D3.18"
+    },
+    "temporale": {
+      "p": "D4",
+      "sv": "åskväder",
+      "deck": "D4.9"
+    },
+    "alzarci": {
+      "p": "D3",
+      "sv": "att resa oss",
+      "note": "alzarsi → alzarci = resa oss",
+      "deck": "D3.13"
+    },
+    "urliamo": {
+      "p": "D3",
+      "sv": "skriker",
+      "note": "url·iamo — -iamo = vi (urlare)",
+      "deck": "D3.7"
+    },
+    "conosce": {
+      "p": "D3",
+      "sv": "känner till",
+      "note": "conosc·e — -e = han/hon (conoscere)",
+      "deck": "D3.8"
+    },
+    "chiaro": {
+      "p": "D3",
+      "sv": "klar, tydlig",
+      "deck": "D3.3"
+    },
+    "invitato": {
+      "p": "D3",
+      "sv": "bjudit",
+      "note": "invitare → invitato",
+      "deck": "D3.11"
+    },
+    "saliamo": {
+      "p": "D3",
+      "sv": "vi går upp",
+      "note": "salire — salgo, sali, sale, saliamo",
+      "deck": "D3.10"
+    },
+    "bottiglia": {
+      "p": "D4",
+      "sv": "flaska",
+      "deck": "D4.8"
+    },
+    "entriamo": {
+      "p": "D3",
+      "sv": "går in",
+      "note": "entr·iamo — -iamo = vi (entrare)",
+      "deck": "D3.7"
+    },
+    "balla": {
+      "p": "D3",
+      "sv": "dansar",
+      "note": "ball·a — -a = han/hon (ballare)",
+      "deck": "D3.7"
+    },
+    "neanch'io": {
+      "p": "D1",
+      "sv": "inte jag heller",
+      "note": "neanche + io",
+      "deck": "D1.11"
+    },
+    "qualcun altro": {
+      "p": "D1",
+      "sv": "någon annan",
+      "note": "la festa di qualcun altro = någon annans fest",
+      "deck": "D1.11"
+    },
+    "dormito": {
+      "p": "D3",
+      "sv": "sovit",
+      "note": "dormire → dormito",
+      "deck": "D3.11"
+    },
+    "nell'": {
+      "p": "D1",
+      "sv": "i",
+      "note": "in + l' · nell'altra stanza = i det andra rummet",
+      "deck": "D1.6"
+    },
+    "mattino": {
+      "p": "D4",
+      "sv": "morgon",
+      "note": "al mattino = på morgonen",
+      "deck": "D4.5"
+    },
+    "aveva": {
+      "p": "D3",
+      "sv": "hon hade",
+      "note": "av·eva — -eva = han/hon (avere)",
+      "deck": "D3.14"
+    },
+    "rossi": {
+      "p": "D4",
+      "sv": "röda",
+      "note": "ross·i — plural av rosso",
+      "deck": "D4.11"
+    },
+    "guardava": {
+      "p": "D3",
+      "sv": "hon tittade",
+      "note": "guard·ava — -ava = han/hon (guardare)",
+      "deck": "D3.14"
+    },
+    "metteva": {
+      "p": "D3",
+      "sv": "hon lade",
+      "note": "mett·eva — -eva = han/hon (mettere) · mettere via = lägga undan",
+      "deck": "D3.14"
+    },
+    "riprendeva": {
+      "p": "D3",
+      "sv": "hon tog upp igen",
+      "note": "riprend·eva — ri- = igen (riprendere)",
+      "deck": "D3.14"
+    },
+    "aspettava": {
+      "p": "D3",
+      "sv": "hon väntade",
+      "note": "aspett·ava — -ava = han/hon (aspettare)",
+      "deck": "D3.14"
+    },
+    "arrivava": {
+      "p": "D3",
+      "sv": "kom",
+      "note": "arriv·ava — -ava = han/hon/den (arrivare)",
+      "deck": "D3.14"
+    },
+    "pranzo": {
+      "p": "D4",
+      "sv": "lunch",
+      "note": "a pranzo = vid lunchen",
+      "deck": "D4.8"
+    },
+    "battuta": {
+      "p": "D4",
+      "sv": "skämt",
+      "note": "fare una battuta = dra ett skämt",
+      "deck": "D4.7"
+    },
+    "andati": {
+      "p": "D3",
+      "sv": "gått",
+      "note": "andare → andati, plural med essere",
+      "deck": "D3.12"
+    },
+    "rimasta": {
+      "p": "D3",
+      "sv": "stannat kvar",
+      "note": "rimanere → rimasta, feminin med essere",
+      "deck": "D3.12"
+    },
+    "bussato": {
+      "p": "D3",
+      "sv": "knackat",
+      "note": "bussare → bussato",
+      "deck": "D3.11"
+    },
+    "chiederle": {
+      "p": "D3",
+      "sv": "att fråga henne",
+      "note": "chiedere + le",
+      "deck": "D3.9"
+    },
+    "voleva": {
+      "p": "D3",
+      "sv": "hon ville",
+      "note": "vol·eva — -eva = han/hon (volere)",
+      "deck": "D3.14"
+    },
+    "girata": {
+      "p": "D3",
+      "sv": "vänt mig om",
+      "note": "mi sono girata = jag vände mig om (girarsi), feminin",
+      "deck": "D3.12"
+    },
+    "guardare": {
+      "p": "D3",
+      "sv": "att titta",
+      "deck": "D3.4"
+    },
+    "mezzogiorno": {
+      "p": "D4",
+      "sv": "middag, klockan tolv",
+      "note": "mezzo + giorno · också: södra Italien",
+      "deck": "D4.5"
+    },
+    "esattamente": {
+      "p": "D2",
+      "sv": "exakt, precis",
+      "note": "esatto + -mente",
+      "deck": "D2.12"
+    },
+    "ombra": {
+      "p": "D4",
+      "sv": "skugga",
+      "deck": "D4.9"
+    },
+    "nessuna": {
+      "p": "D1",
+      "sv": "ingen",
+      "note": "da nessuna parte = ingenstans",
+      "deck": "D1.3"
+    },
+    "secchi": {
+      "p": "D3",
+      "sv": "torra",
+      "note": "secch·i — plural av secco",
+      "deck": "D3.3"
+    },
+    "metà": {
+      "p": "D4",
+      "sv": "hälft, mitt",
+      "note": "a metà = halvvägs",
+      "deck": "D4.12"
+    },
+    "sapere": {
+      "p": "D3",
+      "sv": "att veta",
+      "deck": "D3.4"
+    },
+    "punto": {
+      "p": "D4",
+      "sv": "punkt, plats",
+      "deck": "D4.6"
+    },
+    "annuisce": {
+      "p": "D3",
+      "sv": "nickar",
+      "note": "annuisc·e — -e = han/hon (annuire)",
+      "deck": "D3.8"
+    },
+    "orizzonte": {
+      "p": "D4",
+      "sv": "horisont",
+      "deck": "D4.9"
+    },
+    "sentire": {
+      "p": "D3",
+      "sv": "att känna",
+      "deck": "D3.4"
+    },
+    "petto": {
+      "p": "D4",
+      "sv": "bröst",
+      "deck": "D4.4"
+    },
+    "qualcos'altro": {
+      "p": "D1",
+      "sv": "något annat",
+      "note": "qualcosa + altro",
+      "deck": "D1.11"
+    },
+    "usciti": {
+      "p": "D3",
+      "sv": "gått ut",
+      "note": "uscire → usciti, plural med essere",
+      "deck": "D3.12"
+    },
+    "rimasti": {
+      "p": "D3",
+      "sv": "stannat kvar",
+      "note": "rimanere → rimasti, plural med essere",
+      "deck": "D3.12"
+    },
+    "volante": {
+      "p": "D4",
+      "sv": "ratt",
+      "note": "al volante = vid ratten",
+      "deck": "D4.7"
+    },
+    "cambio": {
+      "p": "D3",
+      "sv": "byter",
+      "note": "cambi·o — -o = jag (cambiare)",
+      "deck": "D3.7"
+    },
+    "fingere": {
+      "p": "D3",
+      "sv": "att låtsas",
+      "deck": "D3.4"
+    },
+    "scappi": {
+      "p": "D3",
+      "sv": "flyr",
+      "note": "scapp·i — -i = du (scappare)",
+      "deck": "D3.7"
+    },
+    "peggio": {
+      "p": "D1",
+      "sv": "värre",
+      "note": "motsats: meglio",
+      "deck": "D1.9"
+    },
+    "importa": {
+      "p": "D3",
+      "sv": "spelar roll",
+      "note": "import·a — -a = han/hon (importare)",
+      "deck": "D3.7"
+    },
+    "scappo": {
+      "p": "D3",
+      "sv": "flyr",
+      "note": "scapp·o — -o = jag (scappare)",
+      "deck": "D3.7"
+    },
+    "fanno": {
+      "p": "D3",
+      "sv": "de gör",
+      "note": "fare — faccio, fai, fa, fanno",
+      "deck": "D3.10"
+    },
+    "finta": {
+      "p": "D4",
+      "sv": "låtsas",
+      "note": "fare finta di = låtsas",
+      "deck": "D4.7"
+    },
+    "punizione": {
+      "p": "D2",
+      "sv": "straff",
+      "note": "-zione: punizione",
+      "deck": "D2.1"
+    },
+    "serve": {
+      "p": "D3",
+      "sv": "behövs",
+      "note": "serv·e — -e = han/hon (servire)",
+      "deck": "D3.8"
+    },
+    "negozi": {
+      "p": "D3",
+      "sv": "affärer",
+      "note": "negoz·i — plural av il negozio",
+      "deck": "D3.2"
+    },
+    "entrare": {
+      "p": "D3",
+      "sv": "att gå in",
+      "deck": "D3.4"
+    },
+    "scrivere": {
+      "p": "D3",
+      "sv": "att skriva",
+      "deck": "D3.4"
+    },
+    "trovato": {
+      "p": "D3",
+      "sv": "hittat",
+      "note": "trovare → trovato",
+      "deck": "D3.11"
+    },
+    "rimasto": {
+      "p": "D3",
+      "sv": "stannat kvar",
+      "note": "rimanere → rimasto · sono rimasto lì = jag satt kvar där",
+      "deck": "D3.12"
+    },
+    "pensare": {
+      "p": "D3",
+      "sv": "att tänka",
+      "note": "pensare a = tänka på",
+      "deck": "D3.4"
+    },
+    "preciso": {
+      "p": "D3",
+      "sv": "särskild, exakt",
+      "note": "niente di preciso = inget särskilt",
+      "deck": "D3.3"
+    },
+    "stare": {
+      "p": "D3",
+      "sv": "att vara",
+      "note": "stare da solo = vara ensam · stare con = vara med",
+      "deck": "D3.4"
+    },
+    "camminato": {
+      "p": "D3",
+      "sv": "gått",
+      "note": "camminare → camminato",
+      "deck": "D3.11"
+    },
+    "finché": {
+      "p": "D1",
+      "sv": "tills",
+      "deck": "D1.7"
+    },
+    "salito": {
+      "p": "D3",
+      "sv": "gått upp",
+      "note": "salire → salito, med essere",
+      "deck": "D3.12"
+    },
+    "riva": {
+      "p": "D4",
+      "sv": "strand, kaj",
+      "note": "sulla riva = vid vattnet",
+      "deck": "D4.9"
+    },
+    "c'era": {
+      "p": "D1",
+      "sv": "det fanns, där var",
+      "note": "c'è i imperfetto",
+      "deck": "D1.12"
+    },
+    "camminava": {
+      "p": "D3",
+      "sv": "han gick",
+      "note": "cammin·ava — -ava = han/hon (camminare)",
+      "deck": "D3.14"
+    },
+    "chiamato": {
+      "p": "D3",
+      "sv": "ropat på",
+      "note": "chiamare → chiamato",
+      "deck": "D3.11"
+    },
+    "cercato": {
+      "p": "D3",
+      "sv": "letat efter",
+      "note": "cercare → cercato",
+      "deck": "D3.11"
+    },
+    "gruppo": {
+      "p": "D4",
+      "sv": "grupp",
+      "deck": "D4.3"
+    },
+    "deve": {
+      "p": "D3",
+      "sv": "måste",
+      "note": "dovere — devo, devi, deve",
+      "deck": "D3.10"
+    },
+    "rompersi": {
+      "p": "D3",
+      "sv": "att gå sönder",
+      "note": "rompere + si",
+      "deck": "D3.13"
+    },
+    "capire": {
+      "p": "D3",
+      "sv": "att förstå",
+      "deck": "D3.4"
+    },
+    "degli": {
+      "p": "D1",
+      "sv": "än, av",
+      "note": "di + gli · prima degli altri = före de andra",
+      "deck": "D1.6"
+    },
+    "necessario": {
+      "p": "D2",
+      "sv": "nödvändig",
+      "note": "-ario = -är: necessario",
+      "deck": "D2.10"
+    },
+    "tornano": {
+      "p": "D3",
+      "sv": "kommer tillbaka",
+      "note": "torn·ano — -ano = de (tornare)",
+      "deck": "D3.7"
+    },
+    "domande": {
+      "p": "D3",
+      "sv": "frågor",
+      "note": "domand·e — plural av la domanda",
+      "deck": "D3.2"
+    },
+    "com'è": {
+      "p": "D1",
+      "sv": "hur det",
+      "note": "come + è · com'è andata = hur det har gått",
+      "deck": "D1.8"
+    },
+    "siedono": {
+      "p": "D3",
+      "sv": "de sätter sig",
+      "note": "sedersi — mi siedo, ti siedi, si siede, si siedono",
+      "deck": "D3.10"
+    },
+    "fame": {
+      "p": "D4",
+      "sv": "hunger",
+      "note": "avere fame = vara hungrig",
+      "deck": "D4.8"
+    },
+    "ripara": {
+      "p": "D3",
+      "sv": "lagas",
+      "note": "ripar·a — -a = han/hon (riparare)",
+      "deck": "D3.7"
+    },
+    "alcune": {
+      "p": "D1",
+      "sv": "vissa, några",
+      "note": "feminin plural av alcuno",
+      "deck": "D1.3"
+    },
+    "riparano": {
+      "p": "D3",
+      "sv": "lagas",
+      "note": "ripar·ano — -ano = de (riparare)",
+      "deck": "D3.7"
+    },
+    "vende": {
+      "p": "D3",
+      "sv": "säljer",
+      "note": "vend·e — -e = han/hon (vendere)",
+      "deck": "D3.8"
+    },
+    "granite": {
+      "p": "D4",
+      "sv": "granita, krossis med smak",
+      "note": "granit·e — plural av la granita",
+      "deck": "D4.8"
+    },
+    "ombrelloni": {
+      "p": "D3",
+      "sv": "parasoller",
+      "note": "ombrellon·i — plural av l'ombrellone, stort ombrello",
+      "deck": "D3.2"
+    },
+    "sabbia": {
+      "p": "D4",
+      "sv": "sand",
+      "deck": "D4.9"
+    },
+    "migliore": {
+      "p": "D3",
+      "sv": "bättre, bäst",
+      "note": "il posto migliore = den bästa platsen",
+      "deck": "D3.3"
+    },
+    "scalda": {
+      "p": "D3",
+      "sv": "värmer",
+      "note": "scald·a — -a = han/hon (scaldare)",
+      "deck": "D3.7"
+    },
+    "uguale": {
+      "p": "D3",
+      "sv": "lika, likadan",
+      "note": "fredda uguale = lika kall",
+      "deck": "D3.3"
+    },
+    "piedi": {
+      "p": "D3",
+      "sv": "fötter",
+      "note": "pied·i — plural av il piede",
+      "deck": "D3.2"
+    },
+    "manca": {
+      "p": "D3",
+      "sv": "fattas, saknas",
+      "note": "manc·a — -a = han/hon (mancare)",
+      "deck": "D3.7"
+    },
+    "seduti": {
+      "p": "D3",
+      "sv": "sittande",
+      "note": "sedut·i — plural av seduto",
+      "deck": "D3.11"
+    },
+    "anch'io": {
+      "p": "D1",
+      "sv": "jag också",
+      "note": "anche + io",
+      "deck": "D1.11"
+    },
+    "morte": {
+      "p": "D4",
+      "sv": "död",
+      "deck": "D4.7"
+    },
+    "normali": {
+      "p": "D2",
+      "sv": "vanliga",
+      "note": "normal·i — plural av normale",
+      "deck": "D2.3"
+    },
+    "diventare": {
+      "p": "D3",
+      "sv": "att bli",
+      "deck": "D3.4"
+    },
+    "adulto": {
+      "p": "D4",
+      "sv": "vuxen",
+      "deck": "D4.3"
+    },
+    "coraggioso": {
+      "p": "D2",
+      "sv": "modig",
+      "note": "coraggio + -oso",
+      "deck": "D2.4"
+    },
+    "mentire": {
+      "p": "D3",
+      "sv": "att ljuga",
+      "deck": "D3.4"
+    },
+    "sembri": {
+      "p": "D3",
+      "sv": "verkar",
+      "note": "sembr·i — -i = du (sembrare)",
+      "deck": "D3.7"
+    },
+    "problema": {
+      "p": "D4",
+      "sv": "problem",
+      "note": "il problema — maskulin trots -a",
+      "deck": "D4.7"
+    },
+    "pesa": {
+      "p": "D3",
+      "sv": "väger, är tung",
+      "note": "pes·a — -a = han/hon (pesare)",
+      "deck": "D3.7"
+    },
+    "avermi": {
+      "p": "D3",
+      "sv": "att ha … mig",
+      "note": "avere + mi · grazie di avermi ascoltato = tack för att du lyssnade på mig",
+      "deck": "D3.9"
+    },
+    "ascoltato": {
+      "p": "D3",
+      "sv": "lyssnat",
+      "note": "ascoltare → ascoltato",
+      "deck": "D3.11"
+    },
+    "appunto": {
+      "p": "D1",
+      "sv": "just det, precis",
+      "deck": "D1.14"
+    },
+    "lampadine": {
+      "p": "D3",
+      "sv": "glödlampor",
+      "note": "lampadin·e — plural av la lampadina",
+      "deck": "D3.2"
+    },
+    "inizio": {
+      "p": "D4",
+      "sv": "början",
+      "note": "all'inizio = i början",
+      "deck": "D4.5"
+    },
+    "onestamente": {
+      "p": "D2",
+      "sv": "ärligt talat",
+      "note": "onesto + -mente",
+      "deck": "D2.12"
+    },
+    "metti": {
+      "p": "D3",
+      "sv": "ställer, lägger",
+      "note": "mett·i — -i = du (mettere)",
+      "deck": "D3.8"
+    },
+    "accordo": {
+      "p": "D4",
+      "sv": "överenskommelse",
+      "note": "d'accordo = överens",
+      "deck": "D4.7"
+    },
+    "vogliamo": {
+      "p": "D3",
+      "sv": "vi vill",
+      "note": "volere — voglio, vuoi, vuole, vogliamo",
+      "deck": "D3.10"
+    },
+    "incrocio": {
+      "p": "D4",
+      "sv": "korsning",
+      "deck": "D4.6"
+    },
+    "profondo": {
+      "p": "D3",
+      "sv": "djup",
+      "note": "nel profondo sud = långt nere i södern",
+      "deck": "D3.3"
+    },
+    "dito": {
+      "p": "D4",
+      "sv": "finger",
+      "deck": "D4.4"
+    },
+    "protesta": {
+      "p": "D3",
+      "sv": "protesterar",
+      "note": "protest·a — -a = han/hon (protestare)",
+      "deck": "D3.7"
+    },
+    "direzione": {
+      "p": "D2",
+      "sv": "riktning",
+      "note": "-zione: direzione",
+      "deck": "D2.1"
+    },
+    "meta": {
+      "p": "D4",
+      "sv": "mål",
+      "note": "slutet på en resa",
+      "deck": "D4.6"
+    },
+    "diciamo": {
+      "p": "D3",
+      "sv": "vi säger",
+      "note": "dire — dico, dici, dice, diciamo",
+      "deck": "D3.10"
+    },
+    "alta": {
+      "p": "D3",
+      "sv": "hög",
+      "note": "ad alta voce = högt, med hög röst",
+      "deck": "D3.3"
+    },
+    "saperlo": {
+      "p": "D3",
+      "sv": "att veta det",
+      "note": "sapere + lo",
+      "deck": "D3.9"
+    },
+    "trasferisce": {
+      "p": "D3",
+      "sv": "flyttar",
+      "note": "si trasferisce = hon flyttar (trasferirsi)",
+      "deck": "D3.13"
+    },
+    "decisa": {
+      "p": "D3",
+      "sv": "bestämd",
+      "note": "decidere → deciso/decisa",
+      "deck": "D3.11"
+    },
+    "litigio": {
+      "p": "D4",
+      "sv": "bråk",
+      "deck": "D4.7"
+    },
+    "tristi": {
+      "p": "D3",
+      "sv": "ledsna",
+      "note": "trist·i — plural av triste",
+      "deck": "D3.2"
+    },
+    "scorre": {
+      "p": "D3",
+      "sv": "bläddrar",
+      "note": "scorr·e — -e = han/hon (scorrere)",
+      "deck": "D3.8"
+    },
+    "sfocate": {
+      "p": "D3",
+      "sv": "suddiga",
+      "note": "sfocat·e — feminin plural av sfocato",
+      "deck": "D3.3"
+    },
+    "storte": {
+      "p": "D3",
+      "sv": "sneda",
+      "note": "stort·e — feminin plural av storto",
+      "deck": "D3.3"
+    },
+    "buie": {
+      "p": "D3",
+      "sv": "mörka",
+      "note": "bui·e — feminin plural av buio",
+      "deck": "D3.3"
+    },
+    "chiusi": {
+      "p": "D3",
+      "sv": "stängda",
+      "note": "gli occhi chiusi = slutna ögon",
+      "deck": "D3.11"
+    },
+    "riflesso": {
+      "p": "D4",
+      "sv": "reflex, spegling",
+      "deck": "D4.7"
+    },
+    "fatta": {
+      "p": "D3",
+      "sv": "tagit, gjort",
+      "note": "fare → fatto · l'ho fatta = jag tog den (la foto)",
+      "deck": "D3.11"
+    },
+    "buone": {
+      "p": "D3",
+      "sv": "bra",
+      "note": "buon·e — feminin plural av buono",
+      "deck": "D3.3"
+    },
+    "album": {
+      "p": "D4",
+      "sv": "album",
+      "note": "böjs inte",
+      "deck": "D4.7"
+    },
+    "sbagliate": {
+      "p": "D3",
+      "sv": "misslyckade, fel",
+      "note": "sbagliat·e — feminin plural av sbagliato",
+      "deck": "D3.3"
+    },
+    "esatte": {
+      "p": "D3",
+      "sv": "exakta",
+      "note": "esatt·e — feminin plural av esatto",
+      "deck": "D3.3"
+    },
+    "cancelliamo": {
+      "p": "D3",
+      "sv": "raderar",
+      "note": "cancell·iamo — -iamo = vi (cancellare)",
+      "deck": "D3.7"
+    },
+    "sinistra": {
+      "p": "D4",
+      "sv": "vänster",
+      "note": "alla nostra sinistra = till vänster om oss",
+      "deck": "D4.6"
+    },
+    "litigato": {
+      "p": "D3",
+      "sv": "bråkat",
+      "note": "litigare → litigato",
+      "deck": "D3.11"
+    },
+    "guida": {
+      "p": "D3",
+      "sv": "kör",
+      "note": "guid·a — -a = han/hon (guidare)",
+      "deck": "D3.7"
+    },
+    "stesse": {
+      "p": "D3",
+      "sv": "samma",
+      "note": "stess·e — feminin plural av stesso",
+      "deck": "D3.3"
+    },
+    "tornando": {
+      "p": "D3",
+      "sv": "på väg tillbaka",
+      "note": "sto tornando = jag är på väg hem: stare + gerundium",
+      "deck": "D3.18"
+    },
+    "zaini": {
+      "p": "D3",
+      "sv": "ryggsäckar",
+      "note": "zain·i — plural av lo zaino",
+      "deck": "D3.2"
+    },
+    "cemento": {
+      "p": "D2",
+      "sv": "betong",
+      "note": "-mento",
+      "deck": "D2.7"
+    },
+    "partiti": {
+      "p": "D3",
+      "sv": "åkt",
+      "note": "partire → partiti, plural med essere",
+      "deck": "D3.12"
+    },
+    "sapevamo": {
+      "p": "D3",
+      "sv": "vi visste",
+      "note": "sap·evamo — -evamo = vi (sapere)",
+      "deck": "D3.14"
+    },
+    "quantità": {
+      "p": "D2",
+      "sv": "mängd",
+      "note": "-tà: quantità",
+      "deck": "D2.2"
+    },
+    "tipo": {
+      "p": "D4",
+      "sv": "sort, typ",
+      "deck": "D4.7"
+    },
+    "arrivati": {
+      "p": "D3",
+      "sv": "kommit fram",
+      "note": "arrivare → arrivati, plural med essere",
+      "deck": "D3.12"
+    },
+    "scarico": {
+      "p": "D3",
+      "sv": "lastar ur",
+      "note": "scaric·o — -o = jag (scaricare)",
+      "deck": "D3.7"
+    },
+    "caricate": {
+      "p": "D3",
+      "sv": "lastat in",
+      "note": "caricare → caricate: böjs efter le (väskorna)",
+      "deck": "D3.11"
+    },
+    "aiuta": {
+      "p": "D3",
+      "sv": "hjälper",
+      "note": "aiut·a — -a = han/hon (aiutare)",
+      "deck": "D3.7"
+    },
+    "abbraccia": {
+      "p": "D3",
+      "sv": "kramar",
+      "note": "abbracci·a — -a = han/hon (abbracciare)",
+      "deck": "D3.7"
+    },
+    "averlo": {
+      "p": "D3",
+      "sv": "att ha … det",
+      "note": "avere + lo · grazie per averlo detto = tack för att du sa det",
+      "deck": "D3.9"
+    },
+    "pensavamo": {
+      "p": "D3",
+      "sv": "vi trodde",
+      "note": "pens·avamo — -avamo = vi (pensare)",
+      "deck": "D3.14"
+    },
+    "cercati": {
+      "p": "D3",
+      "sv": "sökt varandra",
+      "note": "ci siamo cercati = vi har sökt varandra",
+      "deck": "D3.12"
+    },
+    "posti": {
+      "p": "D3",
+      "sv": "ställen",
+      "note": "post·i — plural av il posto",
+      "deck": "D3.2"
+    },
+    "brutti": {
+      "p": "D3",
+      "sv": "fula",
+      "note": "brutt·i — plural av brutto",
+      "deck": "D3.3"
+    },
+    "sullo": {
+      "p": "D1",
+      "sv": "på",
+      "note": "su + lo",
+      "deck": "D1.6"
+    },
+    "asfalto": {
+      "p": "D4",
+      "sv": "asfalt",
+      "deck": "D4.6"
+    },
+    "tornati": {
+      "p": "D3",
+      "sv": "kommit hem",
+      "note": "tornare → tornati, plural med essere",
+      "deck": "D3.12"
+    },
+    "sono andata": {
+      "p": "D3",
+      "sv": "jag gick, jag åkte",
+      "note": "essere + andata (andare) — feminin, för att det är Sofia",
+      "deck": "D3.12"
     }
   },
   "chapters": [
@@ -1298,6 +4046,2805 @@
             {
               "it": "Forse quando so come iniziare",
               "sv": "Kanske när jag vet hur jag ska börja"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Stazione 23:40",
+      "sv": "Bensinstation 23.40",
+      "pages": [
+        {
+          "id": "andata-04-1",
+          "chapter": 4,
+          "part": 1,
+          "title": "Le luci bianche",
+          "sv": "De vita lamporna",
+          "nota": "«Abbiamo parcheggiato», «ha mangiato» = passato prossimo med avere. «È andato» = han har gått: med essere böjs participet efter vem, Giulia è andata.",
+          "level": 4,
+          "narrator": "f",
+          "scene": "Giulia berättar. En bensinstation vid motorvägen klockan 23.40, i skarpt vitt ljus.",
+          "sentences": [
+            {
+              "it": "Mi chiamo Giulia, e sono le undici e quaranta di sera.",
+              "sv": "Jag heter Giulia, och klockan är tjugo i tolv på kvällen."
+            },
+            {
+              "it": "Abbiamo parcheggiato sotto le luci bianche di una stazione di servizio.",
+              "sv": "Vi har parkerat under de vita lamporna på en bensinstation."
+            },
+            {
+              "it": "Non sappiamo ancora dove dormiamo stanotte.",
+              "sv": "Vi vet ännu inte var vi sover i natt."
+            },
+            {
+              "it": "Marco è andato a prendere qualcosa da bere.",
+              "sv": "Marco har gått för att hämta något att dricka."
+            },
+            {
+              "it": "Io ho messo due euro nella macchinetta.",
+              "sv": "Jag har stoppat två euro i automaten."
+            },
+            {
+              "it": "La macchinetta ha mangiato i miei soldi.",
+              "sv": "Automaten har ätit upp mina pengar."
+            },
+            {
+              "it": "Ci ho provato un'altra volta, e ho comprato la cosa sbagliata.",
+              "sv": "Jag har försökt en gång till, och har köpt fel sak."
+            },
+            {
+              "it": "La mangio lo stesso e non dico niente.",
+              "sv": "Jag äter den ändå och säger ingenting."
+            }
+          ],
+          "question": {
+            "sv": "Vad händer med Giulias pengar?",
+            "options": ["Hon tappar dem", "Automaten äter upp dem", "Dario lånar dem"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-04-2",
+          "chapter": 4,
+          "part": 2,
+          "title": "Qualcuno telefona",
+          "sv": "Någon ringer",
+          "nota": "«Si è allontanato» = han har gått en bit bort: reflexiva verb tar essere. «Lo guarda» = hon tittar på honom.",
+          "level": 4,
+          "narrator": "f",
+          "scene": "Luca står i telefon i utkanten av ljuset. När han kommer tillbaka frågar ingen något.",
+          "locked": ["E va bene così."],
+          "sentences": [
+            {
+              "it": "Luca si è allontanato un po'.",
+              "sv": "Luca har gått en bit bort."
+            },
+            {
+              "it": "È al telefono, là dove finisce la luce.",
+              "sv": "Han pratar i telefon, där ljuset tar slut."
+            },
+            {
+              "it": "Non sento le parole, ma sento il tono.",
+              "sv": "Jag hör inte orden, men jag hör tonen."
+            },
+            {
+              "it": "Un camionista beve un caffè da solo, una famiglia dorme in macchina.",
+              "sv": "En lastbilschaufför dricker ett kaffe ensam, en familj sover i bilen."
+            },
+            {
+              "it": "Io guardo il mio telefono: nessun messaggio.",
+              "sv": "Jag tittar på min telefon: inget meddelande."
+            },
+            {
+              "it": "Poi Luca torna e non spiega niente.",
+              "sv": "Sedan kommer Luca tillbaka och förklarar ingenting."
+            },
+            {
+              "it": "Nessuno chiede niente. Sofia lo guarda un secondo, poi guarda altrove.",
+              "sv": "Ingen frågar något. Sofia tittar på honom en sekund, sedan tittar hon bort."
+            },
+            {
+              "it": "Ognuno è solo per un momento. E va bene così.",
+              "sv": "Var och en är ensam en stund. Och det är okej så."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör Luca vid bensinstationen?",
+            "options": ["Han köper kaffe", "Han sover i bilen", "Han pratar i telefon en bit bort"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-04-canzone",
+          "chapter": 4,
+          "part": 3,
+          "title": "Stazione 23:40",
+          "sv": "Bensinstation 23.40",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/59RpLLe9hQGHqpi4NDDcyt",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=stazione-23-40",
+          "lines": [
+            {
+              "it": "Stazione di servizio, 23:40",
+              "sv": "Bensinstation, 23.40"
+            },
+            {
+              "it": "Le luci sono troppo forti per quest'ora",
+              "sv": "Ljuset är för starkt för den här tiden"
+            },
+            {
+              "it": "Stazione di servizio, 23:40",
+              "sv": "Bensinstation, 23.40"
+            },
+            {
+              "it": "Ognuno è solo per un momento",
+              "sv": "Var och en är ensam en stund"
+            },
+            {
+              "it": "E va bene così",
+              "sv": "Och det är okej så"
+            },
+            {
+              "it": "E va bene così",
+              "sv": "Och det är okej så"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Marco",
+      "sv": "Marco",
+      "pages": [
+        {
+          "id": "andata-05-1",
+          "chapter": 5,
+          "part": 1,
+          "title": "I biglietti",
+          "sv": "Biljetterna",
+          "nota": "«Pensavo» = jag trodde: imperfetto, -avo = jag. Imperfetto berättar hur något var, passato prossimo vad som hände: «ho scelto» = jag valde.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco berättar. Natt vid en rastficka. Han sitter på motorhuven med kartan och biljetterna.",
+          "sentences": [
+            {
+              "it": "È notte, e siamo fermi in una piazzola vuota.",
+              "sv": "Det är natt, och vi står stilla i en tom rastficka."
+            },
+            {
+              "it": "Io sono seduto sul cofano, con la cartina e i biglietti.",
+              "sv": "Jag sitter på motorhuven, med kartan och biljetterna."
+            },
+            {
+              "it": "Sono stato io a comprare i biglietti per il traghetto.",
+              "sv": "Det var jag som köpte biljetterna till färjan."
+            },
+            {
+              "it": "Ho scelto la strada e ho scritto a tutti.",
+              "sv": "Jag valde vägen och skrev till alla."
+            },
+            {
+              "it": "Ho aspettato le risposte per settimane.",
+              "sv": "Jag väntade på svaren i veckor."
+            },
+            {
+              "it": "Pensavo che volevano venire.",
+              "sv": "Jag trodde att de ville följa med."
+            },
+            {
+              "it": "Pensavo che era un'idea bellissima.",
+              "sv": "Jag trodde att det var en jättebra idé."
+            },
+            {
+              "it": "Adesso non sono più sicuro.",
+              "sv": "Nu är jag inte säker längre."
+            }
+          ],
+          "question": {
+            "sv": "Vad har Marco köpt?",
+            "options": ["Biljetter till färjan", "En ny karta", "Mat till alla"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "andata-05-2",
+          "chapter": 5,
+          "part": 2,
+          "title": "Da piccoli",
+          "sv": "När vi var små",
+          "nota": "«Eravamo», «abitavamo», «andavamo» = vi var, vi bodde, vi gick: imperfetto för hur det brukade vara. «Gli ho chiesto» = jag frågade honom.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca står vid räcket och tittar ut över dalen. Marco minns hur det var förut.",
+          "sentences": [
+            {
+              "it": "Luca è laggiù vicino al guardrail, e guarda la valle buia.",
+              "sv": "Luca står där borta vid räcket och tittar på den mörka dalen."
+            },
+            {
+              "it": "Da piccoli eravamo sempre insieme.",
+              "sv": "När vi var små var vi alltid tillsammans."
+            },
+            {
+              "it": "Abitavamo nella stessa strada.",
+              "sv": "Vi bodde på samma gata."
+            },
+            {
+              "it": "Andavamo a scuola con lo stesso zaino.",
+              "sv": "Vi gick till skolan med likadana ryggsäckar."
+            },
+            {
+              "it": "Lui sapeva sempre cosa pensavo io.",
+              "sv": "Han visste alltid vad jag tänkte."
+            },
+            {
+              "it": "Adesso io non so più cosa pensa lui.",
+              "sv": "Nu vet jag inte längre vad han tänker."
+            },
+            {
+              "it": "Oggi gli ho chiesto come sta, e lui ha detto «bene».",
+              "sv": "I dag frågade jag honom hur han mår, och han sa «bra».",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Poi ha cambiato argomento.",
+              "sv": "Sedan bytte han ämne."
+            }
+          ],
+          "question": {
+            "sv": "Vad gjorde Marco och Luca när de var små?",
+            "options": ["De jobbade ihop", "De bodde på samma gata", "De spelade i ett band"],
+            "answer": 1
+          },
+          "lexicon": {
+            "lo stesso": {
+              "p": "D3",
+              "sv": "samma",
+              "note": "lo stesso zaino = samma ryggsäck · lo stesso efter ett verb = ändå",
+              "deck": "D3.3"
+            }
+          }
+        },
+        {
+          "id": "andata-05-3",
+          "chapter": 5,
+          "part": 3,
+          "title": "Marco sa sempre cosa fare",
+          "sv": "Marco vet alltid vad man ska göra",
+          "nota": "«Stava già cambiando» = höll redan på att förändras: stare i imperfetto + gerundium. «Volevo salvare» = jag ville rädda.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco som har ordnat allt vet inte längre vad han ska göra.",
+          "locked": ["Marco sa sempre cosa fare."],
+          "sentences": [
+            {
+              "it": "Ho organizzato tutto io.",
+              "sv": "Det är jag som har ordnat allt."
+            },
+            {
+              "it": "Marco sa sempre cosa fare, dicono gli altri.",
+              "sv": "Marco vet alltid vad man ska göra, säger de andra."
+            },
+            {
+              "it": "Ma stanotte Marco non sa.",
+              "sv": "Men i natt vet Marco inte."
+            },
+            {
+              "it": "Siamo in questa macchina piccola, e Luca è lontano lo stesso.",
+              "sv": "Vi sitter i den här lilla bilen, och Luca är långt borta ändå."
+            },
+            {
+              "it": "Forse questo viaggio era un errore.",
+              "sv": "Kanske var den här resan ett misstag."
+            },
+            {
+              "it": "Forse volevo salvare qualcosa che stava già cambiando.",
+              "sv": "Kanske ville jag rädda något som redan höll på att förändras."
+            },
+            {
+              "it": "Ho paura di tornare a casa e trovare tutto diverso.",
+              "sv": "Jag är rädd att komma hem och se att allt är annorlunda."
+            },
+            {
+              "it": "E io sono ancora qui, con i biglietti in mano.",
+              "sv": "Och jag sitter här fortfarande, med biljetterna i handen."
+            }
+          ],
+          "question": {
+            "sv": "Vad är Marco rädd för?",
+            "options": [
+              "Att bilen går sönder",
+              "Att de inte hinner till färjan",
+              "Att allt är annorlunda när de kommer hem"
+            ],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-05-canzone",
+          "chapter": 5,
+          "part": 4,
+          "title": "Marco",
+          "sv": "Marco",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/2OhDEk91TFVKPjz6l803qU",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=marco",
+          "lines": [
+            {
+              "it": "Marco ha organizzato tutto",
+              "sv": "Marco har ordnat allt"
+            },
+            {
+              "it": "Marco sa sempre cosa fare",
+              "sv": "Marco vet alltid vad man ska göra"
+            },
+            {
+              "it": "Ma stanotte Marco non sa",
+              "sv": "Men i natt vet Marco inte"
+            },
+            {
+              "it": "Perché Luca è così lontano",
+              "sv": "varför Luca är så långt borta"
+            },
+            {
+              "it": "Anche qui, anche adesso",
+              "sv": "Även här, även nu"
+            },
+            {
+              "it": "Anche in questa macchina piccola",
+              "sv": "Även i den här lilla bilen"
+            },
+            {
+              "it": "Quanto si può essere lontani",
+              "sv": "Hur långt bort kan man vara"
+            },
+            {
+              "it": "Da qualcuno che conosci da sempre",
+              "sv": "från någon man har känt i hela sitt liv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Periferia",
+      "sv": "Förort",
+      "pages": [
+        {
+          "id": "andata-06-1",
+          "chapter": 6,
+          "part": 1,
+          "title": "Per sbaglio",
+          "sv": "Av misstag",
+          "nota": "«Che non conosciamo» = som vi inte känner till: che binder ihop. «Guarda passare le macchine» = ser bilarna passera.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Giulia berättar. De kör av motorvägen av misstag och hamnar i en grå förort.",
+          "locked": ["Non è bella, non è brutta. È solo vera."],
+          "sentences": [
+            {
+              "it": "Marco ha preso l'uscita sbagliata.",
+              "sv": "Marco har tagit fel avfart."
+            },
+            {
+              "it": "Così siamo in una periferia che non conosciamo.",
+              "sv": "Så nu är vi i en förort som vi inte känner."
+            },
+            {
+              "it": "Non è nel programma di nessuno.",
+              "sv": "Den finns inte i någons planer."
+            },
+            {
+              "it": "Palazzi grigi, un supermercato, una chiesa chiusa e un bar aperto.",
+              "sv": "Grå hus, en mataffär, en stängd kyrka och en öppen bar."
+            },
+            {
+              "it": "Davanti al bar ci sono sedie di plastica bianca.",
+              "sv": "Utanför baren står det vita plaststolar."
+            },
+            {
+              "it": "Un vecchio guarda passare le macchine.",
+              "sv": "En gammal man ser bilarna åka förbi."
+            },
+            {
+              "it": "Decidiamo di restare un po'.",
+              "sv": "Vi bestämmer oss för att stanna en stund."
+            },
+            {
+              "it": "Non è bella, non è brutta. È solo vera.",
+              "sv": "Den är inte vacker, den är inte ful. Den är bara verklig."
+            }
+          ],
+          "question": {
+            "sv": "Varför hamnar de i förorten?",
+            "options": ["De vill se staden", "Marco tar fel avfart", "Bilen går sönder"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-06-2",
+          "chapter": 6,
+          "part": 2,
+          "title": "Più onesto di una cartolina",
+          "sv": "Ärligare än ett vykort",
+          "nota": "«Non ci guarda» = han tittar inte på oss: ci = oss. «Immaginavo» = jag föreställde mig, imperfetto.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "I baren: kaffe, en fotbollsmatch som ingen följer, och en mur som Giulia filmar.",
+          "sentences": [
+            {
+              "it": "Nel bar ordiniamo cinque caffè.",
+              "sv": "I baren beställer vi fem kaffe."
+            },
+            {
+              "it": "Il barista non ci guarda due volte.",
+              "sv": "Bartendern tittar inte två gånger på oss."
+            },
+            {
+              "it": "Alla televisione c'è una partita che nessuno segue.",
+              "sv": "På tv:n går en match som ingen följer."
+            },
+            {
+              "it": "Dario parla con una ragazza del posto.",
+              "sv": "Dario pratar med en tjej som bor här."
+            },
+            {
+              "it": "Lei ride, e lui non capisce tutto.",
+              "sv": "Hon skrattar, och han förstår inte allt."
+            },
+            {
+              "it": "Io filmo un muro scrostato con il telefono.",
+              "sv": "Jag filmar en mur med flagnande puts med telefonen."
+            },
+            {
+              "it": "Dico che è più onesto di una cartolina.",
+              "sv": "Jag säger att den är ärligare än ett vykort."
+            },
+            {
+              "it": "Prima di partire immaginavo un'altra Italia, ma questa esiste lo stesso.",
+              "sv": "Innan vi åkte föreställde jag mig ett annat Italien, men det här finns ändå."
+            }
+          ],
+          "question": {
+            "sv": "Vad filmar Giulia?",
+            "options": ["Fotbollsmatchen", "Dario och tjejen", "En gammal mur"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-06-canzone",
+          "chapter": 6,
+          "part": 3,
+          "title": "Periferia",
+          "sv": "Förort",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/3vf8FDMfe6op1KrMSKgyyf",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=periferia",
+          "lines": [
+            {
+              "it": "Periferia, periferia",
+              "sv": "Förort, förort"
+            },
+            {
+              "it": "Non sei nei libri, non sei nelle foto",
+              "sv": "Du finns inte i böckerna, inte på bilderna"
+            },
+            {
+              "it": "Periferia, periferia",
+              "sv": "Förort, förort"
+            },
+            {
+              "it": "Esisti lo stesso, esisti lo stesso",
+              "sv": "Du finns ändå, du finns ändå"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Niente da fare",
+      "sv": "Inget att göra",
+      "pages": [
+        {
+          "id": "andata-07-1",
+          "chapter": 7,
+          "part": 1,
+          "title": "Le tre del pomeriggio",
+          "sv": "Klockan tre på eftermiddagen",
+          "nota": "«È spento da un'ora» = den har varit avstängd i en timme. «Che avevo» = som jag hade, imperfetto.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Dario berättar. Klockan tre på en stekhet, tom parkering. Ingen orkar göra något.",
+          "sentences": [
+            {
+              "it": "Sono le tre del pomeriggio e fa troppo caldo.",
+              "sv": "Klockan är tre på eftermiddagen och det är för varmt."
+            },
+            {
+              "it": "Siamo in macchina, in un parcheggio enorme e vuoto.",
+              "sv": "Vi sitter i bilen, på en enorm och tom parkering."
+            },
+            {
+              "it": "Il motore è spento da un'ora.",
+              "sv": "Motorn har varit avstängd i en timme."
+            },
+            {
+              "it": "Io voglio andare da qualche parte, ma non so dove.",
+              "sv": "Jag vill åka någonstans, men jag vet inte vart."
+            },
+            {
+              "it": "Sofia ha chiuso gli occhi, Giulia guarda il telefono senza leggere.",
+              "sv": "Sofia har blundat, Giulia tittar på telefonen utan att läsa."
+            },
+            {
+              "it": "Marco prova ad aprire il finestrino, ma il finestrino non si apre.",
+              "sv": "Marco försöker öppna sidorutan, men rutan går inte att öppna."
+            },
+            {
+              "it": "Ho bevuto tutta l'acqua che avevo.",
+              "sv": "Jag har druckit allt vatten jag hade."
+            },
+            {
+              "it": "Nessuno vuole muoversi per primo.",
+              "sv": "Ingen vill röra sig först."
+            }
+          ],
+          "question": {
+            "sv": "Hur är det i bilen?",
+            "options": ["Kallt och regnigt", "Varmt, och ingen orkar något", "Trångt och bråkigt"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-07-2",
+          "chapter": 7,
+          "part": 2,
+          "title": "Il temporale",
+          "sv": "Åskvädret",
+          "nota": "«Sta arrivando» = är på väg: stare + gerundium för något som händer just nu. «Alzarci» = att resa oss.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Himlen blir grå på fem minuter. Regnet kommer in genom rutan, och alla skrattar.",
+          "locked": ["Sta arrivando un temporale."],
+          "sentences": [
+            {
+              "it": "Poi il cielo cambia colore.",
+              "sv": "Sedan byter himlen färg."
+            },
+            {
+              "it": "In cinque minuti diventa tutto grigio.",
+              "sv": "På fem minuter blir allt grått."
+            },
+            {
+              "it": "Dico: «Sta arrivando un temporale!»",
+              "sv": "Jag säger: «Det kommer ett åskväder!»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Per la prima volta oggi abbiamo una ragione per alzarci.",
+              "sv": "För första gången i dag har vi en anledning att resa oss."
+            },
+            {
+              "it": "La pioggia comincia forte, e adesso il finestrino non si chiude.",
+              "sv": "Regnet börjar hårt, och nu går rutan inte att stänga."
+            },
+            {
+              "it": "Entra l'acqua, e c'è odore di plastica calda e di pioggia.",
+              "sv": "Vattnet kommer in, och det luktar varm plast och regn."
+            },
+            {
+              "it": "Tutti urliamo e ridiamo insieme.",
+              "sv": "Alla skriker vi och skrattar tillsammans."
+            },
+            {
+              "it": "Forse è questo il viaggio vero.",
+              "sv": "Kanske är det här den riktiga resan."
+            }
+          ],
+          "question": {
+            "sv": "Vad händer när regnet kommer?",
+            "options": ["Alla skriker och skrattar", "De kör därifrån", "Marco blir arg"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-07-canzone",
+          "chapter": 7,
+          "part": 3,
+          "title": "Niente da fare",
+          "sv": "Inget att göra",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/4Dp7qhbqrsruBV5p90W6BJ",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=niente-da-fare",
+          "lines": [
+            {
+              "it": "Niente da fare",
+              "sv": "Inget att göra"
+            },
+            {
+              "it": "Niente da fare",
+              "sv": "Inget att göra"
+            },
+            {
+              "it": "Il sole pesa",
+              "sv": "Solen är tung"
+            },
+            {
+              "it": "E noi restiamo qui",
+              "sv": "Och vi stannar här"
+            },
+            {
+              "it": "Niente da fare",
+              "sv": "Inget att göra"
+            },
+            {
+              "it": "Niente da fare",
+              "sv": "Inget att göra"
+            },
+            {
+              "it": "Forse è questo",
+              "sv": "Kanske är det det här"
+            },
+            {
+              "it": "Il viaggio vero",
+              "sv": "som är den riktiga resan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Festa Dario",
+      "sv": "Darios fest",
+      "pages": [
+        {
+          "id": "andata-08-1",
+          "chapter": 8,
+          "part": 1,
+          "title": "Al terzo piano",
+          "sv": "På tredje våningen",
+          "nota": "«Si sente» = hörs, ordagrant «man hör». «Mi chiedo come fa» = jag undrar hur han bär sig åt.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca berättar. En fest hos främlingar på tredje våningen i en stad de inte känner.",
+          "sentences": [
+            {
+              "it": "Qualcuno conosce qualcuno che abita qui.",
+              "sv": "Någon känner någon som bor här."
+            },
+            {
+              "it": "Non è chiaro chi ha invitato chi.",
+              "sv": "Det är inte klart vem som har bjudit vem."
+            },
+            {
+              "it": "Saliamo le scale con una bottiglia.",
+              "sv": "Vi går uppför trapporna med en flaska."
+            },
+            {
+              "it": "La musica si sente già dal terzo piano.",
+              "sv": "Musiken hörs redan från tredje våningen."
+            },
+            {
+              "it": "La porta è aperta, ed entriamo.",
+              "sv": "Dörren står öppen, och vi går in."
+            },
+            {
+              "it": "Dario balla già con qualcuno, e io mi chiedo come fa.",
+              "sv": "Dario dansar redan med någon, och jag undrar hur han gör."
+            },
+            {
+              "it": "Giulia parla con una ragazza del posto e ride.",
+              "sv": "Giulia pratar med en tjej som bor här och skrattar."
+            },
+            {
+              "it": "Marco beve qualcosa che non conosce e guarda la porta.",
+              "sv": "Marco dricker något han inte känner till och tittar mot dörren."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör Dario på festen?",
+            "options": ["Han dansar", "Han står i ett hörn", "Han pratar i telefon"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "andata-08-2",
+          "chapter": 8,
+          "part": 2,
+          "title": "Neanch'io",
+          "sv": "Inte jag heller",
+          "nota": "«Neanch'io» = inte jag heller. «Mi ha lasciato» = hon har lämnat mig. «Non lo dico» = jag säger det inte.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca och Sofia i ett hörn. Han tänker på samtalet vid bensinstationen men säger ingenting.",
+          "locked": ["Neanch'io."],
+          "sentences": [
+            {
+              "it": "Io sono in un angolo con Sofia.",
+              "sv": "Jag står i ett hörn med Sofia."
+            },
+            {
+              "it": "Lei dice: «Non conosco nessuno qui.»",
+              "sv": "Hon säger: «Jag känner ingen här.»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Io dico: «Neanch'io.» E lei ride.",
+              "sv": "Jag säger: «Inte jag heller.» Och hon skrattar.",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Per un momento è abbastanza.",
+              "sv": "För en stund räcker det."
+            },
+            {
+              "it": "Alla stazione di servizio, al telefono, lei mi ha lasciato.",
+              "sv": "Vid bensinstationen, i telefonen, lämnade hon mig."
+            },
+            {
+              "it": "Non lo dico a nessuno, neanche a Marco.",
+              "sv": "Jag säger det inte till någon, inte ens till Marco."
+            },
+            {
+              "it": "A mezzanotte cantano tutti una canzone che non conosco.",
+              "sv": "Vid midnatt sjunger alla en sång som jag inte kan."
+            },
+            {
+              "it": "È la festa di qualcun altro, ma per stanotte va bene così.",
+              "sv": "Det är någon annans fest, men för i natt är det okej så."
+            }
+          ],
+          "question": {
+            "sv": "Vad har Luca inte berättat för någon?",
+            "options": [
+              "Att han vill hem",
+              "Att hon har gjort slut med honom",
+              "Att han inte gillar festen"
+            ],
+            "answer": 1
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-08-canzone",
+          "chapter": 8,
+          "part": 3,
+          "title": "Festa Dario",
+          "sv": "Darios fest",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/0PfJbrIqsmDJL6RVFXUkk8",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=festa-dario",
+          "lines": [
+            {
+              "it": "È la festa di qualcun altro",
+              "sv": "Det är någon annans fest"
+            },
+            {
+              "it": "Ma balliamo lo stesso, balliamo lo stesso",
+              "sv": "Men vi dansar ändå, vi dansar ändå"
+            },
+            {
+              "it": "È la festa di qualcun altro",
+              "sv": "Det är någon annans fest"
+            },
+            {
+              "it": "Ma ridiamo lo stesso, ridiamo lo stesso",
+              "sv": "Men vi skrattar ändå, vi skrattar ändå"
+            },
+            {
+              "it": "Per stanotte siamo anche noi",
+              "sv": "I natt finns vi också"
+            },
+            {
+              "it": "Per stanotte va bene così",
+              "sv": "I natt är det okej så"
+            },
+            {
+              "it": "Per stanotte non importa",
+              "sv": "I natt spelar det ingen roll"
+            },
+            {
+              "it": "Di chi è questa festa",
+              "sv": "vems fest det här är"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Giulia non risponde",
+      "sv": "Giulia svarar inte",
+      "pages": [
+        {
+          "id": "andata-09-1",
+          "chapter": 9,
+          "part": 1,
+          "title": "Gli occhi rossi",
+          "sv": "Röda ögon",
+          "nota": "«La sentivo», «lo guardava», «lo metteva via» = imperfetto för något som pågick eller upprepades. «Ha detto», «ha preso» = det som hände en gång.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Sofia berättar. Giulia har inte sovit, och hela dagen väntar hon på något i telefonen.",
+          "locked": ["Sto bene."],
+          "sentences": [
+            {
+              "it": "Stanotte Giulia non ha dormito.",
+              "sv": "I natt har Giulia inte sovit."
+            },
+            {
+              "it": "La sentivo muoversi nell'altra stanza.",
+              "sv": "Jag hörde henne röra sig i det andra rummet."
+            },
+            {
+              "it": "Al mattino aveva gli occhi rossi.",
+              "sv": "På morgonen hade hon röda ögon."
+            },
+            {
+              "it": "Ha detto «sto bene» e ha preso il caffè.",
+              "sv": "Hon sa «jag mår bra» och tog kaffet.",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Il telefono era nella sua mano tutto il giorno.",
+              "sv": "Telefonen var i hennes hand hela dagen."
+            },
+            {
+              "it": "Lo guardava, lo metteva via, lo riprendeva dopo due minuti.",
+              "sv": "Hon tittade på den, lade undan den, tog upp den igen efter två minuter."
+            },
+            {
+              "it": "Aspettava un messaggio che non arrivava.",
+              "sv": "Hon väntade på ett meddelande som inte kom."
+            },
+            {
+              "it": "Nessuno ha chiesto niente.",
+              "sv": "Ingen frågade något."
+            }
+          ],
+          "question": {
+            "sv": "Vad väntar Giulia på?",
+            "options": ["Ett meddelande", "Frukosten", "Att Marco ska köra"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "andata-09-2",
+          "chapter": 9,
+          "part": 2,
+          "title": "Senza dire niente",
+          "sv": "Utan att säga något",
+          "nota": "«Chiederle» = att fråga henne: le hänger på infinitiven. «È rimasta» = hon stannade kvar (rimanere → rimasto, med essere).",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Giulia stannar i bilen. Sofia går med de andra men vänder sig om.",
+          "sentences": [
+            {
+              "it": "A pranzo ha fatto una battuta e ha riso troppo forte.",
+              "sv": "Vid lunchen drog hon ett skämt och skrattade för högt."
+            },
+            {
+              "it": "Dario ha riso con lei, ma non ha capito.",
+              "sv": "Dario skrattade med henne, men han förstod inte."
+            },
+            {
+              "it": "Nel pomeriggio gli altri sono andati a vedere una chiesa.",
+              "sv": "På eftermiddagen gick de andra för att titta på en kyrka."
+            },
+            {
+              "it": "Giulia è rimasta in macchina.",
+              "sv": "Giulia stannade kvar i bilen."
+            },
+            {
+              "it": "Ho bussato al finestrino per chiederle se voleva venire.",
+              "sv": "Jag knackade på rutan för att fråga om hon ville följa med."
+            },
+            {
+              "it": "Ha detto di no, e io sono andata con gli altri.",
+              "sv": "Hon sa nej, och jag gick med de andra."
+            },
+            {
+              "it": "Sulla strada mi sono girata a guardare la macchina.",
+              "sv": "På vägen vände jag mig om och tittade på bilen."
+            },
+            {
+              "it": "Forse la cosa più gentile è non chiedere niente.",
+              "sv": "Kanske är det snällaste att inte fråga något."
+            }
+          ],
+          "question": {
+            "sv": "Var stannar Giulia på eftermiddagen?",
+            "options": ["I kyrkan", "På stranden", "I bilen"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-09-canzone",
+          "chapter": 9,
+          "part": 3,
+          "title": "Giulia non risponde",
+          "sv": "Giulia svarar inte",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/02BeJlR1p128W7E3llsfgo",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=giulia-non-risponde",
+          "lines": [
+            {
+              "it": "Giulia non risponde",
+              "sv": "Giulia svarar inte"
+            },
+            {
+              "it": "Ma non è lei che aspetta una risposta",
+              "sv": "Men det är inte hon som väntar på ett svar"
+            },
+            {
+              "it": "Giulia non risponde",
+              "sv": "Giulia svarar inte"
+            },
+            {
+              "it": "Perché lui ha smesso di scrivere prima",
+              "sv": "För att han slutade skriva först"
+            },
+            {
+              "it": "E noi siamo qui",
+              "sv": "Och vi är här"
+            },
+            {
+              "it": "E non sappiamo cosa dire",
+              "sv": "och vet inte vad vi ska säga"
+            },
+            {
+              "it": "E lei non vuole",
+              "sv": "Och hon vill inte"
+            },
+            {
+              "it": "Che sappiamo niente",
+              "sv": "att vi ska veta något"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Mezzogiorno",
+      "sv": "Middag",
+      "pages": [
+        {
+          "id": "andata-10-1",
+          "chapter": 10,
+          "part": 1,
+          "title": "La strada bianca",
+          "sv": "Den vita vägen",
+          "nota": "«Sopra di noi» = ovanför oss. «A metà» = halvvägs, i mitten av.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Giulia berättar. Mitt på dagen på en vit grusväg bland torra fält i södra Italien.",
+          "locked": ["Siamo qui. Esattamente qui."],
+          "sentences": [
+            {
+              "it": "È mezzogiorno, e il sole è esattamente sopra di noi.",
+              "sv": "Det är mitt på dagen, och solen står precis ovanför oss."
+            },
+            {
+              "it": "Non c'è ombra da nessuna parte.",
+              "sv": "Det finns ingen skugga någonstans."
+            },
+            {
+              "it": "Ci fermiamo su una strada bianca, tra i campi secchi.",
+              "sv": "Vi stannar på en vit grusväg, mellan de torra fälten."
+            },
+            {
+              "it": "Siamo a metà del viaggio, a metà dell'estate.",
+              "sv": "Vi är halvvägs genom resan, halvvägs genom sommaren."
+            },
+            {
+              "it": "Nessuno parla per un po'.",
+              "sv": "Ingen pratar på en stund."
+            },
+            {
+              "it": "Non è un silenzio triste, e non è un silenzio felice.",
+              "sv": "Det är ingen ledsen tystnad, och ingen glad tystnad."
+            },
+            {
+              "it": "È solo il momento prima di sapere.",
+              "sv": "Det är bara stunden innan man vet."
+            },
+            {
+              "it": "Siamo qui. Esattamente qui.",
+              "sv": "Vi är här. Precis här."
+            }
+          ],
+          "question": {
+            "sv": "Var stannar de mitt på dagen?",
+            "options": ["Vid havet", "På en vit grusväg", "I en stad"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-10-2",
+          "chapter": 10,
+          "part": 2,
+          "title": "Qualcosa cambia",
+          "sv": "Något förändras",
+          "nota": "«Pensavo di sentire» = jag trodde att jag skulle känna: imperfetto. «Qualcos'altro» = något annat.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Sofia har aldrig varit så långt hemifrån. Giulia känner att något ska förändras.",
+          "sentences": [
+            {
+              "it": "Sofia dice che è il punto più lontano da casa sua.",
+              "sv": "Sofia säger att det är den plats som ligger längst från hennes hem."
+            },
+            {
+              "it": "Marco annuisce, ma non risponde.",
+              "sv": "Marco nickar, men svarar inte."
+            },
+            {
+              "it": "Luca guarda l'orizzonte, non noi.",
+              "sv": "Luca tittar på horisonten, inte på oss."
+            },
+            {
+              "it": "Io pensavo di sentire qualcosa di grande.",
+              "sv": "Jag trodde att jag skulle känna något stort."
+            },
+            {
+              "it": "Invece sento solo caldo e stanchezza.",
+              "sv": "I stället känner jag bara värme och trötthet."
+            },
+            {
+              "it": "E una cosa piccola e strana nel petto.",
+              "sv": "Och något litet och konstigt i bröstet."
+            },
+            {
+              "it": "Non so se è paura o qualcos'altro.",
+              "sv": "Jag vet inte om det är rädsla eller något annat."
+            },
+            {
+              "it": "Ma so che dopo oggi qualcosa cambia.",
+              "sv": "Men jag vet att något förändras efter i dag."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Sofia?",
+            "options": [
+              "Att hon är hungrig",
+              "Att de ska vända",
+              "Att hon aldrig har varit så långt hemifrån"
+            ],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-10-canzone",
+          "chapter": 10,
+          "part": 3,
+          "title": "Mezzogiorno",
+          "sv": "Middag",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/51lpn7gp3Ar0cUGkQwgkoQ",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=mezzogiorno",
+          "lines": [
+            {
+              "it": "Mezzogiorno",
+              "sv": "Middag"
+            },
+            {
+              "it": "Il sud sotto di noi",
+              "sv": "Södern under oss"
+            },
+            {
+              "it": "Mezzogiorno",
+              "sv": "Middag"
+            },
+            {
+              "it": "La strada davanti ancora",
+              "sv": "Vägen fortfarande framför oss"
+            },
+            {
+              "it": "Non sappiamo cosa viene dopo",
+              "sv": "Vi vet inte vad som kommer sen"
+            },
+            {
+              "it": "Non sappiamo cosa abbiamo lasciato",
+              "sv": "Vi vet inte vad vi har lämnat"
+            },
+            {
+              "it": "Siamo qui",
+              "sv": "Vi är här"
+            },
+            {
+              "it": "Esattamente qui",
+              "sv": "Precis här"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "La cosa che hai detto",
+      "sv": "Det du sa",
+      "pages": [
+        {
+          "id": "andata-11-1",
+          "chapter": 11,
+          "part": 1,
+          "title": "Una strada che non conosciamo",
+          "sv": "En gata vi inte känner",
+          "nota": "«Siamo rimasti» = vi stannade kvar. «Non ci guardiamo» = vi tittar inte på varandra: ci = varandra.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca berättar. Natt på en okänd gata. De andra har gått ut, och Marco och Luca sitter kvar i bilen.",
+          "sentences": [
+            {
+              "it": "È notte, in una strada che non conosciamo.",
+              "sv": "Det är natt, på en gata vi inte känner."
+            },
+            {
+              "it": "Gli altri sono usciti a prendere aria.",
+              "sv": "De andra har gått ut för att få lite luft."
+            },
+            {
+              "it": "Io e Marco siamo rimasti in macchina.",
+              "sv": "Jag och Marco har stannat kvar i bilen."
+            },
+            {
+              "it": "Lui è al volante, io sono seduto accanto.",
+              "sv": "Han sitter vid ratten, jag sitter bredvid."
+            },
+            {
+              "it": "Non ci guardiamo.",
+              "sv": "Vi tittar inte på varandra."
+            },
+            {
+              "it": "Marco chiede: «Che cosa hai, Luca?»",
+              "sv": "Marco frågar: «Vad är det med dig, Luca?»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "E io, per la prima volta, non cambio argomento.",
+              "sv": "Och för första gången byter jag inte ämne."
+            },
+            {
+              "it": "Sono troppo stanco per fingere.",
+              "sv": "Jag är för trött för att låtsas."
+            }
+          ],
+          "question": {
+            "sv": "Var är de andra?",
+            "options": ["De sover i bilen", "De har gått ut för att få luft", "De är på en fest"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-11-2",
+          "chapter": 11,
+          "part": 2,
+          "title": "Tre anni fa",
+          "sv": "För tre år sedan",
+          "nota": "«Ti ricordi» = minns du: ricordarsi är reflexivt. «Non voleva» = han ville inte, imperfetto.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Det Marco sa för tre år sedan kommer fram. De skriker inte, och det gör mer ont.",
+          "locked": ["Tu scappi sempre.", "Non era niente."],
+          "sentences": [
+            {
+              "it": "Dico: «Ti ricordi cosa mi hai detto tre anni fa?»",
+              "sv": "Jag säger: «Minns du vad du sa till mig för tre år sedan?»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Quando ho lasciato l'università, tu mi hai detto: «Tu scappi sempre.»",
+              "sv": "När jag hoppade av universitetet sa du: «Du flyr alltid.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Marco non risponde subito.",
+              "sv": "Marco svarar inte direkt."
+            },
+            {
+              "it": "Poi dice: «Non era niente.»",
+              "sv": "Sedan säger han: «Det var ingenting.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Ma io lo ricordo ancora, parola per parola.",
+              "sv": "Men jag minns det fortfarande, ord för ord."
+            },
+            {
+              "it": "Non urliamo. Parliamo piano, ed è peggio.",
+              "sv": "Vi skriker inte. Vi pratar tyst, och det är värre."
+            },
+            {
+              "it": "Lui dice che non voleva.",
+              "sv": "Han säger att han inte menade det."
+            },
+            {
+              "it": "Io dico che non importa, ma importa.",
+              "sv": "Jag säger att det inte spelar någon roll, men det gör det."
+            }
+          ],
+          "question": {
+            "sv": "Vad sa Marco för tre år sedan?",
+            "options": ["«Du flyr alltid»", "«Du är min bäste vän»", "«Du pratar för mycket»"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "andata-11-3",
+          "chapter": 11,
+          "part": 3,
+          "title": "Ancora qui",
+          "sv": "Fortfarande här",
+          "nota": "«L'ho detto» = jag har sagt det: lo blir l' före ho. «Ha ragione» = har rätt, ordagrant «har förnuft».",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca berättar inte om telefonsamtalet. Ute på gatan låtsas de andra att de inte tittar.",
+          "sentences": [
+            {
+              "it": "C'è un'altra cosa, e non la dico a Marco.",
+              "sv": "Det finns en sak till, och den säger jag inte till Marco."
+            },
+            {
+              "it": "Lei mi ha lasciato al telefono, e non l'ho detto a nessuno.",
+              "sv": "Hon gjorde slut med mig i telefonen, och jag har inte sagt det till någon."
+            },
+            {
+              "it": "Forse Marco ha ragione: scappo sempre.",
+              "sv": "Kanske har Marco rätt: jag flyr alltid."
+            },
+            {
+              "it": "Anche adesso scappo, dentro di me.",
+              "sv": "Också nu flyr jag, inom mig."
+            },
+            {
+              "it": "Marco guarda la strada e dice: «Non so cosa fare adesso.»",
+              "sv": "Marco tittar på gatan och säger: «Jag vet inte vad jag ska göra nu.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Neanch'io lo so.",
+              "sv": "Inte jag heller vet det."
+            },
+            {
+              "it": "La cosa che hai detto è ancora qui, tra noi.",
+              "sv": "Det du sa finns fortfarande här, mellan oss."
+            },
+            {
+              "it": "Fuori, gli altri fanno finta di non guardare.",
+              "sv": "Därute låtsas de andra att de inte tittar."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Luca inte till Marco?",
+            "options": ["Att han är trött", "Att hon har gjort slut", "Att han vill köra"],
+            "answer": 1
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-11-canzone",
+          "chapter": 11,
+          "part": 4,
+          "title": "La cosa che hai detto",
+          "sv": "Det du sa",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/7sBBNHzHoRDRqZg9sfXF11",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=la-cosa-che-hai-detto",
+          "lines": [
+            {
+              "it": "La cosa che hai detto",
+              "sv": "Det du sa"
+            },
+            {
+              "it": "Non era niente, hai detto",
+              "sv": "Det var ingenting, sa du"
+            },
+            {
+              "it": "La cosa che hai detto",
+              "sv": "Det du sa"
+            },
+            {
+              "it": "La ricordo ancora",
+              "sv": "Jag minns det fortfarande"
+            },
+            {
+              "it": "Parola per parola",
+              "sv": "Ord för ord"
+            },
+            {
+              "it": "Come se fosse ieri",
+              "sv": "Som om det var i går"
+            },
+            {
+              "it": "La cosa che hai detto",
+              "sv": "Det du sa"
+            },
+            {
+              "it": "Non si dimentica",
+              "sv": "Det glömmer man inte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Da soli",
+      "sv": "Ensamma",
+      "pages": [
+        {
+          "id": "andata-12-1",
+          "chapter": 12,
+          "part": 1,
+          "title": "Ognuno per la sua strada",
+          "sv": "Var och en åt sitt håll",
+          "nota": "«Ognuno» = var och en. «Senza vederla» = utan att se dem, ordagrant «utan att se den» (la gente är singular).",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco berättar. En vardagsmorgon i en främmande stad. Efter natten i bilen går alla åt varsitt håll.",
+          "sentences": [
+            {
+              "it": "La mattina dopo nessuno parla a colazione.",
+              "sv": "Morgonen efter pratar ingen vid frukosten."
+            },
+            {
+              "it": "Poi ognuno va per la sua strada.",
+              "sv": "Sedan går var och en åt sitt håll."
+            },
+            {
+              "it": "Non è una punizione. È solo quello che serve adesso.",
+              "sv": "Det är inget straff. Det är bara det som behövs nu."
+            },
+            {
+              "it": "Cammino in una città che non conosco.",
+              "sv": "Jag går i en stad som jag inte känner."
+            },
+            {
+              "it": "Guardo i negozi senza entrare, guardo la gente senza vederla.",
+              "sv": "Jag tittar på affärerna utan att gå in, tittar på folk utan att se dem."
+            },
+            {
+              "it": "Ho il telefono in tasca, ma non lo prendo.",
+              "sv": "Jag har telefonen i fickan, men jag tar inte upp den."
+            },
+            {
+              "it": "Non so cosa scrivere, e non so a chi.",
+              "sv": "Jag vet inte vad jag ska skriva, och inte till vem."
+            },
+            {
+              "it": "Ho trovato una panchina vicino a una chiesa e mi sono seduto.",
+              "sv": "Jag har hittat en bänk vid en kyrka och satt mig."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör alla den här morgonen?",
+            "options": [
+              "De åker vidare tillsammans",
+              "De går åt var sitt håll",
+              "De sover hela dagen"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-12-2",
+          "chapter": 12,
+          "part": 2,
+          "title": "Il ponte",
+          "sv": "Bron",
+          "nota": "«Non volevo», «non sapevo», «non ero» = imperfetto för hur det var inuti. «Finché» = tills.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco går längs floden tills han inte är arg längre. Från en bro ser han Luca.",
+          "sentences": [
+            {
+              "it": "Sono rimasto lì per un'ora, senza pensare a niente di preciso.",
+              "sv": "Jag satt kvar där en timme, utan att tänka på något särskilt."
+            },
+            {
+              "it": "Non volevo stare da solo, ma non sapevo stare con loro.",
+              "sv": "Jag ville inte vara ensam, men jag kunde inte vara med dem."
+            },
+            {
+              "it": "Così ho camminato lungo il fiume, finché non ero più arrabbiato.",
+              "sv": "Så jag gick längs floden, tills jag inte var arg längre."
+            },
+            {
+              "it": "Poi sono salito su un vecchio ponte.",
+              "sv": "Sedan gick jag upp på en gammal bro."
+            },
+            {
+              "it": "Laggiù, sulla riva, c'era Luca.",
+              "sv": "Där nere, på kajen, gick Luca."
+            },
+            {
+              "it": "Camminava piano, con le mani in tasca.",
+              "sv": "Han gick långsamt, med händerna i fickorna."
+            },
+            {
+              "it": "Non l'ho chiamato. Lui non ha cercato me.",
+              "sv": "Jag ropade inte på honom. Han letade inte efter mig."
+            },
+            {
+              "it": "Forse un gruppo deve rompersi per capire se vuole restare insieme.",
+              "sv": "Kanske måste en grupp gå sönder för att förstå om den vill hålla ihop."
+            }
+          ],
+          "question": {
+            "sv": "Vem ser Marco från bron?",
+            "options": ["Sofia", "Dario", "Luca"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-12-canzone",
+          "chapter": 12,
+          "part": 3,
+          "title": "Da soli",
+          "sv": "Ensamma",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/5mYp3htcghMwBksIhvhMlr",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=da-soli",
+          "lines": [
+            {
+              "it": "Da soli",
+              "sv": "Ensamma"
+            },
+            {
+              "it": "Ognuno nella sua direzione",
+              "sv": "Var och en åt sitt håll"
+            },
+            {
+              "it": "Da soli",
+              "sv": "Ensamma"
+            },
+            {
+              "it": "In una città che non è nostra",
+              "sv": "i en stad som inte är vår"
+            },
+            {
+              "it": "Da soli",
+              "sv": "Ensamma"
+            },
+            {
+              "it": "Non è una punizione",
+              "sv": "Det är inget straff"
+            },
+            {
+              "it": "Da soli",
+              "sv": "Ensamma"
+            },
+            {
+              "it": "È solo quello che serve adesso",
+              "sv": "Det är bara det som behövs nu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Bottiglia d'acqua",
+      "sv": "En flaska vatten",
+      "pages": [
+        {
+          "id": "andata-13-1",
+          "chapter": 13,
+          "part": 1,
+          "title": "Il marciapiede",
+          "sv": "Trottoarkanten",
+          "nota": "«Mi passa» = han räcker mig. «Mi siedo» = jag sätter mig, av sedersi.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca berättar. Sen eftermiddag. Han kommer tillbaka till bilen, och Marco sitter redan där.",
+          "sentences": [
+            {
+              "it": "Nel pomeriggio torno alla macchina prima degli altri.",
+              "sv": "På eftermiddagen kommer jag tillbaka till bilen före de andra."
+            },
+            {
+              "it": "Ma Marco è già lì, seduto sul marciapiede.",
+              "sv": "Men Marco är redan där och sitter på trottoarkanten."
+            },
+            {
+              "it": "Io non dico niente. Lui non dice niente.",
+              "sv": "Jag säger ingenting. Han säger ingenting."
+            },
+            {
+              "it": "Mi passa una bottiglia d'acqua.",
+              "sv": "Han räcker mig en flaska vatten."
+            },
+            {
+              "it": "La prendo e bevo.",
+              "sv": "Jag tar den och dricker."
+            },
+            {
+              "it": "Mi siedo vicino a lui, e il silenzio è diverso da prima.",
+              "sv": "Jag sätter mig bredvid honom, och tystnaden är annorlunda än förut."
+            },
+            {
+              "it": "Non è necessario parlare, non è necessario spiegare.",
+              "sv": "Man behöver inte prata, man behöver inte förklara."
+            },
+            {
+              "it": "Lui è qui. Io sono qui.",
+              "sv": "Han är här. Jag är här."
+            }
+          ],
+          "question": {
+            "sv": "Vad ger Marco till Luca?",
+            "options": ["En flaska vatten", "En karta", "Bilnyckeln"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "andata-13-2",
+          "chapter": 13,
+          "part": 2,
+          "title": "Sei qui",
+          "sv": "Du är här",
+          "nota": "«Uno alla volta» = en i taget. «Si ripara» = lagas, går att laga: si gör verbet passivt.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "De andra kommer tillbaka en i taget. Ingen frågar hur det har gått.",
+          "locked": ["Ho fame.", "Sei qui."],
+          "sentences": [
+            {
+              "it": "Gli altri tornano uno alla volta: Giulia, poi Dario, poi Sofia.",
+              "sv": "De andra kommer tillbaka en i taget: Giulia, sedan Dario, sedan Sofia."
+            },
+            {
+              "it": "Nessuno fa domande, nessuno chiede com'è andata.",
+              "sv": "Ingen ställer frågor, ingen frågar hur det har gått."
+            },
+            {
+              "it": "Si siedono con noi sul marciapiede.",
+              "sv": "De sätter sig med oss på trottoarkanten."
+            },
+            {
+              "it": "Dopo un po' Marco dice: «Ho fame.»",
+              "sv": "Efter en stund säger Marco: «Jag är hungrig.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "E tutti ridiamo, non so perché.",
+              "sv": "Och alla skrattar vi, jag vet inte varför."
+            },
+            {
+              "it": "Non tutto si ripara con le parole.",
+              "sv": "Allt går inte att laga med ord."
+            },
+            {
+              "it": "Alcune cose si riparano così, con una bottiglia d'acqua in mano.",
+              "sv": "Vissa saker lagas så här, med en flaska vatten i handen."
+            },
+            {
+              "it": "Guardo Marco e penso: sei qui.",
+              "sv": "Jag tittar på Marco och tänker: du är här."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Marco när alla har kommit tillbaka?",
+            "options": ["«Nu åker vi hem»", "«Förlåt»", "«Jag är hungrig»"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-13-canzone",
+          "chapter": 13,
+          "part": 3,
+          "title": "Bottiglia d'acqua",
+          "sv": "En flaska vatten",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/1TZeVh9IsNOnWl8mx04Z3x",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=bottiglia-dacqua",
+          "lines": [
+            {
+              "it": "Ti ho cercato",
+              "sv": "Jag sökte dig"
+            },
+            {
+              "it": "Non per le strade, non sul telefono",
+              "sv": "inte på gatorna, inte i telefonen"
+            },
+            {
+              "it": "Ti ho cercato",
+              "sv": "Jag sökte dig"
+            },
+            {
+              "it": "In quel modo che non si spiega",
+              "sv": "på det där sättet som inte går att förklara"
+            },
+            {
+              "it": "E sei tornato",
+              "sv": "Och du kom tillbaka"
+            },
+            {
+              "it": "O forse sono tornato io",
+              "sv": "eller kanske var det jag som kom tillbaka"
+            },
+            {
+              "it": "Non importa chi è arrivato prima",
+              "sv": "Det spelar ingen roll vem som kom först"
+            },
+            {
+              "it": "Sei qui",
+              "sv": "Du är här"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Spiaggia libera",
+      "sv": "Fri strand",
+      "pages": [
+        {
+          "id": "andata-14-1",
+          "chapter": 14,
+          "part": 1,
+          "title": "Il posto libero",
+          "sv": "Den lediga platsen",
+          "nota": "«Il posto migliore» = den bästa platsen: migliore = bättre, bäst. «Uguale» = likadant, lika mycket.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco berättar. En vanlig fri strand i söder, full av folk.",
+          "sentences": [
+            {
+              "it": "Non è la spiaggia delle fotografie.",
+              "sv": "Det är inte stranden från fotografierna."
+            },
+            {
+              "it": "C'è un chiosco che vende granite, e gli ombrelloni sono troppo vicini.",
+              "sv": "Det finns en kiosk som säljer granita, och parasollerna står för tätt."
+            },
+            {
+              "it": "Una famiglia mangia accanto a noi.",
+              "sv": "En familj äter bredvid oss."
+            },
+            {
+              "it": "La sabbia non è bianca, è normale.",
+              "sv": "Sanden är inte vit, den är vanlig."
+            },
+            {
+              "it": "Non abbiamo scelto il posto migliore.",
+              "sv": "Vi har inte valt den bästa platsen."
+            },
+            {
+              "it": "Abbiamo scelto il posto libero.",
+              "sv": "Vi har valt den lediga platsen."
+            },
+            {
+              "it": "E va bene così.",
+              "sv": "Och det är okej så."
+            },
+            {
+              "it": "Il sole scalda uguale, l'acqua è fredda uguale.",
+              "sv": "Solen värmer lika mycket, vattnet är lika kallt."
+            }
+          ],
+          "question": {
+            "sv": "Hur är stranden?",
+            "options": ["Vit och tom", "Vanlig och full av folk", "Privat och dyr"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-14-2",
+          "chapter": 14,
+          "part": 2,
+          "title": "Basta questo",
+          "sv": "Det här räcker",
+          "nota": "«Faccio finta di leggere» = jag låtsas läsa. «Non mi manca niente» = jag saknar ingenting, ordagrant «ingenting fattas mig».",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Dario sover, Giulia och Sofia badar. Luca sitter bredvid Marco, och de pratar inte.",
+          "locked": ["E per oggi basta questo."],
+          "sentences": [
+            {
+              "it": "Dario dorme sulla sabbia con la maglietta sulla faccia.",
+              "sv": "Dario sover i sanden med tröjan över ansiktet."
+            },
+            {
+              "it": "Giulia e Sofia sono in acqua e ridono.",
+              "sv": "Giulia och Sofia är i vattnet och skrattar."
+            },
+            {
+              "it": "Io ho un libro in mano, ma faccio finta di leggere.",
+              "sv": "Jag har en bok i handen, men jag låtsas bara läsa."
+            },
+            {
+              "it": "Luca è seduto vicino a me.",
+              "sv": "Luca sitter bredvid mig."
+            },
+            {
+              "it": "Non parliamo, ma è diverso da prima.",
+              "sv": "Vi pratar inte, men det är annorlunda än förut."
+            },
+            {
+              "it": "Volevo una spiaggia da cartolina.",
+              "sv": "Jag ville ha en vykortsstrand."
+            },
+            {
+              "it": "Invece ho i piedi nella sabbia normale, e non mi manca niente.",
+              "sv": "I stället har jag fötterna i vanlig sand, och jag saknar ingenting."
+            },
+            {
+              "it": "E per oggi basta questo.",
+              "sv": "Och för i dag räcker det här."
+            }
+          ],
+          "question": {
+            "sv": "Vad gör Marco på stranden?",
+            "options": ["Han simmar", "Han sover", "Han låtsas läsa"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-14-canzone",
+          "chapter": 14,
+          "part": 3,
+          "title": "Spiaggia libera",
+          "sv": "Fri strand",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/4Dwj4weR8TUYlpX0O6RPdF",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=spiaggia-libera",
+          "lines": [
+            {
+              "it": "Spiaggia libera",
+              "sv": "Fri strand"
+            },
+            {
+              "it": "Non c'è niente di speciale",
+              "sv": "Det finns inget speciellt"
+            },
+            {
+              "it": "Spiaggia libera",
+              "sv": "Fri strand"
+            },
+            {
+              "it": "E siamo tutti qui lo stesso",
+              "sv": "och vi är alla här ändå"
+            },
+            {
+              "it": "Il sole scalda uguale",
+              "sv": "Solen värmer lika mycket"
+            },
+            {
+              "it": "L'acqua è fredda uguale",
+              "sv": "Vattnet är lika kallt"
+            },
+            {
+              "it": "Spiaggia libera",
+              "sv": "Fri strand"
+            },
+            {
+              "it": "E per oggi basta questo",
+              "sv": "Och för i dag räcker det här"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "title": "Tre di notte",
+      "sv": "Klockan tre på natten",
+      "pages": [
+        {
+          "id": "andata-15-1",
+          "chapter": 15,
+          "part": 1,
+          "title": "Sui gradini",
+          "sv": "På trappan",
+          "nota": "«Ha paura del futuro» = han är rädd för framtiden: avere paura di. «Della morte» = för döden, di + la.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Luca berättar. Klockan tre på natten. De andra sover, och Luca och Dario sitter ute på en trappa.",
+          "sentences": [
+            {
+              "it": "Sono le tre di notte e gli altri dormono già.",
+              "sv": "Klockan är tre på natten och de andra sover redan."
+            },
+            {
+              "it": "Io e Dario siamo fuori, seduti sui gradini di una vecchia casa.",
+              "sv": "Jag och Dario sitter ute, på trappan till ett gammalt hus."
+            },
+            {
+              "it": "Lui dice: «Non lo dico mai a nessuno.»",
+              "sv": "Han säger: «Det här säger jag aldrig till någon.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "«Ma non so cosa faccio dopo.»",
+              "sv": "«Men jag vet inte vad jag ska göra sen.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Io non rispondo subito, perché anch'io non lo so.",
+              "sv": "Jag svarar inte direkt, för jag vet inte heller."
+            },
+            {
+              "it": "Dario dice che ha paura del futuro.",
+              "sv": "Dario säger att han är rädd för framtiden."
+            },
+            {
+              "it": "Non della morte: delle cose normali.",
+              "sv": "Inte för döden: för de vanliga sakerna."
+            },
+            {
+              "it": "Il lavoro, la città, diventare adulto.",
+              "sv": "Jobbet, staden, att bli vuxen."
+            }
+          ],
+          "question": {
+            "sv": "Vad är Dario rädd för?",
+            "options": ["Mörkret", "Vanliga saker, som jobb och att bli vuxen", "Att köra bil"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-15-2",
+          "chapter": 15,
+          "part": 2,
+          "title": "Appunto",
+          "sv": "Just det",
+          "nota": "«Si dice il vero» = man säger sanningen. «Appunto» = just det, precis.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Dario, som alltid skrattar, säger något sant. Luca lyssnar, och det är nog.",
+          "locked": ["Lo so, è il problema.", "Appunto."],
+          "sentences": [
+            {
+              "it": "Alle tre di notte si dice il vero.",
+              "sv": "Klockan tre på natten säger man sanningen."
+            },
+            {
+              "it": "Non perché sei coraggioso, ma perché sei troppo stanco per mentire.",
+              "sv": "Inte för att man är modig, utan för att man är för trött för att ljuga."
+            },
+            {
+              "it": "Io gli dico: «Tu sembri sempre sicuro.»",
+              "sv": "Jag säger till honom: «Du verkar alltid säker.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Lui ride e dice: «Lo so, è il problema.»",
+              "sv": "Han skrattar och säger: «Jag vet, det är det som är problemet.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Restiamo in silenzio, e il silenzio non pesa.",
+              "sv": "Vi sitter tysta, och tystnaden är inte tung."
+            },
+            {
+              "it": "Poi lui dice: «Grazie di avermi ascoltato.»",
+              "sv": "Sedan säger han: «Tack för att du lyssnade på mig.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Io dico: «Non ho fatto niente.» Lui dice: «Appunto.»",
+              "sv": "Jag säger: «Jag gjorde ingenting.» Han säger: «Just det.»",
+              "speakers": ["m", "m"]
+            },
+            {
+              "it": "Domani Dario ride e balla di nuovo. Ma adesso io so.",
+              "sv": "I morgon skrattar och dansar Dario igen. Men nu vet jag."
+            }
+          ],
+          "question": {
+            "sv": "Vad svarar Dario när Luca säger att han inte gjorde något?",
+            "options": ["«Just det»", "«God natt»", "«Ljug inte»"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-15-canzone",
+          "chapter": 15,
+          "part": 3,
+          "title": "Tre di notte",
+          "sv": "Klockan tre på natten",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/2X4a4SjiWo7t4KunUqPYnO",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=tre-di-notte",
+          "lines": [
+            {
+              "it": "Le tre di notte",
+              "sv": "Klockan tre på natten"
+            },
+            {
+              "it": "Quando finisce la recita",
+              "sv": "när föreställningen tar slut"
+            },
+            {
+              "it": "Le tre di notte",
+              "sv": "Klockan tre på natten"
+            },
+            {
+              "it": "Quando sei solo quello che sei",
+              "sv": "när du bara är den du är"
+            },
+            {
+              "it": "Senza spiegare",
+              "sv": "utan att förklara"
+            },
+            {
+              "it": "Senza sorridere",
+              "sv": "utan att le"
+            },
+            {
+              "it": "Le tre di notte",
+              "sv": "Klockan tre på natten"
+            },
+            {
+              "it": "Si dice quello che si pensa",
+              "sv": "säger man det man tänker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "title": "Quanto manca",
+      "sv": "Hur långt är det kvar",
+      "pages": [
+        {
+          "id": "andata-16-1",
+          "chapter": 16,
+          "part": 1,
+          "title": "La trattoria",
+          "sv": "Trattorian",
+          "nota": "«Mi manca casa mia» = jag saknar mitt hem, ordagrant «mitt hem fattas mig». «Dirlo» = att säga det: lo hänger på infinitiven.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Sofia berättar. Kväll på en trattoria vid vägen, under nakna glödlampor. Hon säger det ingen har vågat säga.",
+          "locked": ["Mi manca casa mia."],
+          "sentences": [
+            {
+              "it": "È sera, e mangiamo in una trattoria vicino alla strada.",
+              "sv": "Det är kväll, och vi äter på en trattoria vid vägen."
+            },
+            {
+              "it": "Sopra i tavoli ci sono lampadine accese.",
+              "sv": "Över borden hänger tända glödlampor."
+            },
+            {
+              "it": "All'inizio del viaggio non avevo il coraggio di dirlo.",
+              "sv": "I början av resan hade jag inte modet att säga det."
+            },
+            {
+              "it": "Adesso lo dico prima di tutti: «Mi manca casa mia.»",
+              "sv": "Nu säger jag det före alla andra: «Jag saknar mitt hem.»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Nessuno ride.",
+              "sv": "Ingen skrattar."
+            },
+            {
+              "it": "Nessuno dice: «Ma siamo in Italia!»",
+              "sv": "Ingen säger: «Men vi är ju i Italien!»"
+            },
+            {
+              "it": "Marco annuisce, Giulia annuisce.",
+              "sv": "Marco nickar, Giulia nickar."
+            },
+            {
+              "it": "Luca guarda il tavolo e annuisce anche lui.",
+              "sv": "Luca tittar på bordet och nickar han också."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Sofia vid middagen?",
+            "options": [
+              "Att hon saknar sitt hem",
+              "Att maten är god",
+              "Att hon vill till Sicilien"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "andata-16-2",
+          "chapter": 16,
+          "part": 2,
+          "title": "Il proprio letto",
+          "sv": "Sin egen säng",
+          "nota": "«Ci vuole coraggio» = det krävs mod. «D'accordo» = överens.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Dario håller med. Alla vet nu att de vill samma sak.",
+          "sentences": [
+            {
+              "it": "Ci vuole coraggio a dire una cosa così semplice.",
+              "sv": "Det krävs mod för att säga något så enkelt."
+            },
+            {
+              "it": "Ci vuole più coraggio che per partire.",
+              "sv": "Det krävs mer mod än för att åka iväg."
+            },
+            {
+              "it": "Dario dice: «Anch'io, onestamente.»",
+              "sv": "Dario säger: «Jag också, ärligt talat.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Dopo sembra più leggero, come quando metti giù una borsa pesante.",
+              "sv": "Efteråt verkar han lättare, som när man ställer ner en tung väska."
+            },
+            {
+              "it": "Io penso alla mia stanza e all'odore di casa mia.",
+              "sv": "Jag tänker på mitt rum och på hur det luktar hemma."
+            },
+            {
+              "it": "Non mi manca una cosa bella. Mi manca una cosa normale.",
+              "sv": "Jag saknar inte något vackert. Jag saknar något vanligt."
+            },
+            {
+              "it": "Marco non dice niente, ma vedo che è d'accordo.",
+              "sv": "Marco säger ingenting, men jag ser att han håller med."
+            },
+            {
+              "it": "Domani parliamo della strada. Stasera vogliamo tutti la stessa cosa.",
+              "sv": "I morgon pratar vi om vägen. I kväll vill vi alla samma sak."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Dario?",
+            "options": [
+              "Att han vill fortsätta",
+              "Att han också saknar hemmet",
+              "Att han är trött"
+            ],
+            "answer": 1
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-16-canzone",
+          "chapter": 16,
+          "part": 3,
+          "title": "Quanto manca",
+          "sv": "Hur långt är det kvar",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/7ujopm2UPuAiMKD8fwdsVi",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=quanto-manca",
+          "lines": [
+            {
+              "it": "Quanto manca",
+              "sv": "Hur långt är det kvar"
+            },
+            {
+              "it": "Non alla Sicilia che non vedremo",
+              "sv": "inte till Sicilien, som vi aldrig får se"
+            },
+            {
+              "it": "Quanto manca",
+              "sv": "Hur långt är det kvar"
+            },
+            {
+              "it": "A qualcosa che già conosciamo",
+              "sv": "till något som vi redan känner"
+            },
+            {
+              "it": "Il proprio letto",
+              "sv": "Sin egen säng"
+            },
+            {
+              "it": "La propria cucina",
+              "sv": "sitt eget kök"
+            },
+            {
+              "it": "Quanto manca",
+              "sv": "Hur långt är det kvar"
+            },
+            {
+              "it": "E non ci vergogniamo più",
+              "sv": "och vi skäms inte längre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "title": "Cose che non torneranno",
+      "sv": "Saker som inte kommer tillbaka",
+      "pages": [
+        {
+          "id": "andata-17-1",
+          "chapter": 17,
+          "part": 1,
+          "title": "La cartina",
+          "sv": "Kartan",
+          "nota": "«Era sempre un po' finta» = den var alltid lite på låtsas: imperfetto. «Saperlo» = att veta det.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Dario berättar. En morgon vid en vägkorsning långt söderut, med kartan på motorhuven.",
+          "locked": ["Non arriviamo in Sicilia."],
+          "sentences": [
+            {
+              "it": "È mattina, e siamo fermi a un incrocio nel profondo sud.",
+              "sv": "Det är morgon, och vi står vid en vägkorsning långt nere i södern."
+            },
+            {
+              "it": "Marco apre la cartina sul cofano.",
+              "sv": "Marco vecklar ut kartan på motorhuven."
+            },
+            {
+              "it": "Mette il dito sulla carta e dice: «Non arriviamo in Sicilia.»",
+              "sv": "Han sätter fingret på kartan och säger: «Vi kommer inte fram till Sicilien.»",
+              "speakers": ["m"]
+            },
+            {
+              "it": "Nessuno protesta.",
+              "sv": "Ingen protesterar."
+            },
+            {
+              "it": "La Sicilia era sempre un po' finta.",
+              "sv": "Sicilien var alltid lite på låtsas."
+            },
+            {
+              "it": "Era una direzione, non una meta.",
+              "sv": "Det var en riktning, inte ett mål."
+            },
+            {
+              "it": "Adesso lo diciamo ad alta voce, e sembra di saperlo da sempre.",
+              "sv": "Nu säger vi det högt, och det känns som om vi alltid har vetat det."
+            },
+            {
+              "it": "La macchina guarda già verso nord.",
+              "sv": "Bilen pekar redan norrut."
+            }
+          ],
+          "question": {
+            "sv": "Vad bestämmer de vid korsningen?",
+            "options": ["Att ta färjan", "Att inte åka till Sicilien", "Att stanna en vecka till"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-17-2",
+          "chapter": 17,
+          "part": 2,
+          "title": "Tra un anno",
+          "sv": "Om ett år",
+          "nota": "«Si trasferisce» = hon flyttar, av trasferirsi. «Tra un anno» = om ett år.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Giulia ska flytta, Dario kanske också. Dario tänker på att de inte kommer att vara så här nära igen.",
+          "sentences": [
+            {
+              "it": "Giulia dice che si trasferisce dopo l'estate.",
+              "sv": "Giulia säger att hon flyttar efter sommaren."
+            },
+            {
+              "it": "Lo dice tranquilla, come una cosa decisa da tempo.",
+              "sv": "Hon säger det lugnt, som något som är bestämt sedan länge."
+            },
+            {
+              "it": "Anch'io forse cambio città, e lo dico per la prima volta.",
+              "sv": "Jag kanske också byter stad, och jag säger det för första gången."
+            },
+            {
+              "it": "Luca non dice dove va.",
+              "sv": "Luca säger inte vart han ska."
+            },
+            {
+              "it": "Io ascolto e penso: tra un anno non siamo più così vicini.",
+              "sv": "Jag lyssnar och tänker: om ett år är vi inte så här nära längre."
+            },
+            {
+              "it": "Non per un litigio, non per colpa di qualcuno.",
+              "sv": "Inte på grund av ett bråk, inte för att det är någons fel."
+            },
+            {
+              "it": "Solo perché la vita va così.",
+              "sv": "Bara för att livet är sådant."
+            },
+            {
+              "it": "È strano essere tristi per qualcosa che è ancora qui.",
+              "sv": "Det är konstigt att vara ledsen för något som fortfarande är här."
+            }
+          ],
+          "question": {
+            "sv": "Vad säger Giulia?",
+            "options": [
+              "Att hon ska flytta",
+              "Att hon vill köra",
+              "Att hon har fått ett meddelande"
+            ],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-17-canzone",
+          "chapter": 17,
+          "part": 3,
+          "title": "Cose che non torneranno",
+          "sv": "Saker som inte kommer tillbaka",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/5GufFWnr7vF9tqDlOkSIzw",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=cose-che-non-torneranno",
+          "lines": [
+            {
+              "it": "Cose che non torneranno",
+              "sv": "Saker som inte kommer tillbaka"
+            },
+            {
+              "it": "Questi cinque in questa macchina",
+              "sv": "De här fem i den här bilen"
+            },
+            {
+              "it": "Cose che non torneranno",
+              "sv": "Saker som inte kommer tillbaka"
+            },
+            {
+              "it": "Questa estate, questa strada",
+              "sv": "Den här sommaren, den här vägen"
+            },
+            {
+              "it": "Marco e Luca come prima",
+              "sv": "Marco och Luca som förut"
+            },
+            {
+              "it": "Giulia senza la sua crisi",
+              "sv": "Giulia utan sin kris"
+            },
+            {
+              "it": "Dario che non sa ancora",
+              "sv": "Dario som inte vet än"
+            },
+            {
+              "it": "Sofia che guarda tutto",
+              "sv": "Sofia som ser allt"
+            },
+            {
+              "it": "Cose che non torneranno",
+              "sv": "Saker som inte kommer tillbaka"
+            },
+            {
+              "it": "E lo sappiamo",
+              "sv": "och vi vet det"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Foto sfocate",
+      "sv": "Suddiga bilder",
+      "pages": [
+        {
+          "id": "andata-18-1",
+          "chapter": 18,
+          "part": 1,
+          "title": "Sul sedile dietro",
+          "sv": "I baksätet",
+          "nota": "«Si vede solo» = man ser bara. «Tutti e cinque» = alla fem.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Sofia berättar. En natt vid vägkanten med lampan tänd i bilen. Alla fem tränger ihop sig i baksätet.",
+          "sentences": [
+            {
+              "it": "È notte, e la macchina è ferma con la luce accesa.",
+              "sv": "Det är natt, och bilen står stilla med lampan tänd."
+            },
+            {
+              "it": "Siamo tutti e cinque sul sedile dietro.",
+              "sv": "Vi sitter alla fem i baksätet."
+            },
+            {
+              "it": "Giulia scorre le foto sul telefono, e le guardiamo insieme.",
+              "sv": "Giulia bläddrar bland bilderna i telefonen, och vi tittar på dem tillsammans."
+            },
+            {
+              "it": "Quasi tutte sono sfocate, o storte, o buie.",
+              "sv": "Nästan alla är suddiga, eller sneda, eller mörka."
+            },
+            {
+              "it": "In questa Dario ha gli occhi chiusi.",
+              "sv": "På den här blundar Dario."
+            },
+            {
+              "it": "Questa è la stazione di servizio: si vede solo un riflesso.",
+              "sv": "Det här är bensinstationen: man ser bara en reflex."
+            },
+            {
+              "it": "Questa è la festa: si vede solo il soffitto.",
+              "sv": "Det här är festen: man ser bara taket."
+            },
+            {
+              "it": "Questa è la strada bianca di mezzogiorno, e sembra un altro paese.",
+              "sv": "Det här är den vita vägen mitt på dagen, och den ser ut som ett annat land."
+            }
+          ],
+          "question": {
+            "sv": "Hur är bilderna?",
+            "options": ["Skarpa och vackra", "Suddiga och sneda", "Svartvita"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-18-2",
+          "chapter": 18,
+          "part": 2,
+          "title": "Le più vere",
+          "sv": "De mest sanna",
+          "nota": "«L'ho fatta io» = det var jag som tog den: la = bilden, och participet böjs efter den. «Le più vere» = de mest sanna.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "En bild på Giulia när hon sover. Sofia tog den, och Giulia visste inget.",
+          "sentences": [
+            {
+              "it": "Poi c'è una foto di Giulia che dorme in macchina.",
+              "sv": "Sedan kommer en bild på Giulia när hon sover i bilen."
+            },
+            {
+              "it": "L'ho fatta io, e lei non lo sapeva.",
+              "sv": "Det var jag som tog den, och hon visste inte om det."
+            },
+            {
+              "it": "Giulia la guarda a lungo, poi sorride.",
+              "sv": "Giulia tittar länge på den, sedan ler hon."
+            },
+            {
+              "it": "Le foto buone sono per gli album. Le foto sbagliate sono nostre.",
+              "sv": "De bra bilderna är till albumen. De misslyckade bilderna är våra."
+            },
+            {
+              "it": "Non ricordo le parole esatte di questo viaggio.",
+              "sv": "Jag minns inte de exakta orden från den här resan."
+            },
+            {
+              "it": "Ma ricordo chi era seduto vicino a me.",
+              "sv": "Men jag minns vem som satt bredvid mig."
+            },
+            {
+              "it": "Non cancelliamo niente.",
+              "sv": "Vi raderar ingenting."
+            },
+            {
+              "it": "Le foto sfocate sono le più vere.",
+              "sv": "De suddiga bilderna är de mest sanna."
+            }
+          ],
+          "question": {
+            "sv": "Vem har tagit bilden på Giulia när hon sover?",
+            "options": ["Dario", "Marco", "Sofia"],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-18-canzone",
+          "chapter": 18,
+          "part": 3,
+          "title": "Foto sfocate",
+          "sv": "Suddiga bilder",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/3aOKl9NdXjRABbSzdwbswx",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=foto-sfocate",
+          "lines": [
+            {
+              "it": "Foto sfocate",
+              "sv": "Suddiga bilder"
+            },
+            {
+              "it": "Non le cancelliamo",
+              "sv": "Vi raderar dem inte"
+            },
+            {
+              "it": "Foto sfocate",
+              "sv": "Suddiga bilder"
+            },
+            {
+              "it": "Sono le più vere",
+              "sv": "De är de mest sanna"
+            },
+            {
+              "it": "Il momento sbagliato",
+              "sv": "Fel ögonblick"
+            },
+            {
+              "it": "La luce sbagliata",
+              "sv": "fel ljus"
+            },
+            {
+              "it": "Foto sfocate",
+              "sv": "Suddiga bilder"
+            },
+            {
+              "it": "E ci siamo dentro lo stesso",
+              "sv": "och vi är med på dem ändå"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "title": "Ritorno",
+      "sv": "Hemresan",
+      "pages": [
+        {
+          "id": "andata-19-1",
+          "chapter": 19,
+          "part": 1,
+          "title": "La strada della costa",
+          "sv": "Kustvägen",
+          "nota": "«Come faceva all'inizio» = som hon gjorde i början: imperfetto för något som brukade hända.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Giulia berättar. Kustvägen norrut i skymningen, med havet till vänster.",
+          "sentences": [
+            {
+              "it": "Andiamo a nord, ma non prendiamo l'autostrada.",
+              "sv": "Vi åker norrut, men vi tar inte motorvägen."
+            },
+            {
+              "it": "Prendiamo la strada della costa, perché abbiamo tempo.",
+              "sv": "Vi tar kustvägen, för vi har tid."
+            },
+            {
+              "it": "Il mare è alla nostra sinistra.",
+              "sv": "Havet ligger till vänster om oss."
+            },
+            {
+              "it": "Nessuno ha litigato per la musica.",
+              "sv": "Ingen har bråkat om musiken."
+            },
+            {
+              "it": "Dario guida piano. Non lo fa mai, lo fa adesso.",
+              "sv": "Dario kör långsamt. Det gör han aldrig, men han gör det nu."
+            },
+            {
+              "it": "Marco dorme, per la prima volta in tutto il viaggio.",
+              "sv": "Marco sover, för första gången på hela resan."
+            },
+            {
+              "it": "Sofia guarda fuori dal finestrino come faceva all'inizio.",
+              "sv": "Sofia tittar ut genom rutan som hon gjorde i början."
+            },
+            {
+              "it": "La stessa macchina, le stesse persone, ma non è uguale.",
+              "sv": "Samma bil, samma människor, men det är inte likadant."
+            }
+          ],
+          "question": {
+            "sv": "Vem kör på kustvägen?",
+            "options": ["Marco", "Dario", "Sofia"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-19-2",
+          "chapter": 19,
+          "part": 2,
+          "title": "Sto tornando",
+          "sv": "Jag är på väg hem",
+          "nota": "«Sto tornando» = jag är på väg hem: stare + gerundium. «In piedi» = stående.",
+          "level": 5,
+          "narrator": "f",
+          "scene": "Giulia skriver ett meddelande, men inte till honom. Vid en rastplats går alla ut tillsammans.",
+          "sentences": [
+            {
+              "it": "Dopo un po' Dario si ferma, e adesso guida Luca.",
+              "sv": "Efter en stund stannar Dario, och nu kör Luca."
+            },
+            {
+              "it": "Ogni tanto Luca guarda Marco che dorme, e basta.",
+              "sv": "Då och då tittar Luca på Marco som sover, bara det."
+            },
+            {
+              "it": "Io prendo il telefono e scrivo un messaggio.",
+              "sv": "Jag tar fram telefonen och skriver ett meddelande."
+            },
+            {
+              "it": "Non è per lui. Non più.",
+              "sv": "Det är inte till honom. Inte längre."
+            },
+            {
+              "it": "È per mia madre: «Sto tornando.»",
+              "sv": "Det är till min mamma: «Jag är på väg hem.»",
+              "speakers": ["f"]
+            },
+            {
+              "it": "Ci fermiamo a un autogrill, e scendiamo tutti insieme.",
+              "sv": "Vi stannar vid en vägkrog, och alla går ur tillsammans."
+            },
+            {
+              "it": "Stiamo in piedi fuori per cinque minuti. Il sole è basso.",
+              "sv": "Vi står ute i fem minuter. Solen står lågt."
+            },
+            {
+              "it": "Nessuno dice che è stato bello. Lo sappiamo già.",
+              "sv": "Ingen säger att det har varit fint. Det vet vi redan."
+            }
+          ],
+          "question": {
+            "sv": "Vem skriver Giulia till?",
+            "options": ["Till sin mamma", "Till honom som slutade skriva", "Till Sofia"],
+            "answer": 0
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-19-canzone",
+          "chapter": 19,
+          "part": 3,
+          "title": "Ritorno",
+          "sv": "Hemresan",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/13K6TLGYoKR4pPqxliOp1Z",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=ritorno",
+          "lines": [
+            {
+              "it": "Ritorno",
+              "sv": "Hemresa"
+            },
+            {
+              "it": "Non è la stessa strada dell'andata",
+              "sv": "Det är inte samma väg som ditvägen"
+            },
+            {
+              "it": "Ritorno",
+              "sv": "Hemresa"
+            },
+            {
+              "it": "Con qualcosa in più, qualcosa in meno",
+              "sv": "med något mer, något mindre"
+            },
+            {
+              "it": "Non sappiamo ancora cosa",
+              "sv": "Vi vet inte än vad"
+            },
+            {
+              "it": "Non sappiamo ancora chi siamo adesso",
+              "sv": "Vi vet inte än vilka vi är nu"
+            },
+            {
+              "it": "Ritorno",
+              "sv": "Hemresa"
+            },
+            {
+              "it": "E la macchina va",
+              "sv": "och bilen rullar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "title": "Siamo tornati",
+      "sv": "Vi har kommit hem",
+      "pages": [
+        {
+          "id": "andata-20-1",
+          "chapter": 20,
+          "part": 1,
+          "title": "Lo stesso parcheggio",
+          "sv": "Samma parkering",
+          "nota": "«Quando siamo partiti» = när vi åkte. «Non sapevamo» = vi visste inte, imperfetto.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco berättar. Tidig morgon på samma parkering i Genua som resan började på.",
+          "sentences": [
+            {
+              "it": "È mattina presto, a Genova.",
+              "sv": "Det är tidig morgon, i Genua."
+            },
+            {
+              "it": "Siamo nello stesso parcheggio di prima, ma non è la stessa mattina.",
+              "sv": "Vi står på samma parkering som förut, men det är inte samma morgon."
+            },
+            {
+              "it": "Cinque zaini sul cemento, cinque persone stanche.",
+              "sv": "Fem ryggsäckar på betongen, fem trötta människor."
+            },
+            {
+              "it": "La macchina sembra stanca anche lei.",
+              "sv": "Bilen ser också trött ut."
+            },
+            {
+              "it": "Quando siamo partiti non sapevamo ancora niente.",
+              "sv": "När vi åkte visste vi ingenting än."
+            },
+            {
+              "it": "Adesso sappiamo troppo, o forse la stessa quantità.",
+              "sv": "Nu vet vi för mycket, eller kanske lika mycket."
+            },
+            {
+              "it": "Solo il tipo è diverso.",
+              "sv": "Det är bara sorten som är annorlunda."
+            },
+            {
+              "it": "Non siamo arrivati in Sicilia.",
+              "sv": "Vi kom aldrig fram till Sicilien."
+            }
+          ],
+          "question": {
+            "sv": "Var slutar resan?",
+            "options": ["På färjan", "På samma parkering där den började", "Hemma hos Marco"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "andata-20-2",
+          "chapter": 20,
+          "part": 2,
+          "title": "Luca mi aiuta",
+          "sv": "Luca hjälper mig",
+          "nota": "«Come le ho caricate» = som jag lastade in dem: le = väskorna, och participet böjs efter dem. «Per ultima» = sist.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Marco lastar ur bilen. Luca hjälper honom utan att bli tillfrågad.",
+          "sentences": [
+            {
+              "it": "Scarico le borse in silenzio, come le ho caricate all'inizio.",
+              "sv": "Jag lastar ur väskorna under tystnad, som jag lastade in dem i början."
+            },
+            {
+              "it": "Luca mi aiuta, e io non gli ho chiesto niente.",
+              "sv": "Luca hjälper mig, och jag har inte bett honom om något."
+            },
+            {
+              "it": "È una cosa piccola, ma la vedo.",
+              "sv": "Det är en liten sak, men jag ser den."
+            },
+            {
+              "it": "Giulia ha già il telefono in mano.",
+              "sv": "Giulia har redan telefonen i handen."
+            },
+            {
+              "it": "Dario abbraccia tutti, e tutti due volte.",
+              "sv": "Dario kramar alla, och alla två gånger."
+            },
+            {
+              "it": "Sofia aspetta per ultima.",
+              "sv": "Sofia väntar sist."
+            },
+            {
+              "it": "Mi guarda e non dice niente.",
+              "sv": "Hon tittar på mig och säger ingenting."
+            },
+            {
+              "it": "Io le dico: «Grazie per averlo detto.»",
+              "sv": "Jag säger till henne: «Tack för att du sa det.»",
+              "speakers": ["m"]
+            }
+          ],
+          "question": {
+            "sv": "Vad gör Luca när Marco lastar ur?",
+            "options": [
+              "Han sover",
+              "Han ringer någon",
+              "Han hjälper honom utan att bli tillfrågad"
+            ],
+            "answer": 2
+          }
+        },
+        {
+          "id": "andata-20-3",
+          "chapter": 20,
+          "part": 3,
+          "title": "Siamo tornati",
+          "sv": "Vi har kommit hem",
+          "nota": "«È andata» = det gick, ordagrant «det har gått». «Ci siamo cercati» = vi har sökt varandra: ci = varandra.",
+          "level": 5,
+          "narrator": "m",
+          "scene": "Resan blev inte som de tänkt. Men något är annorlunda nu.",
+          "locked": ["Siamo tornati."],
+          "sentences": [
+            {
+              "it": "Non è andata come pensavamo.",
+              "sv": "Det gick inte som vi trodde."
+            },
+            {
+              "it": "Non è andata male. È andata.",
+              "sv": "Det gick inte dåligt. Det gick."
+            },
+            {
+              "it": "Abbiamo litigato, e ci siamo cercati.",
+              "sv": "Vi har bråkat, och vi har sökt varandra."
+            },
+            {
+              "it": "Abbiamo riso in posti brutti. Abbiamo detto cose vere di notte.",
+              "sv": "Vi har skrattat på fula ställen. Vi har sagt sanna saker om natten."
+            },
+            {
+              "it": "Abbiamo guardato foto sbagliate.",
+              "sv": "Vi har tittat på misslyckade bilder."
+            },
+            {
+              "it": "Adesso siamo di nuovo qui, sullo stesso asfalto di prima.",
+              "sv": "Nu är vi här igen, på samma asfalt som förut."
+            },
+            {
+              "it": "Dentro c'è qualcosa che prima non c'era.",
+              "sv": "Inuti finns något som inte fanns där förut."
+            },
+            {
+              "it": "Siamo in cinque, e non si parla. Siamo tornati.",
+              "sv": "Vi är fem, och ingen pratar. Vi har kommit hem."
+            }
+          ],
+          "question": {
+            "sv": "Hur gick resan, enligt Marco?",
+            "options": [
+              "Den gick dåligt",
+              "Den gick som de hade tänkt",
+              "Inte som de tänkt, men inte dåligt heller"
+            ],
+            "answer": 2
+          }
+        }
+      ],
+      "songs": [
+        {
+          "id": "andata-20-canzone",
+          "chapter": 20,
+          "part": 4,
+          "title": "Siamo tornati",
+          "sv": "Vi har kommit hem",
+          "nota": "Refrängen ur Lontanos låt — autentisk text, inte förenklad för nivån.",
+          "spotify": "https://open.spotify.com/track/7s0wgYjQwagKmN5bkbjR86",
+          "cantabile": "https://paokarlsson.github.io/cantabile/?lat=siamo-tornati",
+          "lines": [
+            {
+              "it": "Siamo in cinque in questa macchina",
+              "sv": "Vi är fem i den här bilen"
+            },
+            {
+              "it": "Siamo in cinque e non si parla",
+              "sv": "Vi är fem och ingen pratar"
+            },
+            {
+              "it": "L'Italia è lunga, il cielo è grigio",
+              "sv": "Italien är långt, himlen är grå"
+            },
+            {
+              "it": "Siamo tornati, siamo tornati",
+              "sv": "Vi har kommit hem, vi har kommit hem"
             }
           ]
         }
