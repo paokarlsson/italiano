@@ -75,6 +75,8 @@ som syns som en vinst.
    (`public/data/letture.json`: «bella», «tranquilla» → D3, «tranquillo» → D4). Förslag:
    adjektiv är orden i alla former, och raden om ändelsen («feminin av bello») står kvar i
    uppslaget. Kontrollera hur `ai-text.ts` instruerar Claude, så att nya texter följer samma regel.
+   Alternativet är att behålla indelningen: den nya texten _Il gatto e la gatta_ (del E) lär ut
+   just att -a är en ändelse, och då blir det begripligt att _bella_ är motorn.
 
 10. **«it» på orden i korten.** Läses som engelskans _it_. `pages/ciao/ciao.html:65–67`. Förslag:
     ta bort texten i cirkeln och sätt en liten etikett «italienska» över ordet, eller använd
@@ -108,9 +110,51 @@ som syns som en vinst.
 16. **Svårighetsgrad i Ripasso.** En fråga om _dormono_ hade konjunktivformen _dormano_ som
     felsvar tidigt. Kontrollera om felsvaren hålls under läsarens nivå.
 
+## E. Trappan: sju steg, tre moment på varje
+
+Trappan hade 13 texter fördelade 2-3-2-1-2-3 på steg 1–6. Nu är det 21: tre på varje steg,
+steg 7 inräknat. Det ger en jämn rytm och fyller de två tunnaste ställena — steg 1, där en
+nybörjare behöver mer tid, och steg 4, där en enda text bar både _ho mangiato_ och
+_sono andata_.
+
+| Steg | Moment                                             | Nytt                       |
+| ---- | -------------------------------------------------- | -------------------------- |
+| 1    | Maria · **Il gatto e la gatta** · Al bar           | kön: il gatto, la gatta    |
+| 2    | Alla stazione · Firenze · La mia famiglia          | –                          |
+| 3    | La mattina · Mi piace · **Il sabato**              | vado, faccio, vuole, puoi  |
+| 4    | **Al lavoro** · Ieri · **La festa**                | avere + -ato; fatto, visto |
+| 5    | Da bambino · Mentre leggevo · **Al telefono**      | sto lavorando              |
+| 6    | Domani · Al ristorante · Una notizia               | –                          |
+| 7    | **Una lettera** · **La foto** · **Di nuovo Maria** | che, cui, allt blandat     |
+
+17. **Texterna — klart.** De åtta nya texterna ligger i `public/data/letture.json` med uppslag för
+    varje ord och klarar `npm test`. _Ieri_ fick en ny nota, eftersom _Al lavoro_ nu tar avere och
+    _Ieri_ kan ägna sig åt essere. _Di nuovo Maria_ är samma Maria som i första texten, ett år
+    senare — läsaren kan jämföra hur långt hen har kommit.
+    - Ordet _che_ i ordlistan betyder nu «att, som», med utropet («Che situazione!») i noten.
+    - Ordlistan delas med böckerna, så flerordsuppslag som «alla fine» och «lo svedese» gav fel
+      betydelse där («alla fine di maggio» = i slutet av maj). De är ersatta med enstaka ord. Tre
+      poster i _Andata_ («scritto», «preso», «trovato») användes inte längre och är borttagna;
+      «ho scritto», «ha preso» och «ho trovato» slås nu upp som hela former.
+
+18. **Man kliver upp efter stegets tre moment.** I Trappan är steget var man står: tre moment,
+    sedan nästa steg. Andelen på egen hand styr bara om Trappan vilar och vilken nivå Claudes
+    texter skrivs på — den visas inte som ett eget steg. Att bygga:
+    - Rubriken i texten: «Steg 2 · moment 1 av 3» i stället för «Text 4 av 21»
+      (`pages/leggi/leggi.ts:83`, `pages/home/home.ts:281`).
+    - Piacere och startsidan visar steget i Trappan (`pages/ciao/ciao.html`, `core/levels.ts:92`).
+    - Hur `level()` i `core/leggi.service.ts` och Trappans steg hänger ihop: om nivån fortfarande
+      får flytta sig efter varje text, eller bara inom Claudes texter.
+
+19. **Den som redan har läst långt.** Trappan visar den första olästa texten. Den som redan har
+    läst förbi de nya texternas platser får dem som nästa text, även om de ligger lägre. Det är
+    korta texter och skadar inte, men det går att låta läsaren hoppa över moment på steg under
+    det hen står på.
+
 ## Ordning
 
 1. A (1–6) — bara text, en kväll.
 2. C 11–13 — det som svarar på huvudinvändningen.
 3. B 7–10 — begreppen, med beslut om namnen först.
-4. C 14–15 och D 16 när resten har prövats på nytt med en testläsare.
+4. E 18–19 — att kliva upp efter tre moment, nu när texterna finns.
+5. C 14–15 och D 16 när resten har prövats på nytt med en testläsare.
