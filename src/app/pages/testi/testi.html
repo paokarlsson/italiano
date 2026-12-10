@@ -16,7 +16,7 @@
       <p>
         Steg {{ level().n }} av {{ levelCount }} · {{ level().label }}.
         @if (openCount()) {
-          Dina öppna ord vävs in.
+          Ord du har slagit upp vävs in, först de du troligen har glömt.
         }
         @if (focus()) {
           Tät på {{ focus() }} — där slår du upp mest.
@@ -261,42 +261,12 @@
     }
   }
 
-  @if (leggi.yours().length) {
-    <div class="stat-section-title" id="dina-texter">Dina texter</div>
-    <p class="ai-fine">Olästa texter på steg {{ leggi.level() }}, där du läser just nu.</p>
-    @if (shared.canShare) {
-      <p class="ai-fine">
-        Det Claude skriver åt dig delas med andra läsare, och du får läsa det de har fått skrivet.
-        Inklistrade texter och dina framsteg delas aldrig.
-      </p>
-    }
-    @for (text of leggi.yours(); track text.id) {
-      <div class="ai-row">
-        <a [routerLink]="['/leggi', text.id]">
-          <span class="ai-row-title" lang="it">{{ text.title }}</span>
-          <span class="ai-row-meta">
-            {{ sourceLabel(text) }}{{ leggi.isRead(text.id) ? ' · läst' : '' }}
-          </span>
-        </a>
-        @if (text.source === 'shared' && shared.canShare) {
-          <button
-            type="button"
-            class="ai-row-more"
-            [attr.aria-label]="'Anmäl ' + text.title"
-            (click)="reportText(text)"
-          >
-            Anmäl
-          </button>
-        }
-        <button
-          type="button"
-          [attr.aria-label]="'Ta bort ' + text.title"
-          [disabled]="shared.publishing() === text.id"
-          (click)="remove(text)"
-        >
-          ✕
-        </button>
-      </div>
-    }
+  @if (leggi.userTexts().length) {
+    <div class="next-list texts-order">
+      <a routerLink="/dina-texter">
+        <span class="next-title">Dina texter</span>
+        <span class="next-where">Texterna Claude har skrivit åt dig, och dina inklistrade</span>
+      </a>
+    </div>
   }
 </div>

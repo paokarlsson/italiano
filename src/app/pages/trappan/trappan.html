@@ -1,0 +1,64 @@
+<app-topbar step="Biblioteket" title="Trappan" />
+
+<div class="stage">
+  <div class="lib-head">
+    <p>{{ about() }}</p>
+    @if (leggi.start() > 1) {
+      <p>Du började på steg {{ leggi.start() }}. Stegen under kan du läsa när du vill.</p>
+    }
+    <p class="lib-meta">
+      @if (leggi.courseDone()) {
+        Hela Trappan är läst.
+      } @else {
+        {{ leggi.readCount() }} av {{ leggi.course().length }} texter lästa
+      }
+    </p>
+  </div>
+
+  @if (next(); as n) {
+    <button class="cta gold" type="button" [routerLink]="['/leggi', n.id]">
+      {{ leggi.readCount() ? 'Läs vidare' : 'Börja läsa' }}: steg {{ n.step }} · moment {{ n.n }} →
+    </button>
+  }
+  <app-course-pause />
+
+  <div class="stairs">
+    @for (g of stairs(); track g.step) {
+      <section class="stair" [class.here]="g.here" [attr.aria-label]="'Steg ' + g.step">
+        <h2 class="stair-head">
+          <b>Steg {{ g.step }}</b>
+          <span>{{ g.label }}</span>
+        </h2>
+        @for (m of g.moments; track m.id) {
+          <a
+            class="stair-moment"
+            [routerLink]="['/leggi', m.id]"
+            [attr.aria-label]="
+              'Steg ' +
+              g.step +
+              ', moment ' +
+              m.n +
+              ': ' +
+              m.title +
+              (m.state ? ', ' + m.state : '') +
+              (m.skipped ? ' (under ditt startsteg)' : '')
+            "
+          >
+            <span
+              class="read-dot"
+              aria-hidden="true"
+              [class.done]="m.read"
+              [class.skipped]="m.skipped"
+              [class.next]="m.next"
+              >{{ m.n }}</span
+            >
+            <span class="stair-title" lang="it">{{ m.title }}</span>
+            @if (m.state) {
+              <span class="stair-state">{{ m.state }}</span>
+            }
+          </a>
+        }
+      </section>
+    }
+  </div>
+</div>

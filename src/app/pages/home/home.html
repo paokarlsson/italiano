@@ -72,152 +72,18 @@
   <h2 class="home-sec-title">Biblioteket</h2>
   <div class="shelf">
     @for (b of toRead(); track b.id) {
-      @if (b.link) {
-        <a
-          class="book"
-          [class.book-done]="b.read >= b.total"
-          [routerLink]="b.link"
-          [fragment]="b.fragment ?? undefined"
-        >
-          <span class="book-cover" [attr.data-c]="b.c">
-            @if (b.cover) {
-              <img [src]="b.cover" alt="" />
-            } @else {
-              <span lang="it">{{ b.title }}</span>
-            }
-          </span>
-          <span class="book-bar"
-            ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
-          ></span>
-          <span class="book-note">{{ b.note }}</span>
-          @if (b.tags; as t) {
-            <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
-              <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
-              @if (t.songs) {
-                <span class="book-music" aria-hidden="true">♪</span>
-              }
-            </span>
-          }
-        </a>
-      } @else {
-        <button
-          class="book"
-          [class.book-done]="b.read >= b.total"
-          type="button"
-          [attr.aria-expanded]="basicsOpen()"
-          (click)="basicsOpen.set(!basicsOpen())"
-        >
-          <span class="book-cover" [attr.data-c]="b.c"
-            ><span>{{ b.title }}</span></span
-          >
-          <span class="book-bar"
-            ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
-          ></span>
-          <span class="book-note">{{ b.note }}</span>
-          @if (b.tags; as t) {
-            <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
-              <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
-              @if (t.songs) {
-                <span class="book-music" aria-hidden="true">♪</span>
-              }
-            </span>
-          }
-        </button>
-      }
+      <ng-container [ngTemplateOutlet]="book" [ngTemplateOutletContext]="{ $implicit: b }" />
     }
   </div>
-  @if (basicsOpen() && !basicsDone()) {
-    <ng-container [ngTemplateOutlet]="trappanList" />
-  }
 
   @if (done().length) {
     <h3 class="home-sec-sub">Lästa</h3>
     <div class="shelf">
       @for (b of done(); track b.id) {
-        @if (b.link) {
-          <a
-            class="book"
-            [class.book-done]="b.read >= b.total"
-            [routerLink]="b.link"
-            [fragment]="b.fragment ?? undefined"
-          >
-            <span class="book-cover" [attr.data-c]="b.c">
-              @if (b.cover) {
-                <img [src]="b.cover" alt="" />
-              } @else {
-                <span lang="it">{{ b.title }}</span>
-              }
-            </span>
-            <span class="book-bar"
-              ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
-            ></span>
-            <span class="book-note">{{ b.note }}</span>
-            @if (b.tags; as t) {
-              <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
-                <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
-                @if (t.songs) {
-                  <span class="book-music" aria-hidden="true">♪</span>
-                }
-              </span>
-            }
-          </a>
-        } @else {
-          <button
-            class="book"
-            [class.book-done]="b.read >= b.total"
-            type="button"
-            [attr.aria-expanded]="basicsOpen()"
-            (click)="basicsOpen.set(!basicsOpen())"
-          >
-            <span class="book-cover" [attr.data-c]="b.c"
-              ><span>{{ b.title }}</span></span
-            >
-            <span class="book-bar"
-              ><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span
-            ></span>
-            <span class="book-note">{{ b.note }}</span>
-            @if (b.tags; as t) {
-              <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
-                <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
-                @if (t.songs) {
-                  <span class="book-music" aria-hidden="true">♪</span>
-                }
-              </span>
-            }
-          </button>
-        }
+        <ng-container [ngTemplateOutlet]="book" [ngTemplateOutletContext]="{ $implicit: b }" />
       }
     </div>
-    @if (basicsOpen() && basicsDone()) {
-      <ng-container [ngTemplateOutlet]="trappanList" />
-    }
   }
-</section>
-
-<section class="home-privacy">
-  <p><b>Dina framsteg sparas bara i den här webbläsaren.</b> Inget konto, ingen inloggning.</p>
-  <details>
-    <summary>Vad lämnar webbläsaren?</summary>
-    <p>
-      När Claude skriver eller skriver om en text åt dig, också av sig själv i bakgrunden, följer
-      ditt steg med, några ord du nyss slog upp, vad du slår upp mest och dina svar på startkorten.
-      När du beställer en uppföljare följer ditt omdöme om boken före med. Inget namn, och appens
-      server sparar inget av det.
-    </p>
-    <p>
-      Vill du ha framstegen på en annan enhet sparar du dem själv i din Google Drive, under
-      Inställningar.
-    </p>
-    <p>
-      Texter och böcker som Claude skriver åt dig delas med andra läsare, med det du bad Claude om.
-      Skriv därför inget personligt i ämnet. Dina framsteg och omdömen följer aldrig med. Det som
-      delas kan anmälas och tas bort.
-    </p>
-    <p>
-      Texterna, omslagen och rösterna i appen är gjorda med AI.
-      <a href="integritet.html">Integritet och kontakt →</a>
-    </p>
-  </details>
 </section>
 
 @if (supply.active() && supply.working()) {
@@ -255,42 +121,31 @@
   </div>
 }
 
-<!-- Trappan utfälld: ett steg per rad, en prick per moment. -->
-<ng-template #trappanList>
-  <div class="basics-open">
-    <p class="basics-about">{{ trappan() }}</p>
-    @if (leggi.start() > 1) {
-      <p class="basics-about">
-        Du började på steg {{ leggi.start() }}. Stegen under kan du läsa när du vill.
-      </p>
-    }
-    @for (g of stairs(); track g.step) {
-      <div class="stair-row" [class.here]="g.step === level().n && !leggi.courseDone()">
-        <span class="stair-step">
-          <b>Steg {{ g.step }}</b>
-          <span>{{ g.label }}</span>
-        </span>
-        @for (text of g.texts; track text.id; let i = $index) {
-          <a
-            class="read-dot"
-            [class.done]="leggi.isRead(text.id)"
-            [class.skipped]="leggi.isSkipped(text.id)"
-            [class.next]="text.id === currentId()"
-            [routerLink]="['/leggi', text.id]"
-            [attr.aria-label]="
-              'Steg ' +
-              g.step +
-              ', moment ' +
-              (i + 1) +
-              ': ' +
-              text.title +
-              (leggi.isSkipped(text.id) ? ' (under ditt startsteg)' : '')
-            "
-            [title]="text.title"
-            >{{ i + 1 }}</a
-          >
+<!-- Startsidan länkar till integritetssidan: Google vill se den länken från appens startsida. -->
+<p class="home-about">
+  <a href="integritet.html">Om appen och integritet</a>
+</p>
+
+<!-- En bok i bokhyllan: omslaget, hur långt den är läst och märkena. Trappan, Dina texter
+     och varje bok leder till sin egen sida. -->
+<ng-template #book let-b>
+  <a class="book" [class.book-done]="b.read >= b.total" [routerLink]="b.link">
+    <span class="book-cover" [attr.data-c]="b.c">
+      @if (b.cover) {
+        <img [src]="b.cover" alt="" />
+      } @else {
+        <span [attr.lang]="b.lang">{{ b.title }}</span>
+      }
+    </span>
+    <span class="book-bar"><span [style.width.%]="(100 * b.read) / (b.total || 1)"></span></span>
+    <span class="book-note">{{ b.note }}</span>
+    @if (b.tags; as t) {
+      <span class="book-tags" [attr.aria-label]="t.label" [title]="t.label">
+        <span class="book-lvl" [attr.data-fit]="t.fit">{{ t.span }}</span>
+        @if (t.songs) {
+          <span class="book-music" aria-hidden="true">♪</span>
         }
-      </div>
+      </span>
     }
-  </div>
+  </a>
 </ng-template>

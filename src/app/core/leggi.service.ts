@@ -13,8 +13,10 @@ import {
   StorySong,
   Token,
   UserText,
+  WordState,
 } from '../models/leggi.models';
 import { levelShift, MAX_LEVEL, MIN_LEVEL } from './levels';
+import { answered, lookedUp, phase, urgency } from './repeat';
 import { StorageService } from './storage.service';
 import { startLevel, storyLexicon } from './story';
 import { StoryStore } from './story-store';
@@ -27,9 +29,6 @@ const EMPTY: LeggiProgress = { texts: {}, words: {} };
 
 /** Så många texter i rad som får vara för tunga innan grundkursen vilar. */
 export const PAUSE_AFTER = 2;
-
-/** Så många texter ur lagret som Dina texter visar. */
-export const SHOWN = 3;
 
 /** Det som står på tur: en text att läsa, eller en låt i följetongen. */
 export type Step = { kind: 'text'; text: Lettura } | { kind: 'song'; song: StorySong };
@@ -84,12 +83,46 @@ export class LeggiService {
     return words ? Math.round((1 - looked / words) * 100) : null;
   });
 
-  /** Ord som slogs upp senast de stod i en text. */
+  /** Flyttas fram av `tick()`: säger åt repetitionen att räkna om från klockan nu. */
+  private readonly clock = signal(0);
+
+  /** Låter repetitionen räkna om — med tiden blir ord dags, och andra glöms. Se app.ts. */
+  tick(): void {
+    this.clock.set(Date.now());
+  }
+
+  /** Ord som slogs upp senast de stod i en text, och inte har suttit i repetitionen än. */
   readonly openWords = computed(() =>
     Object.entries(this._progress().words)
       .filter(([, w]) => w.open)
       .map(([key]) => key),
   );
+
+  /**
+   * De öppna orden efter var de står i repetitionen — se core/repeat.ts. `due` är det som är
+   * dags att repetera, det som håller på att glömmas först; `faded` det som troligen är
+   * glömt och väntar på att läggas in igen; `next` när nästa ord som väntar blir dags.
+   * Räknas om när framstegen ändras och vid `tick()`.
+   */
+  readonly repetition = computed(() => {
+    this.clock();
+    const now = Date.now();
+    const words = Object.entries(this._progress().words);
+    const of = (p: 'waiting' | 'due' | 'faded') => words.filter(([, w]) => phase(w, now) === p);
+    const byLooked = (a: [string, WordState], b: [string, WordState]) => b[1].looked - a[1].looked;
+    const due = of('due').sort((a, b) => urgency(b[1], now) - urgency(a[1], now) || byLooked(a, b));
+    const waiting = of('waiting');
+    const faded = of('faded').sort(byLooked);
+    return {
+      due: due.map(([key]) => key),
+      waiting: waiting.sort(byLooked).map(([key]) => key),
+      faded: faded.map(([key]) => key),
+      next: waiting.length ? Math.min(...waiting.map(([, w]) => w.due!)) : null,
+    };
+  });
+
+  /** Det som är dags att repetera, det som håller på att glömmas först. */
+  readonly dueWords = computed(() => this.repetition().due);
 
   /**
    * Nivån nästa skrivna text ska ligga på — följer hur de senaste texterna gick.
@@ -171,11 +204,11 @@ export class LeggiService {
     return [...unread.filter((t) => t.source === 'ai'), ...unread.filter((t) => t.source !== 'ai')];
   });
 
-  /** Dina texter: några ur lagret, och inklistrade texter som inte är lästa. */
+  /** Dina texter att läsa: inklistrade texter som inte är lästa, och hela lagret. */
   readonly yours = computed(() => {
     const read = this._progress().texts;
     const pasted = this._userTexts().filter((t) => t.source === 'paste' && !read[t.id]);
-    return [...pasted, ...this.stock().slice(0, SHOWN)];
+    return [...pasted, ...this.stock()];
   });
 
   /**
@@ -462,16 +495,19 @@ export class LeggiService {
     // Tunga texter i rad: två får grundkursen att vila, en som inte var tung bryter raden.
     const hard = steers ? (shift === -1 ? (before.hard ?? 0) + 1 : 0) : (before.hard ?? 0);
 
+    // Ett uppslaget ord börjar om i repetitionen; ett ord som lästes utan hjälp sitter.
+    const now = Date.now();
     const words = { ...before.words };
     for (const k of distinct) {
       const w = words[k] ?? { seen: 0, looked: 0, open: false };
       const hit = looked.has(k);
-      words[k] = { seen: w.seen + 1, looked: w.looked + (hit ? 1 : 0), open: hit };
+      const next = { seen: w.seen + 1, looked: w.looked + (hit ? 1 : 0), open: false };
+      words[k] = hit ? lookedUp(next, now) : next;
     }
     const texts = {
       ...before.texts,
       [id]: {
-        at: Date.now(),
+        at: now,
         words: distinct.length,
         looked: lookedCount,
         times: (before.texts[id]?.times ?? 0) + 1,
@@ -548,15 +584,18 @@ export class LeggiService {
     return item?.story.edition ? { edition: item.story.edition } : {};
   }
 
-  /** De öppna orden med uppslag och sammanhang, mest uppslagna först. */
-  openWordDetails(): OpenWord[] {
+  /**
+   * Orden med uppslag och sammanhang, i den ordning de ges. Ett ord som inte står i någon
+   * läst text längre hoppas över.
+   */
+  wordDetails(keys: readonly string[]): OpenWord[] {
     const state = this._progress();
     const out: OpenWord[] = [];
     // Senast lästa texten först — där är ordet färskast.
     const ids = Object.entries(state.texts)
       .sort(([, a], [, b]) => b.at - a.at)
       .map(([id]) => id);
-    for (const key of this.openWords()) {
+    for (const key of keys) {
       for (const id of ids) {
         const sentence = this.tokens(id).find((s) => s.some((t) => t.key === key));
         const entry = sentence?.find((t) => t.key === key)?.entry;
@@ -573,15 +612,58 @@ export class LeggiService {
         }
       }
     }
-    return out.sort((a, b) => b.looked - a.looked);
+    return out;
   }
 
-  /** Stänger ett öppet ord — det satt i en repetition. */
-  settle(key: string): void {
+  /**
+   * Orden att väva in i nästa text som Claude skriver: först de som troligen är glömda — så
+   * läggs de in igen — sedan de som är dags, sedan de som väntar. Mest uppslagna först.
+   */
+  readonly weaveWords = computed(() => {
+    const { faded, due, waiting } = this.repetition();
+    const words = this._progress().words;
+    const byLooked = (a: string, b: string) => words[b].looked - words[a].looked;
+    return [...faded, ...[...due].sort(byLooked), ...waiting];
+  });
+
+  /**
+   * Bokför ett svar i repetitionen: rätt flyttar ordet en ruta upp, eller låter det sitta
+   * efter den sista; fel lägger det i ruta 0 — se core/repeat.ts.
+   */
+  answer(key: string, right: boolean): void {
     const prev = this._progress();
     const word = prev.words[key];
     if (!word?.open) return;
-    this.saveProgress({ ...prev, words: { ...prev.words, [key]: { ...word, open: false } } });
+    const next = answered(word, right, Date.now());
+    this.saveProgress({ ...prev, words: { ...prev.words, [key]: next } });
+  }
+
+  /**
+   * Ger öppna ord från tiden före repetitionen en tid: de blev dags när de senast slogs upp,
+   * räknat från den senast lästa texten där de står. Ett ord som slogs upp för länge sedan
+   * räknas då som troligen glömt och står inte i listan. Anropas vid uppstarten, när böckerna
+   * är inlästa.
+   */
+  dateOpenWords(): void {
+    const before = this._progress();
+    const undated = Object.entries(before.words).filter(([, w]) => w.open && w.due === undefined);
+    if (!undated.length) return;
+    const wanted = new Set(undated.map(([key]) => key));
+    const when = new Map<string, number>();
+    for (const [id, state] of Object.entries(before.texts)) {
+      for (const key of this.keys(id)) {
+        if (wanted.has(key) && state.at > (when.get(key) ?? -1)) when.set(key, state.at);
+      }
+    }
+    const words = { ...before.words };
+    let changed = false;
+    for (const [key, w] of undated) {
+      const at = when.get(key);
+      if (at === undefined) continue;
+      words[key] = { ...w, box: 0, due: at };
+      changed = true;
+    }
+    if (changed) this.saveProgress({ ...before, words });
   }
 
   addUserText(text: UserText): void {

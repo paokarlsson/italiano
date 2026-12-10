@@ -40,18 +40,35 @@
 </div>
 
 <h2 class="home-sec-title jag-sec">På väg att sitta</h2>
-@if (open().count) {
+@let o = open();
+@if (o.due.length) {
   <div class="jag-open">
     <span>
-      <b>{{ open().count }} {{ open().count === 1 ? 'uppslaget ord' : 'uppslagna ord' }}</b>
-      <span class="jag-label" lang="it">{{ open().words.join(' · ') }}</span>
+      <b>Dags att repetera</b>
+      <span class="jag-label" lang="it">{{ o.due.join(' · ') }}</span>
     </span>
-    @if (open().ripasso) {
-      <a class="jag-go" routerLink="/ripasso">Repetera</a>
-    }
+    <a class="jag-go" routerLink="/ripasso">Repetera</a>
+  </div>
+} @else if (o.next) {
+  <div class="jag-open jag-calm">
+    <span>
+      <b>Inget att repetera just nu</b>
+      <span class="jag-label">
+        Orden du har slagit upp kommer tillbaka {{ o.next }}, innan de hinner glömmas.
+      </span>
+    </span>
+  </div>
+} @else if (o.faded) {
+  <div class="jag-open jag-calm">
+    <span>
+      <b>Inget att repetera just nu</b>
+      <span class="jag-label">
+        Ord du slog upp för länge sedan kommer tillbaka när du möter dem i en text igen.
+      </span>
+    </span>
   </div>
 }
-@if (!rows().length && !open().count) {
+@if (!rows().length && !o.any) {
   <div class="stat-empty">
     Här samlas det du håller på att lära dig: orden du slår upp i texterna och det du övar på i
     gymmet.
@@ -134,6 +151,32 @@
 @if (note) {
   <div class="storage-note">{{ note }}</div>
 }
+
+<section class="privacy-note">
+  <p><b>Dina framsteg sparas bara i den här webbläsaren.</b> Inget konto, ingen inloggning.</p>
+  <details>
+    <summary>Vad lämnar webbläsaren?</summary>
+    <p>
+      När Claude skriver eller skriver om en text åt dig, också av sig själv i bakgrunden, följer
+      ditt steg med, några ord du nyss slog upp, vad du slår upp mest och dina svar på startkorten.
+      När du beställer en uppföljare följer ditt omdöme om boken före med. Inget namn, och appens
+      server sparar inget av det.
+    </p>
+    <p>
+      Vill du ha framstegen på en annan enhet sparar du dem själv i din Google Drive, under
+      Inställningar.
+    </p>
+    <p>
+      Texter och böcker som Claude skriver åt dig delas med andra läsare, med det du bad Claude om.
+      Skriv därför inget personligt i ämnet. Dina framsteg och omdömen följer aldrig med. Det som
+      delas kan anmälas och tas bort.
+    </p>
+    <p>
+      Texterna, omslagen och rösterna i appen är gjorda med AI.
+      <a href="integritet.html">Integritet och kontakt →</a>
+    </p>
+  </details>
+</section>
 
 <div class="next-list jag-links">
   <a routerLink="/installningar">

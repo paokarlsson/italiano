@@ -74,11 +74,19 @@ test.describe('Jag och inställningarna', () => {
 
   test('vad lämnar webbläsaren, och integritetssidan', async ({ page, shot }) => {
     await startAsNewReader(page);
+    // Rutan står under Jag; startsidan har bara en länk till integritetssidan. Förr stod
+    // rutan längst ner på startsidan.
     await page.goto('./');
-    const privacy = page.locator('.home-privacy details');
+    await expect(page.locator('.book').first()).toBeVisible();
+    const link = page.getByRole('link', { name: 'Om appen och integritet' });
+    if (await link.count()) {
+      await expect(link).toHaveAttribute('href', 'integritet.html');
+      await page.goto('jag');
+    }
+    const privacy = page.locator('.privacy-note details, .home-privacy details');
     await privacy.locator('summary').click();
     await privacy.scrollIntoViewIfNeeded();
-    await shot('startsidan — vad lämnar webbläsaren', { fullPage: false });
+    await shot('jag — vad lämnar webbläsaren', { fullPage: false });
 
     const response = await page.goto('integritet.html');
     expect(response?.status()).toBe(200);

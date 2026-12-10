@@ -12,7 +12,7 @@ import { buildAIReport } from '../../core/ai-report';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS, WORDS_FIRST } from '../../core/levels';
-import { RIPASSO_MAX } from '../../core/ripasso';
+import { whenLabel } from '../../core/repeat';
 import { VoiceService } from '../../core/voice.service';
 import { StatsService } from '../../core/stats.service';
 import { StorageService } from '../../core/storage.service';
@@ -54,16 +54,18 @@ export class Jag {
     return { texts: read.length, words: read.reduce((n, r) => n + r.words, 0) };
   });
 
-  /** De öppna orden, och hur många frågor en repetition skulle få. */
+  /**
+   * Det som är på väg att sitta, utan någon siffra: orden som är dags att repetera, det som
+   * håller på att glömmas först. Är inget dags säger kortet när nästa ord är det. Ord som
+   * troligen är glömda står inte här — de kommer tillbaka när de läggs in igen.
+   */
   protected readonly open = computed(() => {
-    const words = this.leggi.openWords();
+    const r = this.leggi.repetition();
     return {
-      words: words.slice(0, 6),
-      count: words.length,
-      ripasso: Math.min(
-        RIPASSO_MAX,
-        words.length + Math.min(2, this.statsService.weakTags().length),
-      ),
+      due: r.due.slice(0, 6),
+      next: r.next === null ? null : whenLabel(r.next, Date.now()),
+      faded: r.faded.length > 0,
+      any: r.due.length + r.waiting.length + r.faded.length > 0,
     };
   });
 

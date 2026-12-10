@@ -679,10 +679,13 @@ export class AiService {
     );
   }
 
-  /** De öppna orden att väva in, mest uppslagna först. */
+  /**
+   * De öppna orden att väva in: först de som troligen är glömda, så att de läggs in igen —
+   * se LeggiService.weaveWords.
+   */
   private weave(): { form: string; sv: string }[] {
     return this.leggi
-      .openWordDetails()
+      .wordDetails(this.leggi.weaveWords())
       .slice(0, WEAVE_MAX)
       .map((w) => ({ form: w.key, sv: w.entry.sv }));
   }

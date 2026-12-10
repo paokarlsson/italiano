@@ -90,7 +90,7 @@ export class CoursePause {
 
   /** Att öva på det som är på väg att sitta: repetitionen, annars mazzot uppslagen pekar mot mest. */
   private readonly practice = computed(() => {
-    if (this.leggi.openWords().length)
+    if (this.leggi.dueWords().length)
       return { label: 'Repetera orden du slog upp', link: ['/ripasso'] };
     const [top] = recommend(
       {

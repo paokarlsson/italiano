@@ -125,11 +125,11 @@ export class Fine {
   protected readonly sequel = computed(() => this.saga.sequel(this.storyId()) ?? null);
 
   /**
-   * Att öva på det som skavde: repetitionen när det finns öppna ord, annars mazzot som
+   * Att öva på det som skavde: repetitionen när något är dags, annars mazzot som
    * uppslagen pekar mot mest.
    */
   protected readonly practice = computed(() => {
-    if (this.leggi.openWords().length)
+    if (this.leggi.dueWords().length)
       return { label: 'Öva på orden du slog upp', link: ['/ripasso'] };
     const [top] = recommend(
       {

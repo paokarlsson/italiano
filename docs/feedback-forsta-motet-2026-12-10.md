@@ -27,6 +27,8 @@ testläsare först.
 | 10–14 | Klart                                                                   |
 | 15    | Väntar: en glimt av orden före texten                                   |
 | 16–19 | Klart                                                                   |
+| 20–23 | Klart: Trappan och Dina texter som sidor, två inringade rader           |
+| 24    | Klart: ingen siffra, repetition med mellanrum                           |
 
 Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig står det på raden
 **Byggt**.
@@ -223,6 +225,64 @@ _sono andata_.
     - Den som läste innan startsteget fanns börjar på steget hen har hunnit till. Nya texter
       på stegen under blir inte nästa text; en ny text på det egna steget blir det.
     - Görs korten om flyttas startsteget till det nya resultatet.
+
+## F. Andra genomgången: Trappan och Dina texter som egna sidor
+
+Underlaget är fyra skärmdumpar från telefonen, tre med en inringad rad utan kommentar, och två
+rader: att Trappan borde öppna en ny sida i stället för att fällas ut, och att det som händer
+när man trycker på Dina texter måste ses över.
+
+20. **Trappan blir en egen sida.** Ett tryck på Trappan i bokhyllan fällde ut en ruta under
+    hyllan, med förklaringen och en rad per steg med tre numrerade prickar. Rutan tryckte ned
+    allt under den, och prickarna sa inte vilken text som låg bakom.
+    - **Byggt:** `/trappan`, som en bok har sin sida: förklaringen, «Du började på steg 2 …»,
+      hur många texter som är lästa, en knapp till nästa moment, och de sju stegen med sina
+      moment under varandra — prick, titel, och «läst» eller «nästa». Vilar Trappan står
+      vilorutan där knappen annars står. Bokhyllan har bara länkar nu: alla böcker öppnar sin
+      sida.
+
+21. **Dina texter blir en egen sida.** Ett tryck ledde till `/testi#dina-texter`: sidan
+    _Fler texter_, med «Inställningar» i rubriken, formulären för ny text, ny bok och egen
+    text överst, och listan längst ned. Listan visade bara tre av texterna i lagret, fast
+    bokhyllan sa hur många som fanns, och lästa texter syntes ingenstans.
+    - **Byggt:** `/dina-texter`: en knapp till den första olästa, alla olästa på ditt steg
+      och de inklistrade, och hopfällt under dem texterna på andra steg och de lästa. Anmäl
+      och ta bort flyttade med. _Fler texter_ har en länk hit i stället för listan, och Dina
+      texter en länk dit när servern är på. Bokhyllan räknar samma texter som sidan visar.
+
+22. **«Här nöter du en enskild punkt när du vill. Ingenting här måste göras.»** Inringad
+    överst på Öva. «Nöter» och «ingenting måste» säger vad gymmet inte är, och stycket under
+    säger redan vad det är.
+    - **Byggt:** raden är struken.
+
+23. **«Dina framsteg sparas bara i den här webbläsaren.»** Inringad längst ned på Läs, där den
+    stod under bokhyllan på läsfliken.
+    - **Byggt:** rutan med «Vad lämnar webbläsaren?» står under Jag, där resten av det appen
+      vet om läsaren står. Läs har kvar en tyst länk, «Om appen och integritet»: Google vill
+      se integritetssidan länkad från appens startsida (`docs/plan-allmanheten.md` §1).
+
+24. **«104 uppslagna ord» under «På väg att sitta» på Jag.** Inringad, utan kommentar.
+    - Antalet växte med varje text och sjönk bara när ordet lästes utan uppslag eller satt i
+      en repetition, som tar högst sex frågor åt gången. Svaret blev: «Kanske ingen siffra
+      behövs. Kanske någon form av spaced repetition. Ord som håller på att försvinna men är
+      möjliga att klara. Bortglömda eller troligen bortglömda ord kommer först då de läggs in
+      igen. Detta för att inte överfylla listan.»
+    - **Byggt:** repetition med mellanrum (`core/repeat.ts`). Ett uppslaget ord är dags
+      direkt, så att första mötet fortfarande slutar med en Ripasso. Varje rätt svar flyttar
+      ordet en ruta upp, och nästa fråga kommer efter 1, 3, 7 och 16 dagar; efter fem rätt
+      sitter det. Ett fel svar tar tillbaka ordet om tio minuter. Ripasso tar det som håller
+      på att glömmas först.
+    - Ett ord som har väntat för länge efter att det blev dags — fyra dagar för ett nytt,
+      upp till sju veckor för ett som har suttit fyra gånger — räknas som troligen glömt. Det
+      står inte i listan och frågas inte. Det kommer tillbaka när det slås upp igen, och när
+      Claude skriver nästa text vävs de glömda orden in först. Läses ett sådant ord utan
+      uppslag sitter det, som förut.
+    - Jag visar ingen siffra: kortet säger «Dags att repetera» med orden, eller «Inget att
+      repetera just nu» och när de kommer tillbaka («i morgon»). Ripassokortet på startsidan
+      räknar fortfarande frågorna i rundan, högst sex.
+    - De öppna orden från tiden före repetitionen fick en tid efter den senast lästa texten
+      där de står. Det som slogs upp för mer än fyra dagar sedan räknas alltså som glömt,
+      och listan börjar om med det färska.
 
 ## Ordning
 
