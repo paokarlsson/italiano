@@ -3261,6 +3261,10 @@ app-ciao {
   display: flex;
   flex-direction: column;
 }
+/* Inget är dags: orden vilar, och kortet säger när de kommer tillbaka. */
+.jag-open.jag-calm {
+  border-left-color: var(--verde);
+}
 .jag-go {
   flex-shrink: 0;
   padding: 7px 12px;

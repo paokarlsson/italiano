@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LettureData, Lettura, UserText } from '../models/leggi.models';
 import { LeggiService } from './leggi.service';
+import { DAY, RETRY, WAIT, WINDOW } from './repeat';
 import { StorageService } from './storage.service';
 
 const text = (id: string, it: string, level = 2): Lettura => ({
@@ -64,19 +65,97 @@ describe('LeggiService', () => {
     expect(leggi.next()?.id).toBe('due');
   });
 
-  it('stänger ett öppet ord som satt i en repetition', () => {
+  it('repeterar ett uppslaget ord med längre mellanrum tills det sitter', () => {
+    const now = vi.spyOn(Date, 'now');
+    let t = 1_000_000;
+    now.mockReturnValue(t);
     leggi.complete('uno', new Set(['grande']));
-    leggi.settle('grande');
+    // Nyss uppslaget: dags direkt.
+    expect(leggi.dueWords()).toEqual(['grande']);
+
+    leggi.answer('grande', true);
+    expect(leggi.dueWords()).toEqual([]);
+    expect(leggi.repetition().next).toBe(t + WAIT[1]);
+    for (let box = 1; box < WAIT.length; box++) {
+      t += WAIT[box];
+      now.mockReturnValue(t);
+      leggi.answer('grande', true);
+    }
     expect(leggi.openWords()).toEqual([]);
   });
 
-  it('ger de öppna orden med meningen de stod i, mest uppslagna först', () => {
+  it('tar tillbaka ett ord om en stund efter ett fel svar', () => {
+    const now = vi.spyOn(Date, 'now');
+    now.mockReturnValue(1_000_000);
+    leggi.complete('uno', new Set(['grande']));
+    leggi.answer('grande', false);
+    expect(leggi.dueWords()).toEqual([]);
+    now.mockReturnValue(1_000_000 + RETRY);
+    leggi.tick();
+    expect(leggi.dueWords()).toEqual(['grande']);
+  });
+
+  it('släpper ett ord som troligen är glömt ur listan, och tar in det igen vid nästa uppslag', () => {
+    const now = vi.spyOn(Date, 'now');
+    now.mockReturnValue(0);
+    leggi.complete('due', new Set(['casa', 'grande']));
+    now.mockReturnValue(WINDOW[0] + 1);
+    leggi.complete('uno', new Set());
+    // «grande» lästes utan hjälp och sitter; «casa» har väntat för länge.
+    expect(leggi.openWords()).toEqual(['casa']);
+    expect(leggi.dueWords()).toEqual([]);
+    expect(leggi.repetition().faded).toEqual(['casa']);
+    // Det glömda vävs in först i nästa text från Claude.
+    expect(leggi.weaveWords()[0]).toBe('casa');
+
+    leggi.complete('due', new Set(['casa']));
+    expect(leggi.dueWords()).toEqual(['casa']);
+  });
+
+  it('repeterar först det som håller på att glömmas', () => {
+    const now = vi.spyOn(Date, 'now');
+    now.mockReturnValue(0);
+    leggi.complete('due', new Set(['casa', 'la']));
+    now.mockReturnValue(DAY);
+    leggi.complete('uno', new Set(['grande']));
+    // «casa» och «la» har väntat en dag, «grande» slogs nyss upp.
+    expect(leggi.dueWords()).toHaveLength(3);
+    expect(leggi.dueWords().at(-1)).toBe('grande');
+  });
+
+  it('daterar öppna ord från tiden före repetitionen efter texten där de stod', () => {
+    const now = vi.spyOn(Date, 'now');
+    now.mockReturnValue(5 * DAY);
+    leggi.complete('due', new Set(['casa']));
+    now.mockReturnValue(10 * DAY);
+    leggi.complete('uno', new Set(['grande']));
+    // Som det sparades förr: öppna ord utan ruta och tid.
+    const old = leggi.progress();
+    const words = Object.fromEntries(
+      Object.entries(old.words).map(([k, w]) => [
+        k,
+        { seen: w.seen, looked: w.looked, open: w.open },
+      ]),
+    );
+    leggi.hydrate(data);
+    (leggi as unknown as { _progress: { set(p: unknown): void } })._progress.set({ ...old, words });
+    expect(leggi.repetition().faded).toEqual(['casa', 'grande']);
+
+    leggi.dateOpenWords();
+    expect(leggi.progress().words['casa']).toMatchObject({ box: 0, due: 5 * DAY });
+    expect(leggi.progress().words['grande']).toMatchObject({ box: 0, due: 10 * DAY });
+    // «casa» slogs upp för länge sedan; «grande» är dags.
+    expect(leggi.repetition().faded).toEqual(['casa']);
+    expect(leggi.dueWords()).toEqual(['grande']);
+  });
+
+  it('ger orden med meningen de stod i, i den ordning de ges', () => {
     const now = vi.spyOn(Date, 'now');
     now.mockReturnValue(1000);
     leggi.complete('due', new Set(['casa', 'grande']));
     now.mockReturnValue(2000);
     leggi.complete('uno', new Set(['grande']));
-    const [first, second] = leggi.openWordDetails();
+    const [first, second] = leggi.wordDetails(['grande', 'casa']);
     expect(first).toMatchObject({ key: 'grande', looked: 2, entry: { sv: 'stor' } });
     // Meningen hämtas ur den senast lästa texten.
     expect(first.sentence.map((t) => t.text).join(' ')).toBe('Maria è grande');
@@ -103,7 +182,7 @@ describe('LeggiService', () => {
     leggi.addUserText(own);
     leggi.complete('ai-1', new Set(['gatto', 'grande']));
 
-    const details = leggi.openWordDetails();
+    const details = leggi.wordDetails(leggi.openWords());
     expect(details.find((w) => w.key === 'gatto')?.questions).toEqual([own.questions![0]]);
     expect(details.find((w) => w.key === 'grande')?.questions).toBeUndefined();
   });

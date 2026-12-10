@@ -76,13 +76,19 @@ delar som bygger på samma fyra pelare:
 - **Ripasso** — det som är på väg att sitta. En kort repetition som appen själv plockar ihop ur det du
   slagit upp och det som går trögt i gymmet. På de två första stegen frågar den på ordet i
   meningen där det stod; gymmets frågor på mönster och former kommer från steg 3.
+  Orden repeteras med mellanrum: ett uppslaget ord är dags direkt, och varje rätt svar
+  skjuter nästa fråga längre fram — en dag, tre, en vecka, drygt två veckor — tills ordet
+  sitter. Ett fel svar tar tillbaka ordet om en stund. Det som håller på att glömmas frågas
+  först. Ett ord som har väntat för länge räknas som troligen glömt och står inte i listan;
+  det kommer tillbaka när du slår upp det igen, och Claude väver in det först i nästa text.
 - **Öva** — gymmet (Palestra). 66 mazzi och drygt tusen frågor för den som vill nöta en
   enskild punkt, i de fyra områdena. Motorn drar nya, blandade frågor varje runda och
   skjuter in en repetition på det du just missade.
 - **Jag** — det appen vet om dig: steget, hur mycket du har läst och hur stor del på egen
   hand (på de två första stegen leder antalet lästa ord, sedan andelen), och det som
-  är på väg att sitta — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
-  övning. Här står också var framstegen sparas och vad som lämnar webbläsaren. Härifrån nås
+  är på väg att sitta — orden som är dags att repetera, utan någon siffra, och gymmets svaga
+  punkter, var och en med en väg till rätt övning. Är inget ord dags säger kortet när nästa
+  är det. Här står också var framstegen sparas och vad som lämnar webbläsaren. Härifrån nås
   Inställningar och Bibliotek.
 - **Fler texter** — Claude skriver nya texter på din nivå, som delar i en berättelse och
   täta på det du slår upp mest, och gör vilken italiensk text som helst läsbar. Varje sådan
@@ -274,6 +280,16 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   ur gymmet för ett uppslag: gymmets frågor ber om former och meningar från senare steg.
   Där blir varje uppslag en fråga på ordet självt — textens egen för limmet och orden,
   annars ordet i meningen där det stod.
+- **`repeat.ts`** är repetitionen med mellanrum. Varje öppet ord har en ruta (`box`) och en
+  tid då det är dags (`due`). Ett uppslag lägger ordet i ruta 0, dags direkt; rätt svar
+  flyttar det en ruta upp med vilan 1, 3, 7 och 16 dagar (`WAIT`), och efter ruta 4 sitter
+  det. Fel svar: ruta 0, dags om tio minuter. Ett ord som har väntat längre än rutans fönster
+  (`WINDOW`: 4, 4, 9, 21 och 48 dagar) efter att det blev dags räknas som troligen glömt
+  (`faded`) — det frågas inte, och vävs in först när Claude skriver nästa text.
+  `LeggiService.repetition` delar de öppna orden i dags, väntar och glömda; `dueWords` är
+  det Ripasso tar, det som håller på att glömmas först. Listan räknas om vid varje sidbyte
+  (`tick()`). Öppna ord från tiden före repetitionen fick vid uppstarten en tid efter den
+  senast lästa texten där de står (`dateOpenWords()`).
 - **`focusOf()`** i `profile.ts` pekar ut pelaren där uppslagen hopar sig. Det som jämförs
   är andelen uppslag, inte antalet — limmet står i varje mening och skulle annars alltid
   vinna. Är underlaget tunt eller uppslagen jämnt spridda pekas ingenting ut.
@@ -378,7 +394,8 @@ förbrukningen hos Claude, ElevenLabs och Gemini. Fält som heter `apiKey` tas b
 än står. Ljudklipp och omslag följer inte med.
 
 - **Ny text.** Claude får pelarna, nivåstegen, listan över mazzi och en inbyggd text som
-  mall, och ombeds skriva på läsarens nivå med de senast uppslagna orden invävda. Sticker
+  mall, och ombeds skriva på läsarens nivå med uppslagna ord invävda — först de som troligen
+  är glömda (`weaveWords`). Sticker
   en pelare ut i uppslagen (`focusOf()`) görs texten tät på just den, och mazzin där
   uppslagen hopar sig nämns.
 - **Flera åt gången.** En beställning kan vara 1, 3 eller 5 texter (förvalt 3). De skrivs
@@ -393,7 +410,7 @@ förbrukningen hos Claude, ElevenLabs och Gemini. Fält som heter `apiKey` tas b
 - **Frågorna.** I samma svar skriver Claude upp till åtta flervalsfrågor (`ripasso`) på de
   former en läsare troligast slår upp: på ordet självt i en ny mening för limmet och orden,
   på ett annat ord med samma ändelse eller regel för motorn och reglerna. De sparas med
-  texten och tas fram av `buildRipasso()` när formen är öppen. En fråga som inte håller
+  texten och tas fram av `buildRipasso()` när formen är dags att repetera. En fråga som inte håller
   formen, eller hör till ett ord som inte står i texten, faller bort utan vidare.
 - **Egen text.** En inklistrad italiensk text (högst 2 000 tecken) delas i meningar,
   översätts och får en ordlista. Italienskan ska komma tillbaka ordagrant; gör den inte det

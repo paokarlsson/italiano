@@ -28,7 +28,7 @@ testläsare först.
 | 15    | Väntar: en glimt av orden före texten                                   |
 | 16–19 | Klart                                                                   |
 | 20–23 | Klart: Trappan och Dina texter som sidor, två inringade rader           |
-| 24    | Väntar: vad som skaver i «104 uppslagna ord»                            |
+| 24    | Klart: ingen siffra, repetition med mellanrum                           |
 
 Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig står det på raden
 **Byggt**.
@@ -262,13 +262,30 @@ när man trycker på Dina texter måste ses över.
       se integritetssidan länkad från appens startsida (`docs/plan-allmanheten.md` §1).
 
 24. **«104 uppslagna ord» under «På väg att sitta» på Jag.** Inringad, utan kommentar.
-    - **Väntar.** Två läsningar ligger nära. Antalet växer med varje text och sjunker bara
-      när ordet läses utan uppslag eller sitter i en repetition, som tar högst sex frågor åt
-      gången — då blir det en skuld. Eller ordet «uppslagna», som räknar uppslag i stället
-      för ord man håller på att lära sig. Fråga testläsaren innan något ändras.
+    - Antalet växte med varje text och sjönk bara när ordet lästes utan uppslag eller satt i
+      en repetition, som tar högst sex frågor åt gången. Svaret blev: «Kanske ingen siffra
+      behövs. Kanske någon form av spaced repetition. Ord som håller på att försvinna men är
+      möjliga att klara. Bortglömda eller troligen bortglömda ord kommer först då de läggs in
+      igen. Detta för att inte överfylla listan.»
+    - **Byggt:** repetition med mellanrum (`core/repeat.ts`). Ett uppslaget ord är dags
+      direkt, så att första mötet fortfarande slutar med en Ripasso. Varje rätt svar flyttar
+      ordet en ruta upp, och nästa fråga kommer efter 1, 3, 7 och 16 dagar; efter fem rätt
+      sitter det. Ett fel svar tar tillbaka ordet om tio minuter. Ripasso tar det som håller
+      på att glömmas först.
+    - Ett ord som har väntat för länge efter att det blev dags — fyra dagar för ett nytt,
+      upp till sju veckor för ett som har suttit fyra gånger — räknas som troligen glömt. Det
+      står inte i listan och frågas inte. Det kommer tillbaka när det slås upp igen, och när
+      Claude skriver nästa text vävs de glömda orden in först. Läses ett sådant ord utan
+      uppslag sitter det, som förut.
+    - Jag visar ingen siffra: kortet säger «Dags att repetera» med orden, eller «Inget att
+      repetera just nu» och när de kommer tillbaka («i morgon»). Ripassokortet på startsidan
+      räknar fortfarande frågorna i rundan, högst sex.
+    - De öppna orden från tiden före repetitionen fick en tid efter den senast lästa texten
+      där de står. Det som slogs upp för mer än fyra dagar sedan räknas alltså som glömt,
+      och listan börjar om med det färska.
 
 ## Ordning
 
-1. Allt utom punkt 15 och 24 är byggt.
+1. Allt utom punkt 15 är byggt.
 2. Pröva på nytt med en testläsare, från «Benvenuto!» till första Ripasso.
 3. Punkt 15 avgörs efter det.

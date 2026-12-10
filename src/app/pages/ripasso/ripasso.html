@@ -58,14 +58,14 @@
     <div class="big">
       {{ correct() }}<span>/{{ items.length }}</span>
     </div>
-    <div class="of">satt</div>
+    <div class="of">rätt</div>
     @if (stillOpen().length) {
       <p>
-        Kvar som öppna: <i lang="it">{{ stillOpen().join(' · ') }}</i
-        >. De kommer tillbaka.
+        Kommer tillbaka om en stund: <i lang="it">{{ stillOpen().join(' · ') }}</i
+        >.
       </p>
     } @else {
-      <p>Inget av det här ligger kvar som öppet.</p>
+      <p>Allt rätt. Orden kommer tillbaka med längre mellanrum, tills de sitter.</p>
     }
 
     <div class="result-btns">

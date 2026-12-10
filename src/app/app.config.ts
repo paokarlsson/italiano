@@ -91,6 +91,8 @@ export const appConfig: ApplicationConfig = {
       ]);
       // Det som lästes i en äldre utgåva av en bok hör inte till den som finns nu.
       leggi.forgetOldEditions();
+      // Uppslag från tiden före repetitionen får en tid, räknat från texten där de stod.
+      leggi.dateOpenWords();
       // Först nu vet påfyllningen vad som finns på lager.
       supply.start();
       // Hämtar det som andra har delat — utan att uppstarten väntar på svaret.

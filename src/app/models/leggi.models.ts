@@ -235,8 +235,12 @@ export interface Token {
 export interface WordState {
   seen: number;
   looked: number;
-  /** Uppslaget senast — släpps när ordet läses utan hjälp. */
+  /** Uppslaget senast — släpps när ordet läses utan hjälp eller har suttit i repetitionen. */
   open: boolean;
+  /** Rutan i repetitionen: 0 när ordet nyss slogs upp, en ruta upp för varje rätt svar. */
+  box?: number;
+  /** När ordet är dags att repetera (ms sedan 1970) — se core/repeat.ts. */
+  due?: number;
 }
 
 export interface ReadState {

@@ -26,7 +26,8 @@ export class Ripasso {
 
   /** Rundan väljs en gång — den ska inte bytas ut när ett ord stängs mitt i. */
   protected readonly items: RipassoItem[] = buildRipasso({
-    open: this.leggi.openWordDetails(),
+    // Bara det som är dags, det som håller på att glömmas först — se core/repeat.ts.
+    open: this.leggi.wordDetails(this.leggi.dueWords()),
     pillars: this.data.pillars(),
     lexicon: this.leggi.lexicon(),
     weak: this.stats.weakTags(),
@@ -45,7 +46,7 @@ export class Ripasso {
   protected readonly done = computed(() => this.pos() >= this.items.length);
   protected readonly correct = computed(() => this.results().filter(Boolean).length);
   protected readonly isLast = computed(() => this.pos() === this.items.length - 1);
-  /** Orden som inte satt — de ligger kvar som öppna. */
+  /** Orden som inte satt — de kommer tillbaka om en stund. */
   protected readonly stillOpen = computed(() =>
     this.items.flatMap((item, i) =>
       item.wordKey && this.results()[i] === false ? [item.wordKey] : [],
@@ -72,7 +73,7 @@ export class Ripasso {
     this.answered.set(isCorrect);
     this.results.update((r) => [...r, isCorrect]);
     if (item.question.statKey) this.stats.recordAnswer(item.question.statKey, isCorrect);
-    if (isCorrect && item.wordKey) this.leggi.settle(item.wordKey);
+    if (item.wordKey) this.leggi.answer(item.wordKey, isCorrect);
   }
 
   protected onPicked(option: string): void {

@@ -254,10 +254,7 @@ export class Home {
 
   /** Antal frågor en repetition skulle få just nu — 0 när inget väntar. */
   protected readonly ripasso = computed(() =>
-    Math.min(
-      RIPASSO_MAX,
-      this.leggi.openWords().length + Math.min(2, this.stats.weakTags().length),
-    ),
+    Math.min(RIPASSO_MAX, this.leggi.dueWords().length + Math.min(2, this.stats.weakTags().length)),
   );
 
   private label(text: Lettura, again: boolean): string {

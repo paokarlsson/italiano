@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { LeggiService } from './core/leggi.service';
 import { ToastService } from './core/toast.service';
 
 /** Översiktssidorna — där flikraden syns. Under läsning, runda och korten är den borta. */
@@ -59,4 +60,15 @@ export class App {
     ),
     { initialValue: false },
   );
+
+  constructor() {
+    // Repetitionen räknar från klockan: vid varje sidbyte syns det som hunnit bli dags.
+    const leggi = inject(LeggiService);
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => leggi.tick());
+  }
 }
