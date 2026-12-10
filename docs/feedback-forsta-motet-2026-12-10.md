@@ -126,8 +126,10 @@ Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig s
 
 12. **Förbered den första texten.** Före text 1 (och kanske hela steg 1): en rad som säger
     «Du kan inga av orden än. Det är meningen — tryck på allt du undrar över.»
-    - **Byggt:** den som läser på steg 1 får «Du kan inte orden än, och så ska det vara.» före
-      raden om att trycka på ord. Den står under texten tills det första ordet är valt.
+    - **Byggt:** den som läser på steg 1 får «Här lär du dig orden medan du läser.» före raden
+      om att trycka på ord. Den står under texten tills det första ordet är valt. Raden säger
+      hur appen fungerar, inte vad läsaren saknar: «Du kan inte orden än, och så ska det
+      vara» prövades först och lät nedlåtande.
 
 13. **Räkna uppslagen som något man fått.** Resultatskärmen (`pages/leggi/leggi.html:39`) leder
     med «läste du på egen hand». Förslag: på steg 1–2 leder den med «N nya ord i dag», och
