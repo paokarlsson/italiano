@@ -1,6 +1,10 @@
 <div class="tab-head">
   <h1 class="tab-title">Öva</h1>
   <p>Här nöter du en enskild punkt när du vill. Ingenting här måste göras.</p>
+  <p>
+    Italienskan är uppdelad i fyra delar. Varje del har kortlekar, på italienska
+    <i lang="it">mazzi</i>, med korta frågor. Tryck på en del för att se dess kortlekar.
+  </p>
 </div>
 
 @let tips = advice();
@@ -28,10 +32,11 @@
   <details class="pillar-block">
     <summary class="pillar-head">
       <span class="pillar-title">
-        {{ pillar.pillarTitle }}
+        <span lang="it">{{ pillar.pillarTitle }}</span>
         <span class="pillar-sv">{{ pillar.sv }}</span>
+        <span class="pillar-about">{{ pillar.about }}</span>
       </span>
-      <span class="pillar-meta">{{ pillar.done }} av {{ pillar.decks.length }}</span>
+      <span class="pillar-meta">{{ pillar.done }} av {{ pillar.decks.length }} klara</span>
     </summary>
     <div class="grid">
       @for (deck of pillar.decks; track deck.deckId) {

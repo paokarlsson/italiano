@@ -26,10 +26,13 @@ export class Result {
     const stars = ratio === 1 ? 3 : ratio >= 0.6 ? 2 : ratio > 0 ? 1 : 0;
     const [msg, sub] =
       ratio === 1
-        ? ['Bravissimo!', 'Det här sitter. Gå vidare — eller kör igen för nya exempel.']
+        ? ['Bravissimo! Jättebra.', 'Det här sitter. Gå vidare — eller kör igen för nya exempel.']
         : ratio >= 0.6
           ? ['Bene!', 'Stabilt. Öva igen så drar motorn fram andra frågor ur samma pool.']
-          : ['Ci siamo quasi.', 'På väg. Kör en runda till — du får nya exempel varje gång.'];
+          : [
+              'Ci siamo quasi. Nästan där.',
+              'På väg. Kör en runda till — du får nya exempel varje gång.',
+            ];
     return {
       correct,
       total,

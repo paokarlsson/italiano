@@ -28,6 +28,9 @@ const EMPTY: LeggiProgress = { texts: {}, words: {} };
 /** Så många texter i rad som får vara för tunga innan grundkursen vilar. */
 export const PAUSE_AFTER = 2;
 
+/** Så många texter ur lagret som Dina texter visar. */
+export const SHOWN = 3;
+
 /** Det som står på tur: en text att läsa, eller en låt i följetongen. */
 export type Step = { kind: 'text'; text: Lettura } | { kind: 'song'; song: StorySong };
 
@@ -142,14 +145,24 @@ export class LeggiService {
   });
 
   /**
-   * Lagret: olästa texter som Claude skrivit åt läsaren eller som andra har delat,
-   * i den ordning de kom.
+   * Lagret: olästa texter på läsarens nivå, skrivna av Claude åt läsaren eller delade av
+   * andra. Läsarens egna först, sedan i den ordning de kom. Påfyllningen håller minst två
+   * här — se core/supply.service.ts.
    */
   readonly stock = computed(() => {
     const read = this._progress().texts;
-    return this._userTexts()
-      .filter((t) => t.source !== 'paste' && !read[t.id])
+    const level = this.level();
+    const unread = this._userTexts()
+      .filter((t) => t.source !== 'paste' && !read[t.id] && t.level === level)
       .reverse();
+    return [...unread.filter((t) => t.source === 'ai'), ...unread.filter((t) => t.source !== 'ai')];
+  });
+
+  /** Dina texter: några ur lagret, och inklistrade texter som inte är lästa. */
+  readonly yours = computed(() => {
+    const read = this._progress().texts;
+    const pasted = this._userTexts().filter((t) => t.source === 'paste' && !read[t.id]);
+    return [...pasted, ...this.stock().slice(0, SHOWN)];
   });
 
   /**
@@ -376,8 +389,10 @@ export class LeggiService {
 
     const lookedKeys = distinct.filter((k) => looked.has(k));
     const settledKeys = distinct.filter((k) => before.words[k]?.open && !looked.has(k));
-    const lookedCount = keys.filter((k) => looked.has(k)).length;
-    const own = keys.length ? Math.round((1 - lookedCount / keys.length) * 100) : 100;
+    // Ett ord räknas en gång, hur många gånger det än står: ett tryck på «è» i en text där
+    // det står fyra gånger är ett uppslag, inte fyra.
+    const lookedCount = lookedKeys.length;
+    const own = distinct.length ? Math.round((1 - lookedCount / distinct.length) * 100) : 100;
 
     // Bara första läsningen flyttar nivån — en omläsning går alltid lättare.
     const steers = !!text?.level && !before.texts[id];
@@ -386,8 +401,18 @@ export class LeggiService {
         ? levelShift(own)
         : (Math.min(0, levelShift(own)) as -1 | 0)
       : null;
+    // Nivån flyttar sig från läsarens, inte från textens: en text under nivån kan hålla
+    // läsaren kvar eller, om den var tung, sänka den ett steg — men drar den inte ned till
+    // textens nivå. En text på eller över nivån sätter den till textens nivå ±1.
+    const at = this.levelOf(before);
     const level = steers
-      ? Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, text!.level! + shift!))
+      ? Math.min(
+          MAX_LEVEL,
+          Math.max(
+            MIN_LEVEL,
+            text!.level! >= at ? text!.level! + shift! : shift === -1 ? at - 1 : at,
+          ),
+        )
       : before.level;
     // Tunga texter i rad: två får grundkursen att vila, en som inte var tung bryter raden.
     const hard = steers ? (shift === -1 ? (before.hard ?? 0) + 1 : 0) : (before.hard ?? 0);
@@ -402,7 +427,7 @@ export class LeggiService {
       ...before.texts,
       [id]: {
         at: Date.now(),
-        words: keys.length,
+        words: distinct.length,
         looked: lookedCount,
         times: (before.texts[id]?.times ?? 0) + 1,
         ...this.edition(id),
@@ -424,7 +449,7 @@ export class LeggiService {
     });
 
     return {
-      words: keys.length,
+      words: distinct.length,
       looked: lookedCount,
       own,
       lookedKeys,

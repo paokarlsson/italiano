@@ -80,7 +80,7 @@ function pickExample(pool: Question[]): ExampleCard {
   const q = pickRandom(bank);
   if (q.type === 'mc') return { kind: 'Flerval', question: q.q, answer: q.answer };
   if (q.type === 'tf') {
-    return { kind: 'Sant eller falskt', question: q.q, answer: q.answer ? 'Vero' : 'Falso' };
+    return { kind: 'Sant eller falskt', question: q.q, answer: q.answer ? 'Sant' : 'Falskt' };
   }
   const pair = pickRandom(q.pairs);
   return { kind: 'Para ihop', question: `${q.instr} t.ex. ${pair[0]}`, answer: pair[1] };

@@ -27,7 +27,7 @@ import { AiError } from '../core/ai-text';
           <p class="pq-error" role="alert">{{ error() }}</p>
         }
         <button class="pq-btn" type="button" [disabled]="loading()" (click)="ask()">
-          {{ loading() ? 'Claude tänker…' : error() ? 'Försök igen' : 'Perché? Fråga Claude' }}
+          {{ loading() ? 'Claude tänker…' : error() ? 'Försök igen' : 'Varför? Fråga Claude' }}
         </button>
       }
     }

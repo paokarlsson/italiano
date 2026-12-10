@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LeggiService } from '../../core/leggi.service';
-import { MAX_LEVEL } from '../../core/levels';
+import { MAX_LEVEL, trappanAbout } from '../../core/levels';
 import {
   bandsOf,
   Card,
@@ -92,6 +92,13 @@ export class Ciao {
   /** Kortet som en lista — ett nytt kort blir ett nytt element, som börjar orört. */
   protected readonly deck = computed(() => [this.card()]);
   protected readonly started = signal(false);
+  /** Välkomstsidan före korten — bara för den som inte har läst något än. */
+  protected readonly welcome = signal(this.leggi.reads() === 0);
+  /** Vad Trappan är, under den första texten. */
+  protected readonly trappan = computed(() => {
+    const texts = this.leggi.texts();
+    return trappanAbout(texts.length, Math.max(1, ...texts.map((t) => t.level ?? 1)));
+  });
   protected readonly wordCount = signal(0);
   protected readonly result = signal<Placement | null>(null);
   /** Om förklaringen under personkortet är utfälld. */

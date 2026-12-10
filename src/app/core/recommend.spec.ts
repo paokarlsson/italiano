@@ -85,7 +85,7 @@ describe('recommend', () => {
 
   it('föreslår nästa oklarade mazzo när inget sticker ut — och inget när allt är klarat', () => {
     expect(run([], {}, { 'D1.1': true })).toMatchObject([
-      { deckId: 'D1.2', reasons: ['nästa mazzo du inte har klarat'] },
+      { deckId: 'D1.2', reasons: ['nästa kortlek du inte har klarat'] },
     ]);
     expect(run([], {}, { 'D1.1': true, 'D1.2': true, 'D3.7': true })).toEqual([]);
   });

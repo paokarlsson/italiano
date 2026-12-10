@@ -72,6 +72,8 @@ class FakeAi {
       ...data.texts[0],
       id: `ai-${n}`,
       title: `ai-${n}`,
+      // Som den riktiga: texten skrivs på läsarens nivå.
+      level: this.leggi.level(),
       source: 'ai',
       createdAt: n,
       lexicon: data.lexicon,
@@ -127,7 +129,7 @@ describe('SupplyService', () => {
     });
     leggi = TestBed.inject(LeggiService);
     leggi.hydrate(data);
-    // Lagret fylls först när grundkursen är läst.
+    // Lagret fylls först när läsaren har läst något.
     leggi.complete('uno', new Set());
     TestBed.inject(DataService).hydrate(pillars);
     stats = TestBed.inject(StatsService);
@@ -152,11 +154,13 @@ describe('SupplyService', () => {
     await settle();
     leggi.complete('ai-1', new Set());
     await settle();
-    expect(ai.writes).toBe(3);
-    expect(leggi.stock().map((t) => t.id)).toEqual(['ai-2', 'ai-3']);
+    expect(ai.writes).toBeGreaterThan(STOCK_TARGET);
+    // Lagret räknar bara texter på läsarens nivå — har nivån flyttat sig skrivs nya.
+    expect(leggi.stock()).toHaveLength(STOCK_TARGET);
+    expect(leggi.stock().every((t) => t.level === leggi.level())).toBe(true);
     // Nästa text är den äldsta olästa i lagret, efter de inbyggda.
     leggi.complete('uno', new Set());
-    expect(leggi.next()?.id).toBe('ai-2');
+    expect(leggi.next()?.id).toBe(leggi.stock()[0].id);
   });
 
   it('står still utan nyckel och när påfyllningen är avslagen', async () => {

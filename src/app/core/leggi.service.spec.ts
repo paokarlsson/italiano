@@ -140,9 +140,29 @@ describe('LeggiService', () => {
     // En omläsning räknas inte.
     expect(leggi.complete('uno', new Set(['grande', 'è'])).levelShift).toBeNull();
     expect(leggi.level()).toBe(3);
-    // Hälften uppslaget: för tungt, ett steg under.
+    // Hälften uppslaget i en text under nivån: för tungt, ett steg under läsarens nivå.
     expect(leggi.complete('due', new Set(['casa', 'la'])).levelShift).toBe(-1);
-    expect(leggi.level()).toBe(1);
+    expect(leggi.level()).toBe(2);
+  });
+
+  it('behåller placeringen när en lätt text under nivån läses', () => {
+    leggi.setLevel(6);
+    expect(leggi.complete('uno', new Set()).levelShift).toBe(1);
+    expect(leggi.level()).toBe(6);
+  });
+
+  it('räknar ett uppslaget ord en gång, hur många gånger det än står', () => {
+    // «grande» står två gånger, «è» en gång: ett av två olika ord, inte två av tre förekomster.
+    leggi.addUserText({
+      ...text('ai-2', 'Grande è grande.', 2),
+      source: 'ai',
+      createdAt: 1,
+      lexicon: { grande: { p: 'D4', sv: 'stor' }, è: { p: 'D1', sv: 'är' } },
+    });
+    const s = leggi.complete('ai-2', new Set(['grande']));
+    expect(s.words).toBe(2);
+    expect(s.looked).toBe(1);
+    expect(s.own).toBe(50);
   });
 
   it('flyttar aldrig nivån uppåt när frågan besvaras fel', () => {
@@ -200,6 +220,20 @@ describe('LeggiService', () => {
     leggi.removeUserText('b1');
     leggi.removeUserText('a1');
     expect(leggi.story().map((t) => t.id)).toEqual(['a2', 'b2', 'b3']);
+  });
+
+  it('har bara olästa texter på läsarens nivå i lagret, de egna först, och visar några', () => {
+    const own = (id: string, level: number | null, source: UserText['source'] = 'ai') =>
+      leggi.addUserText({ ...text(id, 'Il gatto.', 2), level, source, createdAt: 1, lexicon: {} });
+    const at = leggi.level();
+    own('s1', at, 'shared');
+    own('a1', at);
+    own('far', at + 1);
+    own('p1', null, 'paste');
+    own('s2', at, 'shared');
+    own('a2', at);
+    expect(leggi.stock().map((t) => t.id)).toEqual(['a1', 'a2', 's1', 's2']);
+    expect(leggi.yours().map((t) => t.id)).toEqual(['p1', 'a1', 'a2', 's1']);
   });
 
   it('glömmer allt vid nollställning', () => {

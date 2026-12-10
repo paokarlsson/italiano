@@ -243,7 +243,7 @@ export interface ReadState {
   at: number;
   /** Utgåvan av boken sidan eller låten lästes i — bara i böcker med utgåva. */
   edition?: number;
-  /** Antal ord i texten och hur många av dem som slogs upp, senaste läsningen. */
+  /** Antal olika ord i texten och hur många av dem som slogs upp, senaste läsningen. */
   words: number;
   looked: number;
   times: number;

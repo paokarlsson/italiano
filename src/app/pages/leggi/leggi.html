@@ -3,11 +3,15 @@
 @if (t) {
   <app-topbar [step]="where().step" [title]="where().title" />
 
-  <div class="stage" [class.with-sheet]="sheet()">
+  <div
+    class="stage"
+    [class.with-sheet]="sheet()"
+    [style.padding-bottom.px]="sheet() && sheetHeight() ? sheetHeight() + 24 : null"
+  >
     @if (s) {
       <div class="lt-result">
         <div class="lt-answer" [class.wrong]="!chosen()?.correct">
-          <div class="lt-answer-q">Capito? · {{ t.question.sv }}</div>
+          <div class="lt-answer-q">Förstod du? · {{ t.question.sv }}</div>
           <div class="lt-answer-head">
             @if (chosen()?.correct) {
               Rätt! {{ chosen()?.label }}.
@@ -24,7 +28,7 @@
           <a class="fine-banner" [routerLink]="['/fine', done.id]">
             <span class="fine-banner-word" lang="it">Fine.</span>
             <span>
-              Du har läst hela <i lang="it">{{ done.title }}</i
+              <i lang="it">Fine</i> betyder slut: du har läst hela <i lang="it">{{ done.title }}</i
               >. Baksidan, ditt omdöme och vad du kan göra nu →
             </span>
           </a>
@@ -33,7 +37,10 @@
         <div class="lt-done">
           <div class="lt-own">{{ s.own }}<span> %</span></div>
           <div class="lt-own-label">läste du på egen hand</div>
-          <div class="lt-own-meta">{{ s.words }} ord · {{ s.looked }} uppslag</div>
+          <div class="lt-own-meta">
+            {{ s.words }} olika ord · {{ s.looked }}
+            {{ s.looked === 1 ? 'uppslaget' : 'uppslagna' }}
+          </div>
         </div>
 
         @if (s.lookedKeys.length || s.settledKeys.length) {
@@ -41,7 +48,7 @@
             @if (s.lookedKeys.length) {
               <p>
                 Du slog upp <i lang="it">{{ s.lookedKeys.join(' · ') }}</i
-                >. De kommer tillbaka i Ripasso.
+                >. De kommer tillbaka i repetitionen.
               </p>
             }
             @if (s.settledKeys.length) {
@@ -58,7 +65,7 @@
 
         @if (bookOffer(); as o) {
           <a class="book-offer" [routerLink]="o.link">
-            <span class="eyebrow">{{ o.resume ? 'Boken du läser' : 'En bok på din nivå' }}</span>
+            <span class="eyebrow">{{ o.resume ? 'Boken du läser' : 'En bok på ditt steg' }}</span>
             <span class="book-offer-title" lang="it">{{ o.title }}</span>
             @if (o.sv) {
               <span class="book-offer-sv">{{ o.sv }}</span>
@@ -142,6 +149,15 @@
               <span [attr.data-p]="p.id">{{ p.sv }}</span>
             }
           </div>
+          <details class="lt-legend-about">
+            <summary>Vad betyder färgerna?</summary>
+            @for (p of pillars(); track p.id) {
+              <p>
+                <b>{{ p.sv }}</b> (<i lang="it">{{ p.title }}</i
+                >): {{ p.about }}
+              </p>
+            }
+          </details>
         }
       }
 
@@ -171,9 +187,9 @@
                   [attr.data-p]="tok.entry.p"
                   [class.looked]="looked().has(tok.key!)"
                   [class.sel]="selected() === tok"
-                  (click)="lookUp(tok)"
-                  (keydown.enter)="lookUp(tok)"
-                  (keydown.space)="lookUp(tok); $event.preventDefault()"
+                  (click)="lookUp(tok, $event)"
+                  (keydown.enter)="lookUp(tok, $event)"
+                  (keydown.space)="lookUp(tok, $event); $event.preventDefault()"
                   >{{ tok.text }}</span
                 >
               } @else {
@@ -194,6 +210,7 @@
       <div class="lt-q" id="lt-q">
         <div class="q-card">
           <div class="sw-circle q" lang="it" aria-hidden="true">Capito?</div>
+          <div class="lt-q-gloss"><span lang="it">Capito?</span> betyder «förstod du?»</div>
           <div class="lt-q-text">{{ t.question.sv }}</div>
         </div>
         <div class="options">
@@ -208,7 +225,7 @@
 
     @if (sheet()) {
       @let g = gloss();
-      <div class="lt-sheet" [attr.data-p]="g?.p" aria-live="polite">
+      <div #sheetEl class="lt-sheet" [attr.data-p]="g?.p" aria-live="polite">
         @if (g) {
           <div class="lt-g-top">
             <div class="lt-g-main">

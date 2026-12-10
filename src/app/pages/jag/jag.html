@@ -4,7 +4,7 @@
 
 <div class="jag-level">
   <div class="jag-row">
-    <span class="jag-label">Din nivå</span>
+    <span class="jag-label">Ditt steg</span>
     <span class="jag-label">Steg {{ level().n }} av {{ levelCount }} · {{ level().label }}</span>
   </div>
   <div class="ciao-steps" aria-hidden="true">
@@ -36,7 +36,7 @@
       <span class="jag-label" lang="it">{{ open().words.join(' · ') }}</span>
     </span>
     @if (open().ripasso) {
-      <a class="jag-go" routerLink="/ripasso">Ripasso</a>
+      <a class="jag-go" routerLink="/ripasso">Repetera</a>
     }
   </div>
 }
@@ -126,7 +126,7 @@
 <div class="next-list jag-links">
   <a routerLink="/installningar">
     <span class="next-title">Inställningar</span>
-    <span class="next-where">Nivå, Google Drive, export och att börja om</span>
+    <span class="next-where">Steg, Google Drive, export och att börja om</span>
   </a>
   <a routerLink="/bibliotek">
     <span class="next-title">Bibliotek</span>

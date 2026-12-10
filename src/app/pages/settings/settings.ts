@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
 import { HintService } from '../../core/hint.service';
@@ -26,7 +26,7 @@ import { ABOUT } from '../../core/about';
 /** Inställningar: nivån, framstegen i Google Drive, det som ligger i webbläsaren och exporten. */
 @Component({
   selector: 'app-settings',
-  imports: [Topbar],
+  imports: [RouterLink, Topbar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settings.html',
 })

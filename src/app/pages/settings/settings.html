@@ -1,20 +1,31 @@
 <app-topbar step="Jag" title="Inställningar" />
 
 <div class="stage">
-  <div class="stat-section-title">Din nivå</div>
+  <div class="stat-section-title">Ditt steg</div>
   <div class="set-level">
     <span>
       @if (placement.placement(); as p) {
         <b>Steg {{ p.level }} av {{ levelCount }}</b>
-        <span>Satt av korten du svepte. Styr vilken nivå nya texter skrivs på.</span>
+        <span>Satt av korten du svepte. Styr vilket steg nya texter skrivs på.</span>
       } @else {
         <b>Inga kort svepta</b>
-        <span>Svep en hög kort, så hittar appen din nivå och lär känna dig lite.</span>
+        <span>Svep en hög kort, så hittar appen ditt steg och lär känna dig lite.</span>
       }
     </span>
     <button class="jag-go" type="button" (click)="redoPlacement()">
-      {{ placement.placement() ? 'Gör om' : 'Svep' }}
+      {{ placement.placement() ? 'Gör om korten' : 'Svep' }}
     </button>
+  </div>
+
+  <div class="stat-section-title">Texter</div>
+  <div class="set-list">
+    <a class="set-row set-link" routerLink="/testi">
+      <span class="set-row-text">
+        <b>Fler texter</b>
+        <span>Be Claude om en text eller en bok, eller klistra in egen italienska</span>
+      </span>
+      <span class="set-status"></span>
+    </a>
   </div>
 
   <div class="stat-section-title">Data</div>

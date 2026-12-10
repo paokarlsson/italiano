@@ -1,5 +1,32 @@
 @let p = result();
-@if (!p) {
+@if (!p && welcome()) {
+  <div class="ciao ciao-welcome">
+    <header class="ciao-head">
+      <div class="eyebrow">Italiano</div>
+      <h1 class="ciao-title" lang="it">Benvenuto!</h1>
+      <p class="ciao-sub">Välkommen! Här lär du dig italienska genom att läsa.</p>
+    </header>
+    <p class="ciao-how">
+      Du läser korta texter som passar just dig. Kan du inte ett ord trycker du på det och får det
+      förklarat. Det är ingen miss, det är så man lär sig.
+    </p>
+    <div class="ciao-box">
+      <p>
+        <b>Läs</b> korta texter och böcker. De blir svårare i din takt, och du kan lyssna på dem.
+      </p>
+      <p><b>Öva</b> på det som skaver, med korta frågor, när du vill.</p>
+      <p><b>Jag</b> visar hur långt du har kommit.</p>
+    </div>
+    <p class="ciao-how">
+      Först några kort, så att appen vet var du ska börja. Det tar ett par minuter, och det gör
+      inget om du inte kan någon italienska alls.
+    </p>
+    <button class="cta gold" type="button" (click)="welcome.set(false)">Kom igång →</button>
+    <p class="ciao-private">
+      Inget konto, ingen inloggning. Det du gör sparas i den här webbläsaren.
+    </p>
+  </div>
+} @else if (!p) {
   <div class="ciao">
     @if (!started()) {
       <header class="ciao-head">
@@ -9,9 +36,6 @@
         <p class="ciao-how">
           Svep höger om kortet stämmer, vänster om det inte gör det och nedåt om du inte vet.
           Knapparna under gör samma sak.
-        </p>
-        <p class="ciao-private">
-          Allt du gör här sparas bara i den här webbläsaren. Inget konto, ingen inloggning.
         </p>
       </header>
     } @else {
@@ -85,7 +109,8 @@
   </div>
 } @else {
   <div class="ciao ciao-done">
-    <h1 class="ciao-title">Piacere!</h1>
+    <h1 class="ciao-title" lang="it">Piacere!</h1>
+    <p class="ciao-sub">Trevligt att träffas!</p>
 
     <div class="ciao-box">
       <div class="ciao-box-label">Du börjar på</div>
@@ -96,7 +121,7 @@
         }
       </div>
       <p>
-        Texterna börjar enkelt och blir svårare i din takt. Nivån flyttar sig av sig själv när du
+        Texterna börjar enkelt och blir svårare i din takt. Steget flyttar sig av sig själv när du
         läser.
       </p>
     </div>
@@ -115,11 +140,17 @@
 
     @if (first(); as t) {
       <a class="ciao-story" [routerLink]="['/leggi', t.id]">
-        <span class="ciao-box-label">Din första text</span>
+        <span class="ciao-box-label">Din första text i Trappan</span>
         <span class="ciao-story-title" lang="it">{{ t.title }}</span>
         <span class="ciao-story-meta">{{ firstMeta() }}</span>
         <span class="cta gold">Börja läsa</span>
       </a>
+      <p class="ciao-trappan">{{ trappan() }}</p>
+      <div class="ciao-or">
+        <span>Eller börja någon annanstans:</span>
+        <a class="cta ghost" routerLink="/">Titta runt bland böckerna</a>
+        <a class="cta ghost" routerLink="/ova">Öva först</a>
+      </div>
       <p class="ciao-later">Korten går att göra om under Inställningar.</p>
     } @else {
       <a class="cta gold" routerLink="/">Till startsidan →</a>

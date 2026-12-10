@@ -6,7 +6,7 @@ import { LeggiService } from './leggi.service';
 import { decksToExtend } from './recommend';
 import { StatsService } from './stats.service';
 
-/** Så många olästa texter från Claude som ska ligga färdiga. */
+/** Så många olästa texter på läsarens nivå som ska ligga färdiga. */
 export const STOCK_TARGET = 2;
 /** Tak för beställningar i bakgrunden per besök — ett skydd om något skulle gå i ring. */
 export const MAX_JOBS = 4;
@@ -16,8 +16,8 @@ const LABEL = 'Fyller på · ';
 type Job = { kind: 'text' } | { kind: 'deck'; deckId: string };
 
 /**
- * Påfyllningen. Med en nyckel inlagd ser den till att det ligger två olästa texter färdiga
- * när grundkursen är läst eller vilar, och ger ett mazzo som läsaren har gått igenom utan att det sitter nya frågor. Den gör en sak i taget och väntar medan läsaren själv beställer något.
+ * Påfyllningen. Från första lästa texten ser den till att det ligger två olästa texter på
+ * läsarens nivå färdiga — delade texter räknas, och saknas det skrivs nya — och ger ett mazzo som läsaren har gått igenom utan att det sitter nya frågor. Den gör en sak i taget och väntar medan läsaren själv beställer något.
  *
  * Ett fel stoppar den tills läsaren har läst en text till, ber den försöka igen eller
  * öppnar appen på nytt — den prövar inte om och om igen på ett konto som säger nej.
@@ -60,13 +60,11 @@ export class SupplyService {
   });
 
   /**
-   * Sant när lagret behöver en text: grundkursen är läst eller vilar, och färre än två
-   * väntar. En text som skrivs medan kursen vilar ligger på läsarens nivå.
+   * Sant när lagret behöver en text: läsaren har läst något, och färre än två olästa
+   * texter ligger på läsarens nivå. Texten skrivs på den nivån.
    */
   private readonly wantsText = computed(
-    () =>
-      (this.leggi.allRead() || this.leggi.coursePaused()) &&
-      this.leggi.stock().length < STOCK_TARGET,
+    () => this.leggi.reads() > 0 && this.leggi.stock().length < STOCK_TARGET,
   );
 
   /** Sant när en text är på väg in i lagret — skrivs nu, eller står näst på tur. */

@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { StoryData, UserText } from '../models/leggi.models';
 import { pagesLeft } from './ai-book';
 import { FILES_URL } from './backend';
@@ -52,8 +52,9 @@ export function publishableText(text: UserText): boolean {
  * publicerat, och omslagen. Vem som helst kan publicera, utan inloggning. Det som ligger på
  * servern skrivs bara en gång — ingen kan skriva över någon annans text, bok eller omslag.
  *
- * Det som publiceras väntar på granskning innan andra får det. Läsare kan anmäla det de har
- * hämtat, och det som tas bort på servern tas bort här också vid nästa avläsning.
+ * Det Claude skriver åt läsaren publiceras av sig självt: varje egen text, och varje egen bok
+ * när den är skriven klart. Läsare kan anmäla det de har hämtat, och det som tas bort på
+ * servern tas bort här också vid nästa avläsning.
  *
  * Det delade hämtas av sig självt när appen öppnas och när den kommer tillbaka efter en
  * stund. Ljudet behöver inte delas ut här: uppläsningen går genom servern, som har varje
@@ -70,6 +71,35 @@ export class SharedService {
   /** Böcker utan omslag på servern, i den här sessionen — de frågas inte efter igen. */
   private readonly noCover = new Set<string>();
   private lastSync = 0;
+  /** Sant när publiceringen i bakgrunden får gå — efter att läget har lästs in. */
+  private readonly autoOn = signal(false);
+  /** Det som inte gick att publicera i den här sessionen — prövas igen nästa gång appen öppnas. */
+  private readonly failed = signal<ReadonlySet<string>>(new Set());
+
+  /** Nästa egna text eller bok att publicera, äldst först — null när allt är publicerat. */
+  private readonly nextToPublish = computed(() => {
+    const failed = this.failed();
+    const text = [...this.leggi.userTexts()]
+      .reverse()
+      .find((t) => this.canPublishText(t) && !failed.has(t.id));
+    if (text) return { kind: 'text' as const, id: text.id };
+    const book = this.pendingBooks().find((b) => !failed.has(b.id));
+    return book ? { kind: 'book' as const, id: book.id } : null;
+  });
+
+  constructor() {
+    effect(() => {
+      const next = this.nextToPublish();
+      if (!next || !this.canShare || !this.autoOn() || this.publishing()) return;
+      untracked(async () => {
+        const ok =
+          next.kind === 'text'
+            ? await this.publishText(next.id, true)
+            : await this.publishBook(next.id, true);
+        if (!ok) this.failed.update((f) => new Set(f).add(next.id));
+      });
+    });
+  }
 
   /** Sant när det finns en server att dela genom. */
   readonly canShare = !!FILES_URL;
@@ -157,6 +187,7 @@ export class SharedService {
    * att det som publicerats sedan sist kommer in utan omladdning.
    */
   startAuto(): void {
+    this.autoOn.set(true);
     void this.sync();
     if (typeof document === 'undefined') return;
     document.addEventListener('visibilitychange', () => {
@@ -183,7 +214,8 @@ export class SharedService {
       await this.fetchCovers();
       this.error.set('');
     } catch (e) {
-      this.error.set(explain(e, 'Det delade gick inte att hämta.'));
+      // Offline är det inget fel att visa: det som redan är hämtat fungerar som vanligt.
+      this.error.set(navigator.onLine ? explain(e, 'Det delade gick inte att hämta.') : '');
     } finally {
       this.tried.set(true);
       this.syncing.set(false);
@@ -191,12 +223,16 @@ export class SharedService {
   }
 
   /** Publicerar en egen text från Claude. Returnerar sant när den ligger på servern. */
-  async publishText(id: string): Promise<boolean> {
+  async publishText(id: string, quiet = false): Promise<boolean> {
     const text = this.leggi.userTexts().find((t) => t.id === id);
     if (!text || !this.canPublishText(text) || this.publishing()) return false;
-    return this.publish(id, async () => {
-      if ((await this.put('texts', id, text)) === 'pending') this.remember({ waiting: [id] });
-    });
+    return this.publish(
+      id,
+      async () => {
+        if ((await this.put('texts', id, text)) === 'pending') this.remember({ waiting: [id] });
+      },
+      quiet,
+    );
   }
 
   /**
@@ -228,7 +264,7 @@ export class SharedService {
    * Publicerar en egen bok som är skriven klart, med sitt omslag om det finns ett. Returnerar
    * sant när boken ligger på servern.
    */
-  async publishBook(id: string): Promise<boolean> {
+  async publishBook(id: string, quiet = false): Promise<boolean> {
     const book = this.pendingBooks().find((b) => b.id === id);
     if (!book || this.publishing()) return false;
     // Läsarens omdöme om boken före en uppföljare är läsarens eget och följer inte med.
@@ -236,11 +272,15 @@ export class SharedService {
     const body = sequel
       ? { ...book, own: { ...book.own!, sequel: { ...sequel, review: undefined } } }
       : book;
-    return this.publish(id, async () => {
-      if ((await this.put('books', id, body)) === 'pending') this.remember({ waiting: [id] });
-      // Omslaget är en bonus: kommer det inte fram är boken ändå publicerad.
-      await this.putCover(id).catch(() => undefined);
-    });
+    return this.publish(
+      id,
+      async () => {
+        if ((await this.put('books', id, body)) === 'pending') this.remember({ waiting: [id] });
+        // Omslaget är en bonus: kommer det inte fram är boken ändå publicerad.
+        await this.putCover(id).catch(() => undefined);
+      },
+      quiet,
+    );
   }
 
   /**
@@ -254,15 +294,16 @@ export class SharedService {
     await this.putCover(book).catch(() => undefined);
   }
 
-  private async publish(id: string, task: () => Promise<unknown>): Promise<boolean> {
+  /** Publicerar. `quiet`: ett fel i bakgrunden visas inte — det prövas igen nästa gång. */
+  private async publish(id: string, task: () => Promise<unknown>, quiet = false): Promise<boolean> {
     this.publishing.set(id);
-    this.error.set('');
+    if (!quiet) this.error.set('');
     try {
       await task();
       this.remember({ published: [id] });
       return true;
     } catch (e) {
-      this.error.set(explain(e, 'Publiceringen gick fel.'));
+      if (!quiet) this.error.set(explain(e, 'Publiceringen gick fel.'));
       return false;
     } finally {
       this.publishing.set(null);

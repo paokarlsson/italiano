@@ -4,10 +4,12 @@ import {
   computed,
   DestroyRef,
   effect,
+  ElementRef,
   inject,
   input,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
@@ -18,7 +20,7 @@ import { DataService } from '../../core/data.service';
 import { LeggiService } from '../../core/leggi.service';
 import { chapterLabel } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
-import { PILLAR_NAMES } from '../../core/profile';
+import { PILLAR_ABOUT, PILLAR_NAMES } from '../../core/profile';
 import { SupplyService } from '../../core/supply.service';
 import { shuffle } from '../../core/utils';
 import { PillarId, ReadSummary, Token } from '../../models/leggi.models';
@@ -78,8 +80,7 @@ export class Leggi {
       return { step: `${chapterLabel(item.chapter)}${at}`, title: item.story.title };
     }
     const number = this.leggi.number(this.textId());
-    if (number)
-      return { step: `Text ${number} av ${this.leggi.texts().length}`, title: 'Grundkursen' };
+    if (number) return { step: `Text ${number} av ${this.leggi.texts().length}`, title: 'Trappan' };
     const own = this.leggi.userTexts().find((t) => t.id === this.textId());
     const title =
       own?.source === 'paste'
@@ -94,7 +95,7 @@ export class Leggi {
   protected readonly opener = computed(() => {
     const item = this.storyPage();
     if (!item || item.chapter.pages[0]?.id !== item.page.id) return null;
-    return item.chapter.n === 0 ? 'Prologo' : `Capitolo ${item.chapter.n}`;
+    return item.chapter.n === 0 ? 'Prolog' : `Kapitel ${item.chapter.n}`;
   });
 
   /** Ordet som visas i förklaringsrutan. */
@@ -131,6 +132,7 @@ export class Leggi {
       id: p.pillarId as PillarId,
       title: p.pillarTitle,
       sv: PILLAR_NAMES[p.pillarId as PillarId] ?? '',
+      about: PILLAR_ABOUT[p.pillarId as PillarId] ?? '',
     })),
   );
 
@@ -298,6 +300,21 @@ export class Leggi {
       });
     });
 
+    // Luften under texten följer bladets höjd, så att sista raden går att nå med bladet öppet.
+    const resize =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(([entry]) =>
+            this.sheetHeight.set(Math.ceil(entry.target.getBoundingClientRect().height)),
+          );
+    effect((onCleanup) => {
+      const el = this.sheetEl()?.nativeElement;
+      if (!el || !resize) return;
+      resize.observe(el);
+      onCleanup(() => resize.unobserve(el));
+    });
+    inject(DestroyRef).onDestroy(() => resize?.disconnect());
+
     if (this.synth) {
       const pick = () =>
         this.voice.set(this.synth!.getVoices().find((v) => v.lang.startsWith('it')) ?? null);
@@ -310,8 +327,12 @@ export class Leggi {
     }
   }
 
+  /** Bladet nertill, och hur högt det är just nu — så mycket luft behövs under texten. */
+  private readonly sheetEl = viewChild<ElementRef<HTMLElement>>('sheetEl');
+  protected readonly sheetHeight = signal(0);
+
   /** Visar ordets förklaring. Under läsningen räknas det som ett uppslag. */
-  protected lookUp(token: Token): void {
+  protected lookUp(token: Token, event?: Event): void {
     if (!token.key) return;
     if (this.selected() === token) {
       this.selected.set(null);
@@ -319,6 +340,16 @@ export class Leggi {
     }
     this.selected.set(token);
     if (!this.summary()) this.looked.update((set) => new Set(set).add(token.key!));
+    // Hamnar ordet bakom bladet rullas det fram ovanför, när bladet har ritats.
+    const word = event?.currentTarget;
+    if (word instanceof HTMLElement) {
+      setTimeout(() => {
+        const sheet = this.sheetEl()?.nativeElement.getBoundingClientRect();
+        if (!sheet) return;
+        const over = word.getBoundingClientRect().bottom - (sheet.top - 16);
+        if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+      });
+    }
   }
 
   protected ask(): void {

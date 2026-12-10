@@ -1,5 +1,8 @@
 <div class="home-top">
-  <h1 class="home-greet" lang="it">{{ greeting }}</h1>
+  <div>
+    <h1 class="home-greet" lang="it">{{ greeting.it }}</h1>
+    <p class="home-greet-sv">{{ greeting.sv }}</p>
+  </div>
   @let own = leggi.own();
   <a class="level-chip" routerLink="/jag">
     Steg {{ level().n }}{{ own !== null ? ' · ' + own + ' %' : '' }}
@@ -14,7 +17,7 @@
     <div class="read-card">
       <div class="eyebrow">Leggi · på väg</div>
       <h2 lang="it">Un testo nuovo</h2>
-      <p role="status">{{ ai.status() || 'Claude skriver nästa text på din nivå.' }}</p>
+      <p role="status">{{ ai.status() || 'Claude skriver nästa text på ditt steg.' }}</p>
       <button class="cta gold" type="button" disabled>Skrivs just nu…</button>
     </div>
   } @else if (r.kind === 'song') {
@@ -30,7 +33,7 @@
     <div class="read-card">
       <div class="eyebrow">Leggi · alla {{ r.total }} lästa</div>
       <h2 lang="it">Un testo nuovo</h2>
-      <p>Claude skriver nästa text på din nivå, med dina öppna ord invävda.</p>
+      <p>Claude skriver nästa text på ditt steg, med dina öppna ord invävda.</p>
       <button class="cta gold" type="button" routerLink="/testi">Ny text →</button>
     </div>
   } @else {
@@ -55,7 +58,7 @@
 @if (ripasso()) {
   <a class="ripasso-card" routerLink="/ripasso">
     <span>
-      <b>Ripasso</b>
+      <b><span lang="it">Ripasso</span> · repetition</b>
       <span>{{ ripasso() }} {{ ripasso() === 1 ? 'fråga' : 'frågor' }} på det som skaver</span>
     </span>
     <span class="chev" aria-hidden="true">›</span>
@@ -119,15 +122,10 @@
         </button>
       }
     }
-    @if (ai.hasKey()) {
-      <a class="book" routerLink="/testi">
-        <span class="book-cover book-new"><span>+ Fler texter</span></span>
-        <span class="book-note">Skriv en ny eller klistra in</span>
-      </a>
-    }
   </div>
   @if (basicsOpen() && !basicsDone()) {
     <div class="basics-open">
+      <p class="basics-about">{{ trappan() }}</p>
       <div class="read-row">
         @for (text of leggi.texts(); track text.id; let i = $index) {
           <a
@@ -204,6 +202,7 @@
     </div>
     @if (basicsOpen() && basicsDone()) {
       <div class="basics-open">
+        <p class="basics-about">{{ trappan() }}</p>
         <div class="read-row">
           @for (text of leggi.texts(); track text.id; let i = $index) {
             <a
@@ -224,22 +223,11 @@
 
 <section class="home-privacy">
   <p><b>Dina framsteg sparas bara i den här webbläsaren.</b> Inget konto, ingen inloggning.</p>
-  @if (unpublished(); as n) {
-    <a routerLink="/testi" fragment="dina-texter">
-      {{ n === 1 ? 'En text eller bok' : n + ' texter och böcker' }} som Claude skrev åt dig kan
-      andra också läsa, när den är granskad. Publicera →
-    </a>
-  } @else {
-    <p>
-      Texter och böcker som Claude skriver åt dig kan du publicera. De granskas innan andra kan läsa
-      dem.
-    </p>
-  }
   <details>
     <summary>Vad lämnar webbläsaren?</summary>
     <p>
       När Claude skriver eller skriver om en text åt dig, också av sig själv i bakgrunden, följer
-      din nivå med, några ord du nyss slog upp, vad du slår upp mest och dina svar på startkorten.
+      ditt steg med, några ord du nyss slog upp, vad du slår upp mest och dina svar på startkorten.
       När du beställer en uppföljare följer ditt omdöme om boken före med. Inget namn, och appens
       server sparar inget av det.
     </p>
@@ -248,9 +236,9 @@
       Inställningar.
     </p>
     <p>
-      Det du publicerar granskas och blir sedan läsbart för alla: texten eller boken, med det du bad
-      Claude om. Dina framsteg och omdömen följer aldrig med. Det som delas kan anmälas och tas
-      bort.
+      Texter och böcker som Claude skriver åt dig delas med andra läsare, med det du bad Claude om.
+      Skriv därför inget personligt i ämnet. Dina framsteg och omdömen följer aldrig med. Det som
+      delas kan anmälas och tas bort.
     </p>
     <p>
       Texterna, omslagen och rösterna i appen är gjorda med AI.
@@ -262,7 +250,7 @@
 @if (supply.active() && supply.working()) {
   <div class="stock-row">
     <span class="stock-busy">
-      {{ supply.working() === 'text' ? 'nästa del skrivs…' : 'ett mazzo byggs ut…' }}
+      {{ supply.working() === 'text' ? 'nästa del skrivs…' : 'en kortlek byggs ut…' }}
     </span>
   </div>
 }

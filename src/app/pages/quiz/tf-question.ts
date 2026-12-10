@@ -35,8 +35,9 @@ export class TfQuestionComponent {
   readonly answer = output<boolean>();
 
   protected readonly choices = [
-    { value: true, label: 'Vero' },
-    { value: false, label: 'Falso' },
+    // Samma ord och samma ordning som startkorten: Falskt till vänster, Sant till höger.
+    { value: false, label: 'Falskt' },
+    { value: true, label: 'Sant' },
   ];
   protected readonly chosen = signal<boolean | null>(null);
 

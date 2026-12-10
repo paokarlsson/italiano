@@ -236,15 +236,15 @@ describe('påfyllningen och följetongen', () => {
     supply = TestBed.inject(SupplyService);
   });
 
-  it('lämnar böckerna som de står: en påbörjad bok ger inga beställningar', async () => {
+  it('lämnar böckerna som de står, men fyller lagret när en sida är läst', async () => {
     leggi.complete('alba-luca-00-1', new Set());
     supply.start();
     await settle();
-    expect(ai.writes).toBe(0);
+    expect(ai.writes).toBeGreaterThan(0);
     expect(leggi.text('alba-luca-01-1')).toBe(store.page('alba-luca-01-1'));
   });
 
-  it('fyller på med fria texter när grundkursen är läst, bok eller inte', async () => {
+  it('fyller på med fria texter från första lästa texten', async () => {
     supply.start();
     await settle();
     expect(ai.writes).toBe(0);
