@@ -96,7 +96,7 @@ function buildFeedback(
   if (q.type === 'match') {
     return {
       correct,
-      headline: correct ? 'Perfetto!' : 'Ci siamo quasi.',
+      headline: correct ? 'Perfetto! Helt rätt.' : 'Nästan.',
       body: correct
         ? 'Alla par rätt, utan en enda miss. +1 poäng.'
         : 'Alla par rätt till slut, men med en miss — ingen poäng den här gången.',
@@ -105,7 +105,7 @@ function buildFeedback(
   }
   return {
     correct,
-    headline: correct ? 'Giusto!' : 'Quasi.',
+    headline: correct ? 'Giusto! Rätt.' : 'Inte riktigt.',
     body: mdBold(q.explain),
     retried,
   };

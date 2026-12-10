@@ -1,0 +1,20 @@
+{
+  "name": "italiano-e2e",
+  "private": true,
+  "description": "E2E mot den publicerade appen, med skärmdumpar i mobilformat",
+  "scripts": {
+    "test": "playwright test",
+    "test:pixel": "playwright test --project=pixel-7",
+    "test:se": "playwright test --project=iphone-se",
+    "galleri": "node scripts/galleri.js",
+    "rapport": "playwright show-report playwright-report",
+    "rensa": "node -e \"require('node:fs').rmSync('screenshots',{recursive:true,force:true})\"",
+    "typkoll": "tsc --noEmit -p .",
+    "jamfor": "node scripts/jamfor.js screenshots-gammal screenshots-ny jamforelse"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3"
+  }
+}

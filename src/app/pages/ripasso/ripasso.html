@@ -1,4 +1,4 @@
-<app-topbar step="Ripasso" title="Det som skaver" />
+<app-topbar step="Ripasso · repetition" title="Det som skaver" />
 
 @let item = current();
 @if (item) {
@@ -39,7 +39,7 @@
 
       @if (answered() !== null) {
         <div class="feedback show" [class.ok]="answered()" [class.no]="!answered()">
-          <strong>{{ answered() ? 'Giusto!' : 'Quasi.' }}</strong>
+          <strong>{{ answered() ? 'Giusto! Rätt.' : 'Inte riktigt.' }}</strong>
           <span [innerHTML]="' ' + bold(item.question.explain)"></span>
           @let w = why();
           @if (w) {

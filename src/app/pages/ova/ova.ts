@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { DataService } from '../../core/data.service';
 import { HintService } from '../../core/hint.service';
 import { LeggiService } from '../../core/leggi.service';
-import { PILLAR_NAMES } from '../../core/profile';
+import { PILLAR_ABOUT, PILLAR_NAMES } from '../../core/profile';
 import { recommend } from '../../core/recommend';
 import { StatsService } from '../../core/stats.service';
 import { PillarId } from '../../models/leggi.models';
@@ -21,12 +21,13 @@ export class Ova {
   protected readonly stats = inject(StatsService);
   protected readonly hints = inject(HintService);
 
-  /** Områdena, med svenskt namn och hur många mazzi som är genomgångna. */
+  /** Områdena, med svenskt namn, vad de är och hur många kortlekar som är klara. */
   protected readonly pillars = computed(() => {
     const done = this.stats.stats().deckDone;
     return this.data.pillars().map((p) => ({
       ...p,
       sv: PILLAR_NAMES[p.pillarId as PillarId] ?? '',
+      about: PILLAR_ABOUT[p.pillarId as PillarId] ?? '',
       done: p.decks.filter((d) => done[d.deckId]).length,
     }));
   });

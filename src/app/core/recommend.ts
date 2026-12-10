@@ -116,7 +116,7 @@ export function recommend(input: RecommendInput, max = 3): Recommendation[] {
           title: deck.title,
           hint: deck.hint,
           pillarTitle: pillar.pillarTitle,
-          reasons: ['nästa mazzo du inte har klarat'],
+          reasons: ['nästa kortlek du inte har klarat'],
           score: 0,
         },
       ];

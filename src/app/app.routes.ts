@@ -33,7 +33,7 @@ export const routes: Routes = [
   { path: 'stats', redirectTo: 'jag' },
   {
     path: 'leggi/:textId',
-    title: 'Leggi · Italiano',
+    title: 'Läs · Italiano',
     canActivate: [textExistsGuard],
     loadComponent: () => import('./pages/leggi/leggi').then((m) => m.Leggi),
   },
@@ -50,7 +50,7 @@ export const routes: Routes = [
   },
   {
     path: 'ripasso',
-    title: 'Ripasso · Italiano',
+    title: 'Repetition · Italiano',
     loadComponent: () => import('./pages/ripasso/ripasso').then((m) => m.Ripasso),
   },
   {

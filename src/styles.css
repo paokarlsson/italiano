@@ -248,6 +248,27 @@ body {
   color: var(--ink-soft);
   margin-left: 4px;
 }
+.pillar-about {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.lt-legend-about {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.lt-legend-about summary {
+  cursor: pointer;
+}
+.lt-legend-about p {
+  margin: 6px 0 0;
+}
 
 .grid {
   display: grid;
@@ -2261,6 +2282,11 @@ app-perche {
   line-height: 1;
   color: var(--gold);
 }
+.fine-word-sv {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.8;
+}
 .fine-title {
   font-family: 'Fraunces', serif;
   font-size: 24px;
@@ -2741,6 +2767,36 @@ app-ciao {
   margin-top: 12px;
   text-align: center;
 }
+.ciao-welcome .ciao-box p {
+  margin: 0;
+}
+.ciao-welcome .cta {
+  margin-top: 8px;
+}
+.ciao-trappan {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.ciao-or {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ciao-or > span {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.ciao-or .cta {
+  text-align: center;
+}
+.basics-about {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
 .ciao-later {
   font-size: 13px;
   color: var(--ink-soft);
@@ -2837,6 +2893,17 @@ app-ciao {
   font-size: 32px;
   line-height: 1.05;
   letter-spacing: -0.01em;
+}
+.home-greet-sv {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.lt-q-gloss {
+  margin-top: -20px;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.8;
 }
 .level-chip {
   flex-shrink: 0;
@@ -3167,6 +3234,15 @@ app-ciao {
   padding: 13px 0;
   cursor: pointer;
   list-style: none;
+}
+.set-row.set-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  color: inherit;
+  text-decoration: none;
 }
 .set-row > summary::-webkit-details-marker {
   display: none;

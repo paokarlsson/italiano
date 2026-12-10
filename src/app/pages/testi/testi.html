@@ -1,4 +1,4 @@
-<app-topbar step="Läs" title="Fler texter" />
+<app-topbar step="Inställningar" title="Fler texter" />
 
 <div class="stage">
   @if (!ai.hasKey()) {
@@ -14,7 +14,7 @@
     <div class="ai-card">
       <div class="eyebrow">Ny text</div>
       <p>
-        Nivå {{ level().n }} av {{ levelCount }} · {{ level().label }}.
+        Steg {{ level().n }} av {{ levelCount }} · {{ level().label }}.
         @if (openCount()) {
           Dina öppna ord vävs in.
         }
@@ -74,7 +74,7 @@
       <div class="eyebrow">Ny bok</div>
       <p>
         Beskriv boken du vill läsa — handling, personer, miljö, ton. Claude gör en plan med kapitel
-        och skriver sedan sida för sida på den nivå du väljer.
+        och skriver sedan sida för sida på det steg du väljer.
       </p>
       <div class="ai-count-label">Uppföljare till</div>
       <select
@@ -91,8 +91,8 @@
       @if (afterBook(); as a) {
         <p class="ai-fine">
           Claude får personerna, scenerna och sista sidan ur <i lang="it">{{ a.title }}</i> och
-          fortsätter där den slutade. Nivån är förvald efter den — nivå {{ a.level }}. Skriv vad som
-          ska hända nu, eller lämna rutan tom.
+          fortsätter där den slutade. Steget är förvalt efter den — steg {{ a.level }}. Skriv vad
+          som ska hända nu, eller lämna rutan tom.
         </p>
       }
       <textarea
@@ -109,8 +109,8 @@
         (input)="bookTopic.set(valueOf($event))"
       ></textarea>
       <div class="ai-count">{{ bookTopic().length }} / {{ bookTopicMax }} tecken</div>
-      <div class="ai-count-label">Nivå</div>
-      <div class="seg ai-seg" role="group" aria-label="Bokens nivå">
+      <div class="ai-count-label">Steg</div>
+      <div class="seg ai-seg" role="group" aria-label="Bokens steg">
         @for (l of levels; track l.n) {
           <button
             type="button"
@@ -125,14 +125,14 @@
         }
       </div>
       <p class="ai-fine">
-        Nivå {{ bookLevel().n }} · {{ bookLevel().label }} — {{ bookLevel().scope }} Högst
+        Steg {{ bookLevel().n }} · {{ bookLevel().label }} — {{ bookLevel().scope }} Högst
         {{ bookLevel().maxWords }} ord per mening.
         @if (afterBook()?.level === bookLevel().n) {
           Samma som i <i lang="it">{{ afterBook()!.title }}</i
           >.
         }
         @if (bookLevel().n === level().n) {
-          Det är din nivå just nu.
+          Det är ditt steg just nu.
         }
       </p>
       <div class="ai-count-label">Hur många sidor?</div>
@@ -202,7 +202,7 @@
           <a [routerLink]="['/fine', b.book.id]">
             <span class="ai-row-title" lang="it">{{ b.book.title }}</span>
             <span class="ai-row-meta">
-              nivå {{ b.level }} · {{ b.read }} av {{ b.written }} lästa
+              steg {{ b.level }} · {{ b.read }} av {{ b.written }} lästa
               @if (b.left) {
                 · {{ b.written }} av {{ b.planned }} sidor skrivna
               }
@@ -218,14 +218,14 @@
               @if (b.shared) {
                 · delad av någon
               } @else if (b.published) {
-                · publicerad
+                · delad med andra
               }
             </span>
           </a>
         } @else {
           <span class="ai-row-empty">
             <span class="ai-row-title" lang="it">{{ b.book.title }}</span>
-            <span class="ai-row-meta">nivå {{ b.level }} · inga sidor skrivna än</span>
+            <span class="ai-row-meta">steg {{ b.level }} · inga sidor skrivna än</span>
           </span>
         }
         @if (b.left && !b.shared && ai.hasKey()) {
@@ -249,17 +249,6 @@
             Fortsätt
           </button>
         }
-        @if (b.publishable && shared.canShare) {
-          <button
-            type="button"
-            class="ai-row-more"
-            [disabled]="ai.busy() || !!shared.publishing()"
-            [attr.aria-label]="'Publicera ' + b.book.title"
-            (click)="publishBook(b.book)"
-          >
-            {{ shared.publishing() === b.book.id ? 'Publicerar…' : 'Publicera' }}
-          </button>
-        }
         <button
           type="button"
           [attr.aria-label]="'Ta bort ' + b.book.title"
@@ -272,17 +261,16 @@
     }
   }
 
-  @if (leggi.userTexts().length) {
-    <div class="stat-section-title" id="dina-texter">
-      Dina texter ({{ leggi.userTexts().length }})
-    </div>
+  @if (leggi.yours().length) {
+    <div class="stat-section-title" id="dina-texter">Dina texter</div>
+    <p class="ai-fine">Olästa texter på steg {{ leggi.level() }}, ditt steg.</p>
     @if (shared.canShare) {
       <p class="ai-fine">
-        Det du låter Claude skriva kan du publicera, så att alla kan läsa det. Inklistrade texter
-        och dina framsteg delas aldrig.
+        Det Claude skriver åt dig delas med andra läsare, och du får läsa det de har fått skrivet.
+        Inklistrade texter och dina framsteg delas aldrig.
       </p>
     }
-    @for (text of leggi.userTexts(); track text.id) {
+    @for (text of leggi.yours(); track text.id) {
       <div class="ai-row">
         <a [routerLink]="['/leggi', text.id]">
           <span class="ai-row-title" lang="it">{{ text.title }}</span>
@@ -290,17 +278,6 @@
             {{ sourceLabel(text) }}{{ leggi.isRead(text.id) ? ' · läst' : '' }}
           </span>
         </a>
-        @if (shared.canPublishText(text)) {
-          <button
-            type="button"
-            class="ai-row-more"
-            [disabled]="!!shared.publishing()"
-            [attr.aria-label]="'Publicera ' + text.title"
-            (click)="publishText(text)"
-          >
-            {{ shared.publishing() === text.id ? 'Publicerar…' : 'Publicera' }}
-          </button>
-        }
         @if (text.source === 'shared' && shared.canShare) {
           <button
             type="button"

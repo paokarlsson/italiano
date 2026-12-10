@@ -8,6 +8,17 @@ export const PILLAR_NAMES: Record<PillarId, string> = {
   D4: 'orden',
 };
 
+/**
+ * Vad varje del av italienskan är, i en mening för den som aldrig har läst grammatik. Står i
+ * Öva och under «Färga orden».
+ */
+export const PILLAR_ABOUT: Record<PillarId, string> = {
+  D1: 'De små orden som håller ihop meningen: är, har, och, i, till, jag, den. Få ord, men de står överallt.',
+  D2: 'Mönster som gör ord du redan kan till italienska: -tion blir -zione, -ty blir -tà. Tusentals ord på köpet.',
+  D3: 'Ändelserna som visar vem, hur många och när: parlo är «jag pratar», parlano är «de pratar».',
+  D4: 'Vanliga ord att lära sig ett och ett: mat, tid, kroppen, färger.',
+};
+
 /** Ett område som det visas: «Il collante · limmet». */
 export function pillarLabel(pillarId: string, pillarTitle: string): string {
   const sv = PILLAR_NAMES[pillarId as PillarId];

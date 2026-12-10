@@ -212,6 +212,35 @@ describe('SharedService', () => {
     expect(shared.publishing()).toBeNull();
   });
 
+  it('publicerar egna texter av sig självt, tyst, och prövar inte om ett fel i samma besök', async () => {
+    const settle = async () => {
+      for (let i = 0; i < 20; i++) {
+        TestBed.tick();
+        await Promise.resolve();
+        await new Promise((r) => setTimeout(r));
+      }
+    };
+    leggi.addUserText(text('ai-1'));
+    leggi.addUserText(text('paste-1', { source: 'paste', level: null }));
+    await settle();
+    // Inget publiceras innan läget är inläst och bakgrunden har startat.
+    expect(server.files.has('/texts/ai-1')).toBe(false);
+
+    shared.startAuto();
+    await settle();
+    expect(server.files.has('/texts/ai-1')).toBe(true);
+    expect(server.files.has('/texts/paste-1')).toBe(false);
+    expect(shared.isPublished('ai-1')).toBe(true);
+
+    server.down = true;
+    leggi.addUserText(text('ai-2'));
+    await settle();
+    const tries = server.calls.filter((c) => c.path === '/texts/ai-2').length;
+    expect(tries).toBe(1);
+    expect(shared.isPublished('ai-2')).toBe(false);
+    expect(shared.error()).toBe('');
+  });
+
   it('publicerar en bok som är skriven klart, med omslaget — omslaget väntar på boken', async () => {
     stories.saveBook(book('bok-klar'));
     stories.saveBook(book('bok-halv', 2));

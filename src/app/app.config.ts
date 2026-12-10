@@ -5,7 +5,12 @@ import {
   provideZonelessChangeDetection,
   inject,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withNavigationErrorHandler,
+} from '@angular/router';
 import { routes } from './app.routes';
 import { AiService } from './core/ai.service';
 import { AudioStore } from './core/audio-store';
@@ -21,6 +26,7 @@ import { CoverStore } from './core/cover-store';
 import { GeminiService } from './core/gemini.service';
 import { CoverSupply } from './core/cover-supply';
 import { SupplyService } from './core/supply.service';
+import { ToastService } from './core/toast.service';
 import { VoiceService } from './core/voice.service';
 import { withoutSharedKeys } from './core/share-keys';
 
@@ -32,6 +38,15 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
+      // En del av appen som inte har hämtats går inte att öppna utan nät — säg det, i stället
+      // för att trycket inte gör någonting.
+      withNavigationErrorHandler(() =>
+        inject(ToastService).show(
+          navigator.onLine
+            ? 'Sidan gick inte att öppna. Försök igen.'
+            : 'Den här delen är inte sparad för offline än.',
+        ),
+      ),
     ),
     provideAppInitializer(async () => {
       // Nycklar i en gammal delad länk tas bort ur adressen innan något annat händer, så att

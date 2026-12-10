@@ -83,10 +83,22 @@ export function fit(start: number, at: number): Fit {
   return start === at + 1 ? 'stretch' : 'hard';
 }
 
+/**
+ * Vad Trappan är, för den som ser namnet första gången: `count` texter från steg 1 upp till
+ * `top`, en sak i grammatiken i varje.
+ */
+export function trappanAbout(count: number, top: number): string {
+  return (
+    `Trappan är ${count} korta texter från steg 1 till ${top}. Varje text lär dig en sak i ` +
+    'grammatiken, i den ordning du behöver dem. Går det tungt vilar Trappan en stund, och när ' +
+    'den är läst skriver Claude nya texter på ditt steg.'
+  );
+}
+
 /** Passformen i ord, som den står i märket. */
 export const FIT_LABEL: Record<Fit, string> = {
   ok: 'lagom för dig',
-  stretch: 'lite över din nivå',
+  stretch: 'lite över ditt steg',
   hard: 'för svår än',
 };
 

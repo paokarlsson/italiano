@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# E2E mot den publicerade sidan (e2e/): beroenden och det körningen skriver
+/e2e/node_modules
+/e2e/test-results
+/e2e/playwright-report
+/e2e/screenshots
+/e2e/screenshots-*
+/e2e/jamforelse

@@ -11,6 +11,9 @@
       }
       @if (s.read) {
         <div class="fine-word" lang="it">{{ s.done ? 'Fine.' : 'Quasi…' }}</div>
+        <div class="fine-word-sv">
+          {{ s.done ? 'Slut — du har läst hela boken.' : 'Nästan klar…' }}
+        </div>
       }
       <h2 class="fine-title" lang="it">{{ b.title }}</h2>
       @if (b.sv) {
@@ -122,11 +125,6 @@
         }
         @if (practice(); as p) {
           <button class="cta" type="button" [routerLink]="p.link">{{ p.label }} →</button>
-        }
-        @if (publishable()) {
-          <button class="cta" type="button" [disabled]="!!shared.publishing()" (click)="publish()">
-            {{ shared.publishing() ? 'Publicerar…' : 'Publicera åt alla' }}
-          </button>
         }
         <a class="lt-later" routerLink="/">Till startsidan</a>
       </div>

@@ -121,7 +121,6 @@ export class Testi {
         level: book.own?.level ?? 1,
         shared: !!book.own?.shared,
         published: this.shared.isPublished(book.id),
-        publishable: this.shared.pendingBooks().includes(book),
         sequelTo: book.own?.sequel?.title ?? null,
         hasSequel: !!this.saga.sequel(book.id),
         stars: this.saga.review(book.id)?.stars ?? 0,
@@ -212,34 +211,6 @@ export class Testi {
     return this.run(async () => this.bookDone(await this.ai.continueBook(book.id)));
   }
 
-  /** Publicerar en bok åt alla, efter en fråga — det som är publicerat går inte att ta tillbaka. */
-  protected async publishBook(book: StoryData): Promise<void> {
-    const ok = confirm(
-      `Publicera «${book.title}» åt alla? Den granskas först. Sedan får alla som använder appen boken, och du kan inte ta tillbaka den själv.`,
-    );
-    if (!ok) return;
-    this.error.set('');
-    if (await this.shared.publishBook(book.id)) {
-      this.toast.show(this.shared.sentMessage(book.id, book.title));
-    } else if (this.shared.error()) {
-      this.error.set(this.shared.error());
-    }
-  }
-
-  /** Publicerar en egen text åt alla, efter samma fråga. */
-  protected async publishText(text: UserText): Promise<void> {
-    const ok = confirm(
-      `Publicera «${text.title}» åt alla? Den granskas först. Sedan får alla som använder appen texten på nivå ${text.level}, och du kan inte ta tillbaka den själv.`,
-    );
-    if (!ok) return;
-    this.error.set('');
-    if (await this.shared.publishText(text.id)) {
-      this.toast.show(this.shared.sentMessage(text.id, text.title));
-    } else if (this.shared.error()) {
-      this.error.set(this.shared.error());
-    }
-  }
-
   /** Anmäler en text som någon annan har delat. Den tas bort här, och granskas på servern. */
   protected async reportText(text: UserText): Promise<void> {
     const reason = prompt(
@@ -299,13 +270,7 @@ export class Testi {
     if (text.source === 'paste') return 'din text';
     const from =
       text.source === 'shared' ? 'av Claude · delad av någon' : 'skriven av Claude åt dig';
-    const published =
-      text.source === 'ai' && this.shared.isPublished(text.id)
-        ? this.shared.isWaiting(text.id)
-          ? ' · väntar på granskning'
-          : ' · publicerad'
-        : '';
-    return `${from} · nivå ${text.level}${text.part && text.part > 1 ? ` · del ${text.part}` : ''}${published}`;
+    return `${from} · steg ${text.level}`;
   }
 
   /** Öppnar den nya texten och säger det som är värt att veta om den. */

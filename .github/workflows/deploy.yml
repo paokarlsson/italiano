@@ -43,6 +43,11 @@ jobs:
           cp dist/italiano/browser/index.html dist/italiano/browser/404.html
           touch dist/italiano/browser/.nojekyll
 
+      # Byggets egna filer i service workerns förcache, och en cache per bygge, så att
+      # hela appen går att öppna utan nät efter ett besök.
+      - name: Förcacha bygget
+        run: node scripts/sw-precache.mjs dist/italiano/browser "${GITHUB_SHA::8}"
+
       - name: Ladda upp sidan
         uses: actions/upload-pages-artifact@v4
         with:

@@ -142,12 +142,6 @@ export class Fine {
     return top ? { label: `Öva: ${top.title}`, link: ['/deck', top.deckId] } : null;
   });
 
-  /** Sant när boken är en egen som går att publicera härifrån just nu. */
-  protected readonly publishable = computed(() => {
-    const book = this.book();
-    return !!book && this.shared.canShare && this.shared.pendingBooks().includes(book);
-  });
-
   // Omdömet: stjärnorna sparas direkt, raden när den lämnas.
   protected readonly review = computed(() => this.saga.review(this.storyId()));
   protected readonly stars = [1, 2, 3, 4, 5] as const;
@@ -195,19 +189,6 @@ export class Fine {
       // Att avbryta delningen är inget fel.
       if (e instanceof DOMException && e.name === 'AbortError') return;
       this.toast.show('Det gick inte att dela härifrån');
-    }
-  }
-
-  protected async publish(): Promise<void> {
-    const book = this.book();
-    if (!book) return;
-    const ok = confirm(
-      `Publicera «${book.title}» åt alla? Den granskas först. Sedan får alla som använder appen boken, och du kan inte ta tillbaka den själv.`,
-    );
-    if (ok && (await this.shared.publishBook(book.id))) {
-      this.toast.show(this.shared.sentMessage(book.id, book.title));
-    } else if (ok && this.shared.error()) {
-      this.toast.show(this.shared.error());
     }
   }
 

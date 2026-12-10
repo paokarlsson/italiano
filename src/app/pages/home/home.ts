@@ -4,7 +4,7 @@ import { AiService } from '../../core/ai.service';
 import { CoverStore } from '../../core/cover-store';
 import { CoverSupply } from '../../core/cover-supply';
 import { LeggiService } from '../../core/leggi.service';
-import { Fit, fit, FIT_LABEL, level, spanLabel } from '../../core/levels';
+import { Fit, fit, FIT_LABEL, level, spanLabel, trappanAbout } from '../../core/levels';
 import { SharedService } from '../../core/shared.service';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
@@ -42,8 +42,11 @@ export class Home {
     return story ? { title: story.title, step: w.step } : null;
   });
 
-  /** «Buongiorno» eller «Buonasera», efter klockan. */
-  protected readonly greeting = new Date().getHours() < 17 ? 'Buongiorno' : 'Buonasera';
+  /** «Buongiorno» eller «Buonasera», efter klockan — med svenskan under. */
+  protected readonly greeting =
+    new Date().getHours() < 17
+      ? { it: 'Buongiorno', sv: 'God dag' }
+      : { it: 'Buonasera', sv: 'God kväll' };
 
   /**
    * Kortet överst. En oläst text går alltid först — en inbyggd, eller en ur lagret. Är
@@ -141,11 +144,17 @@ export class Home {
     return r?.kind === 'text' ? r.text.id : r?.kind === 'song' ? r.song.id : null;
   });
 
-  /** Grundkursens texter, som en rad prickar — fälls ut från bokhyllan. */
+  /** Vad Trappan är — står över prickarna när den fälls ut. */
+  protected readonly trappan = computed(() => {
+    const texts = this.leggi.texts();
+    return trappanAbout(texts.length, Math.max(1, ...texts.map((t) => t.level ?? 1)));
+  });
+
+  /** Trappans texter, som en rad prickar — fälls ut från bokhyllan. */
   protected readonly basicsOpen = signal(false);
 
   /**
-   * Biblioteket: grundkursen, berättelsen Claude skriver, och böckerna — var och en med
+   * Biblioteket: Trappan, dina texter på din nivå, och böckerna — var och en med
    * omslag och hur långt den är läst. Uppdelat i det som är kvar att läsa (påbörjat först)
    * och det som är läst.
    */
@@ -154,7 +163,7 @@ export class Home {
     const levels = texts.map((t) => t.level ?? 1);
     const basics = {
       id: 'grundkurs',
-      title: 'Grundkursen',
+      title: 'Trappan',
       cover: null as string | null,
       read: this.leggi.readCount(),
       total: texts.length,
@@ -198,24 +207,24 @@ export class Home {
           tags: this.tags(levelSpan(s), songCount(s), read < items.length ? null : undefined),
         };
       });
-    const parts = this.story();
-    const told = parts
+    const stock = this.leggi.stock().length;
+    const yours = stock
       ? [
           {
-            id: 'berattelsen',
-            title: 'Berättelsen',
+            id: 'dina-texter',
+            title: 'Dina texter',
             cover: null,
-            read: parts.read,
-            total: parts.total,
-            note: `${parts.read} av ${parts.total}`,
+            read: 0,
+            total: stock,
+            note: `${stock} på ditt steg`,
             link: ['/testi'],
             fragment: 'dina-texter' as string | null,
-            tags: this.tags(parts.span, 0, undefined),
+            tags: null,
           },
         ]
       : [];
     // Färgen följer boken, var i biblioteket den än står.
-    return [basics, ...told, ...books].map((b, i) => ({ ...b, c: i % 4 }));
+    return [basics, ...yours, ...books].map((b, i) => ({ ...b, c: i % 4 }));
   });
 
   /**
@@ -252,13 +261,6 @@ export class Home {
   /** Sant när grundkursen står bland det lästa — dess prickar fälls ut där. */
   protected readonly basicsDone = computed(() => this.done().some((b) => b.id === 'grundkurs'));
 
-  /** Egna texter och böcker som går att publicera men inte är det. */
-  protected readonly unpublished = computed(
-    () =>
-      this.leggi.userTexts().filter((t) => this.shared.canPublishText(t)).length +
-      this.shared.pendingBooks().length,
-  );
-
   protected readonly level = computed(() => level(this.leggi.level()));
 
   /** Antal frågor en repetition skulle få just nu — 0 när inget skaver. */
@@ -272,14 +274,14 @@ export class Home {
   private label(text: Lettura, again: boolean): string {
     const item = this.saga.item(text.id);
     if (item?.kind === 'page') {
-      return `${again ? 'Läs om' : 'Leggi'} · ${item.story.title} · ${chapterLabel(item.chapter)}`;
+      return `${again ? 'Läs om' : 'Läs'} · ${item.story.title} · ${chapterLabel(item.chapter)}`;
     }
     const number = this.leggi.number(text.id);
     if (number) {
-      return `${again ? 'Läs om' : 'Grundkursen'} · text ${number} av ${this.leggi.texts().length}`;
+      return `${again ? 'Läs om' : 'Trappan'} · text ${number} av ${this.leggi.texts().length}`;
     }
-    const { part, source } = text as UserText;
+    const { source } = text as UserText;
     const from = source === 'shared' ? 'delad av någon' : 'skriven åt dig';
-    return `Leggi · ${from}${part && part > 1 ? ` · del ${part}` : ''}`;
+    return `Dina texter · ${from}`;
   }
 }

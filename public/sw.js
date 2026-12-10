@@ -3,7 +3,9 @@
    GET-förfrågningar cachas; anrop till Claude, ElevenLabs, Gemini
    och Google Drive går till andra origins och rörs inte, och strömmar och delade
    förfrågningar (range) går förbi. Appens data förcachas, så att den kan starta utan nät.
-   Höj versionen för att kasta gamla cachar. */
+   Höj versionen för att kasta gamla cachar. Vid publiceringen byts namnet mot ett per
+   bygge, och byggets egna filer skrivs in i förcachen — se scripts/sw-precache.mjs. Då
+   går också de delar av appen som inte har öppnats att öppna utan nät. */
 const CACHE = 'italiano-v2';
 const PRECACHE = [
   './',
@@ -20,6 +22,7 @@ const PRECACHE = [
   'fonts/inter-latin-wght-normal.woff2',
   'fonts/space-mono-latin-400-normal.woff2',
   'fonts/space-mono-latin-700-normal.woff2',
+  /* BYGGET */
 ];
 
 self.addEventListener('install', (event) => {

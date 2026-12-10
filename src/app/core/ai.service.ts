@@ -384,7 +384,7 @@ export class AiService {
    */
   async extend(deckId: string, label = ''): Promise<{ added: number; cost: number }> {
     const entry = this.data.entry(deckId);
-    if (!entry) throw new AiError('bad-shape', 'Mazzot finns inte.');
+    if (!entry) throw new AiError('bad-shape', 'Kortleken finns inte.');
     const { deck, pillar } = entry;
     const tags = quickTags(deck);
     if (!tags.length) return { added: 0, cost: 0 };

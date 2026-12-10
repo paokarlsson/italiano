@@ -10,7 +10,7 @@ import { levelSpan } from '../core/story';
 import { SupplyService } from '../core/supply.service';
 
 /**
- * «Grundkursen vilar» — syns när två texter i rad var för tunga och nästa text i kursen
+ * «Trappan vilar» — syns när två texter i rad var för tunga och nästa text i kursen
  * ligger över läsarens nivå. Säger varför, och vad som går att läsa och öva på i stället
  * tills kursen tar vid av sig själv. Med `full` visas också boken och texten på läsarens
  * nivå — när inget kort ovanför redan visar dem.
@@ -22,22 +22,22 @@ import { SupplyService } from '../core/supply.service';
   template: `
     @if (pause(); as p) {
       <div class="course-pause" role="status">
-        <div class="eyebrow">Grundkursen vilar</div>
+        <div class="eyebrow">Trappan vilar</div>
         @if (full()) {
           <h2>Läs på steg {{ p.level }} en stund</h2>
         }
         <p>
-          Två texter i rad var tunga. Nästa text i grundkursen,
+          Två texter i rad var tunga. Nästa text i Trappan,
           <i lang="it">{{ p.next }}</i
-          >, ligger på steg {{ p.nextLevel }}, och du är på steg {{ p.level }}. Kursen tar vid av
-          sig själv när en text på din nivå går lätt.
+          >, ligger på steg {{ p.nextLevel }}, och du är på steg {{ p.level }}. Trappan tar vid av
+          sig själv när en text på ditt steg går lätt.
         </p>
         <div class="course-pause-ways">
           @if (full()) {
             @if (p.book; as b) {
               <a [routerLink]="b.link">
                 <span
-                  >Bok på din nivå: <i lang="it">{{ b.title }}</i></span
+                  >Bok på ditt steg: <i lang="it">{{ b.title }}</i></span
                 >
                 <span class="course-pause-meta">{{ b.span }}</span>
               </a>
@@ -57,7 +57,7 @@ import { SupplyService } from '../core/supply.service';
           }
         </div>
         <button class="cta ghost" type="button" (click)="leggi.resumeCourse()">
-          Fortsätt grundkursen ändå
+          Fortsätt i Trappan ändå
         </button>
       </div>
     }
