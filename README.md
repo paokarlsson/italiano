@@ -12,19 +12,24 @@ delar som bygger på samma fyra pelare:
   eller vet inte ett steg ned. Svenska kort om personen («Jag lagar gärna mat») kommer
   emellan och flyttar aldrig nivån. Knappar under kortet (✕ ? ✓) gör samma sak som svepen.
   Allt räknas i appen; svaren sparas i telefonen och nivån styr vilken nivå nya texter
-  skrivs på. Efteråt säger «Piacere!» vilket steg av sju du börjar på, vilka regler du
-  redan såg igenom, och leder till den första texten. Under Inställningar går korten att
+  skrivs på. Efteråt säger «Piacere!» vilket steg av sju du börjar på, vilka ord du
+  förstod direkt och varför, och leder till den första texten. Under Inställningar går korten att
   göra om.
 - **Leggi** — vägen. Korta texter som nästan helt består av kärnan. Du läser, trycker på
-  det du inte ser igenom och får ordet förklarat i ett blad som glider upp nertill, där
+  det du inte förstår och får ordet förklarat i ett blad som glider upp nertill, där
   tummen når både ordet och «Jag har läst». En fråga om innehållet avslutar texten, och
   svaret, andelen och uppslagen visas sedan på en egen skärm. Svenskan under raderna är
   ett val — utom när svaret blev fel, då ligger den där direkt. Det enda appen mäter är hur
-  stor del du läste på egen hand. Texterna i grundkursen läses i ordning tills det blir för
-  tungt: två texter i rad under 85 % på egen hand, och nästa kurstext ligger över din nivå,
-  så **vilar grundkursen**. Då föreslås en bok som börjar på din nivå, nya texter från
-  Claude på den nivån och det i gymmet som passar uppslagen. Kursen tar vid av sig själv när
-  en text går lätt och nivån har hunnit ikapp — eller med «Fortsätt grundkursen ändå».
+  stor del du läste på egen hand; på de två första stegen leder resultatet i stället med
+  orden du slog upp — «3 nya ord på väg att sitta» — och andelen står under.
+  Grundkursen heter **Trappan** i appen: sju steg med tre texter, «moment», på varje, och
+  rubriken säger var man står («Steg 2 · moment 1 av 3»). Man kliver upp ett steg när
+  stegets moment är lästa. Texterna läses i ordning tills det blir för tungt: två texter i
+  rad under 85 % på egen hand, och nästa moment ligger över din nivå, så **vilar Trappan**.
+  Då föreslås en bok som börjar på din nivå, nya texter från Claude på den nivån och det i
+  gymmet som passar uppslagen. Steget du står på ändras inte av det. Trappan tar vid av sig
+  själv när en text går lätt och nivån har hunnit ikapp — eller med «Fortsätt i Trappan
+  ändå».
 - **Alba & Luca** — följetongen. En kärlekshistoria i Genua i 14 kapitel, ett per låt på
   albumet _Alba & Luca_ (Lontano), på nivå 3–5, där grammatiken följer handlingen: dåtid när
   personerna börjar minnas. Efter varje kapitel kommer låtens refräng med svenska under, med
@@ -60,13 +65,13 @@ delar som bygger på samma fyra pelare:
   vidare till nästa. Varje bok i bokhyllan leder hit: en oläst bok säger «Inte påbörjad»
   och varför den inte är nästa, en påbörjad visar hur långt den är läst, och under alla
   ligger kapitlen med en knapp per sida.
-- **Ripasso** — det som skaver. En kort repetition som appen själv plockar ihop ur det du
+- **Ripasso** — det som är på väg att sitta. En kort repetition som appen själv plockar ihop ur det du
   slagit upp och det som går trögt i gymmet.
 - **Öva** — gymmet (Palestra). 66 mazzi och drygt tusen frågor för den som vill nöta en
   enskild punkt, i de fyra områdena. Motorn drar nya, blandade frågor varje runda och
   skjuter in en repetition på det du just missade. Ingenting här måste göras.
-- **Jag** — det appen vet om dig: nivån, hur stor del du läser på egen hand, och det som
-  skaver — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
+- **Jag** — det appen vet om dig: steget, hur stor del du läser på egen hand, och det som
+  är på väg att sitta — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
   övning. Härifrån nås Inställningar och Bibliotek.
 - **Fler texter** — Claude skriver nya texter på din nivå, som delar i en berättelse och
   täta på det du slår upp mest, och gör vilken italiensk text som helst läsbar. Varje sådan
@@ -115,9 +120,11 @@ ElevenLabs eller Gemini — påfyllning, röster och omslag sköter sig själva.
 
 - **Påfyllning** — med appens server ligger det alltid två olästa texter färdiga, och ett
   mazzo som är genomgånget utan att sitta får nya frågor. Ingenting behöver beställas.
-- **Perché?** — valfritt, via samma server. En knapp i uppslaget och under facit i gymmet och
-  repetitionen: Claude förklarar varför formen ser ut som den gör, eller varför svaret var
-  fel, när appens egen rad inte räcker.
+- **Perché?** — valfritt, via samma server. En knapp, «Varför?», i uppslaget och under facit
+  i gymmet och repetitionen: Claude förklarar varför formen ser ut som den gör, eller varför
+  svaret var fel, när appens egen rad inte räcker. I uppslaget finns knappen bara när det
+  finns något att fråga varför om — en regel, en ändelse eller en rad i uppslaget — inte för
+  ett rent glosord. Svaret är märkt «Förklarat av Claude, en AI».
 
 Allt sparas lokalt. Under Inställningar → Exportera går allt att ta med sig som en zip-fil:
 `data.json` med statistiken, läsningen, texterna, böckerna och korten, `ljud/` med varje
@@ -176,22 +183,22 @@ om förcachelistan ändras.
 
 ## Så hänger det ihop
 
-| Vy          | Route                  | Vad som händer                                                |
-| ----------- | ---------------------- | ------------------------------------------------------------- |
-| Läs         | `/`                    | Nästa text, Ripasso, läsordningen framåt, bokhyllan           |
-| Öva         | `/ova`                 | Mazzot att satsa på, gymmet per område                        |
-| Jag         | `/jag`                 | Nivå, andel på egen hand, det som skaver, plus AI-export      |
-| Ciao        | `/ciao`                | Korten första gången, och «Piacere!» efteråt                  |
-| Leggi       | `/leggi/:textId`       | En text, uppslag per ord, en fråga om innehållet              |
-| Canzone     | `/canzone/:songId`     | Låten efter ett kapitel i följetongen: refrängen it/sv        |
-| Fine        | `/fine/:storyId`       | Bokens sida: hur det gick, kapitlen, omdöme, dela, uppföljare |
-| Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter       |
-| Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter      |
-| Bibliotek   | `/bibliotek`           | Det delade, läs in ljud, rita omslag                          |
-| Inställn.   | `/installningar`       | Nivån, Google Drive, export, nollställ allt                   |
-| Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)      |
-| Runda       | `/deck/:deckId/quiz`   | Flerval, sant/falskt och para ihop, med direkt facit          |
-| Resultat    | `/deck/:deckId/result` | Poäng, stjärnor och vägen vidare                              |
+| Vy          | Route                  | Vad som händer                                                   |
+| ----------- | ---------------------- | ---------------------------------------------------------------- |
+| Läs         | `/`                    | Nästa text, Ripasso, läsordningen framåt, bokhyllan              |
+| Öva         | `/ova`                 | Mazzot att satsa på, gymmet per område                           |
+| Jag         | `/jag`                 | Steg, andel på egen hand, det som är på väg att sitta, AI-export |
+| Ciao        | `/ciao`                | Korten första gången, och «Piacere!» efteråt                     |
+| Leggi       | `/leggi/:textId`       | En text, uppslag per ord, en fråga om innehållet                 |
+| Canzone     | `/canzone/:songId`     | Låten efter ett kapitel i följetongen: refrängen it/sv           |
+| Fine        | `/fine/:storyId`       | Bokens sida: hur det gick, kapitlen, omdöme, dela, uppföljare    |
+| Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter          |
+| Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter         |
+| Bibliotek   | `/bibliotek`           | Det delade, läs in ljud, rita omslag                             |
+| Inställn.   | `/installningar`       | Nivån, Google Drive, export, nollställ allt                      |
+| Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)         |
+| Runda       | `/deck/:deckId/quiz`   | Flerval, sant/falskt och para ihop, med direkt facit             |
+| Resultat    | `/deck/:deckId/result` | Poäng, stjärnor och vägen vidare                                 |
 
 Runda och resultat kräver en påbörjad runda — annars leder `activeRoundGuard`
 tillbaka till introt. Gamla adresser leds rätt: `/stats` till `/jag`, `/suono` till
@@ -233,11 +240,11 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   släpper när nivån når kurstextens, eller med `resumeCourse()`.
 - **Startsidan** (fliken Läs) visar ett nästa steg, inte allt. Överst läskortet med det
   som står på tur, med «Förra gången» — sammanfattningen av förra sidan eller delen,
-  bakom ett tryck. Under det Ripasso när något skaver, och «Sedan»: de tre platserna
+  bakom ett tryck. Under det Ripasso när något väntar, och «Sedan»: de tre platserna
   efter i läsordningen, så att varvningen med följetongerna syns. Sist bokhyllan:
   grundkursen, berättelsen Claude skriver (`LeggiService.story`), och följetongerna och de
   egna böckerna, var och en med omslag — eller en enfärgad framsida med titeln — och hur
-  långt den är läst. Grundkursen fäller ut sina 13 texter som knappar; de andra leder till
+  långt den är läst. Trappan fäller ut sina steg, med en knapp per moment; de andra leder till
   bokens sida. Nivån och andelen på egen hand står i ett märke uppe till höger, som leder
   till Jag.
 - **`tokenize()`** delar en mening i uppslagbara bitar. Längsta träffen i ordlistan
@@ -252,7 +259,11 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   är andelen uppslag, inte antalet — limmet står i varje mening och skulle annars alltid
   vinna. Är underlaget tunt eller uppslagen jämnt spridda pekas ingenting ut.
 - **`levels.ts`** är stegen en text kan ligga på, 1–7. Första läsningen av en text flyttar
-  nivån: 97 % eller mer på egen hand ger ett steg upp, under 85 % ett steg ned.
+  nivån. I Trappan följer den platsen: man kliver upp när stegets moment är lästa, inte för
+  att en text gick lätt. En bok eller en skriven text ger ett steg upp vid 97 % eller mer på
+  egen hand. Under 85 % går nivån ett steg ned, var texten än står — det styr vilan och
+  vilken nivå nya texter skrivs på. Steget som visas (`LeggiService.standing`) är nivån, men
+  aldrig under platsen i Trappan.
 - **`recommend()`** väljer mazzot att satsa på. Två saker talar för ett mazzo: uppslag i
   texterna på former som hör dit, och en tagg som ligger under 60 % i gymmet. Ett mazzo som
   redan sitter sjunker undan. Finns inget som talar för något föreslås det första som inte

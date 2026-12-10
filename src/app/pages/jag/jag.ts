@@ -24,8 +24,8 @@ const WEAK = 0.6;
 const STRONG = 0.85;
 
 /**
- * Jag — det appen vet om läsaren: nivån, hur mycket som läses på egen hand, och det som
- * skaver, med en väg till rätt övning. Härifrån nås inställningarna och biblioteket.
+ * Jag — det appen vet om läsaren: steget, hur mycket som läses på egen hand, och det som
+ * är på väg att sitta, med en väg till rätt övning. Härifrån nås inställningarna och biblioteket.
  */
 @Component({
   selector: 'app-jag',
@@ -40,7 +40,7 @@ export class Jag {
 
   protected readonly levelCount = LEVELS.length;
   protected readonly steps = Array.from({ length: LEVELS.length }, (_, i) => i + 1);
-  protected readonly level = computed(() => level(this.leggi.level()));
+  protected readonly level = computed(() => level(this.leggi.standing()));
   protected readonly own = this.leggi.own;
 
   /** Lästa texter och ord, omläsningar inte inräknade. */

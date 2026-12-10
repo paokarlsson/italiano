@@ -132,17 +132,80 @@ describe('LeggiService', () => {
     ]);
   });
 
-  it('låter första läsningen flytta nivån — upp, ned eller inte alls', () => {
+  it('låter första läsningen flytta nivån — till textens steg, ned eller inte alls', () => {
     expect(leggi.level()).toBe(1);
-    // Inga uppslag: för lätt, ett steg över textens nivå.
+    // Inga uppslag: nivån följer med till textens steg, men inte förbi det.
     expect(leggi.complete('uno', new Set()).levelShift).toBe(1);
-    expect(leggi.level()).toBe(3);
+    expect(leggi.level()).toBe(2);
     // En omläsning räknas inte.
     expect(leggi.complete('uno', new Set(['grande', 'è'])).levelShift).toBeNull();
-    expect(leggi.level()).toBe(3);
-    // Hälften uppslaget i en text under nivån: för tungt, ett steg under läsarens nivå.
-    expect(leggi.complete('due', new Set(['casa', 'la'])).levelShift).toBe(-1);
     expect(leggi.level()).toBe(2);
+    // Hälften uppslaget: för tungt, ett steg under textens nivå.
+    expect(leggi.complete('due', new Set(['casa', 'la'])).levelShift).toBe(-1);
+    expect(leggi.level()).toBe(1);
+  });
+
+  it('kliver upp i Trappan när stegets moment är lästa, inte för att en text gick lätt', () => {
+    leggi.hydrate({
+      ...data,
+      texts: [
+        text('a1', 'Maria è grande.', 1),
+        text('a2', 'La casa è grande.', 1),
+        text('b1', 'La casa è grande.', 2),
+      ],
+    });
+    expect(leggi.standing()).toBe(1);
+    expect(leggi.moment('a2')).toEqual({ step: 1, n: 2, of: 2 });
+    expect(leggi.moment('finns-inte')).toBeNull();
+    // Första momentet utan ett enda uppslag: kvar på steg 1.
+    leggi.complete('a1', new Set());
+    expect(leggi.level()).toBe(1);
+    expect(leggi.standing()).toBe(1);
+    // Stegets sista moment: ett steg upp.
+    leggi.complete('a2', new Set());
+    expect(leggi.level()).toBe(2);
+    expect(leggi.standing()).toBe(2);
+  });
+
+  it('står kvar på steget i Trappan när en tung text sänker nivån', () => {
+    leggi.hydrate({
+      ...data,
+      texts: [
+        text('a1', 'Maria è grande.', 1),
+        text('b1', 'La casa è grande.', 2),
+        text('b2', 'La casa è grande.', 2),
+      ],
+    });
+    leggi.complete('a1', new Set());
+    expect(leggi.level()).toBe(2);
+    // Hälften uppslaget: nivån nya texter skrivs på sjunker, steget som visas gör det inte.
+    leggi.complete('b1', new Set(['casa', 'la']));
+    expect(leggi.level()).toBe(1);
+    expect(leggi.standing()).toBe(2);
+  });
+
+  it('kliver inte upp på ett fel svar, men står på nästa steg i Trappan', () => {
+    leggi.hydrate({
+      ...data,
+      texts: [text('a1', 'Maria è grande.', 1), text('b1', 'La casa è grande.', 2)],
+    });
+    leggi.complete('a1', new Set(), undefined, false);
+    expect(leggi.level()).toBe(1);
+    expect(leggi.standing()).toBe(2);
+    // Nästa moment går bra: nivån är ikapp.
+    leggi.complete('b1', new Set());
+    expect(leggi.level()).toBe(2);
+  });
+
+  it('låter en skriven text som går lätt lyfta nivån ett steg över textens', () => {
+    leggi.addUserText({
+      ...text('ai-3', 'La casa è grande.', 2),
+      source: 'ai',
+      createdAt: 1,
+      lexicon: data.lexicon,
+    });
+    leggi.complete('ai-3', new Set());
+    expect(leggi.level()).toBe(3);
   });
 
   it('behåller placeringen när en lätt text under nivån läses', () => {

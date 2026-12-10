@@ -97,7 +97,7 @@ export class Ciao {
   /** Vad Trappan är, under den första texten. */
   protected readonly trappan = computed(() => {
     const texts = this.leggi.texts();
-    return trappanAbout(texts.length, Math.max(1, ...texts.map((t) => t.level ?? 1)));
+    return trappanAbout(texts.map((t) => t.level ?? 1));
   });
   protected readonly wordCount = signal(0);
   protected readonly result = signal<Placement | null>(null);
@@ -108,7 +108,7 @@ export class Ciao {
     Math.min(100, Math.round((this.wordCount() / MAX_WORD_CARDS) * 100)),
   );
 
-  /** Reglerna läsaren såg igenom, var och en med orden som visade det. */
+  /** Reglerna läsaren kände igen, var och en med orden som visade det. */
   protected readonly rules = computed(() => {
     const p = this.result();
     if (!p) return [];

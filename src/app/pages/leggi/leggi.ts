@@ -36,7 +36,7 @@ interface Option {
   correct: boolean;
 }
 
-/** Läs en text: tryck på det du inte ser igenom, svara på en fråga om innehållet. */
+/** Läs en text: tryck på det du inte förstår, svara på en fråga om innehållet. */
 @Component({
   selector: 'app-leggi',
   imports: [RouterLink, Topbar, Perche, CoursePause],
@@ -79,8 +79,8 @@ export class Leggi {
       const at = n > 1 ? ` · sida ${item.page.part} av ${n}` : '';
       return { step: `${chapterLabel(item.chapter)}${at}`, title: item.story.title };
     }
-    const number = this.leggi.number(this.textId());
-    if (number) return { step: `Text ${number} av ${this.leggi.texts().length}`, title: 'Trappan' };
+    const m = this.leggi.moment(this.textId());
+    if (m) return { step: `Steg ${m.step} · moment ${m.n} av ${m.of}`, title: 'Trappan' };
     const own = this.leggi.userTexts().find((t) => t.id === this.textId());
     const title =
       own?.source === 'paste'
@@ -126,6 +126,13 @@ export class Leggi {
   );
   /** Tipset om att trycka på orden visas tills den första texten är läst. */
   protected readonly firstTime = computed(() => this.leggi.reads() === 0);
+  /** Den som börjar från början får veta att orden inte ska sitta än. */
+  protected readonly beginner = computed(() => this.leggi.level() === 1);
+  /**
+   * På de två första stegen leder resultatet med orden som slogs upp — de är det nya man
+   * tar med sig — och andelen på egen hand står under.
+   */
+  protected readonly wordsFirst = computed(() => (this.text()?.level ?? 99) <= 2);
 
   protected readonly pillars = computed(() =>
     this.data.pillars().map((p) => ({
@@ -148,11 +155,17 @@ export class Leggi {
     };
   });
 
-  /** Frågan till Claude om det valda ordet: formen, meningen och det appen redan sagt. */
+  /**
+   * Frågan till Claude om det valda ordet: formen, meningen och det appen redan sagt. Bara
+   * när det finns något att fråga varför om — en regel, en ändelse eller en rad i uppslaget.
+   * Ett rent glosord, «tranquillo = lugn», har inget varför.
+   */
   protected readonly why = computed(() => {
     const token = this.selected();
     const text = this.text();
     if (!token?.entry || !text) return null;
+    const { p, note } = token.entry;
+    if (!note && p !== 'D2' && p !== 'D3') return null;
     const i = this.tokens().findIndex((sentence) => sentence.includes(token));
     if (i < 0) return null;
     return wordPrompt({

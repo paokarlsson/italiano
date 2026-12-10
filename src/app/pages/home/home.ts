@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
 import { CoverStore } from '../../core/cover-store';
@@ -20,7 +21,7 @@ const STORY_WINDOW = 7;
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CoursePause],
+  imports: [RouterLink, NgTemplateOutlet, CoursePause],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
 })
@@ -147,11 +148,20 @@ export class Home {
   /** Vad Trappan är — står över prickarna när den fälls ut. */
   protected readonly trappan = computed(() => {
     const texts = this.leggi.texts();
-    return trappanAbout(texts.length, Math.max(1, ...texts.map((t) => t.level ?? 1)));
+    return trappanAbout(texts.map((t) => t.level ?? 1));
   });
 
-  /** Trappans texter, som en rad prickar — fälls ut från bokhyllan. */
+  /** Trappans texter, steg för steg med en prick per moment — fälls ut från bokhyllan. */
   protected readonly basicsOpen = signal(false);
+  protected readonly stairs = computed(() => {
+    const texts = this.leggi.texts();
+    const steps = [...new Set(texts.map((t) => t.level ?? 1))].sort((a, b) => a - b);
+    return steps.map((step) => ({
+      step,
+      label: level(step).label,
+      texts: texts.filter((t) => (t.level ?? 1) === step),
+    }));
+  });
 
   /**
    * Biblioteket: Trappan, dina texter på din nivå, och böckerna — var och en med
@@ -261,9 +271,10 @@ export class Home {
   /** Sant när grundkursen står bland det lästa — dess prickar fälls ut där. */
   protected readonly basicsDone = computed(() => this.done().some((b) => b.id === 'grundkurs'));
 
-  protected readonly level = computed(() => level(this.leggi.level()));
+  /** Steget läsaren står på — se LeggiService.standing. */
+  protected readonly level = computed(() => level(this.leggi.standing()));
 
-  /** Antal frågor en repetition skulle få just nu — 0 när inget skaver. */
+  /** Antal frågor en repetition skulle få just nu — 0 när inget väntar. */
   protected readonly ripasso = computed(() =>
     Math.min(
       RIPASSO_MAX,
@@ -276,10 +287,8 @@ export class Home {
     if (item?.kind === 'page') {
       return `${again ? 'Läs om' : 'Läs'} · ${item.story.title} · ${chapterLabel(item.chapter)}`;
     }
-    const number = this.leggi.number(text.id);
-    if (number) {
-      return `${again ? 'Läs om' : 'Trappan'} · text ${number} av ${this.leggi.texts().length}`;
-    }
+    const m = this.leggi.moment(text.id);
+    if (m) return `${again ? 'Läs om' : 'Trappan'} · steg ${m.step} · moment ${m.n} av ${m.of}`;
     const { source } = text as UserText;
     const from = source === 'shared' ? 'delad av någon' : 'skriven åt dig';
     return `Dina texter · ${from}`;

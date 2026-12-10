@@ -28,7 +28,7 @@
   }
 </div>
 
-<h2 class="home-sec-title jag-sec">Det som skaver</h2>
+<h2 class="home-sec-title jag-sec">På väg att sitta</h2>
 @if (open().count) {
   <div class="jag-open">
     <span>
@@ -42,7 +42,8 @@
 }
 @if (!rows().length && !open().count) {
   <div class="stat-empty">
-    Inget skaver än. Det du slår upp i texterna och det som går trögt i gymmet dyker upp här.
+    Här samlas det du håller på att lära dig: orden du slår upp i texterna och det du övar på i
+    gymmet.
   </div>
 }
 @for (section of sections(); track section.title) {

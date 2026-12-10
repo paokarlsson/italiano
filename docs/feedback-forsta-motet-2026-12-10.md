@@ -14,6 +14,28 @@ som mäts är hur mycket man läste utan att slå upp.
 Planen gör därför två saker: tar bort det negativa i orden, och gör uppslagen till något
 som syns som en vinst.
 
+## Läget
+
+Första rundan är byggd: allt som var bestämt. Det som står kvar är de punkter där det fanns ett
+val att göra och inget är valt än.
+
+| Punkt | Läge                                                                       |
+| ----- | -------------------------------------------------------------------------- |
+| 1–6   | Klart                                                                      |
+| 7     | Klart, tillsammans med 18                                                  |
+| 8     | Öppet: ska motorn heta «ändelserna»?                                       |
+| 9     | Öppet: ska adjektiv alltid vara orden, eller är _bella_ motorn?            |
+| 10–12 | Klart                                                                      |
+| 13    | Klart på resultatskärmen. Jag-sidan visar fortfarande andelen på egen hand |
+| 14    | Öppet: «Jag har läst» med ordbladet öppet                                  |
+| 15    | Öppet: en glimt av orden före texten                                       |
+| 16    | Öppet: felsvarens svårighet i Ripasso                                      |
+| 17–18 | Klart                                                                      |
+| 19    | Öppet: får den som placerats högt hoppa över de lägre momenten?            |
+
+Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig står det på raden
+**Byggt**.
+
 ## A. Ord och ton — bara text, snabbt
 
 1. **Ta bort «ingen miss».** Säg det positiva utan att nämna det negativa.
@@ -22,6 +44,7 @@ som syns som en vinst.
      uppslag.» → «Tryck på ett ord du vill veta mer om. Så lär du dig det.»
    - `core/hint.service.ts:10` «Ett uppslag är ingen miss — det visar bara vad som inte sitter
      än.» → «Varje ord du slår upp är ett ord du håller på att lära dig.»
+   - **Byggt:** raden i texten blev «Tryck på ett ord du inte förstår, så får du det förklarat.»
 
 2. **Byt «det som skaver».** Förslag: **«På väg att sitta»** — det täcker både uppslagen och
    gymmets svaga punkter, och låter som framsteg.
@@ -29,6 +52,7 @@ som syns som en vinst.
      `pages/result/result.html:25`, `pages/home/home.html:62`, `pages/ciao/ciao.html:17`,
      `core/hint.service.ts:9`. Kommentarer i koden kan få följa med.
    - Ciao-texten blir t.ex. «**Öva** på orden du slagit upp, med korta frågor, när du vill.»
+   - **Byggt:** «På väg att sitta» överallt. Namnet är ett förslag och byts på en rad per ställe.
 
 3. **Sluta säga «se igenom» i gränssnittet.** Det är appens eget begrepp: att känna igen ordet
    bakom en ändelse eller en regel (_parlano_ → _parlare_, _stazione_ → station). För den som inte
@@ -42,14 +66,20 @@ som syns som en vinst.
 
 4. **Gör nivåtexten konkret.** `pages/ciao/ciao.html:124` «Steget flyttar sig av sig själv när
    du läser.» → «Du går upp ett steg när texterna börjar gå lätt.»
+   - **Byggt:** «Texterna börjar enkelt och blir svårare i din takt.» Regeln för när man kliver
+     upp står i stycket om Trappan under, eftersom den ändrades i punkt 18.
 
 5. **«Fyll i» när det är flerval.** 40 frågor i `public/data/` har `"kind": "Fyll i"` men visas
    med alternativ. Byt till «Välj rätt form» (eller låt `ripasso.html` visa «Välj» när det finns
    alternativ, oavsett `kind`).
+   - **Byggt:** de 40 frågorna heter «Välj rätt form» i `public/data/app-data.json`.
 
 6. **«Varför? Fråga Claude».** Claude är ett varumärke en vanlig läsare inte känner. Knappen
    heter «Varför?» (eller «Förklara mer»), och den visas bara när det finns en form att
    förklara — inte för ett rent glosord som _tranquillo = lugn_. `shared/perche.ts:30`.
+   - **Byggt:** knappen heter «Varför?» och visas för reglerna och motorn, och för ord som har en
+     not i uppslaget. Under svaret står «Förklarat av Claude, en AI», så att AI-innehållet är
+     märkt där det visas (`docs/plan-allmanheten.md` §4).
 
 ## B. Begrepp som krockar
 
@@ -66,6 +96,7 @@ som syns som en vinst.
      texter, och varje text lär dig en sak. Du kliver upp när texterna börjar gå lätt. På
      steg 7 läser du böcker och nya texter.»
    - «Trappan vilar» (`shared/course-pause.ts`) passar redan bilden och får stå kvar.
+   - **Byggt:** se punkt 18, som ersatte siffrorna här när Trappan blev 21 texter.
 8. **Motorn.** Den minst självklara av de fyra bilderna. Förslag: kalla den **«ändelserna»** i
    gränssnittet och låt de italienska namnen (_Il motore_) bli en bisak. Att besluta: om limmet,
    reglerna och orden också ska få raka namn, eller om bara motorn byts.
@@ -81,6 +112,7 @@ som syns som en vinst.
 10. **«it» på orden i korten.** Läses som engelskans _it_. `pages/ciao/ciao.html:65–67`. Förslag:
     ta bort texten i cirkeln och sätt en liten etikett «italienska» över ordet, eller använd
     samma sorts ikon som personkorten (t.ex. en bok).
+    - **Byggt:** cirkeln är tom och har den italienska flaggans färger.
 
 ## C. Uppslaget som en vinst — det som löser huvudinvändningen
 
@@ -88,13 +120,21 @@ som syns som en vinst.
     kryptiskt men egentligen appens bästa argument. Skriv det i klartext:
     «Du kan redan fler italienska ord än du tror. Engelskans _-tion_ blir _-zione_: station →
     _stazione_.» Raderna med mönster kan stå kvar under.
+    - **Byggt:** rutan heter «Ord du förstod direkt» och inleds med «Du kan redan fler italienska
+      ord än du tror. Många liknar engelskan och byter bara ändelse:». Raderna under är läsarens
+      egna, från korten.
 
 12. **Förbered den första texten.** Före text 1 (och kanske hela steg 1): en rad som säger
     «Du kan inga av orden än. Det är meningen — tryck på allt du undrar över.»
+    - **Byggt:** den som läser på steg 1 får «Du kan inte orden än, och så ska det vara.» före
+      raden om att trycka på ord. Den står under texten tills det första ordet är valt.
 
 13. **Räkna uppslagen som något man fått.** Resultatskärmen (`pages/leggi/leggi.html:39`) leder
     med «läste du på egen hand». Förslag: på steg 1–2 leder den med «N nya ord i dag», och
     andelen står mindre under. Samma tanke i `pages/jag/jag.html:19`.
+    - **Byggt:** efter en text på steg 1–2 där något slogs upp leder skärmen med «N nya ord på
+      väg att sitta», och «18 olika ord · 89 % läste du på egen hand» står under. Jag-sidan är
+      inte ändrad.
 
 14. **«Jag har läst» med ordbladet öppet.** Knappen ligger direkt under ordet och kan läsas som
     «jag har läst ordet», men den avslutar texten. Förslag: döp om till «Klar med texten», eller
@@ -137,24 +177,31 @@ _sono andata_.
       poster i _Andata_ («scritto», «preso», «trovato») användes inte längre och är borttagna;
       «ho scritto», «ha preso» och «ho trovato» slås nu upp som hela former.
 
-18. **Man kliver upp efter stegets tre moment.** I Trappan är steget var man står: tre moment,
-    sedan nästa steg. Andelen på egen hand styr bara om Trappan vilar och vilken nivå Claudes
-    texter skrivs på — den visas inte som ett eget steg. Att bygga:
-    - Rubriken i texten: «Steg 2 · moment 1 av 3» i stället för «Text 4 av 21»
-      (`pages/leggi/leggi.ts:83`, `pages/home/home.ts:281`).
-    - Piacere och startsidan visar steget i Trappan (`pages/ciao/ciao.html`, `core/levels.ts:92`).
-    - Hur `level()` i `core/leggi.service.ts` och Trappans steg hänger ihop: om nivån fortfarande
-      får flytta sig efter varje text, eller bara inom Claudes texter.
+18. **Man kliver upp efter stegets tre moment — klart.** I Trappan är steget var man står: tre
+    moment, sedan nästa steg. Så här blev det:
+    - Rubriken i texten och kortet på startsidan säger «Steg 2 · moment 1 av 3». Listan under
+      kortet har en rad per steg, med stegets namn och tre numrerade prickar.
+    - Steget som visas (`standing` i `core/leggi.service.ts`) är det högsta av läsnivån och
+      platsen i Trappan. Det sjunker alltså aldrig under steget där nästa moment ligger.
+    - I Trappan följer läsnivån platsen: den kliver upp när stegets tre moment är lästa och
+      frågan efter det sista är rätt besvarad. Böcker och Claudes texter flyttar nivån som förut,
+      ett steg upp när en text på det egna steget går lätt.
+    - En tung text sänker fortfarande läsnivån, och två tunga i rad gör att Trappan vilar.
+      Läsnivån styr vad Claude skriver och vilken bok som föreslås under vilan. Kortet säger då
+      «Du står kvar på steg 2 … och läser något på steg 1 så länge».
+    - Alla börjar på steg 1 i Trappan, även den som korten placerar högre. Den läsaren får
+      raden «Trappan börjar ändå på steg 1. De första stegen går fort för dig.» Se punkt 19.
 
 19. **Den som redan har läst långt.** Trappan visar den första olästa texten. Den som redan har
     läst förbi de nya texternas platser får dem som nästa text, även om de ligger lägre. Det är
     korta texter och skadar inte, men det går att låta läsaren hoppa över moment på steg under
     det hen står på.
+    - Samma fråga gäller den som korten placerar högt. Där syns skarven: rutan uppe till höger
+      kan säga «Steg 7» medan kortet under säger «Trappan · steg 1 · moment 2 av 3».
 
 ## Ordning
 
-1. A (1–6) — bara text, en kväll.
-2. C 11–13 — det som svarar på huvudinvändningen.
-3. B 7–10 — begreppen, med beslut om namnen först.
-4. E 18–19 — att kliva upp efter tre moment, nu när texterna finns.
-5. C 14–15 och D 16 när resten har prövats på nytt med en testläsare.
+1. A (1–6), C 11–13, B 7 och 10, E 17–18 — klart.
+2. Pröva på nytt med en testläsare.
+3. Besluten som står kvar: 8 och 9 (namn och färg på orden), 19 (hoppa över moment), 14–15 och
+   resten av 13 (Jag-sidan), 16 (felsvaren i Ripasso).

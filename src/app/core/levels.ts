@@ -84,14 +84,23 @@ export function fit(start: number, at: number): Fit {
 }
 
 /**
- * Vad Trappan är, för den som ser namnet första gången: `count` texter från steg 1 upp till
- * `top`, en sak i grammatiken i varje.
+ * Vad Trappan är, för den som ser namnet första gången. `levels` är stegen texterna ligger
+ * på, en per text: lika många på varje steg ger «7 steg med 3 korta texter på varje».
  */
-export function trappanAbout(count: number, top: number): string {
+export function trappanAbout(levels: readonly number[]): string {
+  const top = Math.max(1, ...levels);
+  const per = levels.filter((l) => l === top).length;
+  const even = Array.from({ length: top }, (_, i) => i + 1).every(
+    (step) => levels.filter((l) => l === step).length === per,
+  );
+  const shape =
+    even && per > 1
+      ? `Trappan har ${top} steg med ${per} korta texter på varje.`
+      : `Trappan är ${levels.length} korta texter från steg 1 till ${top}.`;
   return (
-    `Trappan är ${count} korta texter från steg 1 till ${top}. Varje text lär dig en sak i ` +
-    'grammatiken, i den ordning du behöver dem. Går det tungt vilar Trappan en stund, och när ' +
-    'den är läst skriver Claude nya texter på ditt steg.'
+    `${shape} Varje text lär dig en sak i grammatiken, i den ordning du behöver dem. Du ` +
+    'kliver upp ett steg när stegets texter är lästa. Går det tungt vilar Trappan en stund, ' +
+    'och när den är läst skriver Claude nya texter på ditt steg.'
   );
 }
 

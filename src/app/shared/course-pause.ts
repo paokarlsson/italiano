@@ -27,17 +27,17 @@ import { SupplyService } from '../core/supply.service';
           <h2>Läs på steg {{ p.level }} en stund</h2>
         }
         <p>
-          Två texter i rad var tunga. Nästa text i Trappan,
-          <i lang="it">{{ p.next }}</i
-          >, ligger på steg {{ p.nextLevel }}, och du är på steg {{ p.level }}. Trappan tar vid av
-          sig själv när en text på ditt steg går lätt.
+          Två texter i rad var tunga, så Trappan vilar en stund. Du står kvar på steg
+          {{ p.nextLevel }}, vid <i lang="it">{{ p.next }}</i
+          >, och läser något på steg {{ p.level }} så länge. Trappan tar vid av sig själv när en
+          sådan text går lätt.
         </p>
         <div class="course-pause-ways">
           @if (full()) {
             @if (p.book; as b) {
               <a [routerLink]="b.link">
                 <span
-                  >Bok på ditt steg: <i lang="it">{{ b.title }}</i></span
+                  >En bok som passar nu: <i lang="it">{{ b.title }}</i></span
                 >
                 <span class="course-pause-meta">{{ b.span }}</span>
               </a>
@@ -88,7 +88,7 @@ export class CoursePause {
     };
   });
 
-  /** Att öva på det som skaver: repetitionen, annars mazzot uppslagen pekar mot mest. */
+  /** Att öva på det som är på väg att sitta: repetitionen, annars mazzot uppslagen pekar mot mest. */
   private readonly practice = computed(() => {
     if (this.leggi.openWords().length)
       return { label: 'Repetera orden du slog upp', link: ['/ripasso'] };

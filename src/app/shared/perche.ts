@@ -22,12 +22,15 @@ import { AiError } from '../core/ai-text';
     @if (ai.hasKey()) {
       @if (text()) {
         <p class="pq-text" aria-live="polite">{{ text() }}</p>
+        @if (!loading()) {
+          <p class="pq-by">Förklarat av Claude, en AI</p>
+        }
       } @else {
         @if (error()) {
           <p class="pq-error" role="alert">{{ error() }}</p>
         }
         <button class="pq-btn" type="button" [disabled]="loading()" (click)="ask()">
-          {{ loading() ? 'Claude tänker…' : error() ? 'Försök igen' : 'Varför? Fråga Claude' }}
+          {{ loading() ? 'Claude tänker…' : error() ? 'Försök igen' : 'Varför?' }}
         </button>
       }
     }

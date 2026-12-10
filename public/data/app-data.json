@@ -5135,7 +5135,7 @@
             "options": ["il", "la", "le", "una"],
             "answer": "il",
             "explain": "libro (-o) → maskulinum → il.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.1_2",
             "statKey": "D3.1::kon"
           },
@@ -5146,7 +5146,7 @@
             "options": ["il", "lo", "la", "i"],
             "answer": "la",
             "explain": "casa (-a) → femininum → la.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.1_3",
             "statKey": "D3.1::kon"
           },
@@ -5195,7 +5195,7 @@
             "options": ["il", "la", "lo", "i"],
             "answer": "il",
             "explain": "ragazzo (-o) → il.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.1_7",
             "statKey": "D3.1::kon"
           },
@@ -5255,7 +5255,7 @@
             "options": ["libri", "libre", "libbri", "libros"],
             "answer": "libri",
             "explain": "-o → -i: libri.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.2_0",
             "statKey": "D3.2::pl"
           },
@@ -5266,7 +5266,7 @@
             "options": ["casi", "case", "casae", "cas"],
             "answer": "case",
             "explain": "-a → -e: case.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.2_1",
             "statKey": "D3.2::pl"
           },
@@ -5277,7 +5277,7 @@
             "options": ["cani", "cane", "canes", "cana"],
             "answer": "cani",
             "explain": "-e → -i: cani.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.2_2",
             "statKey": "D3.2::pl"
           },
@@ -5288,7 +5288,7 @@
             "options": ["chiavi", "chiave", "chiaves", "chiava"],
             "answer": "chiavi",
             "explain": "-e → -i: chiavi.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.2_3",
             "statKey": "D3.2::pl"
           },
@@ -5299,7 +5299,7 @@
             "options": ["ragazzi", "ragazze", "ragazzos", "ragazza"],
             "answer": "ragazzi",
             "explain": "-o → -i: ragazzi.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.2_4",
             "statKey": "D3.2::pl"
           },
@@ -5310,7 +5310,7 @@
             "options": ["porti", "porte", "portas", "porta"],
             "answer": "porte",
             "explain": "-a → -e: porte.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.2_5",
             "statKey": "D3.2::pl"
           },
@@ -5394,7 +5394,7 @@
             "options": ["rosso", "rossa", "rossi", "rosse"],
             "answer": "rosso",
             "explain": "libro (m sing) → rosso.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.3_0",
             "statKey": "D3.3::agr"
           },
@@ -5405,7 +5405,7 @@
             "options": ["rosso", "rossa", "rossi", "rosse"],
             "answer": "rossa",
             "explain": "casa (f sing) → rossa.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.3_1",
             "statKey": "D3.3::agr"
           },
@@ -5416,7 +5416,7 @@
             "options": ["rosso", "rossa", "rossi", "rosse"],
             "answer": "rossi",
             "explain": "libri (m pl) → rossi.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.3_2",
             "statKey": "D3.3::agr"
           },
@@ -5427,7 +5427,7 @@
             "options": ["rosso", "rossa", "rossi", "rosse"],
             "answer": "rosse",
             "explain": "case (f pl) → rosse.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.3_3",
             "statKey": "D3.3::agr"
           },
@@ -5438,7 +5438,7 @@
             "options": ["rosso", "rossa", "rossi", "rosse"],
             "answer": "rossa",
             "explain": "macchina (f) → rossa.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.3_4",
             "statKey": "D3.3::agr"
           },
@@ -5449,7 +5449,7 @@
             "options": ["grande", "grandi", "grando", "granda"],
             "answer": "grandi",
             "explain": "grande → grandi i plural.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.3_5",
             "statKey": "D3.3::agr"
           },
@@ -5955,7 +5955,7 @@
             "options": ["parlo", "parli", "parla", "parlano"],
             "answer": "parlo",
             "explain": "io → parlo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_0",
             "statKey": "D3.7::are"
           },
@@ -5966,7 +5966,7 @@
             "options": ["parlo", "parli", "parla", "parliamo"],
             "answer": "parli",
             "explain": "tu → parli.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_1",
             "statKey": "D3.7::are"
           },
@@ -5977,7 +5977,7 @@
             "options": ["parlo", "parla", "parli", "parlate"],
             "answer": "parla",
             "explain": "lui/lei → parla.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_2",
             "statKey": "D3.7::are"
           },
@@ -5988,7 +5988,7 @@
             "options": ["parliamo", "parlate", "parlano", "parlamo"],
             "answer": "parliamo",
             "explain": "noi → parliamo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_3",
             "statKey": "D3.7::are"
           },
@@ -5999,7 +5999,7 @@
             "options": ["parliamo", "parlate", "parlano", "parlete"],
             "answer": "parlate",
             "explain": "voi → parlate.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_4",
             "statKey": "D3.7::are"
           },
@@ -6010,7 +6010,7 @@
             "options": ["parliamo", "parlate", "parlano", "parlan"],
             "answer": "parlano",
             "explain": "loro → parlano.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_5",
             "statKey": "D3.7::are"
           },
@@ -6021,7 +6021,7 @@
             "options": ["lavoro", "lavoriamo", "lavorate", "lavorano"],
             "answer": "lavoriamo",
             "explain": "noi → lavoriamo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_6",
             "statKey": "D3.7::are"
           },
@@ -6032,7 +6032,7 @@
             "options": ["guarda", "guardano", "guardate", "guardiamo"],
             "answer": "guardano",
             "explain": "loro → guardano.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_7",
             "statKey": "D3.7::are"
           },
@@ -6043,7 +6043,7 @@
             "options": ["mangio", "mangi", "mangia", "mangiano"],
             "answer": "mangio",
             "explain": "io → mangio.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.7_8",
             "statKey": "D3.7::are"
           },
@@ -6094,7 +6094,7 @@
             "options": ["credo", "credi", "crede", "credono"],
             "answer": "credo",
             "explain": "io → credo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_0",
             "statKey": "D3.8::ere"
           },
@@ -6105,7 +6105,7 @@
             "options": ["credono", "credete", "crediamo", "credano"],
             "answer": "credono",
             "explain": "loro → credono.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_1",
             "statKey": "D3.8::ere"
           },
@@ -6116,7 +6116,7 @@
             "options": ["crediamo", "credete", "credono", "credamo"],
             "answer": "crediamo",
             "explain": "noi → crediamo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_2",
             "statKey": "D3.8::ere"
           },
@@ -6127,7 +6127,7 @@
             "options": ["dormo", "dormi", "dorme", "dormono"],
             "answer": "dormo",
             "explain": "io → dormo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_3",
             "statKey": "D3.8::ire"
           },
@@ -6138,7 +6138,7 @@
             "options": ["dormono", "dormite", "dormano", "dormiamo"],
             "answer": "dormono",
             "explain": "loro → dormono.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_4",
             "statKey": "D3.8::ire"
           },
@@ -6149,7 +6149,7 @@
             "options": ["dormiamo", "dormite", "dormono", "dormate"],
             "answer": "dormite",
             "explain": "voi → dormite.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_5",
             "statKey": "D3.8::ire"
           },
@@ -6160,7 +6160,7 @@
             "options": ["capo", "capisco", "capisci", "capisce"],
             "answer": "capisco",
             "explain": "io → capisco.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_6",
             "statKey": "D3.8::isc"
           },
@@ -6171,7 +6171,7 @@
             "options": ["capiscono", "capono", "capite", "capiamo"],
             "answer": "capiscono",
             "explain": "loro → capiscono.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_7",
             "statKey": "D3.8::isc"
           },
@@ -6182,7 +6182,7 @@
             "options": ["capisciamo", "capiamo", "capiscono", "capite"],
             "answer": "capiamo",
             "explain": "noi → capiamo (utan -isc).",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.8_8",
             "statKey": "D3.8::isc"
           },
@@ -6382,7 +6382,7 @@
             "options": ["faccio", "fai", "fa", "fanno"],
             "answer": "faccio",
             "explain": "io → faccio.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_0",
             "statKey": "D3.10::irr"
           },
@@ -6393,7 +6393,7 @@
             "options": ["fanno", "fate", "facciamo", "fano"],
             "answer": "fanno",
             "explain": "loro → fanno.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_1",
             "statKey": "D3.10::irr"
           },
@@ -6404,7 +6404,7 @@
             "options": ["ando", "vado", "vai", "vanno"],
             "answer": "vado",
             "explain": "io → vado.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_2",
             "statKey": "D3.10::irr"
           },
@@ -6415,7 +6415,7 @@
             "options": ["andiamo", "andate", "vanno", "vadiamo"],
             "answer": "andiamo",
             "explain": "noi → andiamo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_3",
             "statKey": "D3.10::irr"
           },
@@ -6426,7 +6426,7 @@
             "options": ["stai", "sto", "sta", "state"],
             "answer": "stai",
             "explain": "tu → stai (come stai?).",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_4",
             "statKey": "D3.10::irr"
           },
@@ -6437,7 +6437,7 @@
             "options": ["vengo", "vieni", "viene", "vengono"],
             "answer": "vengo",
             "explain": "io → vengo.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_5",
             "statKey": "D3.10::irr"
           },
@@ -6448,7 +6448,7 @@
             "options": ["dicono", "dite", "diciamo", "dicano"],
             "answer": "dicono",
             "explain": "loro → dicono.",
-            "kind": "Fyll i",
+            "kind": "Välj rätt form",
             "_k": "D3.10_6",
             "statKey": "D3.10::irr"
           },

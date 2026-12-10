@@ -9,7 +9,7 @@ test.describe('Läsa', () => {
   test('den första texten, rätt svar, sedan Ripasso', async ({ page, shot }) => {
     await startAsNewReader(page);
     await page.getByRole('link', { name: /Börja läsa/ }).click();
-    await expect(page.getByText('Tryck på det du inte ser igenom')).toBeVisible();
+    await expect(page.getByText('Tryck på ett ord du inte förstår')).toBeVisible();
     await shot('texten innan något är uppslaget', {
       note: 'Tipset i bladet nertill står kvar tills den första texten är läst.',
     });

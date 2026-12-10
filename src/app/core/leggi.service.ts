@@ -90,6 +90,7 @@ export class LeggiService {
   /**
    * Nivån nästa skrivna text ska ligga på — följer hur de senaste texterna gick.
    * Innan någon läsning har flyttat den: nivån på den svåraste inbyggda text som lästs.
+   * Det är inte steget som visas: se `standing`.
    */
   readonly level = computed(() => this.levelOf(this._progress()));
 
@@ -98,6 +99,12 @@ export class LeggiService {
     const read = this._progress().texts;
     return this._texts().find((t) => !read[t.id]) ?? null;
   });
+
+  /**
+   * Steget läsaren står på, så som det visas: nivån, men aldrig under platsen i Trappan.
+   * Tunga texter sänker nivån nya texter skrivs på — inte steget man har klivit upp till.
+   */
+  readonly standing = computed(() => Math.max(this.level(), this.courseNext()?.level ?? MIN_LEVEL));
 
   /**
    * Sant när grundkursen vilar: två texter i rad var för tunga, och nästa text i kursen
@@ -354,6 +361,19 @@ export class LeggiService {
     return this._texts().findIndex((t) => t.id === id) + 1;
   }
 
+  /**
+   * Var en text står i Trappan: steget, och vilket moment på steget den är — «steg 2,
+   * moment 1 av 3». Null för en text som inte hör till Trappan.
+   */
+  moment(id: string): { step: number; n: number; of: number } | null {
+    const texts = this._texts();
+    const text = texts.find((t) => t.id === id);
+    if (!text) return null;
+    const step = text.level ?? MIN_LEVEL;
+    const onStep = texts.filter((t) => (t.level ?? MIN_LEVEL) === step);
+    return { step, n: onStep.indexOf(text) + 1, of: onStep.length };
+  }
+
   isRead(id: string): boolean {
     return !!this._progress().texts[id];
   }
@@ -403,17 +423,23 @@ export class LeggiService {
       : null;
     // Nivån flyttar sig från läsarens, inte från textens: en text under nivån kan hålla
     // läsaren kvar eller, om den var tung, sänka den ett steg — men drar den inte ned till
-    // textens nivå. En text på eller över nivån sätter den till textens nivå ±1.
+    // textens nivå. En tung text på eller över nivån sätter den ett steg under textens.
     const at = this.levelOf(before);
-    const level = steers
-      ? Math.min(
-          MAX_LEVEL,
-          Math.max(
-            MIN_LEVEL,
-            text!.level! >= at ? text!.level! + shift! : shift === -1 ? at - 1 : at,
-          ),
-        )
-      : before.level;
+    const textLevel = text?.level ?? MIN_LEVEL;
+    let to = at;
+    if (shift === -1) {
+      to = textLevel >= at ? textLevel - 1 : at - 1;
+    } else if (this._texts().some((t) => t.id === id)) {
+      // I Trappan kliver man upp när stegets moment är lästa, inte för att en text gick
+      // lätt: nivån följer med till steget där nästa olästa moment ligger. Utan förståelse
+      // står den kvar på textens steg.
+      const after = this._texts().find((t) => t.id !== id && !before.texts[t.id]);
+      to = Math.max(at, textLevel, understood ? (after?.level ?? textLevel) : textLevel);
+    } else {
+      // En bok eller en skriven text: lätt läst är ett steg över textens nivå.
+      to = textLevel >= at ? textLevel + (shift ?? 0) : at;
+    }
+    const level = steers ? Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, to)) : before.level;
     // Tunga texter i rad: två får grundkursen att vila, en som inte var tung bryter raden.
     const hard = steers ? (shift === -1 ? (before.hard ?? 0) + 1 : 0) : (before.hard ?? 0);
 
