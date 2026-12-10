@@ -110,10 +110,18 @@ test.describe('Läsa', () => {
       note: 'Grundkursen fortsätter, nivån kan ha flyttats.',
     });
 
-    // Trappan (förr Grundkursen) i bokhyllan fäller ut sina texter som knappar.
-    await page.getByRole('button', { name: /Trappan|Grundkursen/ }).click();
+    // Trappan i bokhyllan öppnar en egen sida med stegen och momenten. Förr fällde den
+    // (och Grundkursen före den) ut prickarna på startsidan.
+    await expect(page.locator('.book').first()).toBeVisible();
+    const trappan = page.getByRole('link', { name: /Trappan/ });
+    if (await trappan.count()) {
+      await trappan.first().click();
+      await expect(page).toHaveURL(/\/trappan$/);
+    } else {
+      await page.getByRole('button', { name: /Trappan|Grundkursen/ }).click();
+    }
     await expect(page.locator('.read-dot').first()).toBeVisible();
-    await shot('grundkursen utfälld', { fullPage: false });
+    await shot('trappan', { fullPage: false });
   });
 
   test('tung läsare slår upp nästan allt', async ({ page, shot, net }) => {

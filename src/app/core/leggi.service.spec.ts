@@ -400,7 +400,7 @@ describe('LeggiService', () => {
     expect(leggi.story().map((t) => t.id)).toEqual(['a2', 'b2', 'b3']);
   });
 
-  it('har bara olästa texter på läsarens nivå i lagret, de egna först, och visar några', () => {
+  it('har bara olästa texter på läsarens nivå i lagret, de egna först, och inklistrade före', () => {
     const own = (id: string, level: number | null, source: UserText['source'] = 'ai') =>
       leggi.addUserText({ ...text(id, 'Il gatto.', 2), level, source, createdAt: 1, lexicon: {} });
     const at = leggi.level();
@@ -411,7 +411,7 @@ describe('LeggiService', () => {
     own('s2', at, 'shared');
     own('a2', at);
     expect(leggi.stock().map((t) => t.id)).toEqual(['a1', 'a2', 's1', 's2']);
-    expect(leggi.yours().map((t) => t.id)).toEqual(['p1', 'a1', 'a2', 's1']);
+    expect(leggi.yours().map((t) => t.id)).toEqual(['p1', 'a1', 'a2', 's1', 's2']);
   });
 
   it('glömmer allt vid nollställning', () => {

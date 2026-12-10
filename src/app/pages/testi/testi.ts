@@ -21,7 +21,7 @@ import { SharedService } from '../../core/shared.service';
 import { level, LEVELS } from '../../core/levels';
 import { PILLAR_NAMES } from '../../core/profile';
 import { ToastService } from '../../core/toast.service';
-import { StoryData, UserText } from '../../models/leggi.models';
+import { StoryData } from '../../models/leggi.models';
 import { Topbar } from '../../shared/topbar';
 
 /** Fler texter: beställ en ny text eller gör en egen läsbar. Nyckeln läggs in under Inställningar. */
@@ -211,21 +211,6 @@ export class Testi {
     return this.run(async () => this.bookDone(await this.ai.continueBook(book.id)));
   }
 
-  /** Anmäler en text som någon annan har delat. Den tas bort här, och granskas på servern. */
-  protected async reportText(text: UserText): Promise<void> {
-    const reason = prompt(
-      `Vad är fel med «${text.title}»? Skriv gärna en rad (frivilligt). Texten tas bort här och granskas.`,
-      '',
-    );
-    if (reason === null) return;
-    this.error.set('');
-    if (await this.shared.report('texts', text.id, reason)) {
-      this.toast.show('Tack. Texten är anmäld och borttagen här.');
-    } else if (this.shared.error()) {
-      this.error.set(this.shared.error());
-    }
-  }
-
   protected deleteBook(book: StoryData): void {
     if (confirm(`Ta bort boken «${book.title}»?`)) this.saga.removeBook(book.id);
   }
@@ -260,17 +245,6 @@ export class Testi {
     } catch {
       // Omslaget är ett tillägg — det går att rita det under Omslag i stället.
     }
-  }
-
-  protected remove(text: UserText): void {
-    if (confirm(`Ta bort «${text.title}»?`)) this.leggi.removeUserText(text.id);
-  }
-
-  protected sourceLabel(text: UserText): string {
-    if (text.source === 'paste') return 'din text';
-    const from =
-      text.source === 'shared' ? 'av Claude · delad av någon' : 'skriven av Claude åt dig';
-    return `${from} · steg ${text.level}`;
   }
 
   /** Öppnar den nya texten och säger det som är värt att veta om den. */

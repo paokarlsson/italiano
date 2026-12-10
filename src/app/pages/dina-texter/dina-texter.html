@@ -1,0 +1,92 @@
+<app-topbar step="Biblioteket" title="Dina texter" />
+
+<div class="stage">
+  <div class="lib-head">
+    <p>Texter som Claude har skrivit på ditt steg, och texter du har klistrat in.</p>
+    @if (shared.canShare) {
+      <p>
+        Det Claude skriver åt dig delas med andra läsare, och du får läsa det de har fått skrivet.
+        Inklistrade texter och dina framsteg delas aldrig.
+      </p>
+    }
+  </div>
+
+  @if (unread()[0]; as first) {
+    <button class="cta gold" type="button" [routerLink]="['/leggi', first.id]">
+      Läs <i lang="it">{{ first.title }}</i> →
+    </button>
+  }
+
+  @if (error()) {
+    <div class="ai-error" role="alert">{{ error() }}</div>
+  }
+
+  @if (unread().length) {
+    <h2 class="stat-section-title">Att läsa ({{ unread().length }})</h2>
+    @for (text of unread(); track text.id) {
+      <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: text }" />
+    }
+  } @else {
+    <p class="lib-empty">
+      Inget oläst på ditt steg just nu.
+      @if (ai.hasKey()) {
+        Nästa text skrivs av sig själv, eller beställ en under Fler texter.
+      }
+    </p>
+  }
+
+  @if (elsewhere().length) {
+    <details class="book-pages texts-more">
+      <summary>På andra steg ({{ elsewhere().length }})</summary>
+      @for (text of elsewhere(); track text.id) {
+        <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: text }" />
+      }
+    </details>
+  }
+
+  @if (read().length) {
+    <details class="book-pages texts-more">
+      <summary>Lästa ({{ read().length }})</summary>
+      @for (text of read(); track text.id) {
+        <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: text }" />
+      }
+    </details>
+  }
+
+  @if (ai.hasKey()) {
+    <div class="next-list texts-order">
+      <a routerLink="/testi">
+        <span class="next-title">Fler texter</span>
+        <span class="next-where">Beställ en text eller en bok, eller gör en egen text läsbar</span>
+      </a>
+    </div>
+  }
+</div>
+
+<!-- En text: titeln och var den kommer ifrån, och knappar för att anmäla och ta bort. -->
+<ng-template #row let-text>
+  <div class="ai-row">
+    <a [routerLink]="['/leggi', text.id]">
+      <span class="ai-row-title" lang="it">{{ text.title }}</span>
+      <span class="ai-row-meta">{{ sourceLabel(text) }}</span>
+    </a>
+    @if (text.source === 'shared' && shared.canShare) {
+      <button
+        type="button"
+        class="ai-row-more"
+        [attr.aria-label]="'Anmäl ' + text.title"
+        (click)="report(text)"
+      >
+        Anmäl
+      </button>
+    }
+    <button
+      type="button"
+      [attr.aria-label]="'Ta bort ' + text.title"
+      [disabled]="shared.publishing() === text.id"
+      (click)="remove(text)"
+    >
+      ✕
+    </button>
+  </div>
+</ng-template>

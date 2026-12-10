@@ -28,9 +28,6 @@ const EMPTY: LeggiProgress = { texts: {}, words: {} };
 /** Så många texter i rad som får vara för tunga innan grundkursen vilar. */
 export const PAUSE_AFTER = 2;
 
-/** Så många texter ur lagret som Dina texter visar. */
-export const SHOWN = 3;
-
 /** Det som står på tur: en text att läsa, eller en låt i följetongen. */
 export type Step = { kind: 'text'; text: Lettura } | { kind: 'song'; song: StorySong };
 
@@ -171,11 +168,11 @@ export class LeggiService {
     return [...unread.filter((t) => t.source === 'ai'), ...unread.filter((t) => t.source !== 'ai')];
   });
 
-  /** Dina texter: några ur lagret, och inklistrade texter som inte är lästa. */
+  /** Dina texter att läsa: inklistrade texter som inte är lästa, och hela lagret. */
   readonly yours = computed(() => {
     const read = this._progress().texts;
     const pasted = this._userTexts().filter((t) => t.source === 'paste' && !read[t.id]);
-    return [...pasted, ...this.stock().slice(0, SHOWN)];
+    return [...pasted, ...this.stock()];
   });
 
   /**

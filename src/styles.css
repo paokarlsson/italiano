@@ -1088,28 +1088,91 @@ textarea.export-box {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
-/* Trappan utfälld: ett steg per rad, med stegets moment som prickar till höger. */
-.stair-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 0;
-  border-top: 1px solid var(--line);
+/* --- Trappan och Dina texter: egna sidor, som en bok har sin --- */
+.lib-head p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
 }
-.stair-step {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  font-size: 13px;
-  line-height: 1.25;
+.lib-head .lib-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 11.5px;
+  margin: 4px 0 0;
 }
-.stair-step span {
-  font-size: 12px;
+.lib-empty {
+  margin-top: 18px;
+  font-size: 14px;
   color: var(--ink-soft);
 }
-.stair-row.here .stair-step b {
+.texts-more summary {
+  padding: 10px 0;
+}
+.texts-order {
+  margin-top: 26px;
+}
+.lib-head + .ai-error,
+.cta + .ai-error {
+  margin-top: 14px;
+}
+/* Trappans steg under varandra, och stegets moment under steget. */
+.stairs {
+  margin-top: 20px;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+}
+.stair {
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--line);
+}
+.stair:first-child {
+  border-top: 0;
+}
+.stair-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.stair-head span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.stair.here .stair-head b {
   color: var(--verde);
+}
+.stair-moment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.stair-moment .read-dot {
+  flex-shrink: 0;
+}
+.stair-title {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+.stair-state {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.stair-moment:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 .read-meta {
   margin-top: 10px;
@@ -3116,13 +3179,6 @@ app-ciao {
   line-height: 1.3;
   color: var(--ink-soft);
 }
-.basics-open {
-  margin-top: 8px;
-  padding: 2px 14px 14px;
-  border-radius: 16px;
-  background: var(--card);
-  border: 1.5px solid var(--line);
-}
 .tab-head {
   margin-bottom: 14px;
 }
@@ -3533,9 +3589,9 @@ app-ciao {
   visibility: hidden;
 }
 
-/* --- Var framstegen finns, och att det egna går att dela --- */
-.home-privacy {
-  margin-top: 28px;
+/* --- Var framstegen finns, och att det egna går att dela (under Jag) --- */
+.privacy-note {
+  margin: 28px 0 18px;
   padding-top: 14px;
   border-top: 1.5px solid var(--line);
   font-size: 13px;
@@ -3545,19 +3601,28 @@ app-ciao {
   flex-direction: column;
   gap: 6px;
 }
-.home-privacy b {
+.privacy-note b {
   color: var(--ink);
 }
-.home-privacy a {
+.privacy-note a {
   color: var(--verde);
   font-weight: 600;
 }
-.home-privacy summary {
+.privacy-note summary {
   cursor: pointer;
   font-weight: 600;
 }
-.home-privacy details p {
+.privacy-note details p {
   margin-top: 6px;
+}
+/* Startsidans enda rad om appen: en tyst länk till integritetssidan. */
+.home-about {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12.5px;
+}
+.home-about a {
+  color: var(--ink-soft);
 }
 
 .fine-more {

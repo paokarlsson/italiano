@@ -32,7 +32,12 @@ delar som bygger på samma fyra pelare:
   Då föreslås en bok som börjar på din nivå, nya texter från Claude på den nivån och det i
   gymmet som passar uppslagen. Steget du står på ändras inte av det. Trappan tar vid av sig
   själv när en text går lätt och nivån har hunnit ikapp — eller med «Fortsätt i Trappan
-  ändå».
+  ändå». Trappan har en egen sida, som en bok har sin: vad Trappan är, en knapp till nästa
+  moment, och de sju stegen med sina moment, var och en med titel och om den är läst.
+- **Dina texter** — texterna Claude har skrivit och de du har klistrat in, på en egen sida
+  som bokhyllan leder till. Överst det som är oläst på ditt steg; texterna på andra steg och
+  de lästa ligger hopfällda under. Där anmäls en delad text och tas en text bort. Nya
+  texter beställs under _Fler texter_.
 - **Alba & Luca** — följetongen. En kärlekshistoria i Genua i 14 kapitel, ett per låt på
   albumet _Alba & Luca_ (Lontano), på nivå 3–5, där grammatiken följer handlingen: dåtid när
   personerna börjar minnas. Efter varje kapitel kommer låtens refräng med svenska under, med
@@ -73,11 +78,12 @@ delar som bygger på samma fyra pelare:
   meningen där det stod; gymmets frågor på mönster och former kommer från steg 3.
 - **Öva** — gymmet (Palestra). 66 mazzi och drygt tusen frågor för den som vill nöta en
   enskild punkt, i de fyra områdena. Motorn drar nya, blandade frågor varje runda och
-  skjuter in en repetition på det du just missade. Ingenting här måste göras.
+  skjuter in en repetition på det du just missade.
 - **Jag** — det appen vet om dig: steget, hur mycket du har läst och hur stor del på egen
   hand (på de två första stegen leder antalet lästa ord, sedan andelen), och det som
   är på väg att sitta — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
-  övning. Härifrån nås Inställningar och Bibliotek.
+  övning. Här står också var framstegen sparas och vad som lämnar webbläsaren. Härifrån nås
+  Inställningar och Bibliotek.
 - **Fler texter** — Claude skriver nya texter på din nivå, som delar i en berättelse och
   täta på det du slår upp mest, och gör vilken italiensk text som helst läsbar. Varje sådan
   text kommer med egna frågor till repetitionen. Anropen går via appens server, så ingen
@@ -103,7 +109,9 @@ delar som bygger på samma fyra pelare:
   att logga in. Det granskas innan andra får det, och det som andra har publicerat hämtas av
   sig självt. Det som delats kan anmälas.
 - **Om appen och integritet** — `public/integritet.html` är en statisk sida om vad som sparas
-  och vart det går, länkad från startsidan och Inställningar. Vem som driver appen och
+  och vart det går, länkad från startsidan, Jag och Inställningar. Startsidan har bara
+  länken, längst ner — Google vill se den från appens startsida. Rutan «Vad lämnar
+  webbläsaren?» står under Jag. Vem som driver appen och
   kontaktadressen står i `core/about.ts` och i sidan.
 
 - **Omslag** — valfritt. Via appens server ritar Googles «Nano Banana» en framsida till
@@ -193,12 +201,14 @@ om förcachelistan ändras.
 | Läs         | `/`                    | Nästa text, Ripasso, läsordningen framåt, bokhyllan              |
 | Öva         | `/ova`                 | Mazzot att satsa på, gymmet per område                           |
 | Jag         | `/jag`                 | Steg, andel på egen hand, det som är på väg att sitta, AI-export |
+| Trappan     | `/trappan`             | Vad Trappan är, nästa moment, de sju stegen med sina moment      |
+| Dina texter | `/dina-texter`         | Claudes och de inklistrade texterna: olästa, andra steg, lästa   |
 | Ciao        | `/ciao`                | Korten första gången, och «Piacere!» efteråt                     |
 | Leggi       | `/leggi/:textId`       | En text, uppslag per ord, en fråga om innehållet                 |
 | Canzone     | `/canzone/:songId`     | Låten efter ett kapitel i följetongen: refrängen it/sv           |
 | Fine        | `/fine/:storyId`       | Bokens sida: hur det gick, kapitlen, omdöme, dela, uppföljare    |
 | Ripasso     | `/ripasso`             | Högst sex frågor, valda efter uppslag och svaga punkter          |
-| Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina texter         |
+| Fler texter | `/testi`               | Ny text, ny bok eller uppföljare, egen text, dina böcker         |
 | Bibliotek   | `/bibliotek`           | Det delade, läs in ljud, rita omslag                             |
 | Inställn.   | `/installningar`       | Nivån, Google Drive, export, nollställ allt                      |
 | Intro       | `/deck/:deckId`        | Exempelfråga ur mazzot och val av rundans längd (6/8/12)         |
@@ -220,8 +230,9 @@ src/app/
                  cloud.config,
                  hint, toast, ai-report, tag-labels, guards
   models/        typerna bakom app-data.json och letture.json
-  pages/         home (Läs), ova, jag, ciao, leggi, canzone, fine, ripasso, testi,
-                 suono (Bibliotek), settings, intro, quiz (+ mc/tf/match), result
+  pages/         home (Läs), ova, jag, ciao, leggi, canzone, fine, trappan, dina-texter,
+                 ripasso, testi, suono (Bibliotek), settings, intro, quiz (+ mc/tf/match),
+                 result
   shared/        topbar, perche
 public/data/     app-data.json — gymmets frågor · letture.json — texterna och ordlistan
 public/icons/    ikonen (en uppslagen bok med bokmärke) som SVG och PNG, plus favicon.ico
@@ -249,8 +260,8 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   efter i läsordningen, så att varvningen med följetongerna syns. Sist bokhyllan:
   grundkursen, berättelsen Claude skriver (`LeggiService.story`), och följetongerna och de
   egna böckerna, var och en med omslag — eller en enfärgad framsida med titeln — och hur
-  långt den är läst. Trappan fäller ut sina steg, med en knapp per moment; de andra leder till
-  bokens sida. Nivån och andelen på egen hand står i ett märke uppe till höger, som leder
+  långt den är läst. Var och en leder till sin egen sida: Trappan till `/trappan`, Dina
+  texter till `/dina-texter`, böckerna till bokens sida. Nivån och andelen på egen hand står i ett märke uppe till höger, som leder
   till Jag.
 - **`tokenize()`** delar en mening i uppslagbara bitar. Längsta träffen i ordlistan
   vinner, så «ho mangiato» och «c'è» förklaras som en enhet.

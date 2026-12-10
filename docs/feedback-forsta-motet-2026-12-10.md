@@ -27,6 +27,8 @@ testläsare först.
 | 10–14 | Klart                                                                   |
 | 15    | Väntar: en glimt av orden före texten                                   |
 | 16–19 | Klart                                                                   |
+| 20–23 | Klart: Trappan och Dina texter som sidor, två inringade rader           |
+| 24    | Väntar: vad som skaver i «104 uppslagna ord»                            |
 
 Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig står det på raden
 **Byggt**.
@@ -224,8 +226,49 @@ _sono andata_.
       på stegen under blir inte nästa text; en ny text på det egna steget blir det.
     - Görs korten om flyttas startsteget till det nya resultatet.
 
+## F. Andra genomgången: Trappan och Dina texter som egna sidor
+
+Underlaget är fyra skärmdumpar från telefonen, tre med en inringad rad utan kommentar, och två
+rader: att Trappan borde öppna en ny sida i stället för att fällas ut, och att det som händer
+när man trycker på Dina texter måste ses över.
+
+20. **Trappan blir en egen sida.** Ett tryck på Trappan i bokhyllan fällde ut en ruta under
+    hyllan, med förklaringen och en rad per steg med tre numrerade prickar. Rutan tryckte ned
+    allt under den, och prickarna sa inte vilken text som låg bakom.
+    - **Byggt:** `/trappan`, som en bok har sin sida: förklaringen, «Du började på steg 2 …»,
+      hur många texter som är lästa, en knapp till nästa moment, och de sju stegen med sina
+      moment under varandra — prick, titel, och «läst» eller «nästa». Vilar Trappan står
+      vilorutan där knappen annars står. Bokhyllan har bara länkar nu: alla böcker öppnar sin
+      sida.
+
+21. **Dina texter blir en egen sida.** Ett tryck ledde till `/testi#dina-texter`: sidan
+    _Fler texter_, med «Inställningar» i rubriken, formulären för ny text, ny bok och egen
+    text överst, och listan längst ned. Listan visade bara tre av texterna i lagret, fast
+    bokhyllan sa hur många som fanns, och lästa texter syntes ingenstans.
+    - **Byggt:** `/dina-texter`: en knapp till den första olästa, alla olästa på ditt steg
+      och de inklistrade, och hopfällt under dem texterna på andra steg och de lästa. Anmäl
+      och ta bort flyttade med. _Fler texter_ har en länk hit i stället för listan, och Dina
+      texter en länk dit när servern är på. Bokhyllan räknar samma texter som sidan visar.
+
+22. **«Här nöter du en enskild punkt när du vill. Ingenting här måste göras.»** Inringad
+    överst på Öva. «Nöter» och «ingenting måste» säger vad gymmet inte är, och stycket under
+    säger redan vad det är.
+    - **Byggt:** raden är struken.
+
+23. **«Dina framsteg sparas bara i den här webbläsaren.»** Inringad längst ned på Läs, där den
+    stod under bokhyllan på läsfliken.
+    - **Byggt:** rutan med «Vad lämnar webbläsaren?» står under Jag, där resten av det appen
+      vet om läsaren står. Läs har kvar en tyst länk, «Om appen och integritet»: Google vill
+      se integritetssidan länkad från appens startsida (`docs/plan-allmanheten.md` §1).
+
+24. **«104 uppslagna ord» under «På väg att sitta» på Jag.** Inringad, utan kommentar.
+    - **Väntar.** Två läsningar ligger nära. Antalet växer med varje text och sjunker bara
+      när ordet läses utan uppslag eller sitter i en repetition, som tar högst sex frågor åt
+      gången — då blir det en skuld. Eller ordet «uppslagna», som räknar uppslag i stället
+      för ord man håller på att lära sig. Fråga testläsaren innan något ändras.
+
 ## Ordning
 
-1. Allt utom punkt 15 är byggt.
+1. Allt utom punkt 15 och 24 är byggt.
 2. Pröva på nytt med en testläsare, från «Benvenuto!» till första Ripasso.
 3. Punkt 15 avgörs efter det.

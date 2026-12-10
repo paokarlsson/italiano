@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AiService } from '../../core/ai.service';
 import { CoverStore } from '../../core/cover-store';
 import { CoverSupply } from '../../core/cover-supply';
 import { LeggiService } from '../../core/leggi.service';
-import { Fit, fit, FIT_LABEL, level, spanLabel, trappanAbout } from '../../core/levels';
+import { Fit, fit, FIT_LABEL, level, spanLabel } from '../../core/levels';
 import { SharedService } from '../../core/shared.service';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
@@ -139,34 +139,10 @@ export class Home {
     return i > 0 ? (parts[i - 1].recap ?? null) : null;
   });
 
-  /** Texten eller låten kortet överst visar. */
-  protected readonly currentId = computed(() => {
-    const r = this.reading();
-    return r?.kind === 'text' ? r.text.id : r?.kind === 'song' ? r.song.id : null;
-  });
-
-  /** Vad Trappan är — står över prickarna när den fälls ut. */
-  protected readonly trappan = computed(() => {
-    const texts = this.leggi.texts();
-    return trappanAbout(texts.map((t) => t.level ?? 1));
-  });
-
-  /** Trappans texter, steg för steg med en prick per moment — fälls ut från bokhyllan. */
-  protected readonly basicsOpen = signal(false);
-  protected readonly stairs = computed(() => {
-    const texts = this.leggi.texts();
-    const steps = [...new Set(texts.map((t) => t.level ?? 1))].sort((a, b) => a - b);
-    return steps.map((step) => ({
-      step,
-      label: level(step).label,
-      texts: texts.filter((t) => (t.level ?? 1) === step),
-    }));
-  });
-
   /**
    * Biblioteket: Trappan, dina texter på din nivå, och böckerna — var och en med
-   * omslag och hur långt den är läst. Uppdelat i det som är kvar att läsa (påbörjat först)
-   * och det som är läst.
+   * omslag och hur långt den är läst, och en länk till sin egen sida. Uppdelat i det som är
+   * kvar att läsa (påbörjat först) och det som är läst.
    */
   protected readonly shelf = computed(() => {
     const texts = this.leggi.texts();
@@ -175,12 +151,12 @@ export class Home {
       id: 'grundkurs',
       title: 'Trappan',
       cover: null as string | null,
+      lang: null as string | null,
       // Läsarens Trappa: stegen under startsteget räknas inte.
       read: this.leggi.readCount(),
       total: this.leggi.course().length,
       note: '',
-      link: null as string[] | null,
-      fragment: null as string | null,
+      link: ['/trappan'],
       tags: this.tags(
         levels.length ? [Math.min(...levels), Math.max(...levels)] : null,
         0,
@@ -210,26 +186,30 @@ export class Home {
           id: s.id,
           title: s.title,
           cover: this.covers.url(s.id),
+          lang: 'it',
           read,
           total: items.length,
           note,
           link: ['/fine', s.id],
-          fragment: null as string | null,
           tags: this.tags(levelSpan(s), songCount(s), read < items.length ? null : undefined),
         };
       });
+    // Dina texter: de olästa på ditt steg, och de inklistrade som inte är lästa.
+    const unread = this.leggi.yours().length;
     const stock = this.leggi.stock().length;
-    const yours = stock
+    const pasted = unread - stock;
+    const yours = unread
       ? [
           {
             id: 'dina-texter',
             title: 'Dina texter',
             cover: null,
+            lang: null,
             read: 0,
-            total: stock,
-            note: `${stock} på ditt steg`,
-            link: ['/testi'],
-            fragment: 'dina-texter' as string | null,
+            total: unread,
+            // Samma antal som sidan visar: «på ditt steg» bara när alla är det.
+            note: pasted ? `${unread} att läsa` : `${stock} på ditt steg`,
+            link: ['/dina-texter'],
             tags: null,
           },
         ]
@@ -268,9 +248,6 @@ export class Home {
   protected readonly done = computed(() =>
     this.shelf().filter((b) => b.total && b.read >= b.total),
   );
-
-  /** Sant när grundkursen står bland det lästa — dess prickar fälls ut där. */
-  protected readonly basicsDone = computed(() => this.done().some((b) => b.id === 'grundkurs'));
 
   /** Steget läsaren står på — se LeggiService.standing. */
   protected readonly level = computed(() => level(this.leggi.standing()));

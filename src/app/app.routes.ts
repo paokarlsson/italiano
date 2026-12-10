@@ -54,6 +54,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/ripasso/ripasso').then((m) => m.Ripasso),
   },
   {
+    path: 'trappan',
+    title: 'Trappan · Italiano',
+    loadComponent: () => import('./pages/trappan/trappan').then((m) => m.Trappan),
+  },
+  {
+    path: 'dina-texter',
+    title: 'Dina texter · Italiano',
+    loadComponent: () => import('./pages/dina-texter/dina-texter').then((m) => m.DinaTexter),
+  },
+  {
     path: 'testi',
     title: 'Fler texter · Italiano',
     loadComponent: () => import('./pages/testi/testi').then((m) => m.Testi),
