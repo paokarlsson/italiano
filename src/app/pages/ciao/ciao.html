@@ -127,10 +127,7 @@
     @if (rules().length) {
       <div class="ciao-box">
         <div class="ciao-box-label">Ord du förstod direkt</div>
-        <p class="ciao-rule-about">
-          Du kan redan fler italienska ord än du tror. Många liknar engelskan och byter bara
-          ändelse:
-        </p>
+        <p class="ciao-rule-about">Många italienska ord liknar engelskan och byter bara ändelse:</p>
         @for (r of rules(); track r.rule) {
           <p class="ciao-rule">
             <b lang="it">{{ r.rule }}</b>

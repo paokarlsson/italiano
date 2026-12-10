@@ -120,9 +120,9 @@ Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig s
     kryptiskt men egentligen appens bästa argument. Skriv det i klartext:
     «Du kan redan fler italienska ord än du tror. Engelskans _-tion_ blir _-zione_: station →
     _stazione_.» Raderna med mönster kan stå kvar under.
-    - **Byggt:** rutan heter «Ord du förstod direkt» och inleds med «Du kan redan fler italienska
-      ord än du tror. Många liknar engelskan och byter bara ändelse:». Raderna under är läsarens
-      egna, från korten.
+    - **Byggt:** rutan heter «Ord du förstod direkt» och inleds med «Många italienska ord liknar
+      engelskan och byter bara ändelse:». Raderna under är läsarens egna, från korten. «Du kan
+      redan fler … än du tror» ströks: det gissar vad läsaren tänker.
 
 12. **Förbered den första texten.** Före text 1 (och kanske hela steg 1): en rad som säger
     «Du kan inga av orden än. Det är meningen — tryck på allt du undrar över.»
