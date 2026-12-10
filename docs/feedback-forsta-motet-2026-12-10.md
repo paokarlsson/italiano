@@ -30,8 +30,15 @@ som syns som en vinst.
      `core/hint.service.ts:9`. Kommentarer i koden kan få följa med.
    - Ciao-texten blir t.ex. «**Öva** på orden du slagit upp, med korta frågor, när du vill.»
 
-3. **Sluta säga «se igenom».** På svenska betyder det lätt «genomskåda». Säg «förstår» eller «kan».
-   - `pages/ciao/ciao.html:131` «Det här såg du redan igenom» — skrivs om helt, se punkt 11.
+3. **Sluta säga «se igenom» i gränssnittet.** Det är appens eget begrepp: att känna igen ordet
+   bakom en ändelse eller en regel (_parlano_ → _parlare_, _stazione_ → station). För den som inte
+   byggt appen säger det inte vad man ska göra, och på svenska betyder det lätt «genomskåda».
+   Säg rakt ut vad läsaren gör eller vad som hände:
+   - `pages/leggi/leggi.html:282` → «Tryck på ett ord du inte förstår.» (se punkt 1 för hela raden)
+   - `pages/ciao/ciao.html:131` «Det här såg du redan igenom» → «Ord du förstod direkt», med
+     förklaringen i punkt 11 under.
+   - Begreppet får leva kvar i koden och i instruktionerna till Claude (`ai-text.ts`), där det
+     är tydligt vad det betyder.
 
 4. **Gör nivåtexten konkret.** `pages/ciao/ciao.html:124` «Steget flyttar sig av sig själv när
    du läser.» → «Du går upp ett steg när texterna börjar gå lätt.»
@@ -46,11 +53,19 @@ som syns som en vinst.
 
 ## B. Begrepp som krockar
 
-7. **Trappan → Grundkursen.** «Steg 1 av 7», «Trappan, steg 1–6» och «Text 1 av 13» är tre
-   räknare i samma trappbild. README kallar den redan grundkursen. Gäller bl.a.
-   `shared/course-pause.ts`, `core/levels.ts:92`, `pages/leggi/leggi.ts:83`,
-   `pages/home/home.ts:166` och `:281`, `pages/ciao/ciao.html:143`. «Steg» behålls för nivån.
-
+7. **Trappan blir en enda bild.** Namnet stannar: man börjar på steg 1 och kliver upp när man
+   känner sig trygg. Problemet är att appen räknar på tre sätt i samma bild — «Steg 1 av 7»,
+   «Trappan är 13 korta texter från steg 1 till 6» och «Text 1 av 13» — så att Trappan ibland är
+   nivån och ibland en lista med texter. Låt Trappan _vara_ de sju stegen, och texterna ligga på
+   stegen:
+   - Piacere: «Du står på **steg 1 av 7** i Trappan.» (`pages/ciao/ciao.html`)
+   - I texten: «Trappan · steg 1» i stället för «Text 1 av 13», eventuellt «text 1 av 2 på
+     steget» (`pages/leggi/leggi.ts:83`, `pages/home/home.ts:281`). Texterna fördelar sig
+     2-3-2-1-2-3 på steg 1–6.
+   - Förklaringen (`core/levels.ts:92`): «Trappan har sju steg. På steg 1–6 ligger 13 korta
+     texter, och varje text lär dig en sak. Du kliver upp när texterna börjar gå lätt. På
+     steg 7 läser du böcker och nya texter.»
+   - «Trappan vilar» (`shared/course-pause.ts`) passar redan bilden och får stå kvar.
 8. **Motorn.** Den minst självklara av de fyra bilderna. Förslag: kalla den **«ändelserna»** i
    gränssnittet och låt de italienska namnen (_Il motore_) bli en bisak. Att besluta: om limmet,
    reglerna och orden också ska få raka namn, eller om bara motorn byts.
