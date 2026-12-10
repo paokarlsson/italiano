@@ -97,7 +97,9 @@ async function compare(page, a, b) {
       let changed = 0;
       for (let i = 0; i < pa.length; i += 4) {
         const d =
-          Math.abs(pa[i] - pb[i]) + Math.abs(pa[i + 1] - pb[i + 1]) + Math.abs(pa[i + 2] - pb[i + 2]);
+          Math.abs(pa[i] - pb[i]) +
+          Math.abs(pa[i + 1] - pb[i + 1]) +
+          Math.abs(pa[i + 2] - pb[i + 2]);
         // Den nya bilden blekt, och det som skiljer i rött.
         const g = (pb[i] + pb[i + 1] + pb[i + 2]) / 3;
         const pale = 200 + g * 0.2;
@@ -217,7 +219,10 @@ function textDiff(a, b) {
   const lb = clean(b);
   const sa = new Set(la);
   const sb = new Set(lb);
-  return { gone: [...new Set(la.filter((l) => !sb.has(l)))], added: [...new Set(lb.filter((l) => !sa.has(l)))] };
+  return {
+    gone: [...new Set(la.filter((l) => !sb.has(l)))],
+    added: [...new Set(lb.filter((l) => !sa.has(l)))],
+  };
 }
 
 const LABEL = { andrad: 'Ändrad', ny: 'Ny', borta: 'Borta', samma: 'Oförändrad' };
