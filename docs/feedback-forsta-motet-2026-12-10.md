@@ -16,22 +16,17 @@ som syns som en vinst.
 
 ## Läget
 
-Första rundan är byggd: allt som var bestämt. Det som står kvar är de punkter där det fanns ett
-val att göra och inget är valt än.
+Allt i planen är byggt eller avgjort. Det enda som väntar är punkt 15, som ska prövas med en
+testläsare först.
 
-| Punkt | Läge                                                                       |
-| ----- | -------------------------------------------------------------------------- |
-| 1–6   | Klart                                                                      |
-| 7     | Klart, tillsammans med 18                                                  |
-| 8     | Öppet: ska motorn heta «ändelserna»?                                       |
-| 9     | Öppet: ska adjektiv alltid vara orden, eller är _bella_ motorn?            |
-| 10–12 | Klart                                                                      |
-| 13    | Klart på resultatskärmen. Jag-sidan visar fortfarande andelen på egen hand |
-| 14    | Öppet: «Jag har läst» med ordbladet öppet                                  |
-| 15    | Öppet: en glimt av orden före texten                                       |
-| 16    | Öppet: felsvarens svårighet i Ripasso                                      |
-| 17–18 | Klart                                                                      |
-| 19    | Öppet: får den som placerats högt hoppa över de lägre momenten?            |
+| Punkt | Läge                                                                    |
+| ----- | ----------------------------------------------------------------------- |
+| 1–7   | Klart                                                                   |
+| 8     | Avgjort: namnet «motorn» står kvar, och förklaras vid första uppslaget  |
+| 9     | Avgjort: indelningen står kvar — grundformen är orden, böjningen motorn |
+| 10–14 | Klart                                                                   |
+| 15    | Väntar: en glimt av orden före texten                                   |
+| 16–19 | Klart                                                                   |
 
 Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig står det på raden
 **Byggt**.
@@ -100,6 +95,11 @@ Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig s
 8. **Motorn.** Den minst självklara av de fyra bilderna. Förslag: kalla den **«ändelserna»** i
    gränssnittet och låt de italienska namnen (_Il motore_) bli en bisak. Att besluta: om limmet,
    reglerna och orden också ska få raka namn, eller om bara motorn byts.
+   - **Avgjort:** namnet står kvar. «Ändelserna» krockar med reglerna, som också handlar om
+     ändelser (_-tion_ blir _-zione_). I stället står det under etiketten i ordbladet vad
+     delen är, första gången läsaren slår upp ett ord ur den: «Ändelserna som visar vem, hur
+     många och när: parlo är «jag pratar», parlano är «de pratar».» Samma sak gäller limmet,
+     reglerna och orden.
 
 9. **Samma sorts ord får olika färg.** I första texten är _bella_ motorn (D3) men _tranquillo_
    orden (D4), fast båda är adjektiv. Det beror på att feminina former klassas efter ändelsen
@@ -108,6 +108,9 @@ Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig s
    uppslaget. Kontrollera hur `ai-text.ts` instruerar Claude, så att nya texter följer samma regel.
    Alternativet är att behålla indelningen: den nya texten _Il gatto e la gatta_ (del E) lär ut
    just att -a är en ändelse, och då blir det begripligt att _bella_ är motorn.
+   - **Avgjort:** indelningen står kvar. Den är densamma som för verben: grundformen
+     (_bello_, _parlare_) är orden, den böjda formen (_bella_, _parlano_) är motorn. Det som
+     gjorde färgen tung för nybörjaren var frågorna den ledde till i Ripasso — se punkt 16.
 
 10. **«it» på orden i korten.** Läses som engelskans _it_. `pages/ciao/ciao.html:65–67`. Förslag:
     ta bort texten i cirkeln och sätt en liten etikett «italienska» över ordet, eller använd
@@ -135,22 +138,34 @@ Under varje punkt står förslaget som det skrevs. Där det byggda skiljer sig s
     med «läste du på egen hand». Förslag: på steg 1–2 leder den med «N nya ord i dag», och
     andelen står mindre under. Samma tanke i `pages/jag/jag.html:19`.
     - **Byggt:** efter en text på steg 1–2 där något slogs upp leder skärmen med «N nya ord på
-      väg att sitta», och «18 olika ord · 89 % läste du på egen hand» står under. Jag-sidan är
-      inte ändrad.
+      väg att sitta», och «18 olika ord · 89 % läste du på egen hand» står under. På Jag-sidan
+      är den stora siffran antalet lästa ord för den som läser på steg 1–2, och andelen står
+      mindre bredvid.
 
 14. **«Jag har läst» med ordbladet öppet.** Knappen ligger direkt under ordet och kan läsas som
     «jag har läst ordet», men den avslutar texten. Förslag: döp om till «Klar med texten», eller
     låt bladet ha en egen stäng-rörelse och visa knappen först när bladet är stängt. Att besluta:
     tummen ska fortfarande nå båda, vilket var skälet till placeringen.
+    - **Byggt:** knappen heter «Jag har läst texten» och ligger kvar. Bladet har redan ett kryss.
 
 15. **Visa några ord före texten (valfritt).** På steg 1–2: «I texten möter du _casa, cane,
     grande_» — ingen övning, bara en glimt. Att besluta: det ligger nära idén att man inte
     pluggar först, så det kan också vänta och prövas efter punkt 12–13.
+    - **Väntar.** Pröva punkt 12–13 med en testläsare först.
 
 ## D. Att undersöka
 
 16. **Svårighetsgrad i Ripasso.** En fråga om _dormono_ hade konjunktivformen _dormano_ som
     felsvar tidigt. Kontrollera om felsvaren hålls under läsarens nivå.
+    - **Undersökt:** _dormano_ är inget konjunktiv som har smugit sig in. Det är det naturliga
+      felet — -are-verbens ändelse på ett -ire-verb — och hör hemma bland svaren. Felet låg i
+      vilken fråga som ställdes: den som slog upp ett ord i motorn fick en slumpad fråga ur
+      gymmets kortlek för mönstret, oavsett steg. Efter _prende_ i _Al bar_ kunde det bli «dormire: de
+      sover = \_\_\_», efter _bella_ «röda hus = le case \_\_\_», och efter _è_ «Maria \_\_\_
+      arrivata tardi». Det är att bilda former och läsa meningar från senare steg.
+    - **Byggt:** på steg 1–2 hämtar Ripasso ingenting ur gymmet för ett uppslag. Frågan gäller
+      ordet självt: «Vad betyder det markerade?» i meningen där det stod. Mönsterfrågorna
+      kommer från steg 3 (`WORDS_FIRST` i `core/levels.ts`, `buildRipasso()`).
 
 ## E. Trappan: sju steg, tre moment på varje
 
@@ -191,19 +206,26 @@ _sono andata_.
     - En tung text sänker fortfarande läsnivån, och två tunga i rad gör att Trappan vilar.
       Läsnivån styr vad Claude skriver och vilken bok som föreslås under vilan. Kortet säger då
       «Du står kvar på steg 2 … och läser något på steg 1 så länge».
-    - Alla börjar på steg 1 i Trappan, även den som korten placerar högre. Den läsaren får
-      raden «Trappan börjar ändå på steg 1. De första stegen går fort för dig.» Se punkt 19.
+    - Var Trappan börjar för den som korten placerar högre: se punkt 19.
 
 19. **Den som redan har läst långt.** Trappan visar den första olästa texten. Den som redan har
     läst förbi de nya texternas platser får dem som nästa text, även om de ligger lägre. Det är
     korta texter och skadar inte, men det går att låta läsaren hoppa över moment på steg under
     det hen står på.
-    - Samma fråga gäller den som korten placerar högt. Där syns skarven: rutan uppe till höger
-      kan säga «Steg 7» medan kortet under säger «Trappan · steg 1 · moment 2 av 3».
+    - Samma fråga gällde den som korten placerar högt. Trappan har vuxit från 13 till 21
+      texter, så den som placerades på steg 7 hade 18 texter framför sig innan något låg på
+      hennes nivå, och rutan uppe till höger sa «Steg 7» medan kortet sa «steg 1».
+    - **Byggt:** Trappan börjar på steget korten gav (`start` i `core/leggi.service.ts`).
+      Nästa moment söks därifrån och uppåt. Momenten på stegen under är ljusgröna i listan och
+      går att läsa, men står inte på tur och flyttar inte nivån. Piacere säger «Där börjar
+      Trappan för dig. Stegen under kan du läsa när du vill.» Nybörjaren börjar på steg 1 som
+      förut.
+    - Den som läste innan startsteget fanns börjar på steget hen har hunnit till. Nya texter
+      på stegen under blir inte nästa text; en ny text på det egna steget blir det.
+    - Görs korten om flyttas startsteget till det nya resultatet.
 
 ## Ordning
 
-1. A (1–6), C 11–13, B 7 och 10, E 17–18 — klart.
-2. Pröva på nytt med en testläsare.
-3. Besluten som står kvar: 8 och 9 (namn och färg på orden), 19 (hoppa över moment), 14–15 och
-   resten av 13 (Jag-sidan), 16 (felsvaren i Ripasso).
+1. Allt utom punkt 15 är byggt.
+2. Pröva på nytt med en testläsare, från «Benvenuto!» till första Ripasso.
+3. Punkt 15 avgörs efter det.

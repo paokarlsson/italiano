@@ -252,6 +252,9 @@
             </button>
           </div>
           <div class="lt-g-tag">{{ g.pillar }}</div>
+          @if (g.about) {
+            <div class="lt-g-about">{{ g.about }}</div>
+          }
           @if (g.note) {
             <div class="lt-g-note">{{ g.note }}</div>
           }
@@ -296,7 +299,7 @@
           </div>
         }
         @if (!asking() && !s) {
-          <button class="cta gold" type="button" (click)="ask()">Jag har läst</button>
+          <button class="cta gold" type="button" (click)="ask()">Jag har läst texten</button>
         }
       </div>
     }

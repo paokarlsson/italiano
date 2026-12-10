@@ -57,6 +57,11 @@ export const LEVELS: readonly Level[] = [
 ];
 
 export const MIN_LEVEL = 1;
+/**
+ * De första stegen, där nästan alla ord är nya. Här räknas det lästa i ord i stället för i
+ * andel på egen hand, och repetitionen frågar på ordet självt i stället för på mönstret.
+ */
+export const WORDS_FIRST = 2;
 export const MAX_LEVEL = LEVELS.length;
 
 /** Över det här lästes texten för lätt, under det andra för tungt — andel på egen hand. */

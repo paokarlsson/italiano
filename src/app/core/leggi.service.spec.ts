@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LettureData, Lettura, UserText } from '../models/leggi.models';
 import { LeggiService } from './leggi.service';
+import { StorageService } from './storage.service';
 
 const text = (id: string, it: string, level = 2): Lettura => ({
   id,
@@ -206,6 +207,120 @@ describe('LeggiService', () => {
     });
     leggi.complete('ai-3', new Set());
     expect(leggi.level()).toBe(3);
+  });
+
+  describe('startsteget', () => {
+    const stairs = {
+      ...data,
+      texts: [
+        text('a1', 'Maria è grande.', 1),
+        text('a2', 'La casa è grande.', 1),
+        text('b1', 'La casa è grande.', 2),
+        text('b2', 'Maria è grande.', 2),
+        text('c1', 'La casa è grande.', 3),
+      ],
+    };
+
+    beforeEach(() => leggi.hydrate(stairs));
+
+    it('börjar på steg 1 för den som inte har placerats', () => {
+      expect(leggi.start()).toBe(1);
+      expect(leggi.courseNext()?.id).toBe('a1');
+      expect(leggi.course().length).toBe(5);
+      expect(leggi.isSkipped('a1')).toBe(false);
+    });
+
+    it('börjar Trappan på steget korten gav och hoppar över stegen under', () => {
+      leggi.setLevel(2);
+      expect(leggi.start()).toBe(2);
+      expect(leggi.standing()).toBe(2);
+      expect(leggi.courseNext()?.id).toBe('b1');
+      expect(leggi.next()?.id).toBe('b1');
+      // Stegen under räknas inte till läsarens Trappa, men är inte lästa.
+      expect(leggi.course().map((t) => t.id)).toEqual(['b1', 'b2', 'c1']);
+      expect(leggi.isSkipped('a1')).toBe(true);
+      expect(leggi.isSkipped('b1')).toBe(false);
+      expect(leggi.isRead('a1')).toBe(false);
+    });
+
+    it('är läst när stegen från startsteget är lästa, också med olästa moment under', () => {
+      leggi.setLevel(2);
+      leggi.complete('b1', new Set());
+      leggi.complete('b2', new Set());
+      expect(leggi.courseDone()).toBe(false);
+      expect(leggi.level()).toBe(3);
+      leggi.complete('c1', new Set(['casa']));
+      expect(leggi.courseDone()).toBe(true);
+      expect(leggi.courseNext()).toBeNull();
+      expect(leggi.readCount()).toBe(3);
+      // Inget oläst står på tur: då föreslås en läst text, aldrig en överhoppad.
+      expect(['b1', 'b2', 'c1']).toContain(leggi.next()?.id);
+    });
+
+    it('låter ett överhoppat moment läsas utan att nivån eller platsen flyttas', () => {
+      leggi.setLevel(3);
+      leggi.complete('a1', new Set());
+      expect(leggi.level()).toBe(3);
+      expect(leggi.isSkipped('a1')).toBe(false);
+      expect(leggi.isSkipped('a2')).toBe(true);
+      expect(leggi.courseNext()?.id).toBe('c1');
+      expect(leggi.readCount()).toBe(0);
+    });
+
+    it('behåller startsteget när en text läses och när Trappan får gå vidare', () => {
+      leggi.setLevel(2);
+      leggi.complete('b1', new Set(['casa', 'la']));
+      expect(leggi.start()).toBe(2);
+      leggi.resumeCourse();
+      expect(leggi.start()).toBe(2);
+      expect(leggi.courseNext()?.id).toBe('b2');
+    });
+
+    it('flyttar startsteget när korten görs om', () => {
+      leggi.setLevel(3);
+      leggi.setLevel(1);
+      expect(leggi.start()).toBe(1);
+      expect(leggi.courseNext()?.id).toBe('a1');
+    });
+
+    const loadWith = async (saved: object): Promise<LeggiService> => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({});
+      await TestBed.inject(StorageService).set('it_companion_leggi_v1', JSON.stringify(saved));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => ({ ok: true, json: async () => stairs })),
+      );
+      const service = TestBed.inject(LeggiService);
+      await service.load();
+      return service;
+    };
+    const read = { at: 1, words: 2, looked: 0, times: 1 };
+
+    it('låter den som läste före startsteget börja där hen har hunnit', async () => {
+      // «a2» har kommit till sedan sist: läsaren står redan på steg 2 och får den inte nu.
+      const old = await loadWith({ texts: { a1: read, b1: read }, words: {}, level: 2 });
+      expect(old.start()).toBe(2);
+      expect(old.courseNext()?.id).toBe('b2');
+      expect(old.isSkipped('a2')).toBe(true);
+      vi.unstubAllGlobals();
+    });
+
+    it('ger den som inte har läst något i Trappan nivån från korten som startsteg', async () => {
+      const placed = await loadWith({ texts: {}, words: {}, level: 3 });
+      expect(placed.start()).toBe(3);
+      expect(placed.courseNext()?.id).toBe('c1');
+      const fresh = await loadWith({ texts: {}, words: {} });
+      expect(fresh.start()).toBe(1);
+      vi.unstubAllGlobals();
+    });
+
+    it('läser ett sparat startsteg som det står', async () => {
+      const saved = await loadWith({ texts: { c1: read }, words: {}, level: 3, start: 1 });
+      expect(saved.start()).toBe(1);
+      expect(saved.courseNext()?.id).toBe('a1');
+      vi.unstubAllGlobals();
+    });
   });
 
   it('behåller placeringen när en lätt text under nivån läses', () => {

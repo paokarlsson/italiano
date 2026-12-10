@@ -1074,6 +1074,12 @@ textarea.export-box {
   border-color: var(--verde-scuro);
   color: var(--paper);
 }
+/* Ett moment under startsteget: räknas som avklarat, men är inte läst. */
+.read-dot.skipped {
+  background: #d9e3dc;
+  border-color: var(--verde);
+  color: var(--verde-scuro);
+}
 .read-dot.next {
   border-color: var(--gold);
   box-shadow: 0 0 0 2px var(--gold-soft);
@@ -1280,6 +1286,13 @@ textarea.export-box {
   font-style: italic;
   font-weight: 600;
   font-size: 24px;
+}
+/* Vad pelaren är — står under etiketten första gången ett ord ur den slås upp. */
+.lt-g-about {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 .lt-g-note {
   margin-top: 5px;

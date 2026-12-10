@@ -175,15 +175,16 @@ export class Home {
       id: 'grundkurs',
       title: 'Trappan',
       cover: null as string | null,
+      // Läsarens Trappa: stegen under startsteget räknas inte.
       read: this.leggi.readCount(),
-      total: texts.length,
+      total: this.leggi.course().length,
       note: '',
       link: null as string[] | null,
       fragment: null as string | null,
       tags: this.tags(
         levels.length ? [Math.min(...levels), Math.max(...levels)] : null,
         0,
-        this.leggi.allRead() ? undefined : (this.leggi.courseNext()?.level ?? null),
+        this.leggi.courseDone() ? undefined : (this.leggi.courseNext()?.level ?? null),
       ),
     };
     basics.note =

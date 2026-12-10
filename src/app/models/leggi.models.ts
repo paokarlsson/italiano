@@ -254,6 +254,11 @@ export interface LeggiProgress {
   words: Record<string, WordState>;
   /** Nivån nästa skrivna text ska ligga på. */
   level?: number;
+  /**
+   * Steget där Trappan börjar för läsaren: det korten gav. Momenten på stegen under går att
+   * läsa, men står inte på tur.
+   */
+  start?: number;
   /** Så många texter i rad som lästs för tungt första gången — under 85 % på egen hand. */
   hard?: number;
   /**

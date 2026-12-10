@@ -45,8 +45,8 @@ test.describe('Första mötet', () => {
   });
 
   test('den kunnigas steg står kvar efter första texten', async ({ page, shot }) => {
-    // Steget flyttar sig från läsarens, inte från textens: en felfri text under ens steg
-    // sänker det inte. Förr hamnade den som korten placerat på steg 6 på steg 2 efter Maria.
+    // Trappan börjar på steget korten gav, och en felfri första text sänker det inte. Förr
+    // började alla med Maria, och den som placerats på steg 6 stod på steg 2 efter den.
     await page.goto('./');
     await answerCards(page, 'kunnig');
     const placed = Number(
@@ -54,6 +54,7 @@ test.describe('Första mötet', () => {
     );
     expect(placed).toBeGreaterThan(2);
     await page.getByRole('link', { name: /Börja läsa/ }).click();
+    await expect(page.getByText(`Steg ${placed} · moment 1 av 3`)).toBeVisible();
     await readOpenText(page, { lookups: 0, answer: 'ratt' });
     await expect(page.locator('.lt-own')).toContainText('100');
     await page.getByRole('link', { name: 'Till startsidan' }).click();

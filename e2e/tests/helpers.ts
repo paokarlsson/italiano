@@ -219,7 +219,7 @@ export interface ReadOptions {
   label?: string;
 }
 
-/** Läser texten som är öppen: slår upp ord, trycker «Jag har läst» och svarar på frågan. */
+/** Läser texten som är öppen: slår upp ord, trycker «Jag har läst texten» och svarar på frågan. */
 export async function readOpenText(page: Page, options: ReadOptions = {}): Promise<void> {
   const { lookups = 2, answer = 'ratt', shot, label = '' } = options;
   // Adressen först: annars kan id:t läsas medan sidan fortfarande byts.
@@ -243,7 +243,8 @@ export async function readOpenText(page: Page, options: ReadOptions = {}): Promi
   }
   if (shot && lookups > 0) await shot(`${label}ett ord uppslaget`, { fullPage: false });
 
-  await page.getByRole('button', { name: 'Jag har läst' }).click();
+  // Början av knappens namn: den hette «Jag har läst» innan den blev «Jag har läst texten».
+  await page.getByRole('button', { name: /^Jag har läst/ }).click();
   const choices = page.locator('#lt-q .opt');
   await expect(choices.first()).toBeVisible();
   if (shot) await shot(`${label}frågan om innehållet`, { fullPage: false });

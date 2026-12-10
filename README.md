@@ -17,14 +17,17 @@ delar som bygger på samma fyra pelare:
   göra om.
 - **Leggi** — vägen. Korta texter som nästan helt består av kärnan. Du läser, trycker på
   det du inte förstår och får ordet förklarat i ett blad som glider upp nertill, där
-  tummen når både ordet och «Jag har läst». En fråga om innehållet avslutar texten, och
+  tummen når både ordet och «Jag har läst texten». Första gången ett ord ur en av de fyra
+  delarna slås upp står det under etiketten vad delen är — «motorn» säger inget av sig
+  självt. En fråga om innehållet avslutar texten, och
   svaret, andelen och uppslagen visas sedan på en egen skärm. Svenskan under raderna är
   ett val — utom när svaret blev fel, då ligger den där direkt. Det enda appen mäter är hur
   stor del du läste på egen hand; på de två första stegen leder resultatet i stället med
   orden du slog upp — «3 nya ord på väg att sitta» — och andelen står under.
   Grundkursen heter **Trappan** i appen: sju steg med tre texter, «moment», på varje, och
-  rubriken säger var man står («Steg 2 · moment 1 av 3»). Man kliver upp ett steg när
-  stegets moment är lästa. Texterna läses i ordning tills det blir för tungt: två texter i
+  rubriken säger var man står («Steg 2 · moment 1 av 3»). Trappan börjar på steget korten
+  gav: stegen under är överhoppade, men går att läsa. Man kliver upp ett steg när stegets
+  moment är lästa. Texterna läses i ordning tills det blir för tungt: två texter i
   rad under 85 % på egen hand, och nästa moment ligger över din nivå, så **vilar Trappan**.
   Då föreslås en bok som börjar på din nivå, nya texter från Claude på den nivån och det i
   gymmet som passar uppslagen. Steget du står på ändras inte av det. Trappan tar vid av sig
@@ -66,11 +69,13 @@ delar som bygger på samma fyra pelare:
   och varför den inte är nästa, en påbörjad visar hur långt den är läst, och under alla
   ligger kapitlen med en knapp per sida.
 - **Ripasso** — det som är på väg att sitta. En kort repetition som appen själv plockar ihop ur det du
-  slagit upp och det som går trögt i gymmet.
+  slagit upp och det som går trögt i gymmet. På de två första stegen frågar den på ordet i
+  meningen där det stod; gymmets frågor på mönster och former kommer från steg 3.
 - **Öva** — gymmet (Palestra). 66 mazzi och drygt tusen frågor för den som vill nöta en
   enskild punkt, i de fyra områdena. Motorn drar nya, blandade frågor varje runda och
   skjuter in en repetition på det du just missade. Ingenting här måste göras.
-- **Jag** — det appen vet om dig: steget, hur stor del du läser på egen hand, och det som
+- **Jag** — det appen vet om dig: steget, hur mycket du har läst och hur stor del på egen
+  hand (på de två första stegen leder antalet lästa ord, sedan andelen), och det som
   är på väg att sitta — uppslagna ord och gymmets svaga punkter, var och en med en väg till rätt
   övning. Härifrån nås Inställningar och Bibliotek.
 - **Fler texter** — Claude skriver nya texter på din nivå, som delar i en berättelse och
@@ -254,7 +259,10 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   finns en, annars den som följde med texten, annars byggd ur meningen där det stod. Ett
   uppslag i reglerna eller motorn blir en fråga på samma mönster i ett annat ord — den som
   följde med texten om det finns en, annars en ur mazzot för mönstret. Blir rundan kort
-  fylls den på med gymmets svagaste taggar.
+  fylls den på med gymmets svagaste taggar. På steg 1–2 (`WORDS_FIRST`) hämtas ingenting
+  ur gymmet för ett uppslag: gymmets frågor ber om former och meningar från senare steg.
+  Där blir varje uppslag en fråga på ordet självt — textens egen för limmet och orden,
+  annars ordet i meningen där det stod.
 - **`focusOf()`** i `profile.ts` pekar ut pelaren där uppslagen hopar sig. Det som jämförs
   är andelen uppslag, inte antalet — limmet står i varje mening och skulle annars alltid
   vinna. Är underlaget tunt eller uppslagen jämnt spridda pekas ingenting ut.
@@ -263,7 +271,9 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   att en text gick lätt. En bok eller en skriven text ger ett steg upp vid 97 % eller mer på
   egen hand. Under 85 % går nivån ett steg ned, var texten än står — det styr vilan och
   vilken nivå nya texter skrivs på. Steget som visas (`LeggiService.standing`) är nivån, men
-  aldrig under platsen i Trappan.
+  aldrig under platsen i Trappan. Startsteget (`LeggiService.start`) är det korten gav:
+  Trappans nästa moment söks därifrån och uppåt, och momenten under räknas som överhoppade.
+  Den som läste innan startsteget sparades börjar på steget hen har hunnit till.
 - **`recommend()`** väljer mazzot att satsa på. Två saker talar för ett mazzo: uppslag i
   texterna på former som hör dit, och en tagg som ligger under 60 % i gymmet. Ett mazzo som
   redan sitter sjunker undan. Finns inget som talar för något föreslås det första som inte
