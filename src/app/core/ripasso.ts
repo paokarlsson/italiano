@@ -1,5 +1,6 @@
 import { LexEntry, OpenWord, TextQuestion, Token } from '../models/leggi.models';
 import { McQuestion, Pillar, Question, TfQuestion } from '../models/quiz.models';
+import { WORDS_FIRST } from './levels';
 import { escapeHtml, mdBold, shuffle } from './utils';
 
 /** Så många frågor en repetition har som mest. */
@@ -31,6 +32,8 @@ export interface RipassoInput {
   lexicon: Readonly<Record<string, LexEntry>>;
   /** Svaga punkter i gymmet (`<deckId>::<tag>`), svagast först. */
   weak: { statKey: string; label: string }[];
+  /** Nivån läsaren läser på — se LeggiService.level. */
+  level: number;
 }
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -116,6 +119,12 @@ function fromText(q: TextQuestion, n: number): McQuestion {
  * en fråga på samma mönster i ett annat ord, eftersom det är mönstret som ska sitta: den
  * som följde med texten om det finns en, annars en ur mazzot för mönstret. Blir rundan kort
  * fylls den på med svaga punkter ur gymmets statistik.
+ *
+ * På de första stegen prövas ordet, inte mönstret, och ingenting hämtas ur gymmet. Gymmets
+ * frågor håller inte läsarens steg: de ber om former hon inte har mött («dormire: de sover =
+ * ___») och står i meningar från senare steg («Maria ___ arrivata tardi»). Där blir varje
+ * uppslag en fråga på ordet självt: den som följde med texten för limmet och orden, annars
+ * ordet i meningen där det stod.
  */
 export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoItem[] {
   const decks = input.pillars.flatMap((p) => p.decks);
@@ -139,7 +148,9 @@ export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoIte
   const items: RipassoItem[] = [];
   for (const word of input.open) {
     if (items.length >= max) break;
-    const isPattern = word.entry.p === 'D2' || word.entry.p === 'D3';
+    const early = input.level <= WORDS_FIRST;
+    const pattern = word.entry.p === 'D2' || word.entry.p === 'D3';
+    const isPattern = pattern && !early;
     const lookedUp = `Du slog upp «${word.key}»`;
     const otherWord = `${lookedUp} — ${word.entry.p === 'D2' ? 'samma regel' : 'samma mönster'}, annat ord`;
     const own = shuffle(word.questions ?? [])[0];
@@ -165,6 +176,19 @@ export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoIte
           items.push({ question, wordKey: word.key, kind: 'rule', source: 'gym', why: otherWord });
           continue;
         }
+      }
+    }
+
+    if (early) {
+      // Textens fråga på ett mönster går på ett annat ord — den väntar till steg 3.
+      if (own && !pattern) {
+        items.push(ownItem());
+        continue;
+      }
+      const question = contextQuestion(word, input.lexicon);
+      if (question) {
+        items.push({ question, wordKey: word.key, kind: 'word', source: 'context', why: lookedUp });
+        continue;
       }
     }
 

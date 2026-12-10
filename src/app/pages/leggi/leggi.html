@@ -35,12 +35,22 @@
         }
 
         <div class="lt-done">
-          <div class="lt-own">{{ s.own }}<span> %</span></div>
-          <div class="lt-own-label">läste du på egen hand</div>
-          <div class="lt-own-meta">
-            {{ s.words }} olika ord · {{ s.looked }}
-            {{ s.looked === 1 ? 'uppslaget' : 'uppslagna' }}
-          </div>
+          @if (wordsFirst() && s.looked) {
+            <div class="lt-own">{{ s.looked }}</div>
+            <div class="lt-own-label">
+              {{ s.looked === 1 ? 'nytt ord' : 'nya ord' }} på väg att sitta
+            </div>
+            <div class="lt-own-meta">
+              {{ s.words }} olika ord · {{ s.own }} % läste du på egen hand
+            </div>
+          } @else {
+            <div class="lt-own">{{ s.own }}<span> %</span></div>
+            <div class="lt-own-label">läste du på egen hand</div>
+            <div class="lt-own-meta">
+              {{ s.words }} olika ord · {{ s.looked }}
+              {{ s.looked === 1 ? 'uppslaget' : 'uppslagna' }}
+            </div>
+          }
         </div>
 
         @if (s.lookedKeys.length || s.settledKeys.length) {
@@ -65,7 +75,7 @@
 
         @if (bookOffer(); as o) {
           <a class="book-offer" [routerLink]="o.link">
-            <span class="eyebrow">{{ o.resume ? 'Boken du läser' : 'En bok på ditt steg' }}</span>
+            <span class="eyebrow">{{ o.resume ? 'Boken du läser' : 'En bok som passar nu' }}</span>
             <span class="book-offer-title" lang="it">{{ o.title }}</span>
             @if (o.sv) {
               <span class="book-offer-sv">{{ o.sv }}</span>
@@ -242,6 +252,9 @@
             </button>
           </div>
           <div class="lt-g-tag">{{ g.pillar }}</div>
+          @if (g.about) {
+            <div class="lt-g-about">{{ g.about }}</div>
+          }
           @if (g.note) {
             <div class="lt-g-note">{{ g.note }}</div>
           }
@@ -279,11 +292,14 @@
           }
         } @else if (firstTime()) {
           <div class="lt-g-empty">
-            Tryck på det du inte ser igenom. Det är ingen miss, bara ett uppslag.
+            @if (beginner()) {
+              Här lär du dig orden medan du läser.
+            }
+            Tryck på ett ord du inte förstår, så får du det förklarat.
           </div>
         }
         @if (!asking() && !s) {
-          <button class="cta gold" type="button" (click)="ask()">Jag har läst</button>
+          <button class="cta gold" type="button" (click)="ask()">Jag har läst texten</button>
         }
       </div>
     }

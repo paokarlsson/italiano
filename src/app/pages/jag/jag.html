@@ -14,21 +14,32 @@
   </div>
   @if (own() !== null) {
     <div class="jag-row jag-figures">
-      <span>
-        <b class="jag-big">{{ own() }} %</b>
-        <span class="jag-label">på egen hand, alla texter</span>
-      </span>
-      <span class="jag-count">
-        <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}<br />
-        <b>{{ reading().words }}</b> ord lästa
-      </span>
+      @if (wordsFirst()) {
+        <span>
+          <b class="jag-big">{{ reading().words }}</b>
+          <span class="jag-label">ord lästa</span>
+        </span>
+        <span class="jag-count">
+          <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}<br />
+          <b>{{ own() }} %</b> på egen hand
+        </span>
+      } @else {
+        <span>
+          <b class="jag-big">{{ own() }} %</b>
+          <span class="jag-label">på egen hand, alla texter</span>
+        </span>
+        <span class="jag-count">
+          <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}<br />
+          <b>{{ reading().words }}</b> ord lästa
+        </span>
+      }
     </div>
   } @else {
     <p class="jag-label">När du har läst en text syns här hur mycket du läser på egen hand.</p>
   }
 </div>
 
-<h2 class="home-sec-title jag-sec">Det som skaver</h2>
+<h2 class="home-sec-title jag-sec">På väg att sitta</h2>
 @if (open().count) {
   <div class="jag-open">
     <span>
@@ -42,7 +53,8 @@
 }
 @if (!rows().length && !open().count) {
   <div class="stat-empty">
-    Inget skaver än. Det du slår upp i texterna och det som går trögt i gymmet dyker upp här.
+    Här samlas det du håller på att lära dig: orden du slår upp i texterna och det du övar på i
+    gymmet.
   </div>
 }
 @for (section of sections(); track section.title) {

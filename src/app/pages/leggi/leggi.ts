@@ -18,6 +18,7 @@ import { AudioService, Cue } from '../../core/audio.service';
 import { textParts, WORD_VOICE } from '../../core/speech';
 import { DataService } from '../../core/data.service';
 import { LeggiService } from '../../core/leggi.service';
+import { WORDS_FIRST } from '../../core/levels';
 import { chapterLabel } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { PILLAR_ABOUT, PILLAR_NAMES } from '../../core/profile';
@@ -36,7 +37,7 @@ interface Option {
   correct: boolean;
 }
 
-/** Läs en text: tryck på det du inte ser igenom, svara på en fråga om innehållet. */
+/** Läs en text: tryck på det du inte förstår, svara på en fråga om innehållet. */
 @Component({
   selector: 'app-leggi',
   imports: [RouterLink, Topbar, Perche, CoursePause],
@@ -79,8 +80,8 @@ export class Leggi {
       const at = n > 1 ? ` · sida ${item.page.part} av ${n}` : '';
       return { step: `${chapterLabel(item.chapter)}${at}`, title: item.story.title };
     }
-    const number = this.leggi.number(this.textId());
-    if (number) return { step: `Text ${number} av ${this.leggi.texts().length}`, title: 'Trappan' };
+    const m = this.leggi.moment(this.textId());
+    if (m) return { step: `Steg ${m.step} · moment ${m.n} av ${m.of}`, title: 'Trappan' };
     const own = this.leggi.userTexts().find((t) => t.id === this.textId());
     const title =
       own?.source === 'paste'
@@ -118,7 +119,7 @@ export class Leggi {
     () => !!this.summary() && (this.textAgain() || !this.chosen()?.correct),
   );
   /**
-   * Bladet nertill: under läsningen med «Jag har läst», och annars bara när ett ord är
+   * Bladet nertill: under läsningen med «Jag har läst texten», och annars bara när ett ord är
    * uppslaget.
    */
   protected readonly sheet = computed(
@@ -126,6 +127,13 @@ export class Leggi {
   );
   /** Tipset om att trycka på orden visas tills den första texten är läst. */
   protected readonly firstTime = computed(() => this.leggi.reads() === 0);
+  /** Den som börjar från början får veta att orden inte ska sitta än. */
+  protected readonly beginner = computed(() => this.leggi.level() === 1);
+  /**
+   * På de två första stegen leder resultatet med orden som slogs upp — de är det nya man
+   * tar med sig — och andelen på egen hand står under.
+   */
+  protected readonly wordsFirst = computed(() => (this.text()?.level ?? 99) <= WORDS_FIRST);
 
   protected readonly pillars = computed(() =>
     this.data.pillars().map((p) => ({
@@ -144,15 +152,35 @@ export class Leggi {
       ...entry,
       form: this.selected()!.text.toLocaleLowerCase('it'),
       pillar: pillar ? `${pillar.title} · ${pillar.sv}` : '',
+      about: pillar && this.firstOf(entry.p, this.selected()!.key) ? pillar.about : '',
       deckRef: entry.deck ? (this.data.deck(entry.deck) ?? null) : null,
     };
   });
 
-  /** Frågan till Claude om det valda ordet: formen, meningen och det appen redan sagt. */
+  /**
+   * Sant för det första ordet läsaren slår upp ur en pelare. Då står det under etiketten vad
+   * pelaren är — «motorn» säger inget av sig självt. Ordet behåller raden tills texten är
+   * läst, så att den står kvar om man trycker på det igen.
+   */
+  private firstOf(p: PillarId, key: string | null): boolean {
+    if (this.leggi.profile().pillars.find((x) => x.p === p)?.looked) return false;
+    const pillarOf = new Map<string, PillarId>();
+    for (const t of this.tokens().flat()) if (t.key && t.entry) pillarOf.set(t.key, t.entry.p);
+    for (const k of this.looked()) if (pillarOf.get(k) === p) return k === key;
+    return true;
+  }
+
+  /**
+   * Frågan till Claude om det valda ordet: formen, meningen och det appen redan sagt. Bara
+   * när det finns något att fråga varför om — en regel, en ändelse eller en rad i uppslaget.
+   * Ett rent glosord, «tranquillo = lugn», har inget varför.
+   */
   protected readonly why = computed(() => {
     const token = this.selected();
     const text = this.text();
     if (!token?.entry || !text) return null;
+    const { p, note } = token.entry;
+    if (!note && p !== 'D2' && p !== 'D3') return null;
     const i = this.tokens().findIndex((sentence) => sentence.includes(token));
     if (i < 0) return null;
     return wordPrompt({
@@ -227,7 +255,7 @@ export class Leggi {
   });
   /** Sant när nästa text bör beställas: allt är läst, eller kursen vilar, och servern finns. */
   protected readonly writeNext = computed(
-    () => (this.leggi.allRead() || this.leggi.coursePaused()) && this.ai.hasKey(),
+    () => (this.leggi.courseDone() || this.leggi.coursePaused()) && this.ai.hasKey(),
   );
 
   // Webbläsarens egen röst — reserven när en mening saknar ljud. Finns bara där

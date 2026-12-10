@@ -132,7 +132,7 @@
           >.
         }
         @if (bookLevel().n === level().n) {
-          Det är ditt steg just nu.
+          Det är steget du läser på just nu.
         }
       </p>
       <div class="ai-count-label">Hur många sidor?</div>
@@ -263,7 +263,7 @@
 
   @if (leggi.yours().length) {
     <div class="stat-section-title" id="dina-texter">Dina texter</div>
-    <p class="ai-fine">Olästa texter på steg {{ leggi.level() }}, ditt steg.</p>
+    <p class="ai-fine">Olästa texter på steg {{ leggi.level() }}, där du läser just nu.</p>
     @if (shared.canShare) {
       <p class="ai-fine">
         Det Claude skriver åt dig delas med andra läsare, och du får läsa det de har fått skrivet.

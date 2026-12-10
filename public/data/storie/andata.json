@@ -1307,12 +1307,6 @@
       "note": "entrare",
       "deck": "D3.7"
     },
-    "scritto": {
-      "p": "D3",
-      "sv": "skrivet",
-      "note": "scrivere → scritto · cosa c'è scritto = vad det står",
-      "deck": "D3.11"
-    },
     "guardato": {
       "p": "D3",
       "sv": "tittat",
@@ -2410,12 +2404,6 @@
       "sv": "att hitta, finna",
       "deck": "D3.4"
     },
-    "preso": {
-      "p": "D3",
-      "sv": "tagit",
-      "note": "prendere → preso",
-      "deck": "D3.11"
-    },
     "uscita": {
       "p": "D4",
       "sv": "avfart; utgång",
@@ -2934,12 +2922,6 @@
       "p": "D3",
       "sv": "att skriva",
       "deck": "D3.4"
-    },
-    "trovato": {
-      "p": "D3",
-      "sv": "hittat",
-      "note": "trovare → trovato",
-      "deck": "D3.11"
     },
     "rimasto": {
       "p": "D3",

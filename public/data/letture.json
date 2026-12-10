@@ -1,5 +1,20 @@
 {
-  "names": ["maria", "marco", "roma", "milano", "firenze", "paolo", "anna", "luca", "venezia"],
+  "names": [
+    "maria",
+    "marco",
+    "roma",
+    "milano",
+    "firenze",
+    "paolo",
+    "anna",
+    "luca",
+    "venezia",
+    "giulia",
+    "torino",
+    "palermo",
+    "bruno",
+    "svezia"
+  ],
   "lexicon": {
     "è": {
       "p": "D1",
@@ -206,8 +221,8 @@
     },
     "che": {
       "p": "D1",
-      "sv": "vilken …!",
-      "note": "Che situazione! = Vilken situation! · annars: som, att",
+      "sv": "att, som",
+      "note": "binder ihop: dice che = säger att · la ragazza che = flickan som · i ett utrop: Che situazione! = Vilken situation!",
       "deck": "D1.7"
     },
     "mentre": {
@@ -315,6 +330,185 @@
       "p": "D1",
       "sv": "tack så mycket",
       "note": "ordagrant: tusen tack"
+    },
+    "gli": {
+      "p": "D1",
+      "sv": "bestämd artikel, maskulin plural",
+      "note": "före vokal, s + konsonant och z: gli amici = vännerna",
+      "deck": "D1.4"
+    },
+    "nella": {
+      "p": "D1",
+      "sv": "i (in + la)",
+      "note": "nella cassetta = i lådan",
+      "deck": "D1.6"
+    },
+    "nell'": {
+      "p": "D1",
+      "sv": "i (in + l')",
+      "note": "nell'orto = i trädgårdslandet",
+      "deck": "D1.6"
+    },
+    "nei": {
+      "p": "D1",
+      "sv": "i, på (in + i)",
+      "note": "nei campi = på fälten",
+      "deck": "D1.6"
+    },
+    "sul": {
+      "p": "D1",
+      "sv": "på (su + il)",
+      "note": "sul divano = i soffan",
+      "deck": "D1.6"
+    },
+    "alla": {
+      "p": "D1",
+      "sv": "vid, till (a + la)",
+      "note": "davanti alla casa = framför huset",
+      "deck": "D1.6"
+    },
+    "chi": {
+      "p": "D1",
+      "sv": "vem",
+      "deck": "D1.8"
+    },
+    "cosa": {
+      "p": "D1",
+      "sv": "vad; sak",
+      "note": "cosa? = vad? · una cosa = en sak",
+      "deck": "D1.8"
+    },
+    "quando": {
+      "p": "D1",
+      "sv": "när",
+      "deck": "D1.8"
+    },
+    "perché": {
+      "p": "D1",
+      "sv": "för att, eftersom",
+      "note": "samma ord som i frågan perché? = varför?",
+      "deck": "D1.7"
+    },
+    "come": {
+      "p": "D1",
+      "sv": "som, hur",
+      "note": "come sempre = som vanligt · come giornalista = som journalist",
+      "deck": "D1.8"
+    },
+    "dopo": {
+      "p": "D1",
+      "sv": "efter",
+      "deck": "D1.5"
+    },
+    "davanti": {
+      "p": "D1",
+      "sv": "framför",
+      "note": "davanti a = framför",
+      "deck": "D1.5"
+    },
+    "già": {
+      "p": "D1",
+      "sv": "redan",
+      "deck": "D1.9"
+    },
+    "ancora": {
+      "p": "D1",
+      "sv": "fortfarande, ännu",
+      "note": "även: igen",
+      "deck": "D1.9"
+    },
+    "mai": {
+      "p": "D1",
+      "sv": "aldrig",
+      "note": "tillsammans med non: non era mai = var aldrig",
+      "deck": "D1.9"
+    },
+    "forse": {
+      "p": "D1",
+      "sv": "kanske",
+      "deck": "D1.9"
+    },
+    "invece": {
+      "p": "D1",
+      "sv": "däremot, i stället",
+      "deck": "D1.9"
+    },
+    "di più": {
+      "p": "D1",
+      "sv": "mest, mer",
+      "deck": "D1.9"
+    },
+    "un po'": {
+      "p": "D1",
+      "sv": "lite",
+      "note": "po' är poco, avkortat",
+      "deck": "D4.16"
+    },
+    "ciao": {
+      "p": "D1",
+      "sv": "hej",
+      "note": "både när man kommer och går",
+      "deck": "D1.11"
+    },
+    "voi": {
+      "p": "D1",
+      "sv": "ni",
+      "deck": "D1.3"
+    },
+    "quella": {
+      "p": "D1",
+      "sv": "den där, hon",
+      "note": "sono quella con il cane = jag är hon med hunden"
+    },
+    "quelle": {
+      "p": "D1",
+      "sv": "de där (feminin plural)",
+      "note": "quell·e — rättar sig efter estati"
+    },
+    "quest'": {
+      "p": "D1",
+      "sv": "den här, det här",
+      "note": "questo/questa före vokal: quest'estate = i sommar"
+    },
+    "in cui": {
+      "p": "D1",
+      "sv": "där, i vilken",
+      "note": "cui efter en preposition: la città in cui è nata = staden där hon föddes",
+      "deck": "D1.7"
+    },
+    "con cui": {
+      "p": "D1",
+      "sv": "som … med",
+      "note": "la ragazza con cui giocavo = flickan som jag lekte med",
+      "deck": "D1.7"
+    },
+    "di cui": {
+      "p": "D1",
+      "sv": "som … om",
+      "note": "l'amica di cui ti ho parlato = väninnan som jag har berättat om",
+      "deck": "D1.7"
+    },
+    "non lo so": {
+      "p": "D1",
+      "sv": "jag vet inte, ingen aning",
+      "note": "lo = det · so = jag vet (sapere)"
+    },
+    "mi": {
+      "p": "D1",
+      "sv": "mig, åt mig",
+      "note": "objektspronomen — står före verbet",
+      "deck": "D1.10"
+    },
+    "si": {
+      "p": "D1",
+      "sv": "man, sig",
+      "note": "si impara = man lär sig · si chiama = heter (kallar sig)",
+      "deck": "D1.10"
+    },
+    "quello": {
+      "p": "D1",
+      "sv": "det",
+      "note": "quello che = det som"
     },
     "stazione": {
       "p": "D2",
@@ -506,6 +700,46 @@
       "sv": "varm",
       "note": "falsk vän: caldo = varm, inte kall — kall heter freddo",
       "deck": "D2.11"
+    },
+    "libreria": {
+      "p": "D2",
+      "sv": "bokhandel",
+      "note": "falsk vän: libreria = bokhandel, inte bibliotek — bibliotek heter biblioteca",
+      "deck": "D2.11"
+    },
+    "importante": {
+      "p": "D2",
+      "sv": "viktig",
+      "note": "important → importante · -ant → -ante",
+      "deck": "D2.10"
+    },
+    "telefono": {
+      "p": "D2",
+      "sv": "telefon",
+      "note": "telephone → telefono · ph blir f",
+      "deck": "D2.10"
+    },
+    "finalmente": {
+      "p": "D2",
+      "sv": "äntligen",
+      "note": "finally → finalmente · -ly → -mente",
+      "deck": "D2.12"
+    },
+    "collega": {
+      "p": "D2",
+      "sv": "kollega",
+      "note": "colleague → collega · samma form för man och kvinna"
+    },
+    "visitare": {
+      "p": "D2",
+      "sv": "besöka",
+      "note": "visit → visitare · verb får -are"
+    },
+    "in realtà": {
+      "p": "D2",
+      "sv": "egentligen, i själva verket",
+      "note": "reality → realtà · -ty → -tà",
+      "deck": "D2.2"
     },
     "italiana": {
       "p": "D3",
@@ -1040,6 +1274,390 @@
       "note": "potr·esti — -esti = du, konditionalis (potere)",
       "deck": "D3.17"
     },
+    "gatta": {
+      "p": "D3",
+      "sv": "honkatt",
+      "note": "gatt·a — -a = hona: gatto → gatta",
+      "deck": "D3.1"
+    },
+    "bianca": {
+      "p": "D3",
+      "sv": "vit",
+      "note": "bianc·a — feminin av bianco",
+      "deck": "D3.3"
+    },
+    "amica": {
+      "p": "D3",
+      "sv": "väninna, vän",
+      "note": "amic·a — feminin av amico",
+      "deck": "D3.1"
+    },
+    "amici": {
+      "p": "D3",
+      "sv": "vänner",
+      "note": "amic·i — -o blir -i i plural, och c låter som tj",
+      "deck": "D3.2"
+    },
+    "colleghi": {
+      "p": "D3",
+      "sv": "kolleger",
+      "note": "colleg·hi — -a blir -i i maskulin plural · h behåller k-ljudet",
+      "deck": "D3.2"
+    },
+    "minuti": {
+      "p": "D3",
+      "sv": "minuter",
+      "note": "minut·i — -o blir -i i plural (minuto)",
+      "deck": "D3.2"
+    },
+    "campi": {
+      "p": "D3",
+      "sv": "fält",
+      "note": "camp·i — -o blir -i i plural (campo)",
+      "deck": "D3.2"
+    },
+    "estati": {
+      "p": "D3",
+      "sv": "somrar",
+      "note": "estat·i — -e blir -i i plural (estate)",
+      "deck": "D3.2"
+    },
+    "tutti": {
+      "p": "D3",
+      "sv": "alla",
+      "note": "tutt·i — maskulin plural av tutto",
+      "deck": "D4.12"
+    },
+    "lunghe": {
+      "p": "D3",
+      "sv": "långa",
+      "note": "lung·he — feminin plural av lungo · h behåller g-ljudet",
+      "deck": "D3.3"
+    },
+    "lente": {
+      "p": "D3",
+      "sv": "långsamma",
+      "note": "lent·e — feminin plural av lento",
+      "deck": "D3.3"
+    },
+    "andiamo": {
+      "p": "D3",
+      "sv": "vi går, vi åker",
+      "note": "and·iamo — -iamo = vi (andare)",
+      "deck": "D3.5"
+    },
+    "vuole": {
+      "p": "D3",
+      "sv": "vill",
+      "note": "oregelbundet: volere · voglio, vuoi, vuole",
+      "deck": "D3.10"
+    },
+    "puoi": {
+      "p": "D3",
+      "sv": "kan du",
+      "note": "oregelbundet: potere · posso, puoi, può",
+      "deck": "D3.10"
+    },
+    "so": {
+      "p": "D3",
+      "sv": "jag vet",
+      "note": "oregelbundet: sapere · so, sai, sa",
+      "deck": "D4.13"
+    },
+    "vieni": {
+      "p": "D3",
+      "sv": "kom!",
+      "note": "oregelbundet: venire · vieni = du kommer, och kom!",
+      "deck": "D3.10"
+    },
+    "aspetto": {
+      "p": "D3",
+      "sv": "jag väntar på",
+      "note": "aspett·o — -o = jag (aspettare)",
+      "deck": "D3.7"
+    },
+    "aspettiamo": {
+      "p": "D3",
+      "sv": "vi väntar på",
+      "note": "aspett·iamo — -iamo = vi (aspettare)",
+      "deck": "D3.5"
+    },
+    "suona": {
+      "p": "D3",
+      "sv": "ringer",
+      "note": "suon·a — -a = han/hon/den (suonare)",
+      "deck": "D3.7"
+    },
+    "scrive": {
+      "p": "D3",
+      "sv": "skriver",
+      "note": "scriv·e — -e = han/hon (scrivere)",
+      "deck": "D3.8"
+    },
+    "vivo": {
+      "p": "D3",
+      "sv": "jag bor, jag lever",
+      "note": "viv·o — -o = jag (vivere)",
+      "deck": "D3.8"
+    },
+    "corre": {
+      "p": "D3",
+      "sv": "springer",
+      "note": "corr·e — -e = han/hon/den (correre)",
+      "deck": "D3.8"
+    },
+    "trovarci": {
+      "p": "D3",
+      "sv": "hälsa på oss",
+      "note": "trovar(e) + ci · andare a trovare = hälsa på",
+      "deck": "D1.10"
+    },
+    "mi chiamo": {
+      "p": "D3",
+      "sv": "jag heter",
+      "note": "reflexivt: chiamarsi — ordagrant «jag kallar mig»",
+      "deck": "D3.13"
+    },
+    "si chiama": {
+      "p": "D3",
+      "sv": "heter",
+      "note": "reflexivt: chiamarsi · si = han/hon/den",
+      "deck": "D3.13"
+    },
+    "vi ricordate": {
+      "p": "D3",
+      "sv": "minns ni",
+      "note": "reflexivt: ricordarsi · vi = er, -ate = ni",
+      "deck": "D3.13"
+    },
+    "sta bene": {
+      "p": "D3",
+      "sv": "mår bra",
+      "note": "stare + bene · om hur man mår används stare, inte essere",
+      "deck": "D4.14"
+    },
+    "ho lavorato": {
+      "p": "D3",
+      "sv": "jag jobbade",
+      "note": "avere + lavor·ato — -are blir -ato",
+      "deck": "D3.11"
+    },
+    "ho ricevuto": {
+      "p": "D3",
+      "sv": "jag fick",
+      "note": "avere + ricev·uto — -ere blir -uto (ricevere)",
+      "deck": "D3.11"
+    },
+    "hai finito": {
+      "p": "D3",
+      "sv": "är du klar",
+      "note": "avere + fin·ito — -ire blir -ito · ordagrant «har du slutat»",
+      "deck": "D3.11"
+    },
+    "ho salutato": {
+      "p": "D3",
+      "sv": "jag sa hej då till",
+      "note": "avere + salut·ato (salutare = hälsa)",
+      "deck": "D3.11"
+    },
+    "ho pensato": {
+      "p": "D3",
+      "sv": "jag tänkte",
+      "note": "avere + pens·ato (pensare)",
+      "deck": "D3.11"
+    },
+    "abbiamo parlato": {
+      "p": "D3",
+      "sv": "vi pratade",
+      "note": "avere + parl·ato (parlare)",
+      "deck": "D3.11"
+    },
+    "ho parlato": {
+      "p": "D3",
+      "sv": "jag har berättat, jag har pratat",
+      "note": "avere + parl·ato (parlare)",
+      "deck": "D3.11"
+    },
+    "ha cantato": {
+      "p": "D3",
+      "sv": "sjöng",
+      "note": "avere + cant·ato (cantare)",
+      "deck": "D3.11"
+    },
+    "ho trovato": {
+      "p": "D3",
+      "sv": "jag hittade",
+      "note": "avere + trov·ato (trovare)",
+      "deck": "D3.11"
+    },
+    "abbiamo lasciato": {
+      "p": "D3",
+      "sv": "vi lämnade",
+      "note": "avere + lasci·ato (lasciare)",
+      "deck": "D3.11"
+    },
+    "abbiamo fatto": {
+      "p": "D3",
+      "sv": "vi gjorde, vi hade",
+      "note": "avere + fatto — oregelbundet particip av fare",
+      "deck": "D3.11"
+    },
+    "ho scritto": {
+      "p": "D3",
+      "sv": "jag skrev",
+      "note": "avere + scritto — oregelbundet particip av scrivere",
+      "deck": "D3.11"
+    },
+    "ha messo": {
+      "p": "D3",
+      "sv": "satte på, lade",
+      "note": "avere + messo — oregelbundet particip av mettere",
+      "deck": "D3.11"
+    },
+    "ha aperto": {
+      "p": "D3",
+      "sv": "öppnade",
+      "note": "avere + aperto — oregelbundet particip av aprire",
+      "deck": "D3.11"
+    },
+    "ha preso": {
+      "p": "D3",
+      "sv": "tog",
+      "note": "avere + preso — oregelbundet particip av prendere",
+      "deck": "D3.11"
+    },
+    "ho visto": {
+      "p": "D3",
+      "sv": "jag såg",
+      "note": "avere + visto — oregelbundet particip av vedere",
+      "deck": "D3.11"
+    },
+    "ho chiesto": {
+      "p": "D3",
+      "sv": "jag frågade",
+      "note": "avere + chiesto — oregelbundet particip av chiedere",
+      "deck": "D3.11"
+    },
+    "ha detto": {
+      "p": "D3",
+      "sv": "sa",
+      "note": "avere + detto — oregelbundet particip av dire",
+      "deck": "D3.11"
+    },
+    "mi avete conosciuta": {
+      "p": "D3",
+      "sv": "ni lärde känna mig",
+      "note": "avere + conosciut·a — -a eftersom mi är en kvinna",
+      "deck": "D3.11"
+    },
+    "ci siamo trasferiti": {
+      "p": "D3",
+      "sv": "vi flyttade",
+      "note": "reflexivt i dåtid tar essere: trasferirsi · -i = vi, maskulin plural",
+      "deck": "D3.12"
+    },
+    "vedevo": {
+      "p": "D3",
+      "sv": "jag såg",
+      "note": "ved·evo — -evo = jag, imperfetto (vedere) · non vedevo da anni = jag hade inte sett på flera år",
+      "deck": "D3.14"
+    },
+    "passavamo": {
+      "p": "D3",
+      "sv": "vi tillbringade",
+      "note": "pass·avamo — -avamo = vi, imperfetto: något som brukade ske",
+      "deck": "D3.14"
+    },
+    "giocavo": {
+      "p": "D3",
+      "sv": "jag lekte",
+      "note": "gioc·avo — -avo = jag, imperfetto (giocare)",
+      "deck": "D3.14"
+    },
+    "stavo guardando": {
+      "p": "D3",
+      "sv": "jag höll på att titta på",
+      "note": "stare i imperfetto + guard·ando — det som pågick",
+      "deck": "D3.18"
+    },
+    "sto lavorando": {
+      "p": "D3",
+      "sv": "jag jobbar (just nu)",
+      "note": "stare + lavor·ando",
+      "deck": "D3.18"
+    },
+    "sto scrivendo": {
+      "p": "D3",
+      "sv": "jag skriver (just nu)",
+      "note": "stare + scriv·endo",
+      "deck": "D3.18"
+    },
+    "sta facendo": {
+      "p": "D3",
+      "sv": "gör han, gör hon (just nu)",
+      "note": "stare + fac·endo · sta = han/hon",
+      "deck": "D3.18"
+    },
+    "sta dormendo": {
+      "p": "D3",
+      "sv": "sover (just nu)",
+      "note": "stare + dorm·endo",
+      "deck": "D3.18"
+    },
+    "sta ancora parlando": {
+      "p": "D3",
+      "sv": "pratar fortfarande",
+      "note": "stare + parl·ando — ancora kan stå mitt i",
+      "deck": "D3.18"
+    },
+    "sto imparando": {
+      "p": "D3",
+      "sv": "jag håller på att lära mig",
+      "note": "stare + impar·ando (imparare)",
+      "deck": "D3.18"
+    },
+    "leggendo": {
+      "p": "D3",
+      "sv": "genom att läsa",
+      "note": "legg·endo — gerundium: så här, genom att",
+      "deck": "D3.18"
+    },
+    "prenderò": {
+      "p": "D3",
+      "sv": "jag tar",
+      "note": "prender·ò — -ò = jag, futurum (prendere)",
+      "deck": "D3.16"
+    },
+    "scriverò": {
+      "p": "D3",
+      "sv": "jag skriver",
+      "note": "scriver·ò — -ò = jag, futurum (scrivere)",
+      "deck": "D3.16"
+    },
+    "leggerete": {
+      "p": "D3",
+      "sv": "ska ni läsa",
+      "note": "legger·ete — -ete = ni, futurum (leggere)",
+      "deck": "D3.16"
+    },
+    "nata": {
+      "p": "D3",
+      "sv": "född",
+      "note": "nascere → nato/nata · è nata = hon föddes, -a = en kvinna",
+      "deck": "D3.12"
+    },
+    "impara": {
+      "p": "D3",
+      "sv": "lär sig",
+      "note": "impar·a — -a = han/hon (imparare) · si impara = man lär sig",
+      "deck": "D3.7"
+    },
+    "manca": {
+      "p": "D3",
+      "sv": "fattas, saknas",
+      "note": "mi manca = jag saknar — ordagrant «det fattas mig», baklänges som piacere",
+      "deck": "D4.17"
+    },
     "casa": {
       "p": "D4",
       "sv": "hus, hem",
@@ -1370,6 +1988,184 @@
     "difficile": {
       "p": "D4",
       "sv": "svår"
+    },
+    "gatto": {
+      "p": "D4",
+      "sv": "katt, hankatt",
+      "note": "gatto är också katt i allmänhet"
+    },
+    "nero": {
+      "p": "D4",
+      "sv": "svart",
+      "deck": "D4.11"
+    },
+    "regina": {
+      "p": "D4",
+      "sv": "drottning"
+    },
+    "sabato": {
+      "p": "D4",
+      "sv": "lördag",
+      "note": "il sabato = på lördagarna · sabato = i lördags, på lördag",
+      "deck": "D4.5"
+    },
+    "mattina": {
+      "p": "D4",
+      "sv": "morgon",
+      "note": "la mattina = på morgonen",
+      "deck": "D4.5"
+    },
+    "nuovo": {
+      "p": "D4",
+      "sv": "ny",
+      "deck": "D4.10"
+    },
+    "cinema": {
+      "p": "D4",
+      "sv": "bio",
+      "note": "samma form i plural"
+    },
+    "preferito": {
+      "p": "D4",
+      "sv": "favorit-",
+      "note": "il mio giorno preferito = min favoritdag"
+    },
+    "pranzo": {
+      "p": "D4",
+      "sv": "lunch",
+      "note": "a pranzo = till lunch",
+      "deck": "D4.8"
+    },
+    "pomeriggio": {
+      "p": "D4",
+      "sv": "eftermiddag",
+      "note": "il pomeriggio = på eftermiddagen",
+      "deck": "D4.5"
+    },
+    "festa": {
+      "p": "D4",
+      "sv": "fest"
+    },
+    "chitarra": {
+      "p": "D4",
+      "sv": "gitarr"
+    },
+    "ragazza": {
+      "p": "D4",
+      "sv": "flicka, tjej",
+      "note": "även: flickvän",
+      "deck": "D4.3"
+    },
+    "tesoro": {
+      "p": "D4",
+      "sv": "gumman, älskling",
+      "note": "ordagrant: skatt"
+    },
+    "mamma": {
+      "p": "D4",
+      "sv": "mamma",
+      "deck": "D4.3"
+    },
+    "papà": {
+      "p": "D4",
+      "sv": "pappa",
+      "deck": "D4.3"
+    },
+    "divano": {
+      "p": "D4",
+      "sv": "soffa",
+      "deck": "D4.7"
+    },
+    "venti": {
+      "p": "D4",
+      "sv": "tjugo"
+    },
+    "stamattina": {
+      "p": "D4",
+      "sv": "i morse, i dag på morgonen",
+      "note": "questa mattina → stamattina",
+      "deck": "D4.5"
+    },
+    "cassetta della posta": {
+      "p": "D4",
+      "sv": "brevlåda",
+      "note": "ordagrant: postens lilla låda"
+    },
+    "lettera": {
+      "p": "D4",
+      "sv": "brev",
+      "note": "även: bokstav"
+    },
+    "tutti i giorni": {
+      "p": "D4",
+      "sv": "varje dag",
+      "note": "ordagrant: alla dagarna",
+      "deck": "D4.5"
+    },
+    "orto": {
+      "p": "D4",
+      "sv": "trädgårdsland, köksträdgård"
+    },
+    "stanco": {
+      "p": "D4",
+      "sv": "trött"
+    },
+    "luglio": {
+      "p": "D4",
+      "sv": "juli",
+      "note": "a luglio = i juli",
+      "deck": "D4.5"
+    },
+    "foto": {
+      "p": "D4",
+      "sv": "foto",
+      "note": "la foto — kort för la fotografia, därför feminin"
+    },
+    "da anni": {
+      "p": "D4",
+      "sv": "i flera år",
+      "note": "da = sedan, i · non vedevo da anni = jag hade inte sett på flera år"
+    },
+    "tante volte": {
+      "p": "D4",
+      "sv": "många gånger",
+      "note": "tant·e — feminin plural av tanto · volta = gång",
+      "deck": "D4.16"
+    },
+    "l'anno scorso": {
+      "p": "D4",
+      "sv": "i fjol",
+      "note": "ordagrant: det förra året",
+      "deck": "D4.5"
+    },
+    "campagna": {
+      "p": "D4",
+      "sv": "landet, landsbygden",
+      "note": "in campagna = på landet",
+      "deck": "D4.9"
+    },
+    "adesso": {
+      "p": "D4",
+      "sv": "nu",
+      "note": "samma som ora",
+      "deck": "D4.5"
+    },
+    "ora": {
+      "p": "D4",
+      "sv": "nu",
+      "note": "samma som adesso · även: timme",
+      "deck": "D4.5"
+    },
+    "fine": {
+      "p": "D4",
+      "sv": "slut",
+      "note": "alla fine = till sist",
+      "deck": "D4.5"
+    },
+    "svedese": {
+      "p": "D4",
+      "sv": "svenska, svensk",
+      "note": "språket och den som kommer från Sverige"
     }
   },
   "texts": [
@@ -1405,6 +2201,41 @@
       "question": {
         "sv": "Hur är Marias hus?",
         "options": ["Litet men fint", "Stort och lugnt", "Gammalt och dyrt"],
+        "answer": 0
+      }
+    },
+    {
+      "id": "il-gatto-e-la-gatta",
+      "title": "Il gatto e la gatta",
+      "sv": "Hankatten och honkatten",
+      "nota": "Ord har kön: il gatto, la gatta. Adjektivet följer med: nero, bianca.",
+      "level": 1,
+      "narrator": "f",
+      "sentences": [
+        {
+          "it": "Anna ha un gatto e una gatta.",
+          "sv": "Anna har en hankatt och en honkatt."
+        },
+        {
+          "it": "Il gatto è nero, la gatta è bianca.",
+          "sv": "Hankatten är svart, honkatten är vit."
+        },
+        {
+          "it": "Il gatto è grande e tranquillo.",
+          "sv": "Hankatten är stor och lugn."
+        },
+        {
+          "it": "La gatta è piccola, ma non è tranquilla!",
+          "sv": "Honkatten är liten, men hon är inte lugn!"
+        },
+        {
+          "it": "La gatta è la regina della casa.",
+          "sv": "Honkatten är husets drottning."
+        }
+      ],
+      "question": {
+        "sv": "Vilken av katterna är inte lugn?",
+        "options": ["Honkatten", "Hankatten", "Ingen av dem"],
         "answer": 0
       }
     },
@@ -1640,10 +2471,90 @@
       }
     },
     {
+      "id": "il-sabato",
+      "title": "Il sabato",
+      "sv": "På lördagar",
+      "nota": "De vanligaste verben är oregelbundna: vado, faccio, vuole, puoi, esco.",
+      "level": 3,
+      "narrator": "m",
+      "sentences": [
+        {
+          "it": "Il sabato non vado al lavoro.",
+          "sv": "På lördagar går jag inte till jobbet."
+        },
+        {
+          "it": "La mattina faccio colazione al bar con Paolo.",
+          "sv": "På morgonen äter jag frukost på kaféet med Paolo."
+        },
+        {
+          "it": "Poi andiamo in centro: Paolo vuole un libro nuovo.",
+          "sv": "Sedan går vi in till stan: Paolo vill ha en ny bok."
+        },
+        {
+          "it": "«Puoi venire con me in libreria?» «Sì, certo!»",
+          "sv": "”Kan du följa med mig till bokhandeln?” ”Ja, visst!”",
+          "speakers": ["m", "m"]
+        },
+        {
+          "it": "La sera esco con Anna e andiamo al cinema.",
+          "sv": "På kvällen går jag ut med Anna och vi går på bio."
+        },
+        {
+          "it": "Il sabato è il mio giorno preferito.",
+          "sv": "Lördagen är min favoritdag."
+        }
+      ],
+      "question": {
+        "sv": "Vad vill Paolo ha?",
+        "options": ["En ny bok", "En kaffe", "En biobiljett"],
+        "answer": 0
+      }
+    },
+    {
+      "id": "al-lavoro",
+      "title": "Al lavoro",
+      "sv": "På jobbet",
+      "nota": "Dåtid med avere: ho + -ato, -uto, -ito. Ho lavorato = jag jobbade.",
+      "level": 4,
+      "narrator": "m",
+      "sentences": [
+        {
+          "it": "Ieri ho lavorato tutto il giorno in banca.",
+          "sv": "I går jobbade jag hela dagen på banken."
+        },
+        {
+          "it": "A pranzo ho mangiato una pizza con un collega.",
+          "sv": "Till lunch åt jag en pizza med en kollega."
+        },
+        {
+          "it": "Il pomeriggio ho ricevuto un messaggio di Anna.",
+          "sv": "På eftermiddagen fick jag ett meddelande från Anna."
+        },
+        {
+          "it": "«Hai finito? Ti aspetto al bar.»",
+          "sv": "”Är du klar? Jag väntar på dig på kaféet.”",
+          "speakers": ["f"]
+        },
+        {
+          "it": "Ho salutato i colleghi e ho pensato: finalmente!",
+          "sv": "Jag sa hej då till kollegerna och tänkte: äntligen!"
+        },
+        {
+          "it": "Al bar abbiamo parlato di tutto.",
+          "sv": "På kaféet pratade vi om allt."
+        }
+      ],
+      "question": {
+        "sv": "Vem skickade ett meddelande?",
+        "options": ["Anna", "Kollegan", "Paolo"],
+        "answer": 0
+      }
+    },
+    {
       "id": "ieri",
       "title": "Ieri",
       "sv": "I går",
-      "nota": "Dåtid i två delar: ho mangiato = jag åt. Rörelse tar essere: sono andata.",
+      "nota": "Rörelse tar essere: sono andata. Ändelsen följer den som rör sig: siamo arrivate.",
       "level": 4,
       "narrator": "f",
       "sentences": [
@@ -1671,6 +2582,46 @@
       "question": {
         "sv": "Hur tog de sig till havet?",
         "options": ["Med tåg", "Med bil", "Till fots"],
+        "answer": 0
+      }
+    },
+    {
+      "id": "la-festa",
+      "title": "La festa",
+      "sv": "Festen",
+      "nota": "De vanligaste verben har egna particip: fatto, scritto, messo, preso, visto, detto.",
+      "level": 4,
+      "narrator": "f",
+      "sentences": [
+        {
+          "it": "Sabato abbiamo fatto una festa a casa di Luca.",
+          "sv": "I lördags hade vi fest hemma hos Luca."
+        },
+        {
+          "it": "Ho scritto un messaggio a tutti gli amici.",
+          "sv": "Jag skrev ett meddelande till alla vännerna."
+        },
+        {
+          "it": "Luca ha messo la musica e ha aperto il vino.",
+          "sv": "Luca satte på musiken och öppnade vinet."
+        },
+        {
+          "it": "Paolo ha preso la chitarra e ha cantato.",
+          "sv": "Paolo tog fram gitarren och sjöng."
+        },
+        {
+          "it": "Poi ho visto Marco con una ragazza nuova.",
+          "sv": "Sedan såg jag Marco med en ny tjej."
+        },
+        {
+          "it": "«Chi è?» ho chiesto. Luca ha detto: «Non lo so!»",
+          "sv": "”Vem är det?” frågade jag. Luca sa: ”Ingen aning!”",
+          "speakers": ["f", "m"]
+        }
+      ],
+      "question": {
+        "sv": "Vem spelade gitarr?",
+        "options": ["Paolo", "Luca", "Marco"],
         "answer": 0
       }
     },
@@ -1748,6 +2699,48 @@
       "question": {
         "sv": "Varför slog berättaren igen boken?",
         "options": ["Luca var på väg med pizza", "Det började regna", "Boken var slut"],
+        "answer": 0
+      }
+    },
+    {
+      "id": "al-telefono",
+      "title": "Al telefono",
+      "sv": "I telefon",
+      "nota": "Sto lavorando = jag håller på att jobba, just nu. Stare + -ando eller -endo.",
+      "level": 5,
+      "narrator": "f",
+      "sentences": [
+        {
+          "it": "Il telefono suona: è mia madre.",
+          "sv": "Telefonen ringer: det är min mamma."
+        },
+        {
+          "it": "«Ciao, tesoro! Che cosa stai facendo?»",
+          "sv": "”Hej, gumman! Vad gör du?”",
+          "speakers": ["f"]
+        },
+        {
+          "it": "«Sto lavorando, mamma. Sto scrivendo una cosa importante.»",
+          "sv": "”Jag jobbar, mamma. Jag skriver något viktigt.”",
+          "speakers": ["f"]
+        },
+        {
+          "it": "In realtà stavo guardando un film sul divano.",
+          "sv": "I själva verket låg jag i soffan och tittade på en film."
+        },
+        {
+          "it": "«E papà? Cosa sta facendo?» «Sta dormendo, come sempre!»",
+          "sv": "”Och pappa? Vad gör han?” ”Han sover, som vanligt!”",
+          "speakers": ["f", "f"]
+        },
+        {
+          "it": "Dopo venti minuti, mia madre sta ancora parlando.",
+          "sv": "Efter tjugo minuter pratar mamma fortfarande."
+        }
+      ],
+      "question": {
+        "sv": "Vad gör pappa?",
+        "options": ["Han sover", "Han jobbar", "Han tittar på film"],
         "answer": 0
       }
     },
@@ -1876,6 +2869,136 @@
           "Att det är omöjligt",
           "Att det kom för sent"
         ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "una-lettera",
+      "title": "Una lettera",
+      "sv": "Ett brev",
+      "nota": "Che binder ihop två meningar: scrive che sta bene = hon skriver att hon mår bra.",
+      "level": 7,
+      "narrator": "m",
+      "sentences": [
+        {
+          "it": "Stamattina ho trovato nella cassetta della posta una lettera di mia nonna.",
+          "sv": "I morse hittade jag ett brev från min mormor i brevlådan."
+        },
+        {
+          "it": "Scrive che sta bene e che in paese fa già caldo.",
+          "sv": "Hon skriver att hon mår bra och att det redan är varmt i byn."
+        },
+        {
+          "it": "Dice che il nonno lavora ancora tutti i giorni nell'orto.",
+          "sv": "Hon säger att morfar fortfarande jobbar i trädgårdslandet varje dag."
+        },
+        {
+          "it": "Sa che vivo a Milano e dice che sono sempre stanco.",
+          "sv": "Hon vet att jag bor i Milano och säger att jag alltid är trött."
+        },
+        {
+          "it": "Alla fine scrive: «Vieni a trovarci quest'estate, ti aspettiamo!»",
+          "sv": "Till sist skriver hon: ”Kom och hälsa på oss i sommar, vi väntar på dig!”",
+          "speakers": ["f"]
+        },
+        {
+          "it": "So già che a luglio prenderò il treno per Palermo.",
+          "sv": "Jag vet redan att jag tar tåget till Palermo i juli."
+        }
+      ],
+      "question": {
+        "sv": "Vad gör morfar varje dag?",
+        "options": ["Jobbar i trädgårdslandet", "Skriver brev", "Tar tåget till Palermo"],
+        "answer": 0
+      }
+    },
+    {
+      "id": "la-foto",
+      "title": "La foto",
+      "sv": "Fotot",
+      "nota": "Che och cui knyter ihop: la casa in cui passavamo l’estate = huset där vi var på somrarna.",
+      "level": 7,
+      "narrator": "f",
+      "sentences": [
+        {
+          "it": "Ieri ho trovato una foto che non vedevo da anni.",
+          "sv": "I går hittade jag ett foto som jag inte hade sett på flera år."
+        },
+        {
+          "it": "È la casa al mare in cui passavamo ogni estate.",
+          "sv": "Det är huset vid havet där vi var varje sommar."
+        },
+        {
+          "it": "Davanti alla casa c'è la ragazza con cui giocavo sempre: Giulia.",
+          "sv": "Framför huset står flickan som jag alltid lekte med: Giulia."
+        },
+        {
+          "it": "Giulia è l'amica di cui ti ho parlato tante volte.",
+          "sv": "Giulia är väninnan som jag har berättat om för dig så många gånger."
+        },
+        {
+          "it": "Oggi lavora come giornalista a Torino, la città in cui è nata.",
+          "sv": "I dag jobbar hon som journalist i Turin, staden där hon föddes."
+        },
+        {
+          "it": "Quello che mi manca di più sono quelle estati lunghe e lente.",
+          "sv": "Det jag saknar mest är de där långa, långsamma somrarna."
+        },
+        {
+          "it": "Forse quest'estate scriverò a Giulia.",
+          "sv": "Kanske skriver jag till Giulia i sommar."
+        }
+      ],
+      "question": {
+        "sv": "Var bor Giulia i dag?",
+        "options": ["I Turin", "I huset vid havet", "I Milano"],
+        "answer": 0
+      }
+    },
+    {
+      "id": "di-nuovo-maria",
+      "title": "Di nuovo Maria",
+      "sv": "Maria igen",
+      "nota": "Allt på en gång: dåtid, framtid, che och cui. Jämför med den allra första texten.",
+      "level": 7,
+      "narrator": "f",
+      "sentences": [
+        {
+          "it": "Mi chiamo Maria e forse vi ricordate di me: sono quella con il cane.",
+          "sv": "Jag heter Maria, och ni kanske minns mig: jag är hon med hunden."
+        },
+        {
+          "it": "Quando mi avete conosciuta, abitavo in una casa piccola ma bella a Roma.",
+          "sv": "När ni lärde känna mig bodde jag i ett litet men fint hus i Rom."
+        },
+        {
+          "it": "Il cane, che si chiama Bruno, non era mai tranquillo.",
+          "sv": "Hunden, som heter Bruno, var aldrig lugn."
+        },
+        {
+          "it": "L'anno scorso abbiamo lasciato Roma e ci siamo trasferiti in campagna.",
+          "sv": "I fjol lämnade vi Rom och flyttade ut på landet."
+        },
+        {
+          "it": "Adesso Bruno corre tutto il giorno nei campi e finalmente è tranquillo.",
+          "sv": "Nu springer Bruno på fälten hela dagen, och äntligen är han lugn."
+        },
+        {
+          "it": "Io invece sto imparando a parlare svedese, perché vorrei visitare la Svezia.",
+          "sv": "Själv håller jag på att lära mig prata svenska, för jag skulle vilja besöka Sverige."
+        },
+        {
+          "it": "È difficile, ma ora so che si impara leggendo, un po' ogni giorno.",
+          "sv": "Det är svårt, men nu vet jag att man lär sig genom att läsa, lite varje dag."
+        },
+        {
+          "it": "E voi? Che cosa leggerete adesso?",
+          "sv": "Och ni? Vad ska ni läsa nu?"
+        }
+      ],
+      "question": {
+        "sv": "Var bor Maria nu?",
+        "options": ["På landet", "I Rom", "I Sverige"],
         "answer": 0
       }
     }

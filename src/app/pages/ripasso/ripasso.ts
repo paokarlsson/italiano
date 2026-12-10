@@ -30,6 +30,7 @@ export class Ripasso {
     pillars: this.data.pillars(),
     lexicon: this.leggi.lexicon(),
     weak: this.stats.weakTags(),
+    level: this.leggi.level(),
   });
 
   protected readonly pos = signal(0);

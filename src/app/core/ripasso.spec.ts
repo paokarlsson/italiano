@@ -74,8 +74,12 @@ const open = (key: string, sentence: string, looked = 1): OpenWord => ({
   sentence: tokenize(sentence, lexicon),
 });
 
-const build = (words: OpenWord[], weak: { statKey: string; label: string }[] = [], max?: number) =>
-  buildRipasso({ open: words, pillars, lexicon, weak }, max);
+const build = (
+  words: OpenWord[],
+  weak: { statKey: string; label: string }[] = [],
+  max?: number,
+  level = 3,
+) => buildRipasso({ open: words, pillars, lexicon, weak, level }, max);
 
 describe('buildRipasso', () => {
   it('frågar på ordet självt när uppslaget är ett småord som gymmet har en fråga om', () => {
@@ -102,6 +106,38 @@ describe('buildRipasso', () => {
       expect(item).toMatchObject({ kind: 'rule', wordKey: 'soluzione' });
       expect(['D2.1_0', 'D2.1_2']).toContain(item.question._k);
     }
+  });
+
+  it('frågar på ordet självt, i sin mening, när läsaren står på de första stegen', () => {
+    for (const level of [1, 2]) {
+      const [item] = build([open('soluzione', 'È una soluzione.')], [], undefined, level);
+      expect(item).toMatchObject({ kind: 'word', source: 'context', wordKey: 'soluzione' });
+      expect(item.question.type).toBe('mc');
+      const q = item.question as McQuestion;
+      expect(q.q).toBe('È una <b>soluzione</b>.');
+      expect(q.answer).toBe('lösning');
+      expect(item.why).toBe('Du slog upp «soluzione»');
+    }
+  });
+
+  it('hämtar ingenting ur gymmet för ett uppslag på de första stegen', () => {
+    // «anche» har en fråga i gymmet, men den håller inte läsarens steg.
+    const [item] = build([open('anche', 'Anche il cane.')], [], undefined, 1);
+    expect(item).toMatchObject({ kind: 'word', source: 'context', wordKey: 'anche' });
+    // Frågan som följde med texten är skriven på textens nivå, och går före.
+    const own = {
+      form: 'anche',
+      q: 'Vad betyder **anche**?',
+      options: ['också', 'men'],
+      answer: 0,
+    };
+    const [text] = build(
+      [{ ...open('anche', 'Anche il cane.'), questions: [{ ...own, explain: '' }] }],
+      [],
+      undefined,
+      2,
+    );
+    expect(text).toMatchObject({ kind: 'word', source: 'text', wordKey: 'anche' });
   });
 
   it('tar frågan som följde med texten före mazzot när uppslaget är ett mönster', () => {

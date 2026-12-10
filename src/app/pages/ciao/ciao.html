@@ -8,13 +8,13 @@
     </header>
     <p class="ciao-how">
       Du läser korta texter som passar just dig. Kan du inte ett ord trycker du på det och får det
-      förklarat. Det är ingen miss, det är så man lär sig.
+      förklarat. Det är så man lär sig.
     </p>
     <div class="ciao-box">
       <p>
         <b>Läs</b> korta texter och böcker. De blir svårare i din takt, och du kan lyssna på dem.
       </p>
-      <p><b>Öva</b> på det som skaver, med korta frågor, när du vill.</p>
+      <p><b>Öva</b> på orden du slagit upp, med korta frågor, när du vill.</p>
       <p><b>Jag</b> visar hur långt du har kommit.</p>
     </div>
     <p class="ciao-how">
@@ -63,9 +63,7 @@
         (answer)="onSwipe($event)"
       >
         <div class="sw-circle" [class.it]="c.kind === 'word'" aria-hidden="true">
-          @if (c.kind === 'word') {
-            it
-          } @else {
+          @if (c.kind !== 'word') {
             <svg viewBox="0 0 24 24">
               @for (d of icons[c.icon]; track $index) {
                 <path [attr.d]="d" />
@@ -120,15 +118,17 @@
           <span [class.on]="n <= p.level"></span>
         }
       </div>
-      <p>
-        Texterna börjar enkelt och blir svårare i din takt. Steget flyttar sig av sig själv när du
-        läser.
-      </p>
+      @if (p.level > 1) {
+        <p>Där börjar Trappan för dig. Stegen under kan du läsa när du vill.</p>
+      } @else {
+        <p>Texterna börjar enkelt och blir svårare i din takt.</p>
+      }
     </div>
 
     @if (rules().length) {
       <div class="ciao-box">
-        <div class="ciao-box-label">Det här såg du redan igenom</div>
+        <div class="ciao-box-label">Ord du förstod direkt</div>
+        <p class="ciao-rule-about">Många italienska ord liknar engelskan och byter bara ändelse:</p>
         @for (r of rules(); track r.rule) {
           <p class="ciao-rule">
             <b lang="it">{{ r.rule }}</b>

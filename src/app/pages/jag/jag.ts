@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
 import { buildAIReport } from '../../core/ai-report';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
-import { level, LEVELS } from '../../core/levels';
+import { level, LEVELS, WORDS_FIRST } from '../../core/levels';
 import { RIPASSO_MAX } from '../../core/ripasso';
 import { VoiceService } from '../../core/voice.service';
 import { StatsService } from '../../core/stats.service';
@@ -24,8 +24,8 @@ const WEAK = 0.6;
 const STRONG = 0.85;
 
 /**
- * Jag — det appen vet om läsaren: nivån, hur mycket som läses på egen hand, och det som
- * skaver, med en väg till rätt övning. Härifrån nås inställningarna och biblioteket.
+ * Jag — det appen vet om läsaren: steget, hur mycket som läses på egen hand, och det som
+ * är på väg att sitta, med en väg till rätt övning. Härifrån nås inställningarna och biblioteket.
  */
 @Component({
   selector: 'app-jag',
@@ -40,8 +40,13 @@ export class Jag {
 
   protected readonly levelCount = LEVELS.length;
   protected readonly steps = Array.from({ length: LEVELS.length }, (_, i) => i + 1);
-  protected readonly level = computed(() => level(this.leggi.level()));
+  protected readonly level = computed(() => level(this.leggi.standing()));
   protected readonly own = this.leggi.own;
+  /**
+   * På de första stegen leder sidan med hur mycket som är läst. Där är andelen på egen hand
+   * låg för alla, och som stor siffra läses den som ett betyg.
+   */
+  protected readonly wordsFirst = computed(() => this.leggi.level() <= WORDS_FIRST);
 
   /** Lästa texter och ord, omläsningar inte inräknade. */
   protected readonly reading = computed(() => {

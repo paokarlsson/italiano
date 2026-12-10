@@ -9,7 +9,7 @@ test.describe('Läsa', () => {
   test('den första texten, rätt svar, sedan Ripasso', async ({ page, shot }) => {
     await startAsNewReader(page);
     await page.getByRole('link', { name: /Börja läsa/ }).click();
-    await expect(page.getByText('Tryck på det du inte ser igenom')).toBeVisible();
+    await expect(page.getByText('Tryck på ett ord du inte förstår')).toBeVisible();
     await shot('texten innan något är uppslaget', {
       note: 'Tipset i bladet nertill står kvar tills den första texten är läst.',
     });
@@ -43,7 +43,9 @@ test.describe('Läsa', () => {
     // Svara på alla frågorna: första alternativet, så blir det både rätt och fel.
     const finished = page.getByRole('button', { name: 'Klart för nu' });
     for (let i = 0; i < 8; i++) {
-      const answer = page.locator('.qwrap').locator('.opt, .tf').first();
+      // Bara ett alternativ som går att trycka på: den besvarade frågans knappar står kvar
+      // ett ögonblick efter «Klar →», och är de sista som syns innan resultatet.
+      const answer = page.locator('.qwrap').locator('.opt:enabled, .tf:enabled').first();
       await expect(answer.or(finished)).toBeVisible();
       if (await finished.isVisible()) break;
       await answer.click();
