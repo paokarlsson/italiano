@@ -45,7 +45,7 @@
             "type": "mc",
             "tag": "mean",
             "q": "Vad betyder <b>che</b>?",
-            "options": ["att / som", "eller", "inte", "men"],
+            "options": ["att / som", "eller / men", "inte / aldrig", "om / ifall"],
             "answer": "att / som",
             "explain": "«che» = att / som / vilken.",
             "kind": "Flerval",
@@ -549,8 +549,8 @@
           {
             "type": "mc",
             "tag": "def",
-            "q": "<b>___ amico</b> (mask., vokal):",
-            "options": ["il", "lo", "l’", "un"],
+            "q": "<b>___ amico</b> (den, mask., vokal):",
+            "options": ["il", "lo", "l’", "la"],
             "answer": "l’",
             "explain": "Före vokal: l’amico.",
             "kind": "Flerval",
@@ -560,7 +560,7 @@
           {
             "type": "mc",
             "tag": "def",
-            "q": "<b>___ amica</b> (fem.):",
+            "q": "<b>___ amica</b> (den, fem., vokal):",
             "options": ["la", "l’", "le", "una"],
             "answer": "l’",
             "explain": "Före vokal: l’amica.",
@@ -711,7 +711,7 @@
             "type": "mc",
             "tag": "mean",
             "q": "Vad betyder <b>da</b>?",
-            "options": ["från", "med", "till", "av"],
+            "options": ["från", "med", "till", "under"],
             "answer": "från",
             "explain": "«da» = från/hos.",
             "kind": "Flerval",
@@ -788,9 +788,9 @@
             "type": "mc",
             "tag": "form",
             "q": "Vilken preposition betyder <b>från</b>?",
-            "options": ["da", "di", "a", "in"],
+            "options": ["da", "con", "a", "in"],
             "answer": "da",
-            "explain": "«da» = från.",
+            "explain": "«da» = från: vengo da Roma. (Var man kommer ifrån som ursprung säger man med di: sono di Roma.)",
             "kind": "Flerval",
             "_k": "D1.5_8",
             "statKey": "D1.5::form"
@@ -1027,7 +1027,12 @@
             "type": "mc",
             "tag": "mean",
             "q": "Vad betyder <b>perché</b>?",
-            "options": ["medan", "varför / för att", "dock", "sedan"],
+            "options": [
+              "medan / under tiden",
+              "varför / för att",
+              "dock / men",
+              "sedan / därefter"
+            ],
             "answer": "varför / för att",
             "explain": "«perché» = varför / för att.",
             "kind": "Flerval",
@@ -1381,7 +1386,12 @@
             "type": "mc",
             "tag": "mean",
             "q": "Vad betyder <b>ancora</b>?",
-            "options": ["redan", "ännu / fortfarande", "aldrig", "ofta"],
+            "options": [
+              "redan / nyss",
+              "ännu / fortfarande",
+              "aldrig / inte alls",
+              "ofta / ibland"
+            ],
             "answer": "ännu / fortfarande",
             "explain": "«ancora» = ännu/fortfarande.",
             "kind": "Flerval",
@@ -1495,7 +1505,7 @@
       },
       {
         "deckId": "D1.10",
-        "title": "Klitiska",
+        "title": "Mig, dig, oss",
         "hint": "mi · ti · ci · ne",
         "pool": [
           {
@@ -1546,7 +1556,7 @@
             "type": "mc",
             "tag": "mean",
             "q": "Vad betyder <b>lo</b>?",
-            "options": ["henne", "honom/den", "oss", "dig"],
+            "options": ["henne/den", "honom/den", "oss", "dig"],
             "answer": "honom/den",
             "explain": "«lo» = honom/den.",
             "kind": "Flerval",
@@ -1557,7 +1567,7 @@
             "type": "mc",
             "tag": "mean",
             "q": "Vad betyder <b>la</b> (objekt)?",
-            "options": ["honom", "henne/den", "er", "dem"],
+            "options": ["honom/den", "henne/den", "er", "dem"],
             "answer": "henne/den",
             "explain": "«la» = henne/den.",
             "kind": "Flerval",
@@ -1590,7 +1600,7 @@
             "type": "mc",
             "tag": "ne",
             "q": "<b>ne</b> betyder ungefär:",
-            "options": ["inte", "av det / därav", "oss", "redan"],
+            "options": ["inte / ingen", "av det / därav", "oss / åt oss", "redan / nyss"],
             "answer": "av det / därav",
             "explain": "«ne» = av det/därav: ne voglio due.",
             "kind": "Flerval",
@@ -1700,7 +1710,12 @@
             "type": "mc",
             "tag": "mean",
             "q": "<b>va bene</b> betyder:",
-            "options": ["det räcker", "okej / det går bra", "ingen fara", "varsågod"],
+            "options": [
+              "det räcker / nog nu",
+              "okej / det går bra",
+              "välkommen / varsågod",
+              "förlåt / ursäkta"
+            ],
             "answer": "okej / det går bra",
             "explain": "«va bene» = okej.",
             "kind": "Flerval",
@@ -1755,9 +1770,9 @@
             "type": "mc",
             "tag": "mean",
             "q": "<b>per favore</b> betyder:",
-            "options": ["tack", "snälla / tack (vid begäran)", "varsågod", "ursäkta"],
-            "answer": "snälla / tack (vid begäran)",
-            "explain": "«per favore» = snälla/tack.",
+            "options": ["hej då", "snälla", "varsågod", "ursäkta"],
+            "answer": "snälla",
+            "explain": "«per favore» = snälla, när man ber om något. (En kaffe, tack = Un caffè, per favore.)",
             "kind": "Flerval",
             "_k": "D1.11_9",
             "statKey": "D1.11::mean"
@@ -1841,8 +1856,13 @@
             "type": "mc",
             "tag": "esistenza",
             "q": "Vad betyder **ecco**?",
-            "options": ["det finns", "här är / varsågod (pekande)", "kanske", "alltid"],
-            "answer": "här är / varsågod (pekande)",
+            "options": [
+              "det finns / det är",
+              "här är / se här",
+              "kanske / möjligen",
+              "alltid / jämt"
+            ],
+            "answer": "här är / se här",
             "explain": "Ecco il caffè! = Här är kaffet! Man pekar på något som dyker upp.",
             "_k": "D1.12_2",
             "statKey": "D1.12::esistenza"
@@ -1921,9 +1941,9 @@
             "type": "mc",
             "tag": "esistenza",
             "q": "Vad betyder \"Che c'è?\"",
-            "options": ["Vad finns det?", "Vad är det (som är fel)?", "Vem är det?", "Var är det?"],
-            "answer": "Vad är det (som är fel)?",
-            "explain": "Vardaglig fras: \"Vad står på?\"",
+            "options": ["Vad finns det?", "Vad står på?", "Vem är det?", "Var är det?"],
+            "answer": "Vad står på?",
+            "explain": "Vardaglig fras: \"Vad står på? / Vad är det?\" när något verkar fel.",
             "_k": "D1.12_10",
             "statKey": "D1.12::esistenza"
           },
@@ -2013,10 +2033,10 @@
             "tag": "ne",
             "q": "Vad ersätter **ne** oftast?",
             "options": [
-              "en plats",
+              "en plats (\"dit/där\")",
               "en mängd eller \"om det/av det\"",
-              "en person (subjekt)",
-              "en tidpunkt"
+              "en person (\"han/hon\")",
+              "en tidpunkt (\"då/sedan\")"
             ],
             "answer": "en mängd eller \"om det/av det\"",
             "explain": "Quanti ne vuoi? — Ne voglio due. (Hur många vill du ha? Jag vill ha två av dem.)",
@@ -2026,7 +2046,7 @@
           {
             "type": "mc",
             "tag": "ci",
-            "q": "\"Vai al mare?\" — \"Sì, ___ vado domani.\"",
+            "q": "\"Vai al mare?\" — \"Sì, ___ vado domani.\" (Åker du till havet? — Ja, jag åker dit imorgon.)",
             "options": ["ci", "ne", "lo", "li"],
             "answer": "ci",
             "explain": "\"al mare\" är en plats → ci.",
@@ -2036,7 +2056,7 @@
           {
             "type": "mc",
             "tag": "ne",
-            "q": "\"Quante mele vuoi?\" — \"___ voglio tre.\"",
+            "q": "\"Quante mele vuoi?\" — \"___ voglio tre.\" (Hur många äpplen vill du ha? — Jag vill ha tre.)",
             "options": ["ci", "ne", "le", "li"],
             "answer": "ne",
             "explain": "Mängd av något → ne (\"tre av dem\").",
@@ -2046,7 +2066,7 @@
           {
             "type": "mc",
             "tag": "ne",
-            "q": "\"Parliamo del film?\" — \"Sì, ___ parliamo.\"",
+            "q": "\"Parliamo del film?\" — \"Sì, ___ parliamo.\" (Ska vi prata om filmen? — Ja, vi pratar om den.)",
             "options": ["ci", "ne", "lo", "gli"],
             "answer": "ne",
             "explain": "\"parlare DI qualcosa\" → ne (= om det).",
@@ -2056,7 +2076,7 @@
           {
             "type": "mc",
             "tag": "ci",
-            "q": "\"Pensi al lavoro?\" — \"Sì, ___ penso sempre.\"",
+            "q": "\"Pensi al lavoro?\" — \"Sì, ___ penso sempre.\" (Tänker du på jobbet? — Ja, jag tänker alltid på det.)",
             "options": ["ci", "ne", "lo", "gli"],
             "answer": "ci",
             "explain": "\"pensare A qualcosa\" → ci. Prepositionen avgör: a → ci, di → ne.",
@@ -2067,7 +2087,7 @@
             "type": "mc",
             "tag": "ci",
             "q": "Vilken preposition motsvaras av **ci**?",
-            "options": ["di", "a / in / su", "da", "per"],
+            "options": ["di / da", "a / in / su", "con / per", "tra / fra"],
             "answer": "a / in / su",
             "explain": "ci ersätter uttryck med a, in, su (plats eller sak).",
             "_k": "D1.13_6",
@@ -2077,7 +2097,7 @@
             "type": "mc",
             "tag": "ne",
             "q": "Vilken preposition motsvaras av **ne**?",
-            "options": ["a", "in", "di / da", "con"],
+            "options": ["a / in", "su / per", "di / da", "con / tra"],
             "answer": "di / da",
             "explain": "ne ersätter uttryck med di (och ibland da).",
             "_k": "D1.13_7",
@@ -2099,9 +2119,9 @@
             "q": "Vad betyder \"Non ne posso più\"?",
             "options": [
               "Jag kan inte mer / jag orkar inte",
-              "Jag vill ha mer",
-              "Jag vet inget",
-              "Jag är inte där"
+              "Jag vill ha mer / ge mig mer",
+              "Jag vet inget / ingen aning",
+              "Jag är inte där / jag är borta"
             ],
             "answer": "Jag kan inte mer / jag orkar inte",
             "explain": "Fast uttryck med ne.",
@@ -2131,7 +2151,7 @@
           {
             "type": "mc",
             "tag": "ne",
-            "q": "\"Hai del pane?\" — \"Sì, ___ ho.\"",
+            "q": "\"Hai del pane?\" — \"Sì, ___ ho.\" (Har du lite bröd? — Ja, det har jag.)",
             "options": ["ci", "ne", "lo", "li"],
             "answer": "ne",
             "explain": "Partitivt \"del pane\" (lite bröd) → ne.",
@@ -2149,17 +2169,17 @@
               "Först i meningen alltid"
             ],
             "answer": "Före det böjda verbet",
-            "explain": "Ci vado. Ne parlo. Precis som de andra klitiska pronomenen.",
+            "explain": "Ci vado. Ne parlo. Precis som mi, ti, lo och de andra små pronomenen.",
             "_k": "D1.13_13",
             "statKey": "D1.13::ci"
           },
           {
             "type": "mc",
             "tag": "ne",
-            "q": "Vad händer med \"ne\" ihop med infinitiv? \"Voglio parlar___\"",
+            "q": "Vad händer med \"ne\" efter en grundform (infinitiv)? \"Voglio parlar___\" (Jag vill prata om det)",
             "options": ["ne", "ci", "lo", "si"],
             "answer": "ne",
-            "explain": "Klitikan fäster på infinitiven, som tappar sitt -e: voglio parlarne.",
+            "explain": "Ordet fäster på grundformen, som tappar sitt -e: voglio parlarne.",
             "_k": "D1.13_14",
             "statKey": "D1.13::ne"
           },
@@ -2229,9 +2249,9 @@
             "q": "Vad signalerar **mica**?",
             "options": [
               "förstärkt negation (\"inte alls\")",
-              "säkerhet",
-              "en fråga",
-              "en befallning"
+              "säkerhet (\"absolut\")",
+              "en fråga (\"eller hur?\")",
+              "en uppmaning (\"gör det!\")"
             ],
             "answer": "förstärkt negation (\"inte alls\")",
             "explain": "Non è mica facile = Det är inte alls lätt.",
@@ -2242,7 +2262,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **magari** som utrop (\"Magari!\")?",
-            "options": ["Aldrig!", "Om ändå! / Det vore något!", "Självklart", "Tyvärr"],
+            "options": [
+              "Aldrig! / Glöm det!",
+              "Om ändå! / Det vore något!",
+              "Självklart! / Absolut!",
+              "Tyvärr! / Synd!"
+            ],
             "answer": "Om ändå! / Det vore något!",
             "explain": "Uttrycker önskan. Som adverb betyder magari \"kanske\".",
             "_k": "D1.14_1",
@@ -2252,7 +2277,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **dai** som utrop?",
-            "options": ["Kom igen! / Lägg av!", "Ge mig", "Farväl", "Tack"],
+            "options": [
+              "Kom igen! / Lägg av!",
+              "Ge mig! / Hit med den!",
+              "Farväl! / Hej då!",
+              "Tack! / Snällt!"
+            ],
             "answer": "Kom igen! / Lägg av!",
             "explain": "Bokstavligt \"du ger\", men används som uppmaning eller vantro.",
             "_k": "D1.14_2",
@@ -2262,7 +2292,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **pure** i \"Fai pure!\"?",
-            "options": ["Gör bara! / Varsågod!", "Gör inte", "Gör snabbt", "Gör om"],
+            "options": [
+              "Gör bara! / Varsågod!",
+              "Gör inte! / Låt bli!",
+              "Gör snabbt! / Skynda!",
+              "Gör om! / En gång till!"
+            ],
             "answer": "Gör bara! / Varsågod!",
             "explain": "\"pure\" mjukar upp till ett tillåtande: Prego, entri pure.",
             "_k": "D1.14_3",
@@ -2272,7 +2307,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **anzi**?",
-            "options": ["tvärtom / snarare", "därför", "sedan", "kanske"],
+            "options": [
+              "tvärtom / snarare",
+              "därför / alltså",
+              "sedan / efteråt",
+              "kanske / möjligen"
+            ],
             "answer": "tvärtom / snarare",
             "explain": "Non è brutto, anzi! = Det är inte fult — tvärtom!",
             "_k": "D1.14_4",
@@ -2282,7 +2322,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **appunto**?",
-            "options": ["just det / precis", "nästan", "aldrig", "ibland"],
+            "options": [
+              "just det / precis",
+              "nästan / knappt",
+              "aldrig / inte alls",
+              "ibland / då och då"
+            ],
             "answer": "just det / precis",
             "explain": "Bekräftar det den andra just sa.",
             "_k": "D1.14_5",
@@ -2292,8 +2337,13 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **insomma**?",
-            "options": ["kort sagt / så där (halvbra)", "genast", "först", "alltid"],
-            "answer": "kort sagt / så där (halvbra)",
+            "options": [
+              "kort sagt / så där",
+              "genast / med en gång",
+              "först / till att börja med",
+              "alltid / jämt"
+            ],
+            "answer": "kort sagt / så där",
             "explain": "Com'era il film? — Insomma… = Ja, så där.",
             "_k": "D1.14_6",
             "statKey": "D1.14::particella"
@@ -2312,8 +2362,8 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **allora** i början av en mening?",
-            "options": ["nå / alltså (samlar ihop)", "aldrig", "igår", "nästan"],
-            "answer": "nå / alltså (samlar ihop)",
+            "options": ["nå / alltså", "aldrig / inte alls", "igår / förut", "nästan / knappt"],
+            "answer": "nå / alltså",
             "explain": "Allora, cosa facciamo? = Nå, vad gör vi?",
             "_k": "D1.14_8",
             "statKey": "D1.14::particella"
@@ -2322,7 +2372,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **comunque**?",
-            "options": ["i alla fall / hur som helst", "därför", "snart", "sällan"],
+            "options": [
+              "i alla fall / hur som helst",
+              "därför / alltså",
+              "snart / strax",
+              "sällan / nästan aldrig"
+            ],
             "answer": "i alla fall / hur som helst",
             "explain": "Comunque, ci vediamo domani.",
             "_k": "D1.14_9",
@@ -2332,7 +2387,12 @@
             "type": "mc",
             "tag": "particella",
             "q": "Vad betyder **addirittura**?",
-            "options": ["till och med / rent av", "knappast", "ungefär", "tvärtom"],
+            "options": [
+              "till och med / rent av",
+              "knappast / nästan inte",
+              "ungefär / cirka",
+              "tvärtom / snarare"
+            ],
             "answer": "till och med / rent av",
             "explain": "Ha addirittura pianto = Han grät till och med.",
             "_k": "D1.14_10",
@@ -2344,7 +2404,7 @@
             "q": "\"Non è ___ vero!\" (Det är inte alls sant!)",
             "options": ["mica", "magari", "pure", "anzi"],
             "answer": "mica",
-            "explain": "—",
+            "explain": "«mica» förstärker non: non è mica vero = det är inte alls sant.",
             "_k": "D1.14_11",
             "statKey": "D1.14::particella"
           },
@@ -2354,7 +2414,7 @@
             "q": "\"___, ci vediamo alle otto.\" (Nå, vi ses klockan åtta)",
             "options": ["Allora", "Anzi", "Boh", "Mica"],
             "answer": "Allora",
-            "explain": "—",
+            "explain": "«allora» i början samlar ihop: nå, då så.",
             "_k": "D1.14_12",
             "statKey": "D1.14::particella"
           },
@@ -2364,7 +2424,7 @@
             "q": "\"Vieni alla festa?\" — \"___!\" (Om ändå!)",
             "options": ["Magari", "Mica", "Appunto", "Insomma"],
             "answer": "Magari",
-            "explain": "—",
+            "explain": "«Magari!» som svar = om ändå det gick! En önskan.",
             "_k": "D1.14_13",
             "statKey": "D1.14::particella"
           },
@@ -2374,7 +2434,7 @@
             "q": "\"Hai ragione, ___!\" (Du har rätt, precis!)",
             "options": ["appunto", "boh", "mica", "pure"],
             "answer": "appunto",
-            "explain": "—",
+            "explain": "«appunto» bekräftar det den andra just sa: precis, just det.",
             "_k": "D1.14_14",
             "statKey": "D1.14::particella"
           },
@@ -2384,7 +2444,7 @@
             "q": "\"Non è stanco, ___ è pieno di energia.\" (…tvärtom, han är full av energi)",
             "options": ["anzi", "pure", "mica", "allora"],
             "answer": "anzi",
-            "explain": "—",
+            "explain": "«anzi» = tvärtom, snarare. Rättar och förstärker det som sades före.",
             "_k": "D1.14_15",
             "statKey": "D1.14::particella"
           },
@@ -2394,9 +2454,9 @@
             "q": "Vad betyder \"mica male\"?",
             "options": [
               "Inte alls dåligt (= rätt bra)",
-              "Väldigt dåligt",
-              "Aldrig dåligt",
-              "Bara dåligt"
+              "Väldigt dåligt (= usel)",
+              "Aldrig dåligt (= alltid bra)",
+              "Bara dåligt (= inget bra)"
             ],
             "answer": "Inte alls dåligt (= rätt bra)",
             "explain": "Vardagligt beröm, med underdrift.",
@@ -2424,9 +2484,9 @@
           {
             "type": "tf",
             "tag": "particella",
-            "q": "\"mica\" kan stå ensamt som negation utan \"non\".",
-            "answer": false,
-            "explain": "I standardspråket kombineras det med non: non è mica vero. (I vissa dialekter/talspråk förekommer \"mica\" ensamt.)",
+            "q": "I vardagligt tal kan \"mica\" stå ensamt först i meningen: \"Mica è vero!\"",
+            "answer": true,
+            "explain": "Det vanligaste är non … mica (non è mica vero), men i talspråk hörs ofta «mica» ensamt först: Mica male! Mica è facile!",
             "_k": "D1.14_19",
             "statKey": "D1.14::particella"
           },
@@ -2879,8 +2939,8 @@
             "type": "mc",
             "tag": "back",
             "q": "Vad betyder <b>speciale</b>?",
-            "options": ["central", "särskild / speciell", "personlig", "normal"],
-            "answer": "särskild / speciell",
+            "options": ["central", "speciell", "personlig", "normal"],
+            "answer": "speciell",
             "explain": "speciale = speciell/särskild.",
             "kind": "Vad betyder",
             "_k": "D2.3_8",
@@ -3020,8 +3080,8 @@
             "type": "mc",
             "tag": "back",
             "q": "Vad betyder <b>delizioso</b>?",
-            "options": ["läskig", "läcker / utsökt", "dyr", "enkel"],
-            "answer": "läcker / utsökt",
+            "options": ["läskig", "läcker", "dyr", "enkel"],
+            "answer": "läcker",
             "explain": "delizioso = läcker.",
             "kind": "Vad betyder",
             "_k": "D2.4_8",
@@ -4026,8 +4086,8 @@
             "type": "mc",
             "tag": "ff",
             "q": "Vad betyder <b>magazzino</b>?",
-            "options": ["tidning", "lager / förråd", "trollkarl", "affisch"],
-            "answer": "lager / förråd",
+            "options": ["tidning", "lager", "trollkarl", "affisch"],
+            "answer": "lager",
             "explain": "magazzino = lager/förråd. Tidning = rivista.",
             "kind": "Vad betyder",
             "_k": "D2.11_10",
@@ -4037,8 +4097,8 @@
             "type": "mc",
             "tag": "ff",
             "q": "Vad betyder <b>pretendere</b>?",
-            "options": ["låtsas", "kräva / göra anspråk", "förstå", "förbereda"],
-            "answer": "kräva / göra anspråk",
+            "options": ["låtsas", "kräva", "förstå", "förbereda"],
+            "answer": "kräva",
             "explain": "pretendere = kräva. Låtsas = fingere.",
             "kind": "Vad betyder",
             "_k": "D2.11_11",
@@ -4105,8 +4165,8 @@
             "type": "mc",
             "tag": "mente",
             "q": "Vad betyder **facilmente**?",
-            "options": ["lätt / enkelt", "svårt", "sällan", "knappt"],
-            "answer": "lätt / enkelt",
+            "options": ["lätt", "svårt", "sällan", "knappt"],
+            "answer": "lätt",
             "explain": "facile → facil + mente (slut-e faller bort efter -le).",
             "_k": "D2.12_2",
             "statKey": "D2.12::mente"
@@ -4338,9 +4398,9 @@
             "type": "mc",
             "tag": "ivo",
             "q": "Tillämpa regeln: hur skrivs \"negative\"?",
-            "options": ["negativo", "negative", "negativa", "negativio"],
+            "options": ["negativo", "negative", "negattivo", "negativio"],
             "answer": "negativo",
-            "explain": "—",
+            "explain": "-ive → -ivo: negative → negativo.",
             "_k": "D2.13_3",
             "statKey": "D2.13::ivo"
           },
@@ -4380,7 +4440,7 @@
             "q": "Tillämpa regeln: hur skrivs \"professor\"?",
             "options": ["professore", "professor", "professoro", "profesore"],
             "answer": "professore",
-            "explain": "—",
+            "explain": "-or → -ore: professor → professore.",
             "_k": "D2.13_7",
             "statKey": "D2.13::ore"
           },
@@ -4410,7 +4470,7 @@
             "q": "Vad betyder **natura**?",
             "options": ["natur", "nation", "norm", "nyans"],
             "answer": "natur",
-            "explain": "—",
+            "explain": "-ure → -ura: nature → natura.",
             "_k": "D2.13_10",
             "statKey": "D2.13::ura"
           },
@@ -4458,7 +4518,12 @@
             "type": "mc",
             "tag": "izzare",
             "q": "Vad betyder **realizzare**?",
-            "options": ["förverkliga / inse", "återvända", "reagera", "recensera"],
+            "options": [
+              "förverkliga / inse",
+              "återvända / komma tillbaka",
+              "reagera / svara",
+              "recensera / bedöma"
+            ],
             "answer": "förverkliga / inse",
             "explain": "-ize → -izzare.",
             "_k": "D2.13_15",
@@ -4480,7 +4545,7 @@
             "q": "Tillämpa regeln: hur skrivs \"to utilize\"?",
             "options": ["utilizzare", "utilisare", "utilizare", "utilizzere"],
             "answer": "utilizzare",
-            "explain": "—",
+            "explain": "-ize → -izzare, med dubbelt z: utilize → utilizzare.",
             "_k": "D2.13_17",
             "statKey": "D2.13::izzare"
           },
@@ -4518,9 +4583,14 @@
             "type": "mc",
             "tag": "logia",
             "q": "Vad betyder **tecnologia**?",
-            "options": ["teknik / teknologi", "tekniker", "teologi", "teknokrat"],
+            "options": [
+              "teknik / teknologi",
+              "tekniker / ingenjör",
+              "teologi / religion",
+              "teknokrat / expert"
+            ],
             "answer": "teknik / teknologi",
-            "explain": "—",
+            "explain": "-logy → -logia: technology → tecnologia.",
             "_k": "D2.13_21",
             "statKey": "D2.13::logia"
           },
@@ -4613,7 +4683,7 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **panna**?",
-            "options": ["grädde", "panna (stekpanna)", "panna (i ansiktet)", "platta"],
+            "options": ["grädde", "stekpanna", "panna (i ansiktet)", "platta"],
             "answer": "grädde",
             "explain": "Stekpanna = padella. Panna (ansikte) = fronte.",
             "_k": "D2.14_1",
@@ -4623,9 +4693,9 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **carta**?",
-            "options": ["papper", "karta", "kort (spelkort)", "kartong"],
+            "options": ["papper", "karta", "kartong", "kartell"],
             "answer": "papper",
-            "explain": "Karta = mappa / cartina. (Carta kan även vara spelkort: le carte.)",
+            "explain": "Karta = mappa / cartina. Kartong = cartone. (Carta kan även vara spelkort: le carte.)",
             "_k": "D2.14_2",
             "statKey": "D2.14::ff2"
           },
@@ -4633,9 +4703,9 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **camera**?",
-            "options": ["kamera", "rum", "kammare i riksdagen", "kompis"],
+            "options": ["kamera", "rum", "kamrat", "kammarmusik"],
             "answer": "rum",
-            "explain": "Kamera = macchina fotografica. Camera doppia = dubbelrum.",
+            "explain": "Kamera = macchina fotografica. Camera doppia = dubbelrum. (Camera dei deputati = deputeradekammaren i parlamentet.)",
             "_k": "D2.14_3",
             "statKey": "D2.14::ff2"
           },
@@ -4643,7 +4713,12 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **libreria**?",
-            "options": ["bibliotek", "bokhandel / bokhylla", "bokstav", "frihet"],
+            "options": [
+              "bibliotek / arkiv",
+              "bokhandel / bokhylla",
+              "bokstav / tecken",
+              "frihet / frigörelse"
+            ],
             "answer": "bokhandel / bokhylla",
             "explain": "Bibliotek = biblioteca.",
             "_k": "D2.14_4",
@@ -4683,7 +4758,12 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **educato**?",
-            "options": ["utbildad", "artig / väluppfostrad", "uppfostrad i skolan", "kunnig"],
+            "options": [
+              "utbildad / lärd",
+              "artig / väluppfostrad",
+              "skolad / examinerad",
+              "kunnig / erfaren"
+            ],
             "answer": "artig / väluppfostrad",
             "explain": "Utbildad = istruito / colto.",
             "_k": "D2.14_8",
@@ -4713,7 +4793,12 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **eventualmente**?",
-            "options": ["till slut", "eventuellt / vid behov", "omedelbart", "säkert"],
+            "options": [
+              "till slut / slutligen",
+              "eventuellt / vid behov",
+              "omedelbart / genast",
+              "säkert / absolut"
+            ],
             "answer": "eventuellt / vid behov",
             "explain": "\"Till slut\" = alla fine / infine.",
             "_k": "D2.14_11",
@@ -4723,7 +4808,12 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **magazzino**?",
-            "options": ["tidskrift", "lager / varuhus", "magasin (vapen)", "matsal"],
+            "options": [
+              "tidskrift / tidning",
+              "lager / varuhus",
+              "matsal / kantin",
+              "kontor / ämbetsverk"
+            ],
             "answer": "lager / varuhus",
             "explain": "Tidskrift = rivista. Grande magazzino = varuhus.",
             "_k": "D2.14_12",
@@ -4733,7 +4823,7 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **confetti**?",
-            "options": ["konfetti", "dragerade mandlar", "konfekt", "konfetti-kanon"],
+            "options": ["konfetti", "dragerade mandlar", "tårta", "bröllopskort"],
             "answer": "dragerade mandlar",
             "explain": "Konfetti = coriandoli. Confetti delas ut på bröllop.",
             "_k": "D2.14_13",
@@ -4773,7 +4863,7 @@
             "type": "mc",
             "tag": "ff2",
             "q": "Vad betyder italienskans **rumore**?",
-            "options": ["rykte", "oljud / buller", "rum", "humör"],
+            "options": ["rykte / skvaller", "oljud / buller", "rum / utrymme", "humör / lynne"],
             "answer": "oljud / buller",
             "explain": "Rykte = voce / diceria.",
             "_k": "D2.14_17",
@@ -4785,7 +4875,7 @@
             "q": "\"Ho messo la ___ nel caffè.\" (Jag hällde grädde i kaffet)",
             "options": ["padella", "panna", "carta", "firma"],
             "answer": "panna",
-            "explain": "—",
+            "explain": "panna = grädde. Stekpanna = padella.",
             "_k": "D2.14_18",
             "statKey": "D2.14::ff2"
           },
@@ -4795,7 +4885,7 @@
             "q": "\"Mi serve la tua ___ qui.\" (Jag behöver din underskrift här)",
             "options": ["ditta", "firma", "carta", "camera"],
             "answer": "firma",
-            "explain": "—",
+            "explain": "firma = underskrift. Firma (företag) = ditta.",
             "_k": "D2.14_19",
             "statKey": "D2.14::ff2"
           },
@@ -4805,7 +4895,7 @@
             "q": "\"Ho comprato un libro in ___.\" (Jag köpte en bok i bokhandeln)",
             "options": ["biblioteca", "libreria", "magazzino", "fattoria"],
             "answer": "libreria",
-            "explain": "—",
+            "explain": "libreria = bokhandel. Bibliotek = biblioteca.",
             "_k": "D2.14_20",
             "statKey": "D2.14::ff2"
           },
@@ -4815,7 +4905,7 @@
             "q": "\"Oggi fa molto ___.\" (Idag är det väldigt varmt)",
             "options": ["freddo", "caldo", "morbido", "sensibile"],
             "answer": "caldo",
-            "explain": "—",
+            "explain": "caldo = varmt. Kallt = freddo.",
             "_k": "D2.14_21",
             "statKey": "D2.14::ff2"
           },
@@ -4831,7 +4921,7 @@
           {
             "type": "tf",
             "tag": "ff2",
-            "q": "Falska vänner behöver längre repetitionsintervall än vanliga ord.",
+            "q": "Falska vänner behöver repeteras oftare än vanliga ord.",
             "answer": true,
             "explain": "Hjärnan gissar automatiskt fram modersmålets betydelse först — den vanan måste skrivas över.",
             "_k": "D2.14_23",
@@ -4857,13 +4947,13 @@
           {
             "type": "match",
             "tag": "ff2",
-            "instr": "Para ihop det italienska ordet med den RÄTTA översättningen av det svenska ordet du frestas säga.",
+            "instr": "Du frestas säga fel ord. Para ihop det svenska ordet med det RÄTTA italienska ordet.",
             "pairs": [
-              ["firma (företag)", "ditta"],
-              ["panna (stekpanna)", "padella"],
-              ["carta (karta)", "cartina"],
-              ["camera (kamera)", "macchina fotografica"],
-              ["libreria (bibliotek)", "biblioteca"]
+              ["företag", "ditta"],
+              ["stekpanna", "padella"],
+              ["karta", "cartina"],
+              ["kamera", "macchina fotografica"],
+              ["bibliotek", "biblioteca"]
             ],
             "_k": "D2.14_25",
             "statKey": "D2.14::ff2"
@@ -4929,7 +5019,7 @@
             "type": "mc",
             "tag": "applica",
             "q": "Vad blir \"generous\"?",
-            "options": ["generoso", "generouso", "generosa", "generosso"],
+            "options": ["generoso", "generouso", "generoza", "generosso"],
             "answer": "generoso",
             "explain": "-ous → -oso.",
             "_k": "D2.15_5",
@@ -4959,7 +5049,7 @@
             "type": "mc",
             "tag": "applica",
             "q": "Vad blir \"necessary\"?",
-            "options": ["necessario", "necessaro", "necessarie", "necessaria"],
+            "options": ["necessario", "necessaro", "necessarie", "necessarrio"],
             "answer": "necessario",
             "explain": "-ary → -ario.",
             "_k": "D2.15_8",
@@ -5031,17 +5121,17 @@
             "q": "Vad blir \"curiosity\"?",
             "options": ["curiosità", "curiositá", "curiosetà", "curiozità"],
             "answer": "curiosità",
-            "explain": "—",
+            "explain": "-ty → -tà: curiosity → curiosità.",
             "_k": "D2.15_15",
             "statKey": "D2.15::applica"
           },
           {
             "type": "mc",
             "tag": "applica",
-            "q": "Vad blir \"energetic\"?",
+            "q": "Vad blir \"energetic\" (om en person: full av energi)?",
             "options": ["energico", "energetico", "energic", "energisco"],
             "answer": "energico",
-            "explain": "Fällan: engelskans -etic blir bara -ico här.",
+            "explain": "Fällan: engelskans -etic blir bara -ico här: energico. («energetico» finns också, men betyder «som har med energi att göra», som i il settore energetico.)",
             "_k": "D2.15_16",
             "statKey": "D2.15::applica"
           },
@@ -5155,10 +5245,10 @@
             "tag": "kon",
             "q": "Ord på <b>-e</b> (cane, chiave) är…",
             "options": [
-              "alltid maskulinum",
-              "alltid femininum",
+              "alltid maskulinum – inga undantag",
+              "alltid femininum – inga undantag",
               "endera könet – måste läras",
-              "alltid plural"
+              "alltid plural – aldrig singular"
             ],
             "answer": "endera könet – måste läras",
             "explain": "-e kan vara m eller f: il cane, la chiave.",
@@ -5385,7 +5475,7 @@
       {
         "deckId": "D3.3",
         "title": "Adjektiven",
-        "hint": "kongruens",
+        "hint": "rosso · rossa · rossi",
         "pool": [
           {
             "type": "mc",
@@ -5467,15 +5557,15 @@
           {
             "type": "mc",
             "tag": "term",
-            "q": "Vad betyder att adjektiv «kongruerar»?",
+            "q": "Ett adjektiv måste «matcha» sitt substantiv. Vad betyder det?",
             "options": [
-              "de rimmar",
-              "de matchar substantivets kön och antal",
-              "de kommer först",
-              "de böjs som verb"
+              "Det ska rimma på samma ljud",
+              "Det får samma kön och antal",
+              "Det ska stå före substantivet",
+              "Det böjs som ett verb"
             ],
-            "answer": "de matchar substantivets kön och antal",
-            "explain": "Kongruens = matcha kön + antal.",
+            "answer": "Det får samma kön och antal",
+            "explain": "Adjektivet anpassar sig: un libro rosso, una casa rossa, i libri rossi. (Grammatikens ord för det är «kongruens».)",
             "kind": "Begrepp",
             "_k": "D3.3_7",
             "statKey": "D3.3::term"
@@ -5496,7 +5586,7 @@
             "tag": "agr",
             "q": "I «una casa rossa» slutar adjektivet på -a för att casa är femininum.",
             "answer": true,
-            "explain": "Rätt – kongruens.",
+            "explain": "Rätt – adjektivet följer substantivets kön.",
             "_k": "D3.3_9",
             "statKey": "D3.3::agr"
           },
@@ -5805,7 +5895,7 @@
       {
         "deckId": "D3.6",
         "title": "Läs vem",
-        "hint": "parsa ändelsen",
+        "hint": "ändelsen avslöjar vem",
         "pool": [
           {
             "type": "mc",
@@ -6327,7 +6417,7 @@
           {
             "type": "tf",
             "tag": "read",
-            "q": "I «le case sono grandi» kongruerar substantiv, verb och adjektiv i plural.",
+            "q": "I «le case sono grandi» står substantiv, verb och adjektiv alla i plural.",
             "answer": true,
             "explain": "Rätt – allt i plural.",
             "_k": "D3.9_8",
@@ -6561,7 +6651,7 @@
             "q": "Vilken form av **mangiare** (äta) står efter «har»?",
             "options": ["mangiato", "mangiuto", "mangito", "mangiando"],
             "answer": "mangiato",
-            "explain": "—",
+            "explain": "-are → -ato: mangiare → mangiato.",
             "_k": "D3.11_3",
             "statKey": "D3.11::pp-reg",
             "kind": "Perfektparticip",
@@ -6573,7 +6663,7 @@
             "q": "Vilken form av **finire** (bli klar med) står efter «har»?",
             "options": ["finito", "finuto", "finato", "finendo"],
             "answer": "finito",
-            "explain": "—",
+            "explain": "-ire → -ito: finire → finito.",
             "_k": "D3.11_4",
             "statKey": "D3.11::pp-reg",
             "kind": "Perfektparticip",
@@ -6585,7 +6675,7 @@
             "q": "Vilken form av **vendere** (sälja) står efter «har»?",
             "options": ["venduto", "vendato", "vendito", "vendendo"],
             "answer": "venduto",
-            "explain": "—",
+            "explain": "-ere → -uto: vendere → venduto.",
             "_k": "D3.11_5",
             "statKey": "D3.11::pp-reg",
             "kind": "Perfektparticip",
@@ -6619,9 +6709,9 @@
             "type": "mc",
             "tag": "pp-irr",
             "q": "Vilken form av **vedere** (se) står efter «har»?",
-            "options": ["visto", "veduto (även möjligt)", "vedito", "viduto"],
+            "options": ["visto", "vedato", "vedito", "viduto"],
             "answer": "visto",
-            "explain": "\"visto\" är den vanliga formen; \"veduto\" finns men är litterärt.",
+            "explain": "Oregelbunden: visto. (Det finns också en gammaldags form, veduto, men den används nästan bara i skrift.)",
             "_k": "D3.11_8",
             "statKey": "D3.11::pp-irr",
             "kind": "Perfektparticip",
@@ -6787,9 +6877,9 @@
             "type": "mc",
             "tag": "pp-irr",
             "q": "Vilken form av **perdere** (tappa, förlora) står efter «har»?",
-            "options": ["perso", "perduto (även möjligt)", "perdito", "perdo"],
+            "options": ["perso", "perdato", "perdito", "perdo"],
             "answer": "perso",
-            "explain": "Båda finns; \"perso\" är vanligast.",
+            "explain": "Oregelbunden: perso. (perduto finns också, men perso är det man säger.)",
             "_k": "D3.11_22",
             "statKey": "D3.11::pp-irr",
             "kind": "Perfektparticip",
@@ -6810,7 +6900,7 @@
           {
             "type": "tf",
             "tag": "pp-reg",
-            "q": "De tre regelbundna participändelserna är -ato, -uto, -ito — en per verbgrupp.",
+            "q": "De tre regelbundna ändelserna för formen efter «har» är -ato, -uto, -ito — en per verbgrupp.",
             "answer": true,
             "explain": "parlare→parlato, credere→creduto, dormire→dormito. Kan man dessa tre kan man majoriteten.",
             "_k": "D3.11_24",
@@ -6819,7 +6909,7 @@
           {
             "type": "tf",
             "tag": "pp-irr",
-            "q": "Nästan alla oregelbundna particip hör till -ere-gruppen.",
+            "q": "Nästan alla oregelbundna former efter «har» hör till -ere-gruppen.",
             "answer": true,
             "explain": "Det är i -ere-verben oregelbundenheten sitter: fatto, detto, preso, messo, scritto, letto, chiuso…",
             "_k": "D3.11_25",
@@ -6828,16 +6918,16 @@
           {
             "type": "tf",
             "tag": "pp-irr",
-            "q": "Participet av \"essere\" är \"essuto\".",
+            "q": "Formen av \"essere\" efter «är» (sono ___) är \"essuto\".",
             "answer": false,
-            "explain": "Det är \"stato\" — samma som stare.",
+            "explain": "Det är \"stato\" — samma som för stare: sono stato.",
             "_k": "D3.11_26",
             "statKey": "D3.11::pp-irr"
           },
           {
             "type": "match",
             "tag": "pp-reg",
-            "instr": "Para ihop infinitiv → regelbundet particip.",
+            "instr": "Para ihop grundformen med formen efter «har» – regelbundna.",
             "pairs": [
               ["parlare", "parlato"],
               ["credere", "creduto"],
@@ -6851,7 +6941,7 @@
           {
             "type": "match",
             "tag": "pp-irr",
-            "instr": "Para ihop infinitiv → oregelbundet particip, omgång 1.",
+            "instr": "Para ihop grundformen med formen efter «har» – oregelbundna, omgång 1.",
             "pairs": [
               ["fare", "fatto"],
               ["dire", "detto"],
@@ -6866,7 +6956,7 @@
           {
             "type": "match",
             "tag": "pp-irr",
-            "instr": "Para ihop infinitiv → oregelbundet particip, omgång 2.",
+            "instr": "Para ihop grundformen med formen efter «har» – oregelbundna, omgång 2.",
             "pairs": [
               ["aprire", "aperto"],
               ["chiudere", "chiuso"],
@@ -6888,14 +6978,14 @@
           {
             "type": "mc",
             "tag": "pp-bygg",
-            "q": "Hur bildas passato prossimo?",
+            "q": "Hur bildas perfekt (passato prossimo), som i «ho mangiato»?",
             "options": [
-              "avere/essere i presens + particip",
-              "bara particip",
-              "essere + infinitiv",
-              "stare + gerundium"
+              "avere eller essere + formen efter «har» (mangiato)",
+              "bara formen efter «har» (mangiato)",
+              "essere + grundformen (mangiare)",
+              "stare + -ando-formen (mangiando)"
             ],
-            "answer": "avere/essere i presens + particip",
+            "answer": "avere eller essere + formen efter «har» (mangiato)",
             "explain": "Ho mangiato. Sono andato. Exakt som svenskans \"har ätit\".",
             "_k": "D3.12_0",
             "statKey": "D3.12::pp-bygg"
@@ -6904,9 +6994,14 @@
             "type": "mc",
             "tag": "pp-bygg",
             "q": "Vad betyder \"Ho mangiato\"?",
-            "options": ["Jag äter", "Jag har ätit / jag åt", "Jag ska äta", "Jag åt alltid"],
+            "options": [
+              "Jag äter / jag håller på att äta",
+              "Jag har ätit / jag åt",
+              "Jag ska äta / jag tänker äta",
+              "Jag åt alltid / jag brukade äta"
+            ],
             "answer": "Jag har ätit / jag åt",
-            "explain": "Passato prossimo täcker BÅDE svenskans perfekt och preteritum för avslutade händelser.",
+            "explain": "Perfekt (passato prossimo) täcker BÅDE svenskans «har ätit» och «åt» för avslutade händelser.",
             "_k": "D3.12_1",
             "statKey": "D3.12::pp-bygg"
           },
@@ -6925,12 +7020,12 @@
             "tag": "aux",
             "q": "Vilken typ av verb tar **essere**?",
             "options": [
-              "Verb med direkt objekt",
-              "Rörelse- och tillståndsförändringsverb + reflexiva",
-              "Alla -ire-verb",
-              "Alla oregelbundna verb"
+              "Verb som tar ett objekt (äta något, köpa något)",
+              "Verb för förflyttning och förändring (gå, komma, bli) + sig-verb",
+              "Alla verb som slutar på -ire (dormire, finire)",
+              "Alla oregelbundna verb (fare, dire, prendere)"
             ],
-            "answer": "Rörelse- och tillståndsförändringsverb + reflexiva",
+            "answer": "Verb för förflyttning och förändring (gå, komma, bli) + sig-verb",
             "explain": "andare, venire, arrivare, partire, nascere, morire, diventare, restare… plus alla reflexiva.",
             "_k": "D3.12_3",
             "statKey": "D3.12::aux"
@@ -6998,14 +7093,14 @@
           {
             "type": "mc",
             "tag": "accordo",
-            "q": "Vad händer med participet när hjälpverbet är **essere**?",
+            "q": "Vad händer med formen efter hjälpverbet (andato) när hjälpverbet är **essere**?",
             "options": [
-              "Ingenting",
-              "Det böjs efter subjektet (-o/-a/-i/-e)",
-              "Det böjs efter objektet",
-              "Det får alltid -i"
+              "Ingenting, den slutar alltid på -o",
+              "Den böjs efter subjektet (-o/-a/-i/-e)",
+              "Den böjs efter objektet (-o/-a/-i/-e)",
+              "Den får alltid -i i plural, aldrig -e"
             ],
-            "answer": "Det böjs efter subjektet (-o/-a/-i/-e)",
+            "answer": "Den böjs efter subjektet (-o/-a/-i/-e)",
             "explain": "Maria è andatA. I ragazzi sono andatI.",
             "_k": "D3.12_10",
             "statKey": "D3.12::accordo"
@@ -7013,14 +7108,14 @@
           {
             "type": "mc",
             "tag": "accordo",
-            "q": "Vad händer med participet när hjälpverbet är **avere**?",
+            "q": "Vad händer med formen efter hjälpverbet (mangiato) när hjälpverbet är **avere**?",
             "options": [
-              "Det böjs efter subjektet",
-              "Det står oböjt på -o (normalfallet)",
-              "Det böjs efter verbets grupp",
-              "Det får alltid -a"
+              "Den böjs efter subjektet (-o/-a/-i/-e)",
+              "Den står oböjd på -o (normalfallet)",
+              "Den får -a om subjektet är en kvinna",
+              "Den får alltid -i i plural"
             ],
-            "answer": "Det står oböjt på -o (normalfallet)",
+            "answer": "Den står oböjd på -o (normalfallet)",
             "explain": "Maria ha mangiatO. (Undantag finns när ett objektspronomen står före: le ho viste.)",
             "_k": "D3.12_11",
             "statKey": "D3.12::accordo"
@@ -7088,7 +7183,7 @@
           {
             "type": "mc",
             "tag": "riflessivo",
-            "q": "Vilket hjälpverb tar reflexiva verb (mi sono alzato)?",
+            "q": "Vilket hjälpverb tar sig-verb (reflexiva verb, som i «mi sono alzato»)?",
             "options": ["avere", "essere", "stare", "båda fungerar"],
             "answer": "essere",
             "explain": "ALLA reflexiva verb tar essere — utan undantag.",
@@ -7185,8 +7280,8 @@
             "type": "mc",
             "tag": "rifl",
             "q": "Vad betyder **alzarsi**?",
-            "options": ["att lyfta något", "att stiga upp (sig själv)", "att sänka", "att somna"],
-            "answer": "att stiga upp (sig själv)",
+            "options": ["att lyfta något", "att stiga upp", "att sänka", "att somna"],
+            "answer": "att stiga upp",
             "explain": "Slutet -si visar att verbet är reflexivt.",
             "_k": "D3.13_0",
             "statKey": "D3.13::rifl"
@@ -7194,7 +7289,7 @@
           {
             "type": "mc",
             "tag": "rifl",
-            "q": "Vad är den reflexiva pronomenserien?",
+            "q": "Vilka småord används med sig-verb (mi alzo, ti alzi, si alza …)?",
             "options": [
               "mi, ti, si, ci, vi, si",
               "io, tu, lui, noi, voi, loro",
@@ -7202,7 +7297,7 @@
               "mio, tuo, suo, nostro, vostro, loro"
             ],
             "answer": "mi, ti, si, ci, vi, si",
-            "explain": "Samma i alla reflexiva verb.",
+            "explain": "mi, ti, si, ci, vi, si — samma för alla sig-verb.",
             "_k": "D3.13_1",
             "statKey": "D3.13::rifl"
           },
@@ -7212,7 +7307,7 @@
             "q": "\"Io ___ alzo alle sette.\" (Jag stiger upp klockan sju)",
             "options": ["mi", "ti", "si", "ci"],
             "answer": "mi",
-            "explain": "—",
+            "explain": "io → mi: mi alzo = jag stiger upp.",
             "_k": "D3.13_2",
             "statKey": "D3.13::rifl"
           },
@@ -7232,7 +7327,7 @@
             "q": "\"Lei ___ chiama Anna.\" (Hon heter Anna)",
             "options": ["mi", "ti", "si", "ci"],
             "answer": "si",
-            "explain": "—",
+            "explain": "lui/lei → si: si chiama = hon heter.",
             "_k": "D3.13_4",
             "statKey": "D3.13::rifl"
           },
@@ -7242,7 +7337,7 @@
             "q": "\"Noi ___ svegliamo presto.\" (Vi vaknar tidigt)",
             "options": ["mi", "ci", "vi", "si"],
             "answer": "ci",
-            "explain": "—",
+            "explain": "noi → ci: ci svegliamo = vi vaknar.",
             "_k": "D3.13_5",
             "statKey": "D3.13::rifl"
           },
@@ -7287,7 +7382,7 @@
             "q": "Vad betyder **svegliarsi**?",
             "options": ["att somna", "att vakna", "att drömma", "att vila"],
             "answer": "att vakna",
-            "explain": "—",
+            "explain": "sveglia = väckarklocka. svegliarsi = att vakna.",
             "_k": "D3.13_9",
             "statKey": "D3.13::rifl"
           },
@@ -7307,7 +7402,7 @@
             "q": "Vad betyder **vestirsi**?",
             "options": ["att klä av sig", "att klä på sig", "att köpa kläder", "att sy"],
             "answer": "att klä på sig",
-            "explain": "—",
+            "explain": "vestito = klänning, kostym. vestirsi = att klä på sig.",
             "_k": "D3.13_11",
             "statKey": "D3.13::rifl"
           },
@@ -7325,8 +7420,8 @@
             "type": "mc",
             "tag": "rifl",
             "q": "Vad betyder **sentirsi**?",
-            "options": ["att höra", "att känna sig (mående)", "att lyssna", "att tycka"],
-            "answer": "att känna sig (mående)",
+            "options": ["att höra", "att känna sig", "att lyssna", "att tycka"],
+            "answer": "att känna sig",
             "explain": "Mi sento bene = Jag mår bra. Jämför sentire = höra/känna (något).",
             "_k": "D3.13_13",
             "statKey": "D3.13::rifl"
@@ -7377,7 +7472,7 @@
             "q": "\"Noi ___ divertiti.\" (Vi hade roligt)",
             "options": ["ci siamo", "ci abbiamo", "siamo ci", "abbiamo ci"],
             "answer": "ci siamo",
-            "explain": "—",
+            "explain": "noi → ci, och sig-verb tar essere: ci siamo divertiti.",
             "_k": "D3.13_18",
             "statKey": "D3.13::rifl-pass"
           },
@@ -7468,14 +7563,14 @@
           {
             "type": "mc",
             "tag": "imp-form",
-            "q": "Vilken vokal skiljer de tre grupperna åt i imperfetto?",
+            "q": "Vilken vokal skiljer de tre grupperna åt i imperfekt (imperfetto)?",
             "options": [
-              "Vokalen från infinitiven: a / e / i",
-              "Ingen, alla är lika",
-              "Alltid a",
-              "Alltid e"
+              "Vokalen från grundformen: a / e / i",
+              "Ingen – alla grupper får -avo",
+              "Alltid a, för alla grupper",
+              "Alltid e, för alla grupper"
             ],
-            "answer": "Vokalen från infinitiven: a / e / i",
+            "answer": "Vokalen från grundformen: a / e / i",
             "explain": "parl-A-vo, legg-E-vo, dorm-I-vo. Sedan är ändelserna identiska: -vo, -vi, -va, -vamo, -vate, -vano.",
             "_k": "D3.14_3",
             "statKey": "D3.14::imp-form"
@@ -7583,12 +7678,12 @@
           {
             "type": "mc",
             "tag": "imp-uso",
-            "q": "Vad används imperfetto till?",
+            "q": "Vad används imperfekt (imperfetto) till?",
             "options": [
-              "Avslutade enskilda händelser",
+              "Avslutade enskilda händelser i dåtid",
               "Bakgrund, vanor och pågående tillstånd i dåtid",
-              "Framtid",
-              "Befallningar"
+              "Saker som ska hända i framtiden",
+              "Befallningar och uppmaningar"
             ],
             "answer": "Bakgrund, vanor och pågående tillstånd i dåtid",
             "explain": "\"Brukade göra\", \"höll på att göra\", \"var…\".",
@@ -7693,8 +7788,8 @@
             "type": "mc",
             "tag": "aspetto",
             "q": "Vilket tempus för en AVSLUTAD, enskild händelse?",
-            "options": ["imperfetto", "passato prossimo"],
-            "answer": "passato prossimo",
+            "options": ["imperfekt (imperfetto)", "perfekt (passato prossimo)"],
+            "answer": "perfekt (passato prossimo)",
             "explain": "Ieri ho mangiato una pizza. Något som hände, en gång, klart.",
             "_k": "D3.15_0",
             "statKey": "D3.15::aspetto"
@@ -7703,8 +7798,8 @@
             "type": "mc",
             "tag": "aspetto",
             "q": "Vilket tempus för en VANA i dåtid (\"brukade\")?",
-            "options": ["imperfetto", "passato prossimo"],
-            "answer": "imperfetto",
+            "options": ["imperfekt (imperfetto)", "perfekt (passato prossimo)"],
+            "answer": "imperfekt (imperfetto)",
             "explain": "Da bambino mangiavo sempre la pizza.",
             "_k": "D3.15_1",
             "statKey": "D3.15::aspetto"
@@ -7713,8 +7808,8 @@
             "type": "mc",
             "tag": "aspetto",
             "q": "Vilket tempus för BAKGRUND (väder, känslor, tid, ålder)?",
-            "options": ["imperfetto", "passato prossimo"],
-            "answer": "imperfetto",
+            "options": ["imperfekt (imperfetto)", "perfekt (passato prossimo)"],
+            "answer": "imperfekt (imperfetto)",
             "explain": "Era tardi, pioveva, ero stanco…",
             "_k": "D3.15_2",
             "statKey": "D3.15::aspetto"
@@ -7804,10 +7899,10 @@
             "tag": "aspetto",
             "q": "Vad är skillnaden mellan \"sapevo\" och \"ho saputo\"?",
             "options": [
-              "Ingen skillnad",
+              "Ingen skillnad – båda betyder «jag visste»",
               "\"sapevo\" = jag visste (tillstånd); \"ho saputo\" = jag fick veta (händelse)",
-              "\"ho saputo\" är fel",
-              "\"sapevo\" är framtid"
+              "\"sapevo\" = jag fick veta (händelse); \"ho saputo\" = jag visste (tillstånd)",
+              "\"ho saputo\" är fel – det heter alltid sapevo"
             ],
             "answer": "\"sapevo\" = jag visste (tillstånd); \"ho saputo\" = jag fick veta (händelse)",
             "explain": "Vissa verb byter betydelse med aspekten. Samma sak: conoscevo (kände till) vs ho conosciuto (lärde känna).",
@@ -7819,12 +7914,12 @@
             "tag": "aspetto",
             "q": "Vad betyder \"Ho conosciuto Maria ieri\"?",
             "options": [
-              "Jag kände Maria igår",
-              "Jag träffade/lärde känna Maria igår",
-              "Jag visste om Maria",
-              "Jag hälsade på Maria"
+              "Jag kände Maria igår (sedan länge)",
+              "Jag lärde känna Maria igår",
+              "Jag visste om Maria igår",
+              "Jag hälsade på hos Maria igår"
             ],
-            "answer": "Jag träffade/lärde känna Maria igår",
+            "answer": "Jag lärde känna Maria igår",
             "explain": "Passato prossimo av conoscere = ögonblicket man lärde känna någon.",
             "_k": "D3.15_12",
             "statKey": "D3.15::aspetto"
@@ -7886,10 +7981,10 @@
             "tag": "aspetto",
             "instr": "Para ihop användningen med rätt tempus.",
             "pairs": [
-              ["avslutad enskild händelse", "passato prossimo"],
-              ["vana i dåtid", "imperfetto"],
-              ["pågående när något avbröt", "imperfetto (avbrottet i passato prossimo)"],
-              ["klockslag, ålder, väder", "alltid imperfetto"]
+              ["avslutad enskild händelse", "perfekt (passato prossimo)"],
+              ["vana i dåtid", "imperfekt"],
+              ["pågående när något avbröt", "imperfekt (avbrottet i perfekt (passato prossimo))"],
+              ["klockslag, ålder, väder", "nästan alltid imperfekt"]
             ],
             "_k": "D3.15_18",
             "statKey": "D3.15::aspetto"
@@ -7899,10 +7994,10 @@
             "tag": "aspetto",
             "instr": "Para ihop signalordet med tempuset det drar mot.",
             "pairs": [
-              ["ieri", "passato prossimo"],
-              ["di solito", "imperfetto"],
-              ["mentre", "imperfetto (pågående)"],
-              ["due volte", "passato prossimo (räknat)"]
+              ["ieri", "perfekt"],
+              ["di solito", "imperfekt"],
+              ["mentre", "imperfekt (pågående)"],
+              ["due volte", "perfekt (räknat)"]
             ],
             "_k": "D3.15_19",
             "statKey": "D3.15::aspetto"
@@ -7990,7 +8085,7 @@
             "q": "Vad är futurum av **fare** (io)?",
             "options": ["farò", "facerò", "ferò", "facevo"],
             "answer": "farò",
-            "explain": "—",
+            "explain": "Kort stam: farò, farai, farà …",
             "_k": "D3.16_7",
             "statKey": "D3.16::fut"
           },
@@ -8017,7 +8112,7 @@
           {
             "type": "mc",
             "tag": "fut",
-            "q": "\"Noi ___ domani.\" (Vi ses/åker imorgon — partire)",
+            "q": "\"Noi ___ domani.\" (Vi åker iväg imorgon — partire)",
             "options": ["partiremo", "parteremo", "partiamo", "partivamo"],
             "answer": "partiremo",
             "explain": "1:a person plural → -remo.",
@@ -8038,13 +8133,8 @@
             "type": "mc",
             "tag": "fut",
             "q": "Vad betyder \"Sarà vero?\"",
-            "options": [
-              "Var det sant?",
-              "Kan det vara sant? / Månne det är sant?",
-              "Det blir sant",
-              "Det var sant"
-            ],
-            "answer": "Kan det vara sant? / Månne det är sant?",
+            "options": ["Var det sant?", "Kan det vara sant?", "Det blir sant.", "Det var sant."],
+            "answer": "Kan det vara sant?",
             "explain": "Futurum används också för ANTAGANDEN om nuet: \"Saranno le otto\" = Klockan är väl åtta.",
             "_k": "D3.16_12",
             "statKey": "D3.16::fut"
@@ -8135,7 +8225,7 @@
             "q": "Vad betyder **potrei**?",
             "options": ["jag kan", "jag skulle kunna", "jag kunde", "jag har kunnat"],
             "answer": "jag skulle kunna",
-            "explain": "—",
+            "explain": "potere → potrei. «Potrei aiutarti» = jag skulle kunna hjälpa dig.",
             "_k": "D3.17_1",
             "statKey": "D3.17::cond"
           },
@@ -8145,7 +8235,7 @@
             "q": "Vad betyder **dovrei**?",
             "options": ["jag måste", "jag borde", "jag var tvungen", "jag har måst"],
             "answer": "jag borde",
-            "explain": "—",
+            "explain": "dovere → dovrei = jag borde. «Dovrei studiare» = jag borde plugga.",
             "_k": "D3.17_2",
             "statKey": "D3.17::cond"
           },
@@ -8153,21 +8243,16 @@
             "type": "mc",
             "tag": "cond",
             "q": "Vad betyder **mi piacerebbe**?",
-            "options": [
-              "jag gillar",
-              "jag skulle vilja / det vore trevligt",
-              "jag gillade",
-              "jag har gillat"
-            ],
-            "answer": "jag skulle vilja / det vore trevligt",
-            "explain": "Mi piacerebbe andare in Italia.",
+            "options": ["jag gillar", "jag skulle gilla", "jag gillade", "jag har gillat"],
+            "answer": "jag skulle gilla",
+            "explain": "= jag skulle vilja / det vore trevligt. Mi piacerebbe andare in Italia.",
             "_k": "D3.17_3",
             "statKey": "D3.17::cond"
           },
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vilka är condizionale-ändelserna?",
+            "q": "Vilka är ändelserna för «skulle»-formen (condizionale)?",
             "options": [
               "-rei, -resti, -rebbe, -remmo, -reste, -rebbero",
               "-rò, -rai, -rà, -remo, -rete, -ranno",
@@ -8182,7 +8267,7 @@
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vad är condizionale av **essere** (io)?",
+            "q": "Hur säger man «jag skulle vara» (**essere**)?",
             "options": ["sarei", "sarò", "ero", "starei"],
             "answer": "sarei",
             "explain": "Stammen sar- + ändelsen -ei.",
@@ -8192,17 +8277,17 @@
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vad är condizionale av **avere** (io)?",
+            "q": "Hur säger man «jag skulle ha» (**avere**)?",
             "options": ["avrei", "avrò", "avevo", "abbia"],
             "answer": "avrei",
-            "explain": "—",
+            "explain": "Samma stam som futurum (avrò): avrei = jag skulle ha.",
             "_k": "D3.17_6",
             "statKey": "D3.17::cond"
           },
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vad är condizionale av **parlare** (io)?",
+            "q": "Hur säger man «jag skulle tala» (**parlare**)?",
             "options": ["parlerei", "parlerò", "parlavo", "parlassi"],
             "answer": "parlerei",
             "explain": "Samma a→e-byte som i futurum.",
@@ -8254,12 +8339,12 @@
             "tag": "cond",
             "q": "Vad är skillnaden mellan \"potremo\" och \"potremmo\"?",
             "options": [
-              "Ingen",
-              "potremo = vi kommer att kunna (futurum); potremmo = vi skulle kunna (condizionale)",
-              "Bara stavning",
-              "potremmo är fel"
+              "Ingen – det är samma ord",
+              "potremo = vi kommer att kunna; potremmo = vi skulle kunna",
+              "potremo = vi skulle kunna; potremmo = vi kommer att kunna",
+              "potremmo är bara en felstavning"
             ],
-            "answer": "potremo = vi kommer att kunna (futurum); potremmo = vi skulle kunna (condizionale)",
+            "answer": "potremo = vi kommer att kunna; potremmo = vi skulle kunna",
             "explain": "Ett enda m avgör. Ett av språkets mest lömska par.",
             "_k": "D3.17_12",
             "statKey": "D3.17::cond"
@@ -8267,14 +8352,14 @@
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vad används condizionale till förutom artighet?",
+            "q": "Vad används «skulle»-formen (condizionale) till förutom artighet?",
             "options": [
-              "Befallningar",
-              "Villkor och hypoteser (\"skulle\")",
-              "Vanor i dåtid",
-              "Pågående handling"
+              "Befallningar (\"gör det!\")",
+              "Villkor och gissningar (\"skulle\")",
+              "Vanor i dåtid (\"brukade\")",
+              "Pågående handling (\"håller på\")"
             ],
-            "answer": "Villkor och hypoteser (\"skulle\")",
+            "answer": "Villkor och gissningar (\"skulle\")",
             "explain": "Sarebbe bello = Det vore fint.",
             "_k": "D3.17_13",
             "statKey": "D3.17::cond"
@@ -8335,16 +8420,21 @@
             "type": "mc",
             "tag": "ger",
             "q": "Vad betyder \"Sto mangiando\"?",
-            "options": ["Jag äter (just nu)", "Jag har ätit", "Jag ska äta", "Jag brukar äta"],
+            "options": [
+              "Jag äter (just nu)",
+              "Jag har ätit (nyss)",
+              "Jag ska äta (snart)",
+              "Jag brukar äta (ofta)"
+            ],
             "answer": "Jag äter (just nu)",
-            "explain": "stare + gerundium = pågår i detta ögonblick.",
+            "explain": "stare + -ando/-endo-formen = det pågår i detta ögonblick.",
             "_k": "D3.18_0",
             "statKey": "D3.18::ger"
           },
           {
             "type": "mc",
             "tag": "ger",
-            "q": "Hur bildas gerundium av **-are**-verb?",
+            "q": "Vilken ändelse får **-are**-verb efter «sto» (sto ___ = jag håller på att …)?",
             "options": ["-ando", "-endo", "-ato", "-ente"],
             "answer": "-ando",
             "explain": "parlare → parlando.",
@@ -8354,7 +8444,7 @@
           {
             "type": "mc",
             "tag": "ger",
-            "q": "Hur bildas gerundium av **-ere** och **-ire**-verb?",
+            "q": "Vilken ändelse får **-ere**- och **-ire**-verb efter «sto»?",
             "options": ["-ando", "-endo", "-uto", "-ito"],
             "answer": "-endo",
             "explain": "leggere → leggendo, dormire → dormendo. Bara TVÅ ändelser totalt.",
@@ -8364,7 +8454,7 @@
           {
             "type": "mc",
             "tag": "ger",
-            "q": "Vad är gerundium av **fare**?",
+            "q": "Vilken form av **fare** står efter «sto» (jag håller på att göra)?",
             "options": ["facendo", "fando", "fendo", "fatto"],
             "answer": "facendo",
             "explain": "Stammen fac- igen — samma som i imperfetto.",
@@ -8374,7 +8464,7 @@
           {
             "type": "mc",
             "tag": "ger",
-            "q": "Vad är gerundium av **dire**?",
+            "q": "Vilken form av **dire** står efter «sto» (jag håller på att säga)?",
             "options": ["dicendo", "dindo", "dirando", "detto"],
             "answer": "dicendo",
             "explain": "Stammen dic-.",
@@ -8384,7 +8474,7 @@
           {
             "type": "mc",
             "tag": "ger",
-            "q": "Vad är gerundium av **bere**?",
+            "q": "Vilken form av **bere** står efter «sto» (jag håller på att dricka)?",
             "options": ["bevendo", "berendo", "bendo", "bevuto"],
             "answer": "bevendo",
             "explain": "Stammen bev-.",
@@ -8407,7 +8497,7 @@
             "q": "\"___ leggendo un libro.\" (Hon läser en bok just nu)",
             "options": ["Sta", "È", "Ha", "Va"],
             "answer": "Sta",
-            "explain": "—",
+            "explain": "lei → sta: sta leggendo = hon håller på att läsa.",
             "_k": "D3.18_7",
             "statKey": "D3.18::ger"
           },
@@ -8417,7 +8507,7 @@
             "q": "\"___ studiando per l'esame.\" (Vi pluggar inför provet)",
             "options": ["Stiamo", "Siamo", "Abbiamo", "Andiamo"],
             "answer": "Stiamo",
-            "explain": "—",
+            "explain": "noi → stiamo: stiamo studiando = vi håller på att plugga.",
             "_k": "D3.18_8",
             "statKey": "D3.18::ger"
           },
@@ -8427,12 +8517,12 @@
             "q": "Vad betyder \"Stavo dormendo\"?",
             "options": [
               "Jag sov (höll på att sova)",
-              "Jag har sovit",
-              "Jag ska sova",
-              "Jag brukade sova"
+              "Jag har sovit (är utvilad)",
+              "Jag ska sova (snart)",
+              "Jag brukade sova (förr)"
             ],
             "answer": "Jag sov (höll på att sova)",
-            "explain": "stare i imperfetto + gerundium = pågick i dåtid.",
+            "explain": "stare i imperfekt + -endo = det pågick i dåtid.",
             "_k": "D3.18_9",
             "statKey": "D3.18::ger"
           },
@@ -8441,13 +8531,13 @@
             "tag": "ger",
             "q": "Vad betyder \"sto per uscire\"?",
             "options": [
-              "Jag går ut nu",
-              "Jag är på väg att gå ut (strax)",
+              "Jag är redan ute",
+              "Jag ska strax gå ut",
               "Jag brukar gå ut",
               "Jag gick ut"
             ],
-            "answer": "Jag är på väg att gå ut (strax)",
-            "explain": "stare per + INFINITIV = omedelbar framtid. Inte samma som gerundium!",
+            "answer": "Jag ska strax gå ut",
+            "explain": "stare per + grundform = något ska hända strax. Inte samma som sto + -ando!",
             "_k": "D3.18_10",
             "statKey": "D3.18::ger"
           },
@@ -8456,20 +8546,20 @@
             "tag": "ger",
             "q": "Vilken är skillnaden mellan \"mangio\" och \"sto mangiando\"?",
             "options": [
-              "Ingen alls",
-              "\"mangio\" är allmänt/vanemässigt; \"sto mangiando\" betonar att det pågår NU",
-              "\"sto mangiando\" är dåtid",
-              "\"mangio\" är artigare"
+              "Ingen skillnad alls – de är utbytbara",
+              "\"mangio\" är allmänt; \"sto mangiando\" betonar att det pågår NU",
+              "\"mangio\" pågår NU; \"sto mangiando\" är allmänt",
+              "\"sto mangiando\" är dåtid, \"mangio\" är nutid"
             ],
-            "answer": "\"mangio\" är allmänt/vanemässigt; \"sto mangiando\" betonar att det pågår NU",
-            "explain": "Italienskan kan alltid använda presens — gerundium används bara när man vill markera pågåendet.",
+            "answer": "\"mangio\" är allmänt; \"sto mangiando\" betonar att det pågår NU",
+            "explain": "Italienskan kan alltid använda presens — sto + -ando används bara när man vill markera att det pågår.",
             "_k": "D3.18_11",
             "statKey": "D3.18::ger"
           },
           {
             "type": "tf",
             "tag": "ger",
-            "q": "Gerundium har bara två ändelser: -ando och -endo.",
+            "q": "Formen efter «sto» har bara två ändelser: -ando och -endo.",
             "answer": true,
             "explain": "Det gör den till en av språkets enklaste former.",
             "_k": "D3.18_12",
@@ -8487,7 +8577,7 @@
           {
             "type": "tf",
             "tag": "ger",
-            "q": "Till skillnad från engelskan används inte gerundium för framtid (\"I'm going tomorrow\").",
+            "q": "Till skillnad från engelskan används inte sto + -ando för framtid (\"I'm going tomorrow\").",
             "answer": true,
             "explain": "\"Domani sto andando\" är fel. Säg \"Domani vado\" eller \"Domani andrò\".",
             "_k": "D3.18_14",
@@ -8496,7 +8586,7 @@
           {
             "type": "match",
             "tag": "ger",
-            "instr": "Para ihop infinitiv → gerundium.",
+            "instr": "Para ihop grundformen med formen efter «sto».",
             "pairs": [
               ["parlare", "parlando"],
               ["leggere", "leggendo"],
@@ -8532,9 +8622,14 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vilket tempus är **parlavo**?",
-            "options": ["presens", "imperfetto", "futurum", "condizionale"],
-            "answer": "imperfetto",
-            "explain": "-vo = imperfetto.",
+            "options": [
+              "presens",
+              "imperfekt (imperfetto)",
+              "futurum",
+              "konditionalis (condizionale)"
+            ],
+            "answer": "imperfekt (imperfetto)",
+            "explain": "-vo = imperfekt: «jag talade / brukade tala».",
             "_k": "D3.19_0",
             "statKey": "D3.19::leggi"
           },
@@ -8542,9 +8637,14 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vilket tempus är **parlerò**?",
-            "options": ["presens", "imperfetto", "futurum", "condizionale"],
+            "options": [
+              "presens",
+              "imperfekt (imperfetto)",
+              "futurum",
+              "konditionalis (condizionale)"
+            ],
             "answer": "futurum",
-            "explain": "-rò = futurum.",
+            "explain": "-rò = futurum: «jag ska tala».",
             "_k": "D3.19_1",
             "statKey": "D3.19::leggi"
           },
@@ -8552,9 +8652,14 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vilket tempus är **parlerei**?",
-            "options": ["presens", "imperfetto", "futurum", "condizionale"],
-            "answer": "condizionale",
-            "explain": "-rei = condizionale.",
+            "options": [
+              "presens",
+              "imperfekt (imperfetto)",
+              "futurum",
+              "konditionalis (condizionale)"
+            ],
+            "answer": "konditionalis (condizionale)",
+            "explain": "-rei = konditionalis: «jag skulle tala».",
             "_k": "D3.19_2",
             "statKey": "D3.19::leggi"
           },
@@ -8562,9 +8667,14 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vilket tempus är **ho parlato**?",
-            "options": ["presens", "passato prossimo", "futurum", "imperfetto"],
-            "answer": "passato prossimo",
-            "explain": "hjälpverb + particip.",
+            "options": [
+              "presens",
+              "perfekt (passato prossimo)",
+              "futurum",
+              "imperfekt (imperfetto)"
+            ],
+            "answer": "perfekt (passato prossimo)",
+            "explain": "hjälpverb + formen efter «har» = perfekt: «jag har talat».",
             "_k": "D3.19_3",
             "statKey": "D3.19::leggi"
           },
@@ -8573,13 +8683,13 @@
             "tag": "leggi",
             "q": "Vilket tempus är **sto parlando**?",
             "options": [
-              "pågående presens (stare + gerundium)",
-              "passato prossimo",
+              "pågående form (stare + -ando)",
+              "perfekt (passato prossimo)",
               "futurum",
-              "imperfetto"
+              "imperfekt (imperfetto)"
             ],
-            "answer": "pågående presens (stare + gerundium)",
-            "explain": "—",
+            "answer": "pågående form (stare + -ando)",
+            "explain": "sto + parlando = «jag håller på att tala».",
             "_k": "D3.19_4",
             "statKey": "D3.19::leggi"
           },
@@ -8587,9 +8697,9 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vem och när: **eravamo**?",
-            "options": ["vi var (imperfetto)", "vi är", "vi kommer att vara", "de var"],
-            "answer": "vi var (imperfetto)",
-            "explain": "-vamo = noi, imperfetto.",
+            "options": ["vi var", "vi är", "vi kommer att vara", "de var"],
+            "answer": "vi var",
+            "explain": "-vamo = vi, imperfekt (dåtid).",
             "_k": "D3.19_5",
             "statKey": "D3.19::leggi"
           },
@@ -8617,9 +8727,9 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vem och när: **dormivano**?",
-            "options": ["de sov (imperfetto)", "de sover", "de har sovit", "de kommer att sova"],
-            "answer": "de sov (imperfetto)",
-            "explain": "-ivano = loro, imperfetto.",
+            "options": ["de sov", "de sover", "de har sovit", "de kommer att sova"],
+            "answer": "de sov",
+            "explain": "-ivano = de, imperfekt (dåtid).",
             "_k": "D3.19_8",
             "statKey": "D3.19::leggi"
           },
@@ -8627,9 +8737,9 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vem och när: **siamo andati**?",
-            "options": ["vi har gått/åkt", "vi går", "vi kommer att gå", "vi gick alltid"],
-            "answer": "vi har gått/åkt",
-            "explain": "essere + particip på -i → vi (maskulint/blandat).",
+            "options": ["vi har åkt", "vi åker", "vi kommer att åka", "vi brukade åka"],
+            "answer": "vi har åkt",
+            "explain": "siamo + andati = vi har åkt. -i på slutet visar att det är flera (män eller en blandad grupp).",
             "_k": "D3.19_9",
             "statKey": "D3.19::leggi"
           },
@@ -8637,9 +8747,9 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vad avslöjar ett **-mmo** i slutet?",
-            "options": ["futurum, noi", "condizionale, noi", "imperfetto, loro", "presens, voi"],
-            "answer": "condizionale, noi",
-            "explain": "Dubbelt m: potremmo, vorremmo, saremmo. Enkelt m (-remo) = futurum.",
+            "options": ["futurum, vi", "konditionalis, vi", "imperfekt, de", "presens, ni"],
+            "answer": "konditionalis, vi",
+            "explain": "Dubbelt m: potremmo, vorremmo = vi skulle … Enkelt m (-remo) = futurum: vi ska …",
             "_k": "D3.19_10",
             "statKey": "D3.19::leggi"
           },
@@ -8648,13 +8758,13 @@
             "tag": "leggi",
             "q": "Vad avslöjar ett **-ebbe** i slutet?",
             "options": [
-              "condizionale, 3:e person singular",
-              "futurum, 3:e person",
-              "imperfetto",
-              "particip"
+              "konditionalis, han/hon",
+              "futurum, han/hon",
+              "imperfekt, han/hon",
+              "perfekt, han/hon"
             ],
-            "answer": "condizionale, 3:e person singular",
-            "explain": "sarebbe, potrebbe, vorrebbe.",
+            "answer": "konditionalis, han/hon",
+            "explain": "sarebbe, potrebbe, vorrebbe = han/hon skulle …",
             "_k": "D3.19_11",
             "statKey": "D3.19::leggi"
           },
@@ -8662,9 +8772,14 @@
             "type": "mc",
             "tag": "leggi",
             "q": "Vad avslöjar ett **-ando/-endo** i slutet?",
-            "options": ["gerundium (pågående)", "particip (avslutat)", "futurum", "imperfetto"],
-            "answer": "gerundium (pågående)",
-            "explain": "—",
+            "options": [
+              "-ando-formen: håller på att …",
+              "formen efter «har»: har gjort …",
+              "futurum: ska göra …",
+              "imperfekt: brukade göra …"
+            ],
+            "answer": "-ando-formen: håller på att …",
+            "explain": "parlando, leggendo. Används efter stare: sto parlando = jag håller på att tala.",
             "_k": "D3.19_12",
             "statKey": "D3.19::leggi"
           },
@@ -8673,13 +8788,13 @@
             "tag": "leggi",
             "q": "Vad avslöjar ett **-ato/-uto/-ito** i slutet?",
             "options": [
-              "gerundium",
-              "particip (används i passato prossimo)",
-              "futurum",
-              "imperfetto"
+              "-ando-formen: håller på att …",
+              "formen efter «har»: har gjort …",
+              "futurum: ska göra …",
+              "imperfekt: brukade göra …"
             ],
-            "answer": "particip (används i passato prossimo)",
-            "explain": "—",
+            "answer": "formen efter «har»: har gjort …",
+            "explain": "parlato, creduto, dormito: ho parlato = jag har talat.",
             "_k": "D3.19_13",
             "statKey": "D3.19::leggi"
           },
@@ -8687,9 +8802,14 @@
             "type": "mc",
             "tag": "leggi",
             "q": "\"Quando ero piccolo, andavo sempre al mare.\" — hur många tempus används?",
-            "options": ["Ett (imperfetto, två gånger)", "Två", "Tre", "Inget"],
-            "answer": "Ett (imperfetto, två gånger)",
-            "explain": "ero + andavo. Ren bakgrund och vana.",
+            "options": [
+              "Ett (imperfekt, två gånger)",
+              "Två (imperfekt + perfekt)",
+              "Tre (presens, imperfekt, perfekt)",
+              "Inget (bara grundformer)"
+            ],
+            "answer": "Ett (imperfekt, två gånger)",
+            "explain": "ero + andavo: båda imperfekt. Ren bakgrund och vana.",
             "_k": "D3.19_14",
             "statKey": "D3.19::leggi"
           },
@@ -8698,13 +8818,13 @@
             "tag": "leggi",
             "q": "\"Mentre leggevo, è arrivata Maria.\" — vilket tempus har VAR handling?",
             "options": [
-              "leggevo = imperfetto, è arrivata = passato prossimo",
-              "båda imperfetto",
-              "båda passato prossimo",
-              "leggevo = futurum"
+              "leggevo = imperfekt, è arrivata = perfekt",
+              "leggevo = perfekt, è arrivata = imperfekt",
+              "båda imperfekt (två bakgrunder)",
+              "båda perfekt (två händelser)"
             ],
-            "answer": "leggevo = imperfetto, è arrivata = passato prossimo",
-            "explain": "Bakgrund + avbrott. Det klassiska mönstret.",
+            "answer": "leggevo = imperfekt, è arrivata = perfekt",
+            "explain": "Bakgrund (imperfekt) + avbrott (perfekt). Det klassiska mönstret.",
             "_k": "D3.19_15",
             "statKey": "D3.19::leggi"
           },
@@ -8722,11 +8842,11 @@
             "tag": "leggi",
             "instr": "Para ihop ändelsen med tempuset.",
             "pairs": [
-              ["-vo / -va / -vano", "imperfetto"],
-              ["-rò / -rà / -ranno", "futurum"],
-              ["-rei / -rebbe", "condizionale"],
-              ["-ando / -endo", "gerundium"],
-              ["-ato / -uto / -ito", "particip"]
+              ["-vo / -va / -vano", "imperfekt (brukade, höll på)"],
+              ["-rò / -rà / -ranno", "futurum (ska)"],
+              ["-rei / -rebbe", "konditionalis (skulle)"],
+              ["-ando / -endo", "håller på att (efter stare)"],
+              ["-ato / -uto / -ito", "formen efter «har»"]
             ],
             "_k": "D3.19_17",
             "statKey": "D3.19::leggi"
@@ -8740,7 +8860,7 @@
               ["sarò", "jag kommer att vara"],
               ["sarei", "jag skulle vara"],
               ["sono stato", "jag har varit"],
-              ["sto essendo", "jag håller på att vara"]
+              ["sarebbe", "det skulle vara"]
             ],
             "_k": "D3.19_18",
             "statKey": "D3.19::leggi"
@@ -8784,7 +8904,7 @@
             "type": "mc",
             "tag": "v",
             "q": "Vad betyder <b>andare</b>?",
-            "options": ["komma", "gå / åka", "ge", "ta"],
+            "options": ["komma / anlända", "gå / åka", "ge / skänka", "ta / hämta"],
             "answer": "gå / åka",
             "explain": "andare = gå/åka.",
             "kind": "Flerval",
@@ -8828,7 +8948,7 @@
             "type": "mc",
             "tag": "v",
             "q": "Vad betyder <b>sapere</b>?",
-            "options": ["veta / kunna", "vilja", "måste", "ge"],
+            "options": ["veta / kunna", "vilja / önska", "måste / behöva", "ge / skänka"],
             "answer": "veta / kunna",
             "explain": "sapere = veta / kunna (ha kunskap).",
             "kind": "Flerval",
@@ -8971,7 +9091,7 @@
             "type": "mc",
             "tag": "v",
             "q": "Vad betyder <b>sentire</b>?",
-            "options": ["se", "höra / känna", "säga", "veta"],
+            "options": ["se / titta", "höra / känna", "säga / berätta", "veta / kunna"],
             "answer": "höra / känna",
             "explain": "sentire = höra/känna.",
             "kind": "Flerval",
@@ -8993,7 +9113,7 @@
             "type": "mc",
             "tag": "v",
             "q": "Vad betyder <b>cercare</b>?",
-            "options": ["hitta", "leta / söka", "fråga", "välja"],
+            "options": ["hitta / finna", "leta / söka", "fråga / undra", "välja / plocka"],
             "answer": "leta / söka",
             "explain": "cercare = leta/söka.",
             "kind": "Flerval",
@@ -9004,7 +9124,7 @@
             "type": "mc",
             "tag": "v",
             "q": "Vad betyder <b>chiedere</b>?",
-            "options": ["svara", "fråga / be om", "säga", "ropa"],
+            "options": ["svara / besvara", "fråga / be om", "säga / berätta", "ropa / skrika"],
             "answer": "fråga / be om",
             "explain": "chiedere = fråga/be om.",
             "kind": "Flerval",
@@ -9015,7 +9135,7 @@
             "type": "mc",
             "tag": "v",
             "q": "Vad betyder <b>portare</b>?",
-            "options": ["ta", "bära / ta med", "ge", "skicka"],
+            "options": ["ta / gripa", "bära / ta med", "ge / skänka", "skicka / posta"],
             "answer": "bära / ta med",
             "explain": "portare = bära/ta med.",
             "kind": "Flerval",
@@ -9158,9 +9278,9 @@
             "type": "mc",
             "tag": "p",
             "q": "Vad betyder <b>bambino</b>?",
-            "options": ["pojke", "barn (litet)", "bror", "vän"],
-            "answer": "barn (litet)",
-            "explain": "bambino = (litet) barn.",
+            "options": ["farfar", "barn", "bror", "vän"],
+            "answer": "barn",
+            "explain": "bambino = (litet) barn, bambina = liten flicka.",
             "kind": "Flerval",
             "_k": "D4.3_2",
             "statKey": "D4.3::p"
@@ -9202,8 +9322,8 @@
             "type": "mc",
             "tag": "p",
             "q": "Vad betyder <b>moglie</b>?",
-            "options": ["make", "fru / hustru", "mor", "flickvän"],
-            "answer": "fru / hustru",
+            "options": ["make", "fru", "mor", "flickvän"],
+            "answer": "fru",
             "explain": "moglie = fru.",
             "kind": "Flerval",
             "_k": "D4.3_6",
@@ -9631,7 +9751,7 @@
             "type": "mc",
             "tag": "t",
             "q": "Vad betyder <b>tempo</b>?",
-            "options": ["tid / väder", "timme", "gång", "sent"],
+            "options": ["tid / väder", "timme / klocka", "gång / tillfälle", "sent / dags"],
             "answer": "tid / väder",
             "explain": "tempo = tid / väder.",
             "kind": "Flerval",
@@ -9697,7 +9817,7 @@
             "type": "mc",
             "tag": "l",
             "q": "Vad betyder <b>casa</b>?",
-            "options": ["stad", "hus / hem", "rum", "gata"],
+            "options": ["stad / ort", "hus / hem", "rum / kammare", "gata / väg"],
             "answer": "hus / hem",
             "explain": "casa = hus/hem.",
             "kind": "Flerval",
@@ -9719,7 +9839,7 @@
             "type": "mc",
             "tag": "l",
             "q": "Vad betyder <b>paese</b>?",
-            "options": ["stad", "land / by", "värld", "plats"],
+            "options": ["värld / jord", "land / by", "plats / ställe", "gata / väg"],
             "answer": "land / by",
             "explain": "paese = land / by.",
             "kind": "Flerval",
@@ -9741,7 +9861,7 @@
             "type": "mc",
             "tag": "l",
             "q": "Vad betyder <b>strada</b>?",
-            "options": ["hus", "gata / väg", "torg", "plats"],
+            "options": ["hus / byggnad", "gata / väg", "torg / piazza", "plats / ställe"],
             "answer": "gata / väg",
             "explain": "strada = gata/väg.",
             "kind": "Flerval",
@@ -9785,7 +9905,7 @@
             "type": "mc",
             "tag": "l",
             "q": "Vad betyder <b>fuori</b>?",
-            "options": ["inne", "ute / utanför", "nära", "bakom"],
+            "options": ["inne / inuti", "ute / utanför", "nära / intill", "bakom / efter"],
             "answer": "ute / utanför",
             "explain": "fuori = ute/utanför.",
             "kind": "Flerval",
@@ -9895,8 +10015,8 @@
             "type": "mc",
             "tag": "s",
             "q": "Vad betyder <b>macchina</b>?",
-            "options": ["cykel", "bil / maskin", "väg", "motor"],
-            "answer": "bil / maskin",
+            "options": ["cykel", "bil", "väg", "motor"],
+            "answer": "bil",
             "explain": "macchina = bil/maskin.",
             "kind": "Flerval",
             "_k": "D4.7_1",
@@ -9917,8 +10037,8 @@
             "type": "mc",
             "tag": "s",
             "q": "Vad betyder <b>lavoro</b>?",
-            "options": ["lön", "arbete / jobb", "uppgift", "möte"],
-            "answer": "arbete / jobb",
+            "options": ["lön", "arbete", "semester", "möte"],
+            "answer": "arbete",
             "explain": "lavoro = arbete/jobb.",
             "kind": "Flerval",
             "_k": "D4.7_3",
@@ -10467,8 +10587,8 @@
             "type": "mc",
             "tag": "a",
             "q": "Vad betyder <b>buono</b>?",
-            "options": ["dålig", "god / bra", "ny", "vacker"],
-            "answer": "god / bra",
+            "options": ["dålig", "god", "ny", "vacker"],
+            "answer": "god",
             "explain": "buono = god/bra.",
             "kind": "Flerval",
             "_k": "D4.10_2",
@@ -10489,8 +10609,8 @@
             "type": "mc",
             "tag": "a",
             "q": "Vad betyder <b>bello</b>?",
-            "options": ["ful", "vacker / fin", "ny", "glad"],
-            "answer": "vacker / fin",
+            "options": ["ful", "vacker", "ny", "glad"],
+            "answer": "vacker",
             "explain": "bello = vacker/fin.",
             "kind": "Flerval",
             "_k": "D4.10_4",
@@ -10511,8 +10631,8 @@
             "type": "mc",
             "tag": "a",
             "q": "Vad betyder <b>facile</b>?",
-            "options": ["svår", "lätt / enkel", "snabb", "tung"],
-            "answer": "lätt / enkel",
+            "options": ["svår", "enkel", "snabb", "tung"],
+            "answer": "enkel",
             "explain": "facile = lätt/enkel.",
             "kind": "Flerval",
             "_k": "D4.10_6",
@@ -10929,7 +11049,12 @@
             "type": "mc",
             "tag": "q",
             "q": "Vad betyder <b>magari</b>?",
-            "options": ["aldrig", "kanske / om ändå", "säkert", "genast"],
+            "options": [
+              "aldrig / inte alls",
+              "kanske / om ändå",
+              "säkert / absolut",
+              "genast / direkt"
+            ],
             "answer": "kanske / om ändå",
             "explain": "magari = kanske / om ändå.",
             "kind": "Flerval",
@@ -10997,9 +11122,9 @@
             "q": "Vad betyder **sapere**?",
             "options": [
               "veta (fakta) / kunna (färdighet)",
-              "känna en person",
-              "träffa någon",
-              "förstå"
+              "känna / vara bekant med (personer, platser)",
+              "förstå / begripa",
+              "minnas / komma ihåg"
             ],
             "answer": "veta (fakta) / kunna (färdighet)",
             "explain": "So che sei qui. So nuotare.",
@@ -11011,10 +11136,10 @@
             "tag": "sap-con",
             "q": "Vad betyder **conoscere**?",
             "options": [
-              "veta fakta",
+              "veta (fakta) / kunna (färdighet)",
               "känna / vara bekant med (personer, platser)",
-              "kunna simma",
-              "komma ihåg"
+              "förstå / begripa",
+              "minnas / komma ihåg"
             ],
             "answer": "känna / vara bekant med (personer, platser)",
             "explain": "Conosco Maria. Conosco Roma.",
@@ -11067,7 +11192,7 @@
             "q": "\"Non ___ niente.\" (Jag vet ingenting)",
             "options": ["so", "conosco", "posso", "sono"],
             "answer": "so",
-            "explain": "—",
+            "explain": "Fakta och information → sapere: non so niente.",
             "_k": "D4.13_6",
             "statKey": "D4.13::sap-con"
           },
@@ -11121,13 +11246,13 @@
             "tag": "sap-con",
             "q": "Vad betyder \"Ho conosciuto Marco\"?",
             "options": [
-              "Jag kände Marco",
-              "Jag lärde känna / träffade Marco",
-              "Jag visste om Marco",
-              "Jag såg Marco"
+              "Jag kände Marco sedan länge",
+              "Jag lärde känna Marco",
+              "Jag visste vem Marco var",
+              "Jag såg Marco på håll"
             ],
-            "answer": "Jag lärde känna / träffade Marco",
-            "explain": "conoscere i passato prossimo = mötet.",
+            "answer": "Jag lärde känna Marco",
+            "explain": "conoscere i perfekt = ögonblicket man träffades och lärde känna varandra.",
             "_k": "D4.13_11",
             "statKey": "D4.13::sap-con"
           },
@@ -11319,7 +11444,7 @@
           {
             "type": "mc",
             "tag": "ess-stare",
-            "q": "Vilket particip delar essere och stare?",
+            "q": "Vilken form efter «har/är» delar essere och stare?",
             "options": ["essuto", "stato", "sido", "stando"],
             "answer": "stato",
             "explain": "Sono stato = både \"jag har varit\" och \"jag har mått/stannat\". Kontexten avgör.",
@@ -11379,12 +11504,12 @@
             "tag": "buono",
             "q": "Vad betyder **buono**?",
             "options": [
-              "bra/god (om saker, kvalitet, smak)",
+              "god (om mat, saker, kvalitet)",
               "duktig (om personer)",
-              "bra (adverb)",
-              "vacker"
+              "bra (om hur något görs)",
+              "vacker (om utseende)"
             ],
-            "answer": "bra/god (om saker, kvalitet, smak)",
+            "answer": "god (om mat, saker, kvalitet)",
             "explain": "Un buon vino. La pizza è buona.",
             "_k": "D4.15_0",
             "statKey": "D4.15::buono"
@@ -11393,8 +11518,13 @@
             "type": "mc",
             "tag": "buono",
             "q": "Vad betyder **bravo**?",
-            "options": ["modig", "duktig / skicklig (om personer)", "god på smak", "snabb"],
-            "answer": "duktig / skicklig (om personer)",
+            "options": [
+              "modig (om personer)",
+              "duktig (om personer)",
+              "god (om smak)",
+              "snabb (om tempo)"
+            ],
+            "answer": "duktig (om personer)",
             "explain": "È bravo a scuola. Obs: INTE \"modig\" — det är \"coraggioso\".",
             "_k": "D4.15_1",
             "statKey": "D4.15::buono"
@@ -11403,8 +11533,13 @@
             "type": "mc",
             "tag": "buono",
             "q": "Vad betyder **bene**?",
-            "options": ["bra (adverb — om HUR något görs)", "god (adjektiv)", "duktig", "bäst"],
-            "answer": "bra (adverb — om HUR något görs)",
+            "options": [
+              "bra (om hur något görs)",
+              "god (om mat, saker)",
+              "duktig (om personer)",
+              "bäst (högsta grad)"
+            ],
+            "answer": "bra (om hur något görs)",
             "explain": "Parla bene. Sto bene. Oböjligt.",
             "_k": "D4.15_2",
             "statKey": "D4.15::buono"
@@ -11453,7 +11588,7 @@
             "type": "mc",
             "tag": "buono",
             "q": "Vad betyder **cattivo**?",
-            "options": ["dålig / elak", "trött", "fel", "sen"],
+            "options": ["dålig / elak", "trött / sliten", "fel / felaktig", "sen / försenad"],
             "answer": "dålig / elak",
             "explain": "Motsatsen till buono. Un bambino cattivo = ett elakt barn.",
             "_k": "D4.15_7",
@@ -11463,7 +11598,7 @@
             "type": "mc",
             "tag": "buono",
             "q": "Vad betyder **male** (adverb)?",
-            "options": ["manlig", "dåligt / illa", "sjukdom", "fel ord"],
+            "options": ["manlig / maskulin", "dåligt / illa", "bra / väl", "snabbt / fort"],
             "answer": "dåligt / illa",
             "explain": "Sto male = Jag mår dåligt. Motsatsen till bene.",
             "_k": "D4.15_8",
@@ -11482,7 +11617,7 @@
           {
             "type": "mc",
             "tag": "buono",
-            "q": "Vad heter komparativen av **buono**?",
+            "q": "Hur säger man «bättre» om en sak (buono → ?)",
             "options": ["più buono", "migliore", "buonissimo", "meglio"],
             "answer": "migliore",
             "explain": "Adjektivet: migliore (bättre). Adverbet: meglio.",
@@ -11492,7 +11627,7 @@
           {
             "type": "mc",
             "tag": "buono",
-            "q": "Vad heter komparativen av **bene**?",
+            "q": "Hur säger man «bättre» om hur något görs (bene → ?)",
             "options": ["migliore", "meglio", "più bene", "ottimo"],
             "answer": "meglio",
             "explain": "Sto meglio = Jag mår bättre.",
@@ -11504,10 +11639,10 @@
             "tag": "buono",
             "q": "\"Buon giorno\" — varför tappar \"buono\" sitt -o?",
             "options": [
-              "Det är ett stavfel",
+              "Det är ett stavfel som blivit kvar",
               "Framför maskulint substantiv förkortas buono → buon",
-              "Det är plural",
-              "Det är ett adverb"
+              "Det är pluralformen av buono",
+              "Det är adverbformen av buono"
             ],
             "answer": "Framför maskulint substantiv förkortas buono → buon",
             "explain": "Precis som \"un\": buon giorno, buon appetito, buon viaggio.",
@@ -11589,7 +11724,12 @@
             "type": "mc",
             "tag": "quant",
             "q": "Vad betyder **molto** som adverb?",
-            "options": ["mycket / väldigt", "för mycket", "lite", "tillräckligt"],
+            "options": [
+              "mycket / väldigt",
+              "för mycket / alltför",
+              "lite / få",
+              "tillräckligt / nog"
+            ],
             "answer": "mycket / väldigt",
             "explain": "Molto bello = väldigt vacker.",
             "_k": "D4.16_0",
@@ -11599,8 +11739,8 @@
             "type": "mc",
             "tag": "quant",
             "q": "Vad betyder **troppo**?",
-            "options": ["mycket", "för mycket (negativt)", "lite", "ganska"],
-            "answer": "för mycket (negativt)",
+            "options": ["mycket / väldigt", "för mycket / alltför", "lite / få", "ganska / rätt"],
+            "answer": "för mycket / alltför",
             "explain": "Troppo caro = för dyrt.",
             "_k": "D4.16_1",
             "statKey": "D4.16::quant"
@@ -11609,7 +11749,7 @@
             "type": "mc",
             "tag": "quant",
             "q": "Vad betyder **poco**?",
-            "options": ["mycket", "lite / få", "för mycket", "allt"],
+            "options": ["mycket / väldigt", "lite / få", "för mycket / alltför", "allt / alla"],
             "answer": "lite / få",
             "explain": "Poco tempo = lite tid.",
             "_k": "D4.16_2",
@@ -11619,7 +11759,12 @@
             "type": "mc",
             "tag": "quant",
             "q": "Vad betyder **abbastanza**?",
-            "options": ["för mycket", "tillräckligt / ganska", "aldrig", "alltid"],
+            "options": [
+              "för mycket / alltför",
+              "tillräckligt / ganska",
+              "aldrig / inte alls",
+              "alltid / jämt"
+            ],
             "answer": "tillräckligt / ganska",
             "explain": "Abbastanza bene = ganska bra.",
             "_k": "D4.16_3",
@@ -11630,12 +11775,12 @@
             "tag": "quant",
             "q": "När böjs **molto**?",
             "options": [
-              "Aldrig",
-              "När det står till ett SUBSTANTIV (molti amici)",
-              "När det står till ett adjektiv",
-              "Alltid"
+              "Aldrig – det heter alltid molto",
+              "När det står till ett substantiv (molti amici)",
+              "När det står till ett adjektiv (molta bella)",
+              "Alltid – efter kön och antal"
             ],
-            "answer": "När det står till ett SUBSTANTIV (molti amici)",
+            "answer": "När det står till ett substantiv (molti amici)",
             "explain": "Adjektiv → böjs (molti/molte/molta). Adverb → oböjt (molto bello).",
             "_k": "D4.16_4",
             "statKey": "D4.16::quant"
@@ -11705,12 +11850,12 @@
             "tag": "quant",
             "q": "Vad är skillnaden mellan **molto** och **tanto**?",
             "options": [
-              "Ingen större — tanto är mer emfatiskt/vardagligt",
-              "tanto betyder lite",
-              "molto är fel i tal",
-              "tanto är bara plural"
+              "Ingen större – tanto är mer vardagligt",
+              "tanto betyder lite, molto mycket",
+              "molto används bara i skrift",
+              "tanto finns bara i plural"
             ],
-            "answer": "Ingen större — tanto är mer emfatiskt/vardagligt",
+            "answer": "Ingen större – tanto är mer vardagligt",
             "explain": "Grazie mille! / Grazie tante! Båda böjs likadant som adjektiv.",
             "_k": "D4.16_11",
             "statKey": "D4.16::quant"
@@ -11752,9 +11897,9 @@
           {
             "type": "tf",
             "tag": "quant",
-            "q": "\"Molto belle ragazze\" är korrekt om man menar \"väldigt vackra flickor\".",
+            "q": "\"Le ragazze sono molte belle\" är korrekt för \"flickorna är väldigt vackra\".",
             "answer": false,
-            "explain": "Det ska vara \"ragazze molto belle\" — molto står till adjektivet och böjs inte.",
+            "explain": "Framför ett adjektiv är molto oböjt: le ragazze sono molto belle.",
             "_k": "D4.16_15",
             "statKey": "D4.16::quant"
           },
@@ -11812,12 +11957,12 @@
             "tag": "piacere",
             "q": "När används **piace** (singular)?",
             "options": [
-              "När det man gillar är EN sak eller en infinitiv",
-              "När det man gillar är flera saker",
-              "Alltid",
-              "Aldrig"
+              "När det man gillar är en sak eller en grundform (leggere)",
+              "När det man gillar är flera saker (i libri)",
+              "När flera personer gillar något",
+              "Bara i nekande meningar"
             ],
-            "answer": "När det man gillar är EN sak eller en infinitiv",
+            "answer": "När det man gillar är en sak eller en grundform (leggere)",
             "explain": "Mi piace la pizza. Mi piace leggere.",
             "_k": "D4.17_1",
             "statKey": "D4.17::piacere"
@@ -11827,12 +11972,12 @@
             "tag": "piacere",
             "q": "När används **piacciono** (plural)?",
             "options": [
-              "När det man gillar är FLERA saker",
-              "När flera personer gillar",
-              "Vid infinitiv",
-              "Vid negation"
+              "När det man gillar är en sak eller en grundform (leggere)",
+              "När det man gillar är flera saker (i libri)",
+              "När flera personer gillar något",
+              "Bara i nekande meningar"
             ],
-            "answer": "När det man gillar är FLERA saker",
+            "answer": "När det man gillar är flera saker (i libri)",
             "explain": "Mi piacciono i libri. Verbet böjs efter BÖCKERNA, inte efter mig.",
             "_k": "D4.17_2",
             "statKey": "D4.17::piacere"
@@ -11930,15 +12075,15 @@
           {
             "type": "mc",
             "tag": "piacere",
-            "q": "Vad blir \"Mi piace\" i dåtid?",
+            "q": "Hur säger man «Jag gillade filmen» (en gång, igår)?",
             "options": [
-              "Mi è piaciuto",
-              "Mi ha piaciuto",
-              "Mi piaceva sempre",
-              "Båda \"mi è piaciuto\" och \"mi piaceva\" — men med olika betydelse"
+              "Mi è piaciuto il film",
+              "Mi ha piaciuto il film",
+              "Mi piacevo il film",
+              "Ho piaciuto il film"
             ],
-            "answer": "Båda \"mi è piaciuto\" och \"mi piaceva\" — men med olika betydelse",
-            "explain": "Mi è piaciuto il film = jag gillade filmen (en gång). Mi piaceva = jag brukade gilla.",
+            "answer": "Mi è piaciuto il film",
+            "explain": "piacere tar essere: mi è piaciuto. (Mi piaceva il film = jag tyckte om filmen, som ett tillstånd medan man såg den.)",
             "_k": "D4.17_11",
             "statKey": "D4.17::piacere"
           },
@@ -12029,9 +12174,9 @@
             "q": "Vad är skillnaden mellan **vedere** och **guardare**?",
             "options": [
               "vedere = se (uppfatta), guardare = titta (aktivt)",
-              "Ingen skillnad",
-              "vedere = titta, guardare = se",
-              "guardare = vakta"
+              "Ingen skillnad – båda betyder se",
+              "vedere = titta (aktivt), guardare = se (uppfatta)",
+              "vedere = se, guardare = vakta (som en vakt)"
             ],
             "answer": "vedere = se (uppfatta), guardare = titta (aktivt)",
             "explain": "Guardo la TV (jag tittar). Vedo una macchina (jag ser).",
@@ -12044,9 +12189,9 @@
             "q": "Vad är skillnaden mellan **sentire** och **ascoltare**?",
             "options": [
               "sentire = höra/känna, ascoltare = lyssna (aktivt)",
-              "Ingen skillnad",
-              "sentire = lyssna, ascoltare = höra",
-              "ascoltare = tala"
+              "Ingen skillnad – båda betyder höra",
+              "sentire = lyssna (aktivt), ascoltare = höra/känna",
+              "sentire = höra, ascoltare = tala (högt)"
             ],
             "answer": "sentire = höra/känna, ascoltare = lyssna (aktivt)",
             "explain": "Samma logik som vedere/guardare. Ascolto la musica.",
@@ -12079,9 +12224,9 @@
             "q": "Vad är skillnaden mellan **portare** och **prendere**?",
             "options": [
               "portare = bära/ta med sig, prendere = ta/hämta",
-              "Ingen skillnad",
-              "portare = ta, prendere = bära",
-              "prendere = ge"
+              "Ingen skillnad – båda betyder ta",
+              "portare = ta/hämta, prendere = bära/ta med sig",
+              "portare = bära, prendere = ge (till någon)"
             ],
             "answer": "portare = bära/ta med sig, prendere = ta/hämta",
             "explain": "Porto il vino alla festa. Prendo un caffè.",
@@ -12104,9 +12249,9 @@
             "q": "Vad är skillnaden mellan **andare** och **venire**?",
             "options": [
               "andare = gå/åka (bort), venire = komma (hit, mot lyssnaren)",
-              "Ingen skillnad",
-              "andare = komma",
-              "venire = lämna"
+              "Ingen skillnad – båda betyder gå",
+              "andare = komma (hit), venire = gå/åka (bort)",
+              "andare = gå, venire = lämna (för gott)"
             ],
             "answer": "andare = gå/åka (bort), venire = komma (hit, mot lyssnaren)",
             "explain": "Precis som svenskans gå/komma — men italienskan är strängare.",
@@ -12127,7 +12272,7 @@
             "type": "mc",
             "tag": "coppie",
             "q": "Vad betyder **cercare**?",
-            "options": ["leta efter / söka", "hitta", "fråga", "välja"],
+            "options": ["leta efter / söka", "hitta / finna", "fråga / undra", "välja / plocka"],
             "answer": "leta efter / söka",
             "explain": "Obs: \"cercare\" behöver ingen preposition — cerco le chiavi.",
             "_k": "D4.18_8",
@@ -12137,7 +12282,7 @@
             "type": "mc",
             "tag": "coppie",
             "q": "Vad betyder **trovare**?",
-            "options": ["leta", "hitta / finna", "tappa", "tycka"],
+            "options": ["leta / söka", "hitta / finna", "tappa / förlora", "lämna / överge"],
             "answer": "hitta / finna",
             "explain": "Ho trovato le chiavi = Jag hittade nycklarna.",
             "_k": "D4.18_9",
@@ -12147,7 +12292,7 @@
             "type": "mc",
             "tag": "coppie",
             "q": "Vad betyder **chiedere**?",
-            "options": ["fråga / be om", "svara", "säga", "tala"],
+            "options": ["fråga / be om", "svara / besvara", "säga / berätta", "tala / prata"],
             "answer": "fråga / be om",
             "explain": "Chiedere ≠ domandare i nyans: chiedere kan även betyda \"be om något\".",
             "_k": "D4.18_10",
@@ -12157,7 +12302,12 @@
             "type": "mc",
             "tag": "coppie",
             "q": "Vad betyder **riuscire**?",
-            "options": ["lyckas / klara av", "misslyckas", "försöka", "sluta"],
+            "options": [
+              "lyckas / klara av",
+              "misslyckas / fallera",
+              "försöka / pröva",
+              "sluta / ge upp"
+            ],
             "answer": "lyckas / klara av",
             "explain": "Non riesco a capire = Jag lyckas inte förstå. Mycket vanligt verb.",
             "_k": "D4.18_11",
@@ -12177,7 +12327,12 @@
             "type": "mc",
             "tag": "coppie",
             "q": "Vad betyder **sembrare**?",
-            "options": ["likna exakt", "verka / förefalla", "samla", "sitta"],
+            "options": [
+              "likna exakt / vara lik",
+              "verka / förefalla",
+              "samla / plocka ihop",
+              "sitta / sätta sig"
+            ],
             "answer": "verka / förefalla",
             "explain": "Sembra facile = Det verkar lätt.",
             "_k": "D4.18_13",
@@ -12187,7 +12342,7 @@
             "type": "mc",
             "tag": "coppie",
             "q": "Vad betyder **lasciare**?",
-            "options": ["lämna / låta vara", "ta", "hämta", "komma"],
+            "options": ["lämna / låta vara", "ta / gripa", "hämta / skaffa", "komma / anlända"],
             "answer": "lämna / låta vara",
             "explain": "Lascia stare = Låt det vara.",
             "_k": "D4.18_14",
