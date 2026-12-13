@@ -190,6 +190,12 @@ samma commit inte körs två gånger.
 ## Som app på hemskärmen
 
 Appen går att installera från webbläsaren (_Lägg till på hemskärmen_).
+Installerad öppnar den utan webbläsarens adressrad. Under _Jag_ finns också knappen
+_Helskärm_ (Fullscreen API, `core/fullscreen.service.ts`) som döljer adressraden och
+systemets knappar även i webbläsaren. Valet sparas, och efter en omladdning går första
+trycket in i helskärm igen, eftersom webbläsaren bara tillåter helskärm efter ett tryck.
+Safari på iPhone saknar API:et, och där syns inte knappen.
+
 `public/manifest.webmanifest` ger namn och ikoner, och `public/sw.js` är en
 handskriven service worker som `main.ts` registrerar i produktionsbygget: nätverk först
 och cache som reserv, så att appen alltid är färsk med nät och ändå startar utan.

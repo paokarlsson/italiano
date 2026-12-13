@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { FullscreenService } from './core/fullscreen.service';
 import { LeggiService } from './core/leggi.service';
 import { ToastService } from './core/toast.service';
 
@@ -62,6 +63,8 @@ export class App {
   );
 
   constructor() {
+    // Tänd tidigt, så att ett sparat helskärmsval tar fäste vid första trycket.
+    inject(FullscreenService);
     // Repetitionen räknar från klockan: vid varje sidbyte syns det som hunnit bli dags.
     const leggi = inject(LeggiService);
     this.router.events
