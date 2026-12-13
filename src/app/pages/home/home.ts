@@ -252,10 +252,15 @@ export class Home {
   /** Steget läsaren står på — se LeggiService.standing. */
   protected readonly level = computed(() => level(this.leggi.standing()));
 
-  /** Antal frågor en repetition skulle få just nu — 0 när inget väntar. */
-  protected readonly ripasso = computed(() =>
-    Math.min(RIPASSO_MAX, this.leggi.dueWords().length + Math.min(2, this.stats.weakTags().length)),
-  );
+  /**
+   * Antal frågor en repetition skulle få just nu — 0 när inget ord är dags att repetera.
+   * Svaga punkter i gymmet fyller bara ut en runda: de försvinner inte av sig själva, så kortet
+   * skulle annars aldrig gå bort fast läsaren är ikapp.
+   */
+  protected readonly ripasso = computed(() => {
+    const due = this.leggi.dueWords().length;
+    return due ? Math.min(RIPASSO_MAX, due + Math.min(2, this.stats.weakTags().length)) : 0;
+  });
 
   private label(text: Lettura, again: boolean): string {
     const item = this.saga.item(text.id);
