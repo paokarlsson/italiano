@@ -6814,7 +6814,11 @@
             "answer": true,
             "explain": "parlare→parlato, credere→creduto, dormire→dormito. Kan man dessa tre kan man majoriteten.",
             "_k": "D3.11_24",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "hints": [
+              "Tänk på «Jag har **talat**, **trott**, **sovit**» med parlare, credere och dormire.",
+              "Ho parlato · Ho creduto · Ho dormito"
+            ]
           },
           {
             "type": "tf",
@@ -6823,7 +6827,11 @@
             "answer": true,
             "explain": "Det är i -ere-verben oregelbundenheten sitter: fatto, detto, preso, messo, scritto, letto, chiuso…",
             "_k": "D3.11_25",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "hints": [
+              "Gå igenom dem: fatto, detto, preso, messo, letto, scritto, chiuso, chiesto, visto. Vilka verb kommer de från?",
+              "fare och dire räknas till -ere-gruppen (latinets facere, dicere). Bland -are-verben finns nästan inga oregelbundna, och -ire har bara några få, som aperto och venuto."
+            ]
           },
           {
             "type": "tf",
@@ -6832,7 +6840,8 @@
             "answer": false,
             "explain": "Det är \"stato\" — samma som stare.",
             "_k": "D3.11_26",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "hints": ["Jag har **varit** i Rom.", "Sono ___ a Roma."]
           },
           {
             "type": "match",

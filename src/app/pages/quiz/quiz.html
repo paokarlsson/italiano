@@ -49,6 +49,7 @@
         }
         @case ('tf') {
           <div class="qtext" [innerHTML]="bold(asTf(q).q)"></div>
+          <app-hint-ladder [hints]="asTf(q).hints ?? []" [answered]="!!feedback()" />
           <app-tf-question
             [question]="asTf(q)"
             [answered]="!!feedback()"
