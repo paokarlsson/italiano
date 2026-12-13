@@ -59,7 +59,8 @@ export class HintLadder {
 
   protected render(h: string): string {
     const html = mdBold(escapeHtml(h));
-    if (!this.answered()) return html.replace(/_{3,}/g, '<span class="hl-gap">___</span>');
+    if (!this.answered() || !this.answer())
+      return html.replace(/_{3,}/g, '<span class="hl-gap">___</span>');
     return html.replace(/_{3,}/g, `<b>${escapeHtml(this.answer())}</b>`);
   }
 }

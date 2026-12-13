@@ -32,6 +32,8 @@ export interface TfQuestion extends QuestionBase {
   q: string;
   answer: boolean;
   explain: string;
+  /** Ledtrådar som visas en i taget före svaret — se McQuestion.hints. */
+  hints?: string[];
 }
 
 export interface MatchQuestion extends QuestionBase {

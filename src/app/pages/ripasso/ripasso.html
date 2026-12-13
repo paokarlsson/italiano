@@ -35,6 +35,7 @@
         />
       } @else {
         <div class="qtext" [innerHTML]="bold(asTf(item).q)"></div>
+        <app-hint-ladder [hints]="asTf(item).hints ?? []" [answered]="answered() !== null" />
         <app-tf-question
           [question]="asTf(item)"
           [answered]="answered() !== null"
