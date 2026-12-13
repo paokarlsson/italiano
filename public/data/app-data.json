@@ -6517,247 +6517,295 @@
       {
         "deckId": "D3.11",
         "title": "Perfektparticipet",
-        "hint": "",
+        "hint": "formen efter «har»: parlato = talat",
         "pool": [
           {
             "type": "mc",
             "tag": "pp-reg",
-            "q": "Vilken participform har **parlare** (-are)?",
+            "q": "Vilken form av **parlare** (tala) står efter «har»?",
             "options": ["parlato", "parluto", "parlito", "parlando"],
             "answer": "parlato",
             "explain": "-are → -ato.",
             "_k": "D3.11_0",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **talat** med Marco.", "Ho ___ con Marco."]
           },
           {
             "type": "mc",
             "tag": "pp-reg",
-            "q": "Vilken participform har **credere** (-ere)?",
+            "q": "Vilken form av **credere** (tro) står efter «har»?",
             "options": ["creduto", "credato", "credito", "credendo"],
             "answer": "creduto",
             "explain": "-ere → -uto.",
             "_k": "D3.11_1",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har aldrig **trott** på det.", "Non ci ho mai ___."]
           },
           {
             "type": "mc",
             "tag": "pp-reg",
-            "q": "Vilken participform har **dormire** (-ire)?",
+            "q": "Vilken form av **dormire** (sova) står efter «har»?",
             "options": ["dormito", "dormuto", "dormato", "dormendo"],
             "answer": "dormito",
             "explain": "-ire → -ito.",
             "_k": "D3.11_2",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **sovit** gott.", "Ho ___ bene."]
           },
           {
             "type": "mc",
             "tag": "pp-reg",
-            "q": "Vilken participform har **mangiare**?",
+            "q": "Vilken form av **mangiare** (äta) står efter «har»?",
             "options": ["mangiato", "mangiuto", "mangito", "mangiando"],
             "answer": "mangiato",
             "explain": "—",
             "_k": "D3.11_3",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "kind": "Perfektparticip",
+            "hints": ["Vi har **ätit** pizza.", "Abbiamo ___ la pizza."]
           },
           {
             "type": "mc",
             "tag": "pp-reg",
-            "q": "Vilken participform har **finire**?",
+            "q": "Vilken form av **finire** (bli klar med) står efter «har»?",
             "options": ["finito", "finuto", "finato", "finendo"],
             "answer": "finito",
             "explain": "—",
             "_k": "D3.11_4",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **avslutat** jobbet.", "Ho ___ il lavoro."]
           },
           {
             "type": "mc",
             "tag": "pp-reg",
-            "q": "Vilken participform har **vendere**?",
+            "q": "Vilken form av **vendere** (sälja) står efter «har»?",
             "options": ["venduto", "vendato", "vendito", "vendendo"],
             "answer": "venduto",
             "explain": "—",
             "_k": "D3.11_5",
-            "statKey": "D3.11::pp-reg"
+            "statKey": "D3.11::pp-reg",
+            "kind": "Perfektparticip",
+            "hints": ["De har **sålt** huset.", "Hanno ___ la casa."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **fare**?",
+            "q": "Vilken form av **fare** (göra) står efter «har»?",
             "options": ["fatto", "fato", "facuto", "facito"],
             "answer": "fatto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_6",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Vad har du **gjort** i dag?", "Che cosa hai ___ oggi?"]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **dire**?",
+            "q": "Vilken form av **dire** (säga) står efter «har»?",
             "options": ["detto", "dito", "dicuto", "dicito"],
             "answer": "detto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_7",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Hon har **sagt** nej.", "Ha ___ di no."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **vedere**?",
+            "q": "Vilken form av **vedere** (se) står efter «har»?",
             "options": ["visto", "veduto (även möjligt)", "vedito", "viduto"],
             "answer": "visto",
             "explain": "\"visto\" är den vanliga formen; \"veduto\" finns men är litterärt.",
             "_k": "D3.11_8",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **sett** filmen.", "Ho ___ il film."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **prendere**?",
+            "q": "Vilken form av **prendere** (ta) står efter «har»?",
             "options": ["preso", "prenduto", "prendito", "prenso"],
             "answer": "preso",
             "explain": "Oregelbunden.",
             "_k": "D3.11_9",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **tagit** tåget.", "Ho ___ il treno."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **scrivere**?",
+            "q": "Vilken form av **scrivere** (skriva) står efter «har»?",
             "options": ["scritto", "scrivuto", "scriveto", "scrivito"],
             "answer": "scritto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_10",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **skrivit** ett brev.", "Ho ___ una lettera."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **leggere**?",
+            "q": "Vilken form av **leggere** (läsa) står efter «har»?",
             "options": ["letto", "leggiuto", "leggito", "leguto"],
             "answer": "letto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_11",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Har du **läst** boken?", "Hai ___ il libro?"]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **aprire**?",
+            "q": "Vilken form av **aprire** (öppna) står efter «har»?",
             "options": ["aperto", "aprito", "apruto", "apreso"],
             "answer": "aperto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_12",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Hon har **öppnat** fönstret.", "Ha ___ la finestra."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **chiudere**?",
+            "q": "Vilken form av **chiudere** (stänga) står efter «har»?",
             "options": ["chiuso", "chiuduto", "chiudito", "chiudo"],
             "answer": "chiuso",
             "explain": "Oregelbunden.",
             "_k": "D3.11_13",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Har du **stängt** dörren?", "Hai ___ la porta?"]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **essere**?",
+            "q": "Vilken form av **essere** (vara) står efter «har»?",
             "options": ["stato", "essuto", "esso", "sido"],
             "answer": "stato",
             "explain": "essere och stare delar particip: stato.",
             "_k": "D3.11_14",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **varit** i Rom.", "Sono ___ a Roma."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **venire**?",
+            "q": "Vilken form av **venire** (komma) står efter «har»?",
             "options": ["venuto", "vento", "venito", "veno"],
             "answer": "venuto",
             "explain": "Ser regelbunden ut men hör till -ire med -uto.",
             "_k": "D3.11_15",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Marco har **kommit** hem.", "Marco è ___ a casa."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **mettere**?",
+            "q": "Vilken form av **mettere** (lägga, sätta) står efter «har»?",
             "options": ["messo", "metuto", "mettito", "metto"],
             "answer": "messo",
             "explain": "Oregelbunden.",
             "_k": "D3.11_16",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Var har du **lagt** nycklarna?", "Dove hai ___ le chiavi?"]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **chiedere**?",
+            "q": "Vilken form av **chiedere** (fråga) står efter «har»?",
             "options": ["chiesto", "chieduto", "chiedito", "chieso"],
             "answer": "chiesto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_17",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **frågat** Marco.", "Ho ___ a Marco."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **rispondere**?",
+            "q": "Vilken form av **rispondere** (svara) står efter «har»?",
             "options": ["risposto", "rispanduto", "rispondito", "risposo"],
             "answer": "risposto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_18",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Hon har inte **svarat**.", "Non ha ___."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **bere**?",
+            "q": "Vilken form av **bere** (dricka) står efter «har»?",
             "options": ["bevuto", "beuto", "bevito", "bibito"],
             "answer": "bevuto",
             "explain": "Stammen är bev- (som i bevo).",
             "_k": "D3.11_19",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Vi har **druckit** kaffe.", "Abbiamo ___ un caffè."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **nascere** (att födas)?",
+            "q": "Vilken form av **nascere** (födas) står efter «är»?",
             "options": ["nato", "nasciuto", "nascito", "nasco"],
             "answer": "nato",
             "explain": "Sono nato a Roma = Jag är född i Rom.",
             "_k": "D3.11_20",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag är **född** i Rom.", "Sono ___ a Roma."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **rimanere** (att stanna kvar)?",
+            "q": "Vilken form av **rimanere** (stanna kvar) står efter «har»?",
             "options": ["rimasto", "rimanuto", "rimanito", "rimano"],
             "answer": "rimasto",
             "explain": "Oregelbunden.",
             "_k": "D3.11_21",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Marco har **stannat** hemma.", "Marco è ___ a casa."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **perdere**?",
+            "q": "Vilken form av **perdere** (tappa, förlora) står efter «har»?",
             "options": ["perso", "perduto (även möjligt)", "perdito", "perdo"],
             "answer": "perso",
             "explain": "Båda finns; \"perso\" är vanligast.",
             "_k": "D3.11_22",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Jag har **tappat** nyckeln.", "Ho ___ la chiave."]
           },
           {
             "type": "mc",
             "tag": "pp-irr",
-            "q": "Vilken participform har **decidere**?",
+            "q": "Vilken form av **decidere** (bestämma) står efter «har»?",
             "options": ["deciso", "decidato", "deciduto", "decidito"],
             "answer": "deciso",
             "explain": "Mönster: -dere → -so (decidere→deciso, chiudere→chiuso, prendere→preso).",
             "_k": "D3.11_23",
-            "statKey": "D3.11::pp-irr"
+            "statKey": "D3.11::pp-irr",
+            "kind": "Perfektparticip",
+            "hints": ["Vi har **bestämt** att stanna.", "Abbiamo ___ di restare."]
           },
           {
             "type": "tf",

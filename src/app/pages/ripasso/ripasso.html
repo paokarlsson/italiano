@@ -20,8 +20,13 @@
 
       @if (item.question.type === 'mc') {
         <div class="qtext" [class.rp-it]="item.source === 'context'">
-          <span [innerHTML]="asMc(item).q"></span>
+          <span [innerHTML]="bold(asMc(item).q)"></span>
         </div>
+        <app-hint-ladder
+          [hints]="asMc(item).hints ?? []"
+          [answer]="asMc(item).answer"
+          [answered]="answered() !== null"
+        />
         <app-mc-question
           [question]="asMc(item)"
           [answered]="answered() !== null"
@@ -29,7 +34,7 @@
           (answer)="onAnswer($event)"
         />
       } @else {
-        <div class="qtext" [innerHTML]="asTf(item).q"></div>
+        <div class="qtext" [innerHTML]="bold(asTf(item).q)"></div>
         <app-tf-question
           [question]="asTf(item)"
           [answered]="answered() !== null"

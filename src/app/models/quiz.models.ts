@@ -20,6 +20,11 @@ export interface McQuestion extends QuestionBase {
   answer: string;
   explain: string;
   kind?: string;
+  /**
+   * Ledtrådar som visas en i taget före svaret: en svensk mening med formen i
+   * **fetstil**, sedan en italiensk mening där ordet är bytt mot `___`.
+   */
+  hints?: string[];
 }
 
 export interface TfQuestion extends QuestionBase {

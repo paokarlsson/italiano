@@ -12,6 +12,7 @@ import { answerPrompt } from '../../core/ai-explain';
 import { QuizService } from '../../core/quiz.service';
 import { mdBold } from '../../core/utils';
 import { McQuestion, MatchQuestion, QueuedQuestion, TfQuestion } from '../../models/quiz.models';
+import { HintLadder } from '../../shared/hint-ladder';
 import { Perche } from '../../shared/perche';
 import { Topbar } from '../../shared/topbar';
 import { MatchQuestionComponent } from './match-question';
@@ -29,7 +30,14 @@ interface Feedback {
 
 @Component({
   selector: 'app-quiz',
-  imports: [Topbar, Perche, McQuestionComponent, TfQuestionComponent, MatchQuestionComponent],
+  imports: [
+    Topbar,
+    Perche,
+    HintLadder,
+    McQuestionComponent,
+    TfQuestionComponent,
+    MatchQuestionComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quiz.html',
 })
@@ -61,6 +69,7 @@ export class Quiz {
     });
   }
 
+  protected readonly bold = mdBold;
   protected asMc = (q: QueuedQuestion) => q as McQuestion;
   protected asTf = (q: QueuedQuestion) => q as TfQuestion;
   protected asMatch = (q: QueuedQuestion) => q as MatchQuestion;

@@ -7,6 +7,7 @@ import { buildRipasso, RipassoItem } from '../../core/ripasso';
 import { StatsService } from '../../core/stats.service';
 import { mdBold } from '../../core/utils';
 import { McQuestion, TfQuestion } from '../../models/quiz.models';
+import { HintLadder } from '../../shared/hint-ladder';
 import { Perche } from '../../shared/perche';
 import { Topbar } from '../../shared/topbar';
 import { McQuestionComponent } from '../quiz/mc-question';
@@ -15,7 +16,7 @@ import { TfQuestionComponent } from '../quiz/tf-question';
 /** En kort repetition, vald efter det som slagits upp och det som går trögt i gymmet. */
 @Component({
   selector: 'app-ripasso',
-  imports: [RouterLink, Topbar, Perche, McQuestionComponent, TfQuestionComponent],
+  imports: [RouterLink, Topbar, Perche, HintLadder, McQuestionComponent, TfQuestionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ripasso.html',
 })
