@@ -34,7 +34,12 @@
 
       @switch (q.type) {
         @case ('mc') {
-          <div class="qtext" [innerHTML]="asMc(q).q"></div>
+          <div class="qtext" [innerHTML]="bold(asMc(q).q)"></div>
+          <app-hint-ladder
+            [hints]="asMc(q).hints ?? []"
+            [answer]="asMc(q).answer"
+            [answered]="!!feedback()"
+          />
           <app-mc-question
             [question]="asMc(q)"
             [answered]="!!feedback()"
@@ -43,7 +48,7 @@
           />
         }
         @case ('tf') {
-          <div class="qtext" [innerHTML]="asTf(q).q"></div>
+          <div class="qtext" [innerHTML]="bold(asTf(q).q)"></div>
           <app-tf-question
             [question]="asTf(q)"
             [answered]="!!feedback()"
@@ -51,7 +56,7 @@
           />
         }
         @case ('match') {
-          <div class="match-instr" [innerHTML]="asMatch(q).instr"></div>
+          <div class="match-instr" [innerHTML]="bold(asMatch(q).instr)"></div>
           <app-match-question [question]="asMatch(q)" (answer)="onAnswer($event)" />
         }
       }
