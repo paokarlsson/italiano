@@ -1814,8 +1814,8 @@
       },
       {
         "deckId": "D1.12",
-        "title": "C'è, ci sono, ecco",
-        "hint": "",
+        "title": "Det finns, här är",
+        "hint": "c'è · ci sono · ecco",
         "pool": [
           {
             "type": "mc",
@@ -1995,8 +1995,8 @@
       },
       {
         "deckId": "D1.13",
-        "title": "Ci & ne",
-        "hint": "",
+        "title": "Där och därav",
+        "hint": "ci · ne",
         "pool": [
           {
             "type": "mc",
@@ -6882,8 +6882,8 @@
       },
       {
         "deckId": "D3.12",
-        "title": "Passato prossimo: avere eller essere?",
-        "hint": "",
+        "title": "Perfekt: ha eller vara?",
+        "hint": "passato prossimo · avere · essere",
         "pool": [
           {
             "type": "mc",
@@ -7432,8 +7432,8 @@
       },
       {
         "deckId": "D3.14",
-        "title": "Imperfetto",
-        "hint": "",
+        "title": "Imperfekt",
+        "hint": "imperfetto · -avo · -evo",
         "pool": [
           {
             "type": "mc",
@@ -7686,8 +7686,8 @@
       },
       {
         "deckId": "D3.15",
-        "title": "Imperfetto eller passato prossimo?",
-        "hint": "",
+        "title": "Imperfekt eller perfekt?",
+        "hint": "imperfetto · passato prossimo",
         "pool": [
           {
             "type": "mc",
@@ -7782,25 +7782,20 @@
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Vilket signalord pekar mot IMPERFETTO?",
-            "options": ["ieri", "sempre / di solito / mentre", "una volta (en gång)", "stamattina"],
-            "answer": "sempre / di solito / mentre",
-            "explain": "Upprepning eller pågående → imperfetto.",
+            "q": "Vilket ord brukar signalera <b>imperfekt</b> (imperfetto)?",
+            "options": ["di solito", "ieri", "due volte", "improvvisamente"],
+            "answer": "di solito",
+            "explain": "«di solito» = vanligtvis → en vana → imperfetto. De andra pekar mot passato prossimo: «ieri» = igår, «due volte» = två gånger, «improvvisamente» = plötsligt.",
             "_k": "D3.15_9",
             "statKey": "D3.15::aspetto"
           },
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Vilket signalord pekar mot PASSATO PROSSIMO?",
-            "options": [
-              "spesso",
-              "ogni giorno",
-              "ieri / due volte / improvvisamente",
-              "da bambino"
-            ],
-            "answer": "ieri / due volte / improvvisamente",
-            "explain": "Bestämd tidpunkt eller räknat antal → avslutad händelse.",
+            "q": "Vilket ord brukar signalera <b>perfekt</b> (passato prossimo)?",
+            "options": ["spesso", "ogni giorno", "improvvisamente", "da bambino"],
+            "answer": "improvvisamente",
+            "explain": "«improvvisamente» = plötsligt → en avgränsad händelse → passato prossimo. De andra pekar mot imperfetto: «spesso» = ofta, «ogni giorno» = varje dag, «da bambino» = som barn.",
             "_k": "D3.15_10",
             "statKey": "D3.15::aspetto"
           },
@@ -8121,8 +8116,8 @@
       },
       {
         "deckId": "D3.17",
-        "title": "Konditionalis: vorrei, potrei",
-        "hint": "",
+        "title": "Konditionalis",
+        "hint": "vorrei · potrei",
         "pool": [
           {
             "type": "mc",
@@ -8333,8 +8328,8 @@
       },
       {
         "deckId": "D3.18",
-        "title": "Stare + gerundio",
-        "hint": "",
+        "title": "Håller på att",
+        "hint": "stare + gerundio",
         "pool": [
           {
             "type": "mc",
@@ -10993,8 +10988,8 @@
       },
       {
         "deckId": "D4.13",
-        "title": "Sapere eller conoscere?",
-        "hint": "",
+        "title": "Veta eller känna?",
+        "hint": "sapere · conoscere",
         "pool": [
           {
             "type": "mc",
@@ -11203,8 +11198,8 @@
       },
       {
         "deckId": "D4.14",
-        "title": "Essere eller stare?",
-        "hint": "",
+        "title": "Två sätt att vara",
+        "hint": "essere · stare",
         "pool": [
           {
             "type": "mc",
@@ -11376,8 +11371,8 @@
       },
       {
         "deckId": "D4.15",
-        "title": "Buono, bravo, bene",
-        "hint": "",
+        "title": "Bra på tre sätt",
+        "hint": "buono · bravo · bene",
         "pool": [
           {
             "type": "mc",
@@ -11587,8 +11582,8 @@
       },
       {
         "deckId": "D4.16",
-        "title": "Molto, tanto, troppo, poco",
-        "hint": "",
+        "title": "Mycket, för mycket, lite",
+        "hint": "molto · tanto · troppo · poco",
         "pool": [
           {
             "type": "mc",
@@ -11794,8 +11789,8 @@
       },
       {
         "deckId": "D4.17",
-        "title": "Piacere — att gilla baklänges",
-        "hint": "",
+        "title": "Att gilla baklänges",
+        "hint": "piacere",
         "pool": [
           {
             "type": "mc",

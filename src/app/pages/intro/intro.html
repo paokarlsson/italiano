@@ -7,6 +7,9 @@
     <div class="intro-card">
       <div class="eyebrow">{{ quiz.stepLabel() }}</div>
       <h2>{{ d.title }}</h2>
+      @if (d.hint) {
+        <p class="intro-hint">{{ d.hint }}</p>
+      }
 
       @if (ex) {
         <div class="example-box">
