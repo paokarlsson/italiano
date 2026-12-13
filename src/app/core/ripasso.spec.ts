@@ -48,6 +48,16 @@ const pillars: Pillar[] = [
     ],
   },
   {
+    pillarId: 'D3',
+    pillarTitle: 'Il motore',
+    decks: [
+      deck('D3.15', [
+        mc('D3.15', 0, 'Vilket tempus för en AVSLUTAD, enskild händelse?', 'passato prossimo', 't'),
+        mc('D3.15', 1, '"Ieri ___ un bel film."', 'ho visto', 't'),
+      ]),
+    ],
+  },
+  {
     pillarId: 'D4',
     pillarTitle: 'Le parole',
     decks: [deck('D4.3', [mc('D4.3', 0, 'Vad betyder <b>padre</b>?', 'far', 'p')])],
@@ -208,6 +218,14 @@ describe('buildRipasso', () => {
     });
 
     expect(build([open('anche', 'Ha anche un cane.')], weak, 1).length).toBe(1);
+  });
+
+  it('tar bara gymfrågor med italienska i, aldrig frågor om regeln själv', () => {
+    const weak = [{ statKey: 'D3.15::t', label: 'imperfekt eller perfekt' }];
+    for (let i = 0; i < 10; i++) {
+      const items = build([open('anche', 'Ha anche un cane.')], weak);
+      expect(items.find((it) => it.kind === 'weak')?.question._k).toBe('D3.15_1');
+    }
   });
 
   it('ger en tom runda när inget skaver', () => {
