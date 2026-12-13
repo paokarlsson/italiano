@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { buildAIReport } from '../../core/ai-report';
+import { FullscreenService } from '../../core/fullscreen.service';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS, WORDS_FIRST } from '../../core/levels';
@@ -37,6 +38,7 @@ export class Jag {
   private readonly leggi = inject(LeggiService);
   private readonly voice = inject(VoiceService);
   private readonly gemini = inject(GeminiService);
+  protected readonly fullscreen = inject(FullscreenService);
 
   protected readonly levelCount = LEVELS.length;
   protected readonly steps = Array.from({ length: LEVELS.length }, (_, i) => i + 1);
