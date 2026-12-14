@@ -2577,17 +2577,16 @@
           {
             "type": "mc",
             "tag": "ci",
-            "q": "Var står ci/ne i förhållande till verbet?",
-            "options": [
-              "Efter verbet",
-              "Före det böjda verbet",
-              "Sist i meningen",
-              "Först i meningen alltid"
-            ],
-            "answer": "Före det böjda verbet",
-            "explain": "Ci vado. Ne parlo. Precis som mi, ti, lo och de andra små pronomenen.",
+            "q": "Vilken mening är rätt? (Jag har två av dem.)",
+            "options": ["Ne ho due.", "Ho ne due.", "Ho due ne.", "Ne due ho."],
+            "answer": "Ne ho due.",
+            "explain": "ne står före det böjda verbet: Ne ho due. Ci vado. Precis som mi, ti, lo och de andra små pronomenen.",
             "_k": "D1.13_13",
-            "statKey": "D1.13::ci"
+            "statKey": "D1.13::ci",
+            "hints": [
+              "De små orden ci och ne står före verbet, precis som i «Ci vado».",
+              "Ne voglio tre. (Jag vill ha tre av dem.)"
+            ]
           },
           {
             "type": "mc",
@@ -5979,7 +5978,7 @@
               "-tion→-zione och -ct-→-tt-",
               "-tion→-zione och -al→-ale",
               "-ct-→-tt- och ph→f",
-              "bara -tion→-zione"
+              "-al→-ale och ph→f"
             ],
             "answer": "-tion→-zione och -ct-→-tt-",
             "explain": "construction → costruzione (obs även att n faller: co-struzione).",
@@ -6377,11 +6376,11 @@
           {
             "type": "mc",
             "tag": "e",
-            "q": "Böjs «grande» (stor) efter kön?",
-            "options": ["ja: grando/granda", "nej – samma för m och f", "bara i plural", "aldrig"],
-            "answer": "nej – samma för m och f",
-            "explain": "Adjektiv på -e ändrar bara antal (grande/grandi).",
-            "kind": "Sant?",
+            "q": "ett stort hus = una casa ___",
+            "options": ["grande", "granda", "grando", "grandi"],
+            "answer": "grande",
+            "explain": "Adjektiv på -e har samma form för maskulinum och femininum: un libro grande, una casa grande. Bara antalet ändras: case grandi.",
+            "kind": "Välj rätt form",
             "_k": "D3.3_6",
             "statKey": "D3.3::e"
           },
@@ -8326,15 +8325,10 @@
           {
             "type": "mc",
             "tag": "rifl",
-            "q": "Var står det reflexiva pronomenet?",
-            "options": [
-              "Efter verbet",
-              "Före det böjda verbet",
-              "Sist i meningen",
-              "Det spelar ingen roll"
-            ],
-            "answer": "Före det böjda verbet",
-            "explain": "Mi alzo. Ti svegli. — men det fäster på infinitiven: voglio alzarmi.",
+            "q": "Vilken mening är rätt? (Jag tvättar mig.)",
+            "options": ["Mi lavo.", "Lavo mi.", "Si lavo.", "Lavo si."],
+            "answer": "Mi lavo.",
+            "explain": "Det reflexiva pronomenet står före det böjda verbet: Mi lavo. Ti svegli. Men det fäster på grundformen: voglio lavarmi.",
             "_k": "D3.13_7",
             "statKey": "D3.13::rifl",
             "hints": ["Titta på «Mi alzo» och «Ti svegli».", "Mi alzo alle sette."]
@@ -8991,21 +8985,17 @@
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Vad är skillnaden mellan \"sapevo\" och \"ho saputo\"?",
-            "options": [
-              "Ingen skillnad – båda betyder «jag visste»",
-              "\"sapevo\" = jag visste (tillstånd); \"ho saputo\" = jag fick veta (händelse)",
-              "\"sapevo\" = jag fick veta (händelse); \"ho saputo\" = jag visste (tillstånd)",
-              "\"ho saputo\" är fel – det heter alltid sapevo"
-            ],
-            "answer": "\"sapevo\" = jag visste (tillstånd); \"ho saputo\" = jag fick veta (händelse)",
-            "explain": "Vissa verb byter betydelse med aspekten. Samma sak: conoscevo (kände till) vs ho conosciuto (lärde känna).",
+            "q": "\"Ieri ___ la verità.\" (I går fick jag veta sanningen)",
+            "options": ["ho saputo", "sapevo", "so", "saprò"],
+            "answer": "ho saputo",
+            "explain": "Perfekt av sapere = fick veta (något hände). Imperfekt sapevo = visste (ett tillstånd). Samma sak: ho conosciuto (lärde känna) mot conoscevo (kände).",
             "_k": "D3.15_11",
             "statKey": "D3.15::aspetto",
             "hints": [
               "Imperfekt beskriver ett tillstånd, perfekt ett ögonblick då något hände.",
-              "Sapevo la verità. · Ieri ho saputo la verità."
-            ]
+              "Sapevo la verità. (Jag visste sanningen.)"
+            ],
+            "kind": "Välj rätt form"
           },
           {
             "type": "mc",
@@ -9250,8 +9240,8 @@
           {
             "type": "mc",
             "tag": "fut",
-            "q": "\"Noi ___ domani.\" (Vi åker iväg imorgon — partire)",
-            "options": ["partiremo", "parteremo", "partiamo", "partivamo"],
+            "q": "\"Noi ___ domani.\" (Vi kommer att åka iväg imorgon — partire)",
+            "options": ["partiremo", "parteremo", "partirete", "partivamo"],
             "answer": "partiremo",
             "explain": "1:a person plural → -remo.",
             "_k": "D3.16_10",
@@ -9292,15 +9282,15 @@
           {
             "type": "mc",
             "tag": "fut",
-            "q": "Hur säger italienare oftast \"Imorgon åker jag till Rom\" i vardagstal?",
+            "q": "Vilken mening säger en italienare oftast i vardagstal för «I morgon åker jag till Rom»?",
             "options": [
-              "Endast: Domani andrò a Roma",
-              "Ofta bara presens: Domani vado a Roma",
-              "Endast imperfekt",
-              "Endast konditionalis"
+              "Domani vado a Roma.",
+              "Domani andavo a Roma.",
+              "Domani andrei a Roma.",
+              "Domani sono andato a Roma."
             ],
-            "answer": "Ofta bara presens: Domani vado a Roma",
-            "explain": "Precis som svenskans \"Imorgon åker jag\" — presens täcker planerad framtid.",
+            "answer": "Domani vado a Roma.",
+            "explain": "Precis som svenskans «I morgon åker jag» räcker presens för något som är planerat. «Domani andrò a Roma» (futurum) är också rätt men låter mer formellt. andavo = åkte (brukade åka), andrei = skulle åka, sono andato = har åkt.",
             "_k": "D3.16_13",
             "statKey": "D3.16::fut",
             "hints": [
@@ -9530,15 +9520,15 @@
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vad är skillnaden mellan \"potremo\" och \"potremmo\"?",
+            "q": "Vad betyder \"Potremmo andare al mare\"?",
             "options": [
-              "Ingen – det är samma ord",
-              "potremo = vi kommer att kunna; potremmo = vi skulle kunna",
-              "potremo = vi skulle kunna; potremmo = vi kommer att kunna",
-              "potremmo är bara en felstavning"
+              "Vi skulle kunna åka till havet.",
+              "Vi kommer att kunna åka till havet.",
+              "Vi kunde åka till havet.",
+              "Vi kan åka till havet."
             ],
-            "answer": "potremo = vi kommer att kunna; potremmo = vi skulle kunna",
-            "explain": "Ett enda m avgör. Ett av språkets mest lömska par.",
+            "answer": "Vi skulle kunna åka till havet.",
+            "explain": "potremmo (två m) = vi skulle kunna. potremo (ett m) = vi kommer att kunna. Ett enda m avgör, ett av språkets mest lömska par.",
             "_k": "D3.17_12",
             "statKey": "D3.17::cond",
             "hints": [
@@ -9771,20 +9761,15 @@
           {
             "type": "mc",
             "tag": "ger",
-            "q": "Vilken är skillnaden mellan \"mangio\" och \"sto mangiando\"?",
-            "options": [
-              "Ingen skillnad alls – de är utbytbara",
-              "\"mangio\" är allmänt; \"sto mangiando\" betonar att det pågår NU",
-              "\"mangio\" pågår NU; \"sto mangiando\" är allmänt",
-              "\"sto mangiando\" är dåtid, \"mangio\" är nutid"
-            ],
-            "answer": "\"mangio\" är allmänt; \"sto mangiando\" betonar att det pågår NU",
-            "explain": "Italienskan kan alltid använda presens — sto + -ando används bara när man vill markera att det pågår.",
+            "q": "Telefonen ringer mitt i middagen. Vad säger du? (Jag håller på att äta.)",
+            "options": ["Sto mangiando.", "Ho mangiato.", "Mangiavo.", "Mangerò."],
+            "answer": "Sto mangiando.",
+            "explain": "sto + -ando visar att något pågår just nu. Ho mangiato = jag har ätit, mangiavo = jag åt (brukade äta), mangerò = jag ska äta.",
             "_k": "D3.18_11",
             "statKey": "D3.18::ger",
             "hints": [
               "Jämför «jag äter pasta (brukar)» med «jag håller på att äta».",
-              "Mangio la pasta ogni giorno. · Ora sto mangiando."
+              "Ora sto mangiando."
             ]
           },
           {
@@ -10079,14 +10064,14 @@
           {
             "type": "mc",
             "tag": "leggi",
-            "q": "\"Quando ero piccolo, andavo sempre al mare.\" — hur många tempus används?",
+            "q": "\"Quando ero piccolo, andavo sempre al mare.\" — vilket tempus står båda verben i?",
             "options": [
-              "Ett (imperfekt, två gånger)",
-              "Två (imperfekt + perfekt)",
-              "Tre (presens, imperfekt, perfekt)",
-              "Inget (bara grundformer)"
+              "presens",
+              "imperfekt (imperfetto)",
+              "perfekt (passato prossimo)",
+              "futurum"
             ],
-            "answer": "Ett (imperfekt, två gånger)",
+            "answer": "imperfekt (imperfetto)",
             "explain": "ero + andavo: båda imperfekt. Ren bakgrund och vana.",
             "_k": "D3.19_14",
             "statKey": "D3.19::leggi",
@@ -13827,17 +13812,13 @@
           {
             "type": "mc",
             "tag": "buono",
-            "q": "\"Buon giorno\" — varför tappar \"buono\" sitt -o?",
-            "options": [
-              "Det är ett stavfel som blivit kvar",
-              "Framför maskulint substantiv förkortas buono → buon",
-              "Det är pluralformen av buono",
-              "Det är adverbformen av buono"
-            ],
-            "answer": "Framför maskulint substantiv förkortas buono → buon",
-            "explain": "Precis som \"un\": buon giorno, buon appetito, buon viaggio.",
+            "q": "en bra bok = un ___ libro",
+            "options": ["buon", "buono", "buona", "buoni"],
+            "answer": "buon",
+            "explain": "Före ett maskulint ord förkortas buono till buon, precis som uno blir un: buon giorno, buon viaggio, un buon libro.",
             "_k": "D4.15_12",
-            "statKey": "D4.15::buono"
+            "statKey": "D4.15::buono",
+            "kind": "Välj rätt form"
           },
           {
             "type": "mc",
@@ -14076,15 +14057,15 @@
           {
             "type": "mc",
             "tag": "quant",
-            "q": "Vad är skillnaden mellan **molto** och **tanto**?",
+            "q": "Vad betyder \"Ho tanto lavoro\"?",
             "options": [
-              "Ingen större – tanto är mer vardagligt",
-              "tanto betyder lite, molto mycket",
-              "molto används bara i skrift",
-              "tanto finns bara i plural"
+              "Jag har mycket jobb.",
+              "Jag har lite jobb.",
+              "Jag har för mycket jobb.",
+              "Jag har inget jobb."
             ],
-            "answer": "Ingen större – tanto är mer vardagligt",
-            "explain": "Grazie molte! / Grazie tante! Båda böjs likadant som adjektiv.",
+            "answer": "Jag har mycket jobb.",
+            "explain": "tanto betyder ungefär samma sak som molto, men är lite mer vardagligt: Grazie molte! / Grazie tante! «För mycket» är troppo.",
             "_k": "D4.16_11",
             "statKey": "D4.16::quant"
           },
@@ -14411,32 +14392,24 @@
           {
             "type": "mc",
             "tag": "coppie",
-            "q": "Vad är skillnaden mellan **vedere** och **guardare**?",
-            "options": [
-              "vedere = se (uppfatta), guardare = titta (aktivt)",
-              "Ingen skillnad – båda betyder se",
-              "vedere = titta (aktivt), guardare = se (uppfatta)",
-              "vedere = se, guardare = vakta (som en vakt)"
-            ],
-            "answer": "vedere = se (uppfatta), guardare = titta (aktivt)",
-            "explain": "Guardo la TV (jag tittar). Vedo una macchina (jag ser).",
+            "q": "\"Non ___ niente, è troppo buio.\" (Jag ser ingenting, det är för mörkt)",
+            "options": ["vedo", "guardo", "sento", "ascolto"],
+            "answer": "vedo",
+            "explain": "vedere = se (uppfatta med ögonen), guardare = titta (aktivt): Guardo la TV. Vedo una macchina.",
             "_k": "D4.18_0",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "kind": "Välj rätt form"
           },
           {
             "type": "mc",
             "tag": "coppie",
-            "q": "Vad är skillnaden mellan **sentire** och **ascoltare**?",
-            "options": [
-              "sentire = höra/känna, ascoltare = lyssna (aktivt)",
-              "Ingen skillnad – båda betyder höra",
-              "sentire = lyssna (aktivt), ascoltare = höra/känna",
-              "sentire = höra, ascoltare = tala (högt)"
-            ],
-            "answer": "sentire = höra/känna, ascoltare = lyssna (aktivt)",
-            "explain": "Samma logik som vedere/guardare. Ascolto la musica.",
+            "q": "\"___ un rumore strano.\" (Jag hör ett konstigt ljud)",
+            "options": ["Sento", "Ascolto", "Vedo", "Guardo"],
+            "answer": "Sento",
+            "explain": "sentire = höra (uppfatta), ascoltare = lyssna (aktivt): Ascolto la musica. Samma logik som vedere och guardare.",
             "_k": "D4.18_1",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "kind": "Välj rätt form"
           },
           {
             "type": "mc",
@@ -14461,17 +14434,13 @@
           {
             "type": "mc",
             "tag": "coppie",
-            "q": "Vad är skillnaden mellan **portare** och **prendere**?",
-            "options": [
-              "portare = bära/ta med sig, prendere = ta/hämta",
-              "Ingen skillnad – båda betyder ta",
-              "portare = ta/hämta, prendere = bära/ta med sig",
-              "portare = bära, prendere = ge (till någon)"
-            ],
-            "answer": "portare = bära/ta med sig, prendere = ta/hämta",
-            "explain": "Porto il vino alla festa. Prendo un caffè.",
+            "q": "\"___ il vino alla festa.\" (Jag tar med vinet till festen)",
+            "options": ["Porto", "Prendo", "Vengo", "Vado"],
+            "answer": "Porto",
+            "explain": "portare = bära eller ta med sig någonstans, prendere = ta eller hämta: Prendo un caffè.",
             "_k": "D4.18_4",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "kind": "Välj rätt form"
           },
           {
             "type": "mc",
@@ -14486,17 +14455,13 @@
           {
             "type": "mc",
             "tag": "coppie",
-            "q": "Vad är skillnaden mellan **andare** och **venire**?",
-            "options": [
-              "andare = gå/åka (bort), venire = komma (hit, mot lyssnaren)",
-              "Ingen skillnad – båda betyder gå",
-              "andare = komma (hit), venire = gå/åka (bort)",
-              "andare = gå, venire = lämna (för gott)"
-            ],
-            "answer": "andare = gå/åka (bort), venire = komma (hit, mot lyssnaren)",
-            "explain": "Precis som svenskans gå/komma — men italienskan är strängare.",
+            "q": "Du är hemma och säger till en vän i telefon: \"___ da me stasera!\" (Kom hem till mig i kväll!)",
+            "options": ["Vieni", "Vai", "Porta", "Prendi"],
+            "answer": "Vieni",
+            "explain": "venire = komma (hit, dit där den som talar eller lyssnar är), andare = gå eller åka (bort): Vado a casa.",
             "_k": "D4.18_6",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "kind": "Välj rätt form"
           },
           {
             "type": "mc",
