@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AudioService } from '../../core/audio.service';
 import { AudioStore } from '../../core/audio-store';
 import { coverPrompt } from '../../core/cover';
 import { CoverStore } from '../../core/cover-store';
@@ -13,12 +12,11 @@ import { StoryData } from '../../models/leggi.models';
 import { SharedService } from '../../core/shared.service';
 import { ToastService } from '../../core/toast.service';
 import { megabytes } from '../../core/utils';
-import { VoiceService } from '../../core/voice.service';
 import { Topbar } from '../../shared/topbar';
 
 /**
- * Bibliotek — ljud, omslag och det som delas: det andra har publicerat, inläsningen och
- * bokomslagen från Gemini.
+ * Bibliotek — ljud, omslag och det som delas: klippen i webbläsaren, det andra har publicerat
+ * och bokomslagen från Gemini.
  */
 @Component({
   selector: 'app-suono',
@@ -28,9 +26,7 @@ import { Topbar } from '../../shared/topbar';
 })
 export class Suono {
   private readonly toast = inject(ToastService);
-  protected readonly audio = inject(AudioService);
   protected readonly store = inject(AudioStore);
-  protected readonly voice = inject(VoiceService);
   protected readonly shared = inject(SharedService);
   protected readonly gemini = inject(GeminiService);
   protected readonly covers = inject(CoverStore);
@@ -66,11 +62,6 @@ export class Suono {
   protected async draw(story: StoryData): Promise<void> {
     await this.cover(() => this.coverSupply.draw(story));
     if (!this.coverSupply.error()) this.toast.show(`Omslaget till ${story.title} är klart`);
-  }
-
-  constructor() {
-    // Förbered listorna, så att tryckningarna inte behöver vänta på dem.
-    if (this.voice.viaBackend()) void this.voice.refresh().catch(() => undefined);
   }
 
   protected rewrite(story: StoryData): Promise<void> {

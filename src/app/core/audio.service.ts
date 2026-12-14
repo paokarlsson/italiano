@@ -1,14 +1,9 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Voice } from '../models/leggi.models';
 import { clipText } from './clip';
 import { AudioStore } from './audio-store';
-import { DataService } from './data.service';
-import { LeggiService } from './leggi.service';
-import { listenParts, Part, textParts, WORD_VOICE } from './speech';
+import { Part } from './speech';
 import { VoiceError, VoiceService } from './voice.service';
-
-/** Så många inläsningar som görs samtidigt när allt som saknas läses in. */
-const PARALLEL = 2;
 
 /** En del att spela, med en markering som säger var den hör hemma — «s3» för fjärde meningen. */
 export interface Cue extends Part {
@@ -29,8 +24,6 @@ const keyOf = (p: Part) => `${p.voice}\n${p.text}`;
 export class AudioService {
   private readonly store = inject(AudioStore);
   private readonly voice = inject(VoiceService);
-  private readonly leggi = inject(LeggiService);
-  private readonly data = inject(DataService);
 
   private readonly inflight = new Map<string, Promise<Uint8Array>>();
   private player: HTMLAudioElement | null = null;
@@ -42,42 +35,6 @@ export class AudioService {
   /** Sant medan ett klipp hämtas eller läses in inför uppspelning. */
   readonly loading = signal(false);
   readonly error = signal('');
-
-  /** Hur långt inläsningen av allt som saknas har kommit — null när den inte går. */
-  readonly progress = signal<{ done: number; total: number } | null>(null);
-  private cancelled = false;
-
-  /**
-   * Allt som är värt att ha ljud på: varje del av varje mening i varje text, med rätt röst,
-   * varje form i ordlistorna, och ordet och exempelmeningen i gymmets ordfrågor. En form som
-   * slutar på apostrof («l'») går inte att säga för sig och hoppas över.
-   */
-  readonly wanted = computed(() => {
-    const out = new Map<string, Part>();
-    const add = (p: Part) => out.set(keyOf(p), p);
-    for (const text of [...this.leggi.texts(), ...this.leggi.userTexts()]) {
-      textParts(text).flat().forEach(add);
-    }
-    const forms = [
-      ...Object.keys(this.leggi.lexicon()),
-      ...this.leggi.userTexts().flatMap((t) => Object.keys(t.lexicon)),
-    ];
-    for (const form of forms) {
-      const text = clipText(form);
-      if (text && !text.endsWith("'")) add({ text, voice: WORD_VOICE });
-    }
-    for (const q of this.data.pillars().flatMap((p) => p.decks.flatMap((d) => d.pool))) {
-      const listen = q.type === 'mc' ? listenParts(q) : null;
-      if (listen) [listen.word, listen.sentence].forEach((p) => p && add(p));
-    }
-    return [...out.values()];
-  });
-
-  /** Det av det önskade som inte finns i webbläsaren än. */
-  readonly missing = computed(() => this.wanted().filter((p) => !this.store.has(p.text, p.voice)));
-
-  /** Antal tecken i det som saknas — det ElevenLabs tar betalt för. */
-  readonly missingChars = computed(() => this.missing().reduce((n, p) => n + p.text.length, 0));
 
   /** Sant om delen går att spela: klippet finns, eller går att läsa in. */
   can(part: Part): boolean {
@@ -146,37 +103,6 @@ export class AudioService {
     this.player = null;
     this.playing.set(null);
     this.loading.set(false);
-  }
-
-  /** Läser in allt som saknas, ett par i taget. Stannar vid första felet. */
-  async fill(): Promise<void> {
-    if (this.progress() || !this.voice.ready()) return;
-    const queue = [...this.missing()];
-    const total = queue.length;
-    let done = 0;
-    this.cancelled = false;
-    this.error.set('');
-    this.progress.set({ done, total });
-    const worker = async () => {
-      for (let part = queue.shift(); part !== undefined; part = queue.shift()) {
-        if (this.cancelled) return;
-        await this.clip(part.text, part.voice);
-        this.progress.set({ done: ++done, total });
-      }
-    };
-    try {
-      await Promise.all(Array.from({ length: PARALLEL }, worker));
-    } catch (e) {
-      this.cancelled = true;
-      this.error.set(e instanceof VoiceError ? e.message : 'Inläsningen gick fel.');
-    } finally {
-      this.progress.set(null);
-    }
-  }
-
-  /** Avbryter inläsningen av allt som saknas — det som hunnit läsas in ligger kvar. */
-  cancel(): void {
-    this.cancelled = true;
   }
 
   /** Spelar ett klipp och väntar tills det är slut eller avbrutet. */

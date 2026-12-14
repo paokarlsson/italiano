@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { LettureData, UserText, Voice } from '../models/leggi.models';
+import { LettureData, Voice } from '../models/leggi.models';
 import { AudioService } from './audio.service';
 import { AudioStore } from './audio-store';
 import { LeggiService } from './leggi.service';
@@ -66,25 +66,6 @@ describe('AudioService', () => {
     audio = TestBed.inject(AudioService);
   });
 
-  it('vill ha berättaren, replikerna med sin röst och orden — utom det som inte går att säga', () => {
-    const wanted = audio.wanted().map((p) => `${p.voice} ${p.text}`);
-    expect(wanted.sort()).toEqual(
-      ["f Ciao, l'amico!", 'm Ciao!', 'f dice Marco.', 'f ciao', 'f amico', 'f dice'].sort(),
-    );
-    const own: UserText = {
-      ...data.texts[0],
-      id: 'ai-1',
-      source: 'ai',
-      createdAt: 1,
-      narrator: 'm',
-      sentences: [{ it: 'Buongiorno.', sv: '' }],
-      lexicon: { buongiorno: { p: 'D4', sv: 'god dag' } },
-    };
-    TestBed.inject(LeggiService).addUserText(own);
-    expect(audio.wanted()).toContainEqual({ text: 'Buongiorno.', voice: 'm' });
-    expect(audio.wanted()).toContainEqual({ text: 'buongiorno', voice: 'f' });
-  });
-
   it('läser in det som saknas med rätt röst, och aldrig samma två gånger', async () => {
     expect(read(await audio.clip('  Ciao! ', 'm'))).toBe('m Ciao!');
     expect(read(await audio.clip('Ciao!', 'm'))).toBe('m Ciao!');
@@ -114,25 +95,5 @@ describe('AudioService', () => {
     await store.put('f:mia/eleven_v3', [{ text: 'Ciao!', bytes: new Uint8Array([3]) }]);
     expect(await audio.clip('Ciao!', 'f')).toEqual(new Uint8Array([3]));
     expect(voice.spoken).toEqual([]);
-    expect(audio.missing().some((p) => p.text === 'Ciao!' && p.voice === 'f')).toBe(false);
-  });
-
-  it('läser in allt som saknas, räknar tecknen och stannar vid första felet', async () => {
-    expect(audio.missingChars()).toBe(
-      "Ciao, l'amico!".length + 'Ciao!'.length + 'dice Marco.'.length + 4 + 5 + 4,
-    );
-    await audio.fill();
-    expect(audio.missing()).toEqual([]);
-    expect(voice.spoken.length).toBe(6);
-    expect(audio.progress()).toBeNull();
-
-    await store.clear();
-    voice.spoken = [];
-    voice.fail = true;
-    await audio.fill();
-    expect(audio.error()).toBe('Slut på krediter.');
-    // Två går i taget; ingen ny påbörjas efter felet.
-    expect(voice.spoken.length).toBeLessThanOrEqual(2);
-    expect(audio.missing().length).toBe(6);
   });
 });
