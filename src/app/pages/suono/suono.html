@@ -32,33 +32,6 @@
     </div>
   }
 
-  @if (voice.viaBackend()) {
-    <div class="ai-card">
-      <div class="eyebrow">Läs in ljud</div>
-      @let p = audio.progress();
-      @if (p) {
-        <p role="status">Läser in… {{ p.done }} av {{ p.total }}</p>
-        <button class="cta ghost" type="button" (click)="audio.cancel()">Avbryt</button>
-      } @else if (audio.missing().length) {
-        <p>
-          {{ audio.missing().length }} klipp saknar ljud — {{ audio.missingChars() }} tecken. Det
-          läses in genom appens server och dras från dess dagsbudget.
-        </p>
-        <button class="cta" type="button" [disabled]="!voice.ready()" (click)="audio.fill()">
-          Läs in allt som saknas →
-        </button>
-        @if (!voice.ready()) {
-          <p class="ai-fine">Rösterna har inte gått att hämta än. Försök igen om en stund.</p>
-        }
-      } @else {
-        <p>Allt i texterna och ordlistan har ljud.</p>
-      }
-      @if (audio.error()) {
-        <p class="ai-error" role="alert">{{ audio.error() }}</p>
-      }
-    </div>
-  }
-
   @if (gemini.canDraw()) {
     <div class="ai-card">
       <div class="eyebrow">Omslag</div>
