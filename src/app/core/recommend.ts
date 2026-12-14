@@ -19,6 +19,8 @@ const WEAK_WEIGHT = 3;
 const WEAK_CAP = 3;
 /** Ett mazzo som redan sitter sjunker undan, hur många uppslag det än har. */
 const SITS_FACTOR = 0.25;
+/** Ett mazzo som övats i dag får vila lite, så att nästa kommer fram. */
+const TODAY_FACTOR = 0.5;
 
 export interface Recommendation {
   deckId: string;
@@ -32,10 +34,16 @@ export interface Recommendation {
 
 export interface RecommendInput {
   pillars: readonly Pillar[];
-  /** Uppslag i texterna per mazzo — se LeggiService.profile(). */
-  lookups: readonly { deckId: string; looked: number }[];
+  /**
+   * Uppslag i texterna per mazzo — se LeggiService.profile(). `recent` är uppslagen
+   * vägda efter ålder, så att gamla uppslag bleknar; saknas den räknas alla lika.
+   */
+  lookups: readonly { deckId: string; looked: number; recent?: number }[];
   stats: StatsData;
+  now?: number;
 }
+
+const sameDay = (a: number, b: number) => new Date(a).toDateString() === new Date(b).toDateString();
 
 interface DeckStats {
   attempts: number;
@@ -69,23 +77,30 @@ export function deckStats(deck: Deck, tags: Record<string, TagStat>): DeckStats 
  * slår upp former som hör dit, och att en tagg i det går trögt i gymmet. Ett mazzo som
  * redan sitter sjunker undan. Finns inget som talar för något föreslås det första som
  * inte är klarat, så att det alltid finns en väg vidare.
+ *
+ * Uppslagen bleknar med tiden, ett mazzo som övats i dag sjunker en bit, och vid lika
+ * poäng går det mazzo först som övades längst sedan.
  */
 export function recommend(input: RecommendInput, max = 3): Recommendation[] {
-  const lookups = new Map(input.lookups.map((l) => [l.deckId, l.looked]));
-  const out: Recommendation[] = [];
+  const now = input.now ?? Date.now();
+  const lookups = new Map(input.lookups.map((l) => [l.deckId, l]));
+  const out: (Recommendation & { lastSeen: number })[] = [];
 
   for (const pillar of input.pillars) {
     for (const deck of pillar.decks) {
-      const looked = lookups.get(deck.deckId) ?? 0;
+      const l = lookups.get(deck.deckId);
+      const looked = l?.looked ?? 0;
       const s = deckStats(deck, input.stats.tags);
       let score =
-        LOOKUP_WEIGHT * Math.min(looked, LOOKUP_CAP) +
+        LOOKUP_WEIGHT * Math.min(l?.recent ?? looked, LOOKUP_CAP) +
         WEAK_WEIGHT * Math.min(s.weak.length, WEAK_CAP);
       if (!score) continue;
 
       const sits =
         !s.weak.length && s.attempts >= SITS_ATTEMPTS && s.correct / s.attempts >= SITS_ACC;
       if (sits) score *= SITS_FACTOR;
+      const today = s.lastSeen > 0 && sameDay(s.lastSeen, now);
+      if (today) score *= TODAY_FACTOR;
 
       const reasons: string[] = [];
       if (looked) reasons.push(`${looked} uppslag i texterna hör hit`);
@@ -94,6 +109,7 @@ export function recommend(input: RecommendInput, max = 3): Recommendation[] {
       }
       if (!s.attempts) reasons.push('inte övat än');
       else if (sits) reasons.push('sitter i gymmet, men inte i läsningen');
+      if (today) reasons.push('övat i dag');
 
       out.push({
         deckId: deck.deckId,
@@ -102,10 +118,16 @@ export function recommend(input: RecommendInput, max = 3): Recommendation[] {
         pillarTitle: pillar.pillarTitle,
         reasons,
         score,
+        lastSeen: s.lastSeen,
       });
     }
   }
-  if (out.length) return out.sort((a, b) => b.score - a.score).slice(0, max);
+  if (out.length) {
+    return out
+      .sort((a, b) => b.score - a.score || a.lastSeen - b.lastSeen)
+      .slice(0, max)
+      .map(({ lastSeen: _, ...rec }) => rec);
+  }
 
   for (const pillar of input.pillars) {
     const deck = pillar.decks.find((d) => !input.stats.deckDone[d.deckId]);

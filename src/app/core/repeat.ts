@@ -53,7 +53,19 @@ export function urgency(word: WordState, now: number): number {
 
 /** Ordet slogs upp i en text: ruta 0, dags att repetera direkt. */
 export function lookedUp(word: WordState, now: number): WordState {
-  return { ...word, open: true, box: 0, due: now };
+  return { ...word, open: true, box: 0, due: now, lookedAt: now };
+}
+
+/** Så lång tid det tar för ett uppslag att väga hälften så mycket i förslagen på Öva. */
+export const LOOKUP_HALF_LIFE = 14 * DAY;
+
+/**
+ * Hur mycket ett uppslag väger nu: fullt när det är nytt, hälften efter två veckor och så
+ * vidare. Uppslag utan tid är gjorda innan tiden sparades och räknas som en månad gamla.
+ */
+export function lookupFade(lookedAt: number | undefined, now: number): number {
+  const age = lookedAt === undefined ? 2 * LOOKUP_HALF_LIFE : Math.max(0, now - lookedAt);
+  return Math.pow(0.5, age / LOOKUP_HALF_LIFE);
 }
 
 /** Ordet efter ett svar i repetitionen. */

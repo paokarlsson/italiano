@@ -212,10 +212,12 @@ describe('LeggiService', () => {
     const load = Object.fromEntries(pillars.map((l) => [l.p, [l.seen, l.looked]]));
     // è två gånger och la en; grande två gånger och casa en; parlano ur den egna textens ordlista.
     expect(load).toEqual({ D1: [3, 0], D2: [0, 0], D3: [1, 1], D4: [3, 2] });
-    expect(decks).toEqual([
+    expect(decks.map(({ deckId, looked }) => ({ deckId, looked }))).toEqual([
       { deckId: 'D4.1', looked: 1 },
       { deckId: 'D3.7', looked: 1 },
     ]);
+    // Uppslagen är nyss gjorda och väger fullt.
+    for (const d of decks) expect(d.recent).toBeCloseTo(1, 3);
   });
 
   it('låter första läsningen flytta nivån — till textens steg, ned eller inte alls', () => {

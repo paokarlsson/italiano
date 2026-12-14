@@ -241,6 +241,8 @@ export interface WordState {
   box?: number;
   /** När ordet är dags att repetera (ms sedan 1970) — se core/repeat.ts. */
   due?: number;
+  /** När ordet senast slogs upp (ms sedan 1970). Saknas på uppslag från före december 2026. */
+  lookedAt?: number;
 }
 
 export interface ReadState {
@@ -312,5 +314,5 @@ export interface PillarLoad {
 export interface ReadingProfile {
   pillars: PillarLoad[];
   /** Mazzin vars former slagits upp, flest uppslag först. */
-  decks: { deckId: string; looked: number }[];
+  decks: { deckId: string; looked: number; recent: number }[];
 }

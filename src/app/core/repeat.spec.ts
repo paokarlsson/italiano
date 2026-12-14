@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { WordState } from '../models/leggi.models';
-import { answered, DAY, lookedUp, phase, RETRY, urgency, WAIT, whenLabel, WINDOW } from './repeat';
+import {
+  answered,
+  DAY,
+  lookedUp,
+  lookupFade,
+  phase,
+  RETRY,
+  urgency,
+  WAIT,
+  whenLabel,
+  WINDOW,
+} from './repeat';
 
 const T = new Date(2026, 11, 10, 9, 0).getTime();
 const fresh = (): WordState => lookedUp({ seen: 1, looked: 1, open: false }, T);
@@ -62,5 +73,21 @@ describe('repetition med mellanrum', () => {
     expect(whenLabel(T + 5 * 60 * 60_000, T)).toBe('senare i dag');
     expect(whenLabel(T + DAY, T)).toBe('i morgon');
     expect(whenLabel(T + 3 * DAY, T)).toBe('om 3 dagar');
+  });
+});
+
+describe('lookupFade', () => {
+  const now = 100 * DAY;
+  it('väger ett nytt uppslag fullt och ett två veckor gammalt till hälften', () => {
+    expect(lookupFade(now, now)).toBe(1);
+    expect(lookupFade(now - 14 * DAY, now)).toBeCloseTo(0.5);
+  });
+
+  it('räknar ett uppslag utan tid som en månad gammalt', () => {
+    expect(lookupFade(undefined, now)).toBeCloseTo(0.25);
+  });
+
+  it('sparar när ordet slogs upp', () => {
+    expect(lookedUp({ seen: 1, looked: 1, open: false }, now).lookedAt).toBe(now);
   });
 });
