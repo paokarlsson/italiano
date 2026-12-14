@@ -11,7 +11,7 @@ const profile = (
     seen: load[p]?.[0] ?? 0,
     looked: load[p]?.[1] ?? 0,
   })),
-  decks: decks.map(([deckId, looked]) => ({ deckId, looked })),
+  decks: decks.map(([deckId, looked]) => ({ deckId, looked, recent: looked })),
 });
 
 describe('focusOf', () => {

@@ -65,6 +65,50 @@ describe('recommend', () => {
     expect(second.deckId).toBe('D1.2');
   });
 
+  it('väger nya uppslag tyngre än gamla', () => {
+    const [first] = recommend({
+      pillars,
+      lookups: [
+        { deckId: 'D1.1', looked: 11, recent: 1.5 },
+        { deckId: 'D1.2', looked: 4, recent: 3.5 },
+      ],
+      stats: { tags: {}, deckDone: {} },
+    });
+    expect(first.deckId).toBe('D1.2');
+  });
+
+  it('låter ett mazzo som övats i dag vila, och säger det', () => {
+    const [first, second] = recommend({
+      pillars,
+      lookups: [
+        { deckId: 'D1.1', looked: 6 },
+        { deckId: 'D1.2', looked: 6 },
+      ],
+      stats: { tags: { 'D1.1::a': stat(4, 2, NOW - 1000) }, deckDone: {} },
+      now: NOW,
+    });
+    expect(first.deckId).toBe('D1.2');
+    expect(second.deckId).toBe('D1.1');
+    expect(second.reasons).toContain('övat i dag');
+  });
+
+  it('tar vid lika poäng först det mazzo som övades längst sedan', () => {
+    const day = 24 * 60 * 60 * 1000;
+    const [first] = recommend({
+      pillars,
+      lookups: [
+        { deckId: 'D1.1', looked: 6 },
+        { deckId: 'D1.2', looked: 6 },
+      ],
+      stats: {
+        tags: { 'D1.1::a': stat(4, 2, NOW - 2 * day), 'D1.2::a': stat(4, 2, NOW - 9 * day) },
+        deckDone: {},
+      },
+      now: NOW,
+    });
+    expect(first.deckId).toBe('D1.2');
+  });
+
   it('räknar en svag tagg i gymmet tyngre än ett enstaka uppslag', () => {
     const [first] = run([['D1.2', 1]], { 'D3.7::who': stat(5, 1) });
     expect(first.deckId).toBe('D3.7');

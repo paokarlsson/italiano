@@ -16,7 +16,7 @@ import {
   WordState,
 } from '../models/leggi.models';
 import { levelShift, MAX_LEVEL, MIN_LEVEL } from './levels';
-import { answered, lookedUp, phase, urgency } from './repeat';
+import { answered, lookedUp, lookupFade, phase, urgency } from './repeat';
 import { DEFAULT_NARRATOR, parts } from './speech';
 import { StorageService } from './storage.service';
 import { startLevel, storyLexicon } from './story';
@@ -170,7 +170,8 @@ export class LeggiService {
       D3: { seen: 0, looked: 0 },
       D4: { seen: 0, looked: 0 },
     };
-    const decks = new Map<string, number>();
+    const decks = new Map<string, { looked: number; recent: number }>();
+    const now = Date.now();
     for (const [key, word] of Object.entries(this._progress().words)) {
       // Den inbyggda ordlistan först; annars den egna text där formen står.
       const entry = Object.hasOwn(this._lexicon, key)
@@ -180,13 +181,17 @@ export class LeggiService {
       load[entry.p].seen += word.seen;
       load[entry.p].looked += word.looked;
       if (entry.deck && word.looked) {
-        decks.set(entry.deck, (decks.get(entry.deck) ?? 0) + word.looked);
+        const d = decks.get(entry.deck) ?? { looked: 0, recent: 0 };
+        decks.set(entry.deck, {
+          looked: d.looked + word.looked,
+          recent: d.recent + word.looked * lookupFade(word.lookedAt, now),
+        });
       }
     }
     return {
       pillars: (Object.keys(load) as PillarId[]).map((p) => ({ p, ...load[p] })),
       decks: [...decks]
-        .map(([deckId, looked]) => ({ deckId, looked }))
+        .map(([deckId, d]) => ({ deckId, ...d }))
         .sort((a, b) => b.looked - a.looked),
     };
   });

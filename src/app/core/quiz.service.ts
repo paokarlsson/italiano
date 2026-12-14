@@ -1,12 +1,14 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { QueuedQuestion, Question } from '../models/quiz.models';
+import { QueuedQuestion } from '../models/quiz.models';
 import { DataService } from './data.service';
 import { StatsService } from './stats.service';
 import { pillarLabel } from './profile';
-import { pickRandom, shuffle } from './utils';
+import { buildRound } from './round';
 
-/** Så många extra repetitioner en och samma tagg kan få i en runda. */
-const MAX_RETRIES_PER_TAG = 2;
+/** Så många extra repetitioner en runda kan få. */
+const MAX_RETRIES = 4;
+/** Så många frågor efter den missade som samma fråga kommer tillbaka. */
+const RETRY_GAP = 2;
 /** Andel rätt som krävs för att ett mazzo ska räknas som klarat. */
 const PASS_RATIO = 0.6;
 
@@ -26,8 +28,7 @@ export class QuizService {
   private readonly _asked = signal(0);
   private readonly _plannedCount = signal(0);
 
-  private askedKeys = new Set<string>();
-  private retryByTag: Record<string, number> = {};
+  private retried = new Set<string>();
 
   readonly deckId = this._deckId.asReadonly();
   readonly desiredCount = this._desiredCount.asReadonly();
@@ -75,13 +76,16 @@ export class QuizService {
     this._desiredCount.set(n);
   }
 
-  /** Drar nya slumpade frågor ur mazzots pool och startar rundan. */
+  /**
+   * Drar rundans frågor ur mazzots pool och startar rundan: först det som missats,
+   * några nya och sedan det som var längst sedan — se core/round.ts.
+   */
   begin(): void {
     const deck = this.deck();
     if (!deck) return;
     const n = Math.min(this._desiredCount(), deck.pool.length);
     this.resetRound();
-    this._queue.set(shuffle(deck.pool).slice(0, n) as QueuedQuestion[]);
+    this._queue.set(buildRound(deck.pool, this.stats.itemsOf(deck.deckId), n) as QueuedQuestion[]);
     this._plannedCount.set(n);
     this.advance();
   }
@@ -94,43 +98,38 @@ export class QuizService {
       this.finishRound();
       return false;
     }
-    this.askedKeys.add(q._k);
     this._asked.update((a) => a + 1);
     return true;
   }
 
   /**
    * Bokför ett svar på den aktuella frågan.
-   * Returnerar true om en repetition på samma tagg lades in i kön.
+   * Returnerar true om frågan lades in i kön igen.
    */
   submit(isCorrect: boolean): boolean {
     const q = this.current();
     if (!q) return false;
     if (isCorrect) this._correct.update((c) => c + 1);
     this.stats.recordAnswer(q.statKey, isCorrect);
-    return isCorrect ? false : this.enqueueRetry(q.statKey);
+    const deckId = this._deckId();
+    if (deckId) this.stats.recordItem(deckId, q._k, isCorrect);
+    return isCorrect ? false : this.enqueueRetry(q);
   }
 
-  /** Skjuter in en ny, oställd fråga på samma tagg direkt efter den aktuella. */
-  private enqueueRetry(statKey: string): boolean {
-    const deck = this.deck();
-    if (!deck) return false;
-    if ((this.retryByTag[statKey] ?? 0) >= MAX_RETRIES_PER_TAG) return false;
-
-    const remaining = new Set(this._queue().slice(this._pos() + 1));
-    const candidates = deck.pool.filter(
-      (q: Question) =>
-        q.statKey === statKey && !this.askedKeys.has(q._k) && !remaining.has(q as QueuedQuestion),
-    );
-    if (!candidates.length) return false;
-
-    const clone: QueuedQuestion = { ...pickRandom(candidates), _retry: true };
+  /**
+   * Ställer samma fråga igen några frågor senare, så att det man just missade hinner
+   * fastna. En fråga kommer tillbaka högst en gång per runda; sitter den inte då heller
+   * tar nästa runda upp den.
+   */
+  private enqueueRetry(q: QueuedQuestion): boolean {
+    if (this.retried.has(q._k) || this.retried.size >= MAX_RETRIES) return false;
+    const clone: QueuedQuestion = { ...q, _retry: true };
     this._queue.update((queue) => {
       const next = queue.slice();
-      next.splice(this._pos() + 1, 0, clone);
+      next.splice(Math.min(this._pos() + 1 + RETRY_GAP, next.length), 0, clone);
       return next;
     });
-    this.retryByTag[statKey] = (this.retryByTag[statKey] ?? 0) + 1;
+    this.retried.add(q._k);
     return true;
   }
 
@@ -148,7 +147,6 @@ export class QuizService {
     this._correct.set(0);
     this._asked.set(0);
     this._plannedCount.set(0);
-    this.askedKeys = new Set();
-    this.retryByTag = {};
+    this.retried = new Set();
   }
 }
