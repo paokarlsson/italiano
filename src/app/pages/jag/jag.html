@@ -57,16 +57,6 @@
 </div>
 
 @let o = open();
-@if (o.due.length) {
-  <h2 class="home-sec-title jag-sec">På väg att sitta</h2>
-  <div class="jag-open">
-    <span>
-      <b>Dags att repetera</b>
-      <span class="jag-label" lang="it">{{ o.due.join(' · ') }}</span>
-    </span>
-    <a class="jag-go" routerLink="/ripasso">Repetera</a>
-  </div>
-}
 @if (!rows().length && !o.any) {
   <div class="stat-empty">
     Här samlas det du håller på att lära dig: orden du slår upp i texterna och det du övar på i

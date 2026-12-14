@@ -56,15 +56,12 @@ export class Jag {
   });
 
   /**
-   * Det som är på väg att sitta, utan någon siffra: orden som är dags att repetera, det som
-   * håller på att glömmas först. Är inget dags syns inte avsnittet alls — som kortet på Läs.
+   * Om läsaren har några uppslagna ord alls. Repetitionen själv nås från kortet på Läs —
+   * här styr det bara om sidan ska visa sin tomma text.
    */
   protected readonly open = computed(() => {
     const r = this.leggi.repetition();
-    return {
-      due: r.due.slice(0, 6),
-      any: r.due.length + r.waiting.length + r.faded.length > 0,
-    };
+    return { any: r.due.length + r.waiting.length + r.faded.length > 0 };
   });
 
   /** Vad som går att göra i biblioteket, med servern som finns. */
