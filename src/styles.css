@@ -17,6 +17,12 @@
   --p2: #b0760f;
   --p3: #a83e29;
   --p4: #3d5a78;
+  /* Läslinsen: fyra kulörer som går isär även vid färgblindhet (grå, bärnsten,
+     magenta, klarblå), och var sin linjestil som andra ledtråd. */
+  --lens1: #7d7465;
+  --lens2: #b06c00;
+  --lens3: #b42a72;
+  --lens4: #1f63c0;
 }
 * {
   box-sizing: border-box;
@@ -267,7 +273,8 @@ body {
   cursor: pointer;
 }
 .lt-legend-about p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
+  line-height: 1.75;
 }
 
 .grid {
@@ -1189,16 +1196,20 @@ textarea.export-box {
 
 /* --- Leggi: läsvyn --- */
 [data-p='D1'] {
-  --pc: var(--p1);
+  --pc: var(--lens1);
+  --ps: dotted;
 }
 [data-p='D2'] {
-  --pc: var(--p2);
+  --pc: var(--lens2);
+  --ps: dashed;
 }
 [data-p='D3'] {
-  --pc: var(--p3);
+  --pc: var(--lens3);
+  --ps: wavy;
 }
 [data-p='D4'] {
-  --pc: var(--p4);
+  --pc: var(--lens4);
+  --ps: solid;
 }
 .lt-nota {
   font-size: 14px;
@@ -1241,15 +1252,16 @@ textarea.export-box {
   font-size: 11px;
   color: var(--ink-soft);
 }
-.lt-legend span::before {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--pc);
-  vertical-align: middle;
-  margin-right: 6px;
+.lt-legend span,
+.lt-key {
+  color: var(--ink);
+  text-decoration: underline var(--ps, solid) var(--pc) 3px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+}
+.lt-key {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 .lt-text {
   background: var(--card);
@@ -1266,8 +1278,9 @@ textarea.export-box {
 .lt-w {
   cursor: pointer;
   border-radius: 5px;
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 5px;
+  text-decoration: underline var(--ps, solid) 3px transparent;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
   -webkit-tap-highlight-color: transparent;
 }
 .lt-w.looked,
