@@ -6079,16 +6079,11 @@
           {
             "type": "mc",
             "tag": "kon",
-            "q": "Ord på <b>-e</b> (cane, chiave) är…",
-            "options": [
-              "alltid maskulinum – inga undantag",
-              "alltid femininum – inga undantag",
-              "endera könet – måste läras",
-              "alltid plural – aldrig singular"
-            ],
-            "answer": "endera könet – måste läras",
-            "explain": "-e kan vara m eller f: il cane, la chiave.",
-            "kind": "Vilket kön",
+            "q": "Vilken artikel: <b>___ chiave</b> (nyckel)?",
+            "options": ["il", "la", "lo", "i"],
+            "answer": "la",
+            "explain": "chiave slutar på -e och är femininum: la chiave. Men il cane (hunden) slutar också på -e och är maskulinum. Ord på -e måste läras ett och ett.",
+            "kind": "Välj rätt form",
             "_k": "D3.1_4",
             "statKey": "D3.1::kon"
           },
@@ -6393,16 +6388,11 @@
           {
             "type": "mc",
             "tag": "term",
-            "q": "Ett adjektiv måste «matcha» sitt substantiv. Vad betyder det?",
-            "options": [
-              "Det ska rimma på samma ljud",
-              "Det får samma kön och antal",
-              "Det ska stå före substantivet",
-              "Det böjs som ett verb"
-            ],
-            "answer": "Det får samma kön och antal",
-            "explain": "Adjektivet anpassar sig: un libro rosso, una casa rossa, i libri rossi. (Grammatikens ord för det är «kongruens».)",
-            "kind": "Begrepp",
+            "q": "de nya skorna = le scarpe ___",
+            "options": ["nuovo", "nuova", "nuovi", "nuove"],
+            "answer": "nuove",
+            "explain": "scarpe är femininum plural, så adjektivet får -e: le scarpe nuove. Adjektivet tar samma kön och antal som ordet det hör till.",
+            "kind": "Välj rätt form",
             "_k": "D3.3_7",
             "statKey": "D3.3::term"
           },
@@ -7866,21 +7856,16 @@
           {
             "type": "mc",
             "tag": "pp-bygg",
-            "q": "Hur bildas perfekt (passato prossimo), som i «ho mangiato»?",
-            "options": [
-              "avere eller essere + formen efter «har» (mangiato)",
-              "bara formen efter «har» (mangiato)",
-              "essere + grundformen (mangiare)",
-              "stare + -ando-formen (mangiando)"
-            ],
-            "answer": "avere eller essere + formen efter «har» (mangiato)",
-            "explain": "Ho mangiato. Sono andato. Exakt som svenskans \"har ätit\".",
-            "_k": "D3.12_0",
-            "statKey": "D3.12::pp-bygg",
+            "q": "Hur säger man «Jag har ätit»?",
+            "options": ["Mangiato.", "Ho mangiato.", "Sono mangiare.", "Sto mangiando."],
+            "answer": "Ho mangiato.",
+            "explain": "ho = jag har, mangiato = ätit. Precis som på svenska: «har» + «ätit».",
             "hints": [
-              "Tänk på svenskans «jag **har ätit**»: ett hjälpverb plus en form av verbet.",
-              "Ho mangiato. · Sono andato."
-            ]
+              "Som på svenska behövs två ord: «jag **har**» + «ätit».",
+              "Ho visto un film. = Jag har sett en film."
+            ],
+            "_k": "D3.12_0",
+            "statKey": "D3.12::pp-bygg"
           },
           {
             "type": "mc",
@@ -7904,35 +7889,35 @@
           {
             "type": "mc",
             "tag": "aux",
-            "q": "Vilket hjälpverb tar de flesta verb?",
-            "options": ["essere", "avere", "stare", "fare"],
-            "answer": "avere",
-            "explain": "avere är standard; essere är undantaget man måste lära sig.",
-            "_k": "D3.12_2",
-            "statKey": "D3.12::aux",
+            "q": "Vilken mening betyder «Jag har läst tidningen»?",
+            "options": [
+              "Sono letto il giornale.",
+              "Sto letto il giornale.",
+              "Ho letto il giornale.",
+              "Ho leggere il giornale."
+            ],
+            "answer": "Ho letto il giornale.",
+            "explain": "leggere tar avere, som de flesta verb: ho letto. Bara verb där man rör sig eller förändras tar essere (sono andato).",
             "hints": [
-              "Tänk på svenskans «jag **har** ätit», «jag **har** sett».",
-              "Ho mangiato. · Ho visto. · Ho comprato."
-            ]
+              "De flesta verb säger «jag **har**» = **ho**, precis som svenskan.",
+              "Ho mangiato una mela. · Ho visto Marco."
+            ],
+            "_k": "D3.12_2",
+            "statKey": "D3.12::aux"
           },
           {
             "type": "mc",
             "tag": "aux",
-            "q": "Vilken typ av verb tar **essere**?",
-            "options": [
-              "Verb som tar ett objekt (äta något, köpa något)",
-              "Verb för förflyttning och förändring (gå, komma, bli) + sig-verb",
-              "Alla verb som slutar på -ire (dormire, finire)",
-              "Alla oregelbundna verb (fare, dire, prendere)"
-            ],
-            "answer": "Verb för förflyttning och förändring (gå, komma, bli) + sig-verb",
-            "explain": "andare, venire, arrivare, partire, nascere, morire, diventare, restare… plus alla reflexiva.",
-            "_k": "D3.12_3",
-            "statKey": "D3.12::aux",
+            "q": "\"Ieri ___ tornato a casa tardi.\" (I går kom jag hem sent)",
+            "options": ["ho", "sono", "sto", "vado"],
+            "answer": "sono",
+            "explain": "tornare (komma tillbaka) är ett verb där man rör sig, och de tar essere: sono tornato. Samma sak med andare, venire, partire och arrivare.",
             "hints": [
-              "Jämför svenskans «hon **är** borta», «han **är** född»: någon flyttar sig eller förändras.",
-              "Sono andato. · Sono nato. · Mi sono alzato."
-            ]
+              "Man förflyttar sig hem. Tänk «jag **är** tillbaka»: sono.",
+              "Marco è partito. · Anna è arrivata."
+            ],
+            "_k": "D3.12_3",
+            "statKey": "D3.12::aux"
           },
           {
             "type": "mc",
@@ -8018,40 +8003,40 @@
           {
             "type": "mc",
             "tag": "accordo",
-            "q": "Vad händer med formen efter hjälpverbet (andato) när hjälpverbet är **essere**?",
+            "q": "Vilken mening är rätt? (Sara har kommit hem)",
             "options": [
-              "Ingenting, den slutar alltid på -o",
-              "Den böjs efter subjektet (-o/-a/-i/-e)",
-              "Den böjs efter objektet (-o/-a/-i/-e)",
-              "Den får alltid -i i plural, aldrig -e"
+              "Sara è tornata a casa.",
+              "Sara è tornato a casa.",
+              "Sara ha tornata a casa.",
+              "Sara ha tornato a casa."
             ],
-            "answer": "Den böjs efter subjektet (-o/-a/-i/-e)",
-            "explain": "Maria è andatA. I ragazzi sono andatI.",
-            "_k": "D3.12_10",
-            "statKey": "D3.12::accordo",
+            "answer": "Sara è tornata a casa.",
+            "explain": "tornare tar essere, och med essere får formen samma ändelse som den som gör något: Sara är en kvinna, alltså tornatA.",
             "hints": [
-              "Jämför Marco è andat**o** och Maria è andat**a**.",
-              "I ragazzi sono andati. · Le ragazze sono andate."
-            ]
+              "Med **è** byter formen ändelse efter personen: Marco è tornat**o**, Sara è tornat**a**.",
+              "I ragazzi sono tornati. · Le ragazze sono tornate."
+            ],
+            "_k": "D3.12_10",
+            "statKey": "D3.12::accordo"
           },
           {
             "type": "mc",
             "tag": "accordo",
-            "q": "Vad händer med formen efter hjälpverbet (mangiato) när hjälpverbet är **avere**?",
+            "q": "Vilken mening är rätt? (Giulia har läst boken)",
             "options": [
-              "Den böjs efter subjektet (-o/-a/-i/-e)",
-              "Den står oböjd på -o (normalfallet)",
-              "Den får -a om subjektet är en kvinna",
-              "Den får alltid -i i plural"
+              "Giulia è letta il libro.",
+              "Giulia ha letta il libro.",
+              "Giulia è letto il libro.",
+              "Giulia ha letto il libro."
             ],
-            "answer": "Den står oböjd på -o (normalfallet)",
-            "explain": "Maria ha mangiatO. (Undantag finns när ett objektspronomen står före: le ho viste.)",
-            "_k": "D3.12_11",
-            "statKey": "D3.12::accordo",
+            "answer": "Giulia ha letto il libro.",
+            "explain": "leggere tar avere, och med avere står formen kvar på -o, även när det är en kvinna: Giulia ha letto, Marco ha letto.",
             "hints": [
-              "Jämför Marco ha mangiat**o** och Maria ha mangiat**o**.",
+              "Med **ha** ändras inte formen: Marco ha lett**o**, Giulia ha lett**o**.",
               "Anna ha mangiato. · I ragazzi hanno mangiato."
-            ]
+            ],
+            "_k": "D3.12_11",
+            "statKey": "D3.12::accordo"
           },
           {
             "type": "mc",
@@ -8140,16 +8125,16 @@
           {
             "type": "mc",
             "tag": "riflessivo",
-            "q": "Vilket hjälpverb tar sig-verb (reflexiva verb, som i «mi sono alzato»)?",
-            "options": ["avere", "essere", "stare", "båda fungerar"],
-            "answer": "essere",
-            "explain": "ALLA reflexiva verb tar essere — utan undantag.",
-            "_k": "D3.12_18",
-            "statKey": "D3.12::riflessivo",
+            "q": "\"Stamattina mi ___ alzato alle sette.\" (I morse steg jag upp klockan sju)",
+            "options": ["ho", "sono", "sto", "è"],
+            "answer": "sono",
+            "explain": "Sig-verb tar alltid essere: mi sono alzato, ti sei svegliato, si è vestita.",
             "hints": [
-              "Titta på exemplet: mi **sono** alzato.",
-              "Mi sono svegliato. · Ci siamo divertiti."
-            ]
+              "Sig-verb tar «är»: mi **sono** svegliato = jag har vaknat.",
+              "Ci siamo divertiti. (Vi hade roligt)"
+            ],
+            "_k": "D3.12_18",
+            "statKey": "D3.12::riflessivo"
           },
           {
             "type": "mc",
@@ -8168,15 +8153,15 @@
           {
             "type": "tf",
             "tag": "aux",
-            "q": "Om man kan gå/åka/komma/födas/dö med verbet, är essere en bra gissning.",
+            "q": "«Sono arrivato ieri» betyder «Jag kom i går».",
             "answer": true,
-            "explain": "Rörelse mellan platser eller övergång mellan tillstånd → essere.",
-            "_k": "D3.12_20",
-            "statKey": "D3.12::aux",
+            "explain": "arrivare tar essere: sono arrivato = jag har kommit / jag kom. Verb där man rör sig tar essere.",
             "hints": [
-              "Tänk på hur man säger «jag har åkt», «jag har kommit», «jag är född».",
-              "Sono andato. · Sono venuto. · Sono nato."
-            ]
+              "sono = jag är, arrivato = kommit. Tillsammans: jag **har kommit**.",
+              "Marco è partito ieri. (Marco åkte i går)"
+            ],
+            "_k": "D3.12_20",
+            "statKey": "D3.12::aux"
           },
           {
             "type": "tf",
@@ -8267,21 +8252,18 @@
           {
             "type": "mc",
             "tag": "rifl",
-            "q": "Vilka småord används med sig-verb (mi alzo, ti alzi, si alza …)?",
+            "q": "Vilken mening betyder «Jag heter Luca»?",
             "options": [
-              "mi, ti, si, ci, vi, si",
-              "io, tu, lui, noi, voi, loro",
-              "me, te, se, ce, ve, se",
-              "mio, tuo, suo, nostro, vostro, loro"
+              "Io chiamo Luca.",
+              "Mi chiamo Luca.",
+              "Me chiamo Luca.",
+              "Mio chiamo Luca."
             ],
-            "answer": "mi, ti, si, ci, vi, si",
-            "explain": "mi, ti, si, ci, vi, si — samma för alla sig-verb.",
+            "answer": "Mi chiamo Luca.",
+            "explain": "Sig-verb har ett litet ord före verbet: mi chiamo, ti chiami, si chiama. Utan mi betyder «Io chiamo Luca» att jag ringer Luca.",
+            "hints": ["Ordagrant: jag kallar **mig** Luca.", "Ti chiami Marco? (Heter du Marco?)"],
             "_k": "D3.13_1",
-            "statKey": "D3.13::rifl",
-            "hints": [
-              "Det är orden för «mig, dig, sig», inte de vanliga pronomenen io, tu, lui.",
-              "Mi chiamo Marco. = Jag heter Marco (ordagrant: jag kallar mig Marco)."
-            ]
+            "statKey": "D3.13::rifl"
           },
           {
             "type": "mc",
@@ -8460,13 +8442,16 @@
           {
             "type": "mc",
             "tag": "rifl-pass",
-            "q": "Vilket hjälpverb tar reflexiva verb i dåtid?",
-            "options": ["avere", "essere", "stare", "fare"],
-            "answer": "essere",
-            "explain": "Alltid essere — och då böjs participet efter subjektet.",
+            "q": "\"Ieri ___ svegliato tardi.\" (I går vaknade jag sent)",
+            "options": ["ho", "sono", "mi ho", "mi sono"],
+            "answer": "mi sono",
+            "explain": "Sig-verb tar essere i dåtid, och mi följer med: mi sono svegliato.",
+            "hints": [
+              "Sig-verb behåller **mi** och tar **sono**.",
+              "Mi sono alzato presto. (Jag steg upp tidigt)"
+            ],
             "_k": "D3.13_16",
-            "statKey": "D3.13::rifl-pass",
-            "hints": ["Tänk på «mi sono alzato».", "Mi sono svegliato presto."]
+            "statKey": "D3.13::rifl-pass"
           },
           {
             "type": "mc",
@@ -8588,21 +8573,16 @@
           {
             "type": "mc",
             "tag": "imp-form",
-            "q": "Vilken vokal skiljer de tre grupperna åt i imperfekt (imperfetto)?",
-            "options": [
-              "Vokalen från grundformen: a / e / i",
-              "Ingen – alla grupper får -avo",
-              "Alltid a, för alla grupper",
-              "Alltid e, för alla grupper"
-            ],
-            "answer": "Vokalen från grundformen: a / e / i",
-            "explain": "parl-A-vo, legg-E-vo, dorm-I-vo. Sedan är ändelserna identiska: -vo, -vi, -va, -vamo, -vate, -vano.",
-            "_k": "D3.14_3",
-            "statKey": "D3.14::imp-form",
+            "q": "\"Era buio e non ___ niente.\" (Det var mörkt och jag hörde ingenting — sentire)",
+            "options": ["sentavo", "sentevo", "sentivo", "sentito"],
+            "answer": "sentivo",
+            "explain": "sent-I-re → sent-I-vo. Vokalen från grundformen följer med: parlavo, leggevo, sentivo.",
             "hints": [
-              "Jämför parlare, leggere och dormire: vilken vokal står före -re?",
-              "parlavo · leggevo · dormivo"
-            ]
+              "sent**i**re behåller sitt i: sent**i**vo.",
+              "parlare → parlavo · leggere → leggevo"
+            ],
+            "_k": "D3.14_3",
+            "statKey": "D3.14::imp-form"
           },
           {
             "type": "mc",
@@ -8735,21 +8715,16 @@
           {
             "type": "mc",
             "tag": "imp-uso",
-            "q": "Vad används imperfekt (imperfetto) till?",
-            "options": [
-              "Avslutade enskilda händelser i dåtid",
-              "Bakgrund, vanor och pågående tillstånd i dåtid",
-              "Saker som ska hända i framtiden",
-              "Befallningar och uppmaningar"
-            ],
-            "answer": "Bakgrund, vanor och pågående tillstånd i dåtid",
-            "explain": "\"Brukade göra\", \"höll på att göra\", \"var…\".",
-            "_k": "D3.14_14",
-            "statKey": "D3.14::imp-uso",
+            "q": "\"Quando ero piccolo, ___ al mare ogni estate.\" (När jag var liten åkte vi till havet varje sommar)",
+            "options": ["siamo andati", "andavamo", "andremo", "andiamo"],
+            "answer": "andavamo",
+            "explain": "Varje sommar är en vana i dåtid, och vanor står i imperfekt (imperfetto): andavamo = vi brukade åka.",
             "hints": [
-              "Tänk på svenskans «brukade», «höll på att» och «var».",
-              "Da bambino giocavo sempre. · Era tardi e pioveva."
-            ]
+              "Vi **brukade** åka varje sommar: en vana, inte en enda gång.",
+              "Da bambino giocavo sempre a calcio."
+            ],
+            "_k": "D3.14_14",
+            "statKey": "D3.14::imp-uso"
           },
           {
             "type": "mc",
@@ -8865,44 +8840,41 @@
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Vilket tempus för en AVSLUTAD, enskild händelse?",
-            "options": ["imperfekt (imperfetto)", "perfekt (passato prossimo)"],
-            "answer": "perfekt (passato prossimo)",
-            "explain": "Ieri ho mangiato una pizza. Något som hände, en gång, klart.",
+            "q": "\"Stamattina ___ il treno delle otto.\" (I morse tog jag tåget klockan åtta — prendere)",
+            "options": ["prendevo", "ho preso"],
+            "answer": "ho preso",
+            "explain": "Det hände en gång och är klart, så det blir perfekt (passato prossimo): ho preso.",
+            "hints": ["Det hände **en gång** i morse och är klart.", "Ieri ho mangiato una pizza."],
             "_k": "D3.15_0",
-            "statKey": "D3.15::aspetto",
-            "hints": [
-              "Tänk på «I går **åt** jag en pizza»: en gång, och sedan klart.",
-              "Ieri ho mangiato una pizza."
-            ]
+            "statKey": "D3.15::aspetto"
           },
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Vilket tempus för en VANA i dåtid (\"brukade\")?",
-            "options": ["imperfekt (imperfetto)", "perfekt (passato prossimo)"],
-            "answer": "imperfekt (imperfetto)",
-            "explain": "Da bambino mangiavo sempre la pizza.",
-            "_k": "D3.15_1",
-            "statKey": "D3.15::aspetto",
+            "q": "\"Da ragazzo ___ il treno ogni mattina.\" (Som ung tog jag tåget varje morgon — prendere)",
+            "options": ["prendevo", "ho preso"],
+            "answer": "prendevo",
+            "explain": "Varje morgon är en vana, och vanor i dåtid står i imperfekt (imperfetto): prendevo = jag brukade ta.",
             "hints": [
-              "«Som barn **brukade** jag äta pizza varje söndag.»",
+              "Jag **brukade** ta tåget, varje morgon.",
               "Da bambino mangiavo la pizza ogni domenica."
-            ]
+            ],
+            "_k": "D3.15_1",
+            "statKey": "D3.15::aspetto"
           },
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Vilket tempus för BAKGRUND (väder, känslor, tid, ålder)?",
-            "options": ["imperfekt (imperfetto)", "perfekt (passato prossimo)"],
-            "answer": "imperfekt (imperfetto)",
-            "explain": "Era tardi, pioveva, ero stanco…",
-            "_k": "D3.15_2",
-            "statKey": "D3.15::aspetto",
+            "q": "\"Quel giorno ___ e faceva freddo.\" (Den dagen regnade det och var kallt)",
+            "options": ["pioveva", "è piovuto"],
+            "answer": "pioveva",
+            "explain": "Vädret är bakgrund: det beskriver hur det var, inget händer. Bakgrund står i imperfekt (imperfetto).",
             "hints": [
-              "«Det **var** sent och det **regnade**.» Det beskriver läget, inget händer.",
-              "Era tardi e pioveva."
-            ]
+              "Det **regnade** och var kallt: så var det, inget händer.",
+              "Era tardi e faceva buio."
+            ],
+            "_k": "D3.15_2",
+            "statKey": "D3.15::aspetto"
           },
           {
             "type": "mc",
@@ -9452,18 +9424,16 @@
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vilka är ändelserna för «skulle»-formen (condizionale)?",
-            "options": [
-              "-rei, -resti, -rebbe, -remmo, -reste, -rebbero",
-              "-rò, -rai, -rà, -remo, -rete, -ranno",
-              "-vo, -vi, -va, -vamo, -vate, -vano",
-              "-o, -i, -a, -iamo, -ate, -ano"
+            "q": "Hur säger man «de skulle komma» (**venire**)?",
+            "options": ["verranno", "verrebbero", "venivano", "vengono"],
+            "answer": "verrebbero",
+            "explain": "-ebbero = de skulle. verranno = de kommer att komma, venivano = de kom, vengono = de kommer.",
+            "hints": [
+              "«Skulle»-formen för «de» slutar på **-ebbero**.",
+              "Sarebbero felici. (De skulle bli glada)"
             ],
-            "answer": "-rei, -resti, -rebbe, -remmo, -reste, -rebbero",
-            "explain": "Samma stam som futurum, andra ändelser.",
             "_k": "D3.17_4",
-            "statKey": "D3.17::cond",
-            "hints": ["Tänk på vorrei, potresti och sarebbe.", "vorr-ei · potr-esti · sar-ebbe"]
+            "statKey": "D3.17::cond"
           },
           {
             "type": "mc",
@@ -9579,21 +9549,13 @@
           {
             "type": "mc",
             "tag": "cond",
-            "q": "Vad används «skulle»-formen (condizionale) till förutom artighet?",
-            "options": [
-              "Befallningar (\"gör det!\")",
-              "Villkor och gissningar (\"skulle\")",
-              "Vanor i dåtid (\"brukade\")",
-              "Pågående handling (\"håller på\")"
-            ],
-            "answer": "Villkor och gissningar (\"skulle\")",
-            "explain": "Sarebbe bello = Det vore fint.",
+            "q": "\"Se avessi tempo, ___ con te.\" (Om jag hade tid skulle jag följa med dig — venire)",
+            "options": ["verrò", "vengo", "verrei", "venivo"],
+            "answer": "verrei",
+            "explain": "Ett villkor, om … skulle, och då används «skulle»-formen (condizionale): verrei = jag skulle komma.",
+            "hints": ["Om jag hade tid **skulle** jag komma.", "Sarebbe bello! (Det vore fint!)"],
             "_k": "D3.17_13",
-            "statKey": "D3.17::cond",
-            "hints": [
-              "Tänk på «Det **vore** fint» och «Om jag hade tid **skulle** jag komma».",
-              "Sarebbe bello. · Se avessi tempo, verrei."
-            ]
+            "statKey": "D3.17::cond"
           },
           {
             "type": "tf",
@@ -10079,37 +10041,40 @@
           {
             "type": "mc",
             "tag": "leggi",
-            "q": "Vad avslöjar ett **-ando/-endo** i slutet?",
+            "q": "Vad betyder «Sto scrivendo una lettera»?",
             "options": [
-              "-ando-formen: håller på att …",
-              "formen efter «har»: har gjort …",
-              "futurum: ska göra …",
-              "imperfekt: brukade göra …"
+              "Jag har skrivit ett brev",
+              "Jag håller på att skriva ett brev",
+              "Jag ska skriva ett brev",
+              "Jag brukade skriva brev"
             ],
-            "answer": "-ando-formen: håller på att …",
-            "explain": "parlando, leggendo. Används efter stare: sto parlando = jag håller på att tala.",
+            "answer": "Jag håller på att skriva ett brev",
+            "explain": "-endo/-ando efter sto = håller på att: sto scrivendo, sto parlando.",
+            "hints": [
+              "**-endo** efter sto: något pågår just nu.",
+              "Sto mangiando. (Jag äter just nu.)"
+            ],
             "_k": "D3.19_12",
-            "statKey": "D3.19::leggi",
-            "hints": ["Jämför sto parlando och sto leggendo.", "Sto mangiando. (Jag äter just nu.)"]
+            "statKey": "D3.19::leggi"
           },
           {
             "type": "mc",
             "tag": "leggi",
-            "q": "Vad avslöjar ett **-ato/-uto/-ito** i slutet?",
+            "q": "Vad betyder «Ho finito il lavoro»?",
             "options": [
-              "-ando-formen: håller på att …",
-              "formen efter «har»: har gjort …",
-              "futurum: ska göra …",
-              "imperfekt: brukade göra …"
+              "Jag håller på att avsluta jobbet",
+              "Jag ska avsluta jobbet",
+              "Jag har gjort klart jobbet",
+              "Jag brukade avsluta jobbet"
             ],
-            "answer": "formen efter «har»: har gjort …",
-            "explain": "parlato, creduto, dormito: ho parlato = jag har talat.",
-            "_k": "D3.19_13",
-            "statKey": "D3.19::leggi",
+            "answer": "Jag har gjort klart jobbet",
+            "explain": "-ito efter ho = har gjort: ho finito. Samma med -ato och -uto: ho parlato, ho creduto.",
             "hints": [
-              "Jämför ho parlato, ho creduto och ho dormito.",
+              "**ho** + en form på -ito: jag har gjort något.",
               "Ho mangiato. (Jag har ätit.)"
-            ]
+            ],
+            "_k": "D3.19_13",
+            "statKey": "D3.19::leggi"
           },
           {
             "type": "mc",
@@ -14032,15 +13997,19 @@
           {
             "type": "mc",
             "tag": "quant",
-            "q": "När böjs **molto**?",
+            "q": "Vilken mening betyder «Det finns många turister»?",
             "options": [
-              "Aldrig – det heter alltid molto",
-              "När det står till ett substantiv (molti amici)",
-              "När det står till ett adjektiv (molta bella)",
-              "Alltid – efter kön och antal"
+              "Ci sono molto turisti.",
+              "Ci sono molti turisti.",
+              "Ci sono molta turisti.",
+              "Ci sono molte turisti."
             ],
-            "answer": "När det står till ett substantiv (molti amici)",
-            "explain": "Adjektiv → böjs (molti/molte/molta). Adverb → oböjt (molto bello).",
+            "answer": "Ci sono molti turisti.",
+            "explain": "Framför ett substantiv böjs molto som ett adjektiv: molti turisti, molte case. Framför ett adjektiv står det oböjt: molto bello.",
+            "hints": [
+              "Framför ett ord som turisti tar molto samma ändelse: molt**i** turist**i**.",
+              "Ho molte amiche. · La casa è molto bella."
+            ],
             "_k": "D4.16_4",
             "statKey": "D4.16::quant"
           },
@@ -14214,30 +14183,38 @@
           {
             "type": "mc",
             "tag": "piacere",
-            "q": "När används **piace** (singular)?",
+            "q": "Vilken mening betyder «Jag gillar den här låten»?",
             "options": [
-              "När det man gillar är en sak eller en grundform (leggere)",
-              "När det man gillar är flera saker (i libri)",
-              "När flera personer gillar något",
-              "Bara i nekande meningar"
+              "Mi piacciono questa canzone.",
+              "Io piace questa canzone.",
+              "Mi piace questa canzone.",
+              "Mi piaccio questa canzone."
             ],
-            "answer": "När det man gillar är en sak eller en grundform (leggere)",
-            "explain": "Mi piace la pizza. Mi piace leggere.",
+            "answer": "Mi piace questa canzone.",
+            "explain": "En sak (en låt) → piace. Ordagrant: den här låten behagar mig.",
+            "hints": [
+              "Det man gillar är **en** sak: piace.",
+              "Mi piace la pizza. · Mi piace leggere."
+            ],
             "_k": "D4.17_1",
             "statKey": "D4.17::piacere"
           },
           {
             "type": "mc",
             "tag": "piacere",
-            "q": "När används **piacciono** (plural)?",
+            "q": "Vilken mening betyder «Jag gillar dina skor»?",
             "options": [
-              "När det man gillar är en sak eller en grundform (leggere)",
-              "När det man gillar är flera saker (i libri)",
-              "När flera personer gillar något",
-              "Bara i nekande meningar"
+              "Mi piace le tue scarpe.",
+              "Mi piacciono le tue scarpe.",
+              "Io piaccio le tue scarpe.",
+              "Mi piacete le tue scarpe."
             ],
-            "answer": "När det man gillar är flera saker (i libri)",
-            "explain": "Mi piacciono i libri. Verbet böjs efter BÖCKERNA, inte efter mig.",
+            "answer": "Mi piacciono le tue scarpe.",
+            "explain": "Flera saker (skorna) → piacciono. Verbet böjs efter skorna, inte efter mig.",
+            "hints": [
+              "Det man gillar är **flera** saker: piacciono.",
+              "Mi piacciono i gatti. (Jag gillar katter)"
+            ],
             "_k": "D4.17_2",
             "statKey": "D4.17::piacere"
           },
@@ -14349,10 +14326,14 @@
           {
             "type": "mc",
             "tag": "piacere",
-            "q": "Vilket hjälpverb tar piacere i perfekt?",
-            "options": ["avere", "essere", "stare", "fare"],
-            "answer": "essere",
-            "explain": "Mi è piaciuta la pizza (participet böjs efter pizzan!).",
+            "q": "\"La pizza mi ___ molto.\" (Jag tyckte mycket om pizzan)",
+            "options": ["ha piaciuto", "è piaciuto", "ha piaciuta", "è piaciuta"],
+            "answer": "è piaciuta",
+            "explain": "piacere tar essere i dåtid, och formen böjs efter pizzan: è piaciuta.",
+            "hints": [
+              "Med **è** böjs formen efter det man gillar: pizzan → -a.",
+              "Il film mi è piaciuto."
+            ],
             "_k": "D4.17_12",
             "statKey": "D4.17::piacere"
           },
