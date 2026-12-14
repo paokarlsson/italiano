@@ -15,7 +15,7 @@ import {
   UserText,
   WordState,
 } from '../models/leggi.models';
-import { levelShift, MAX_LEVEL, MIN_LEVEL } from './levels';
+import { levelShift, MAX_LEVEL, MIN_LEVEL, TREND_WINDOW, trendShift } from './levels';
 import { answered, lookedUp, lookupFade, phase, urgency } from './repeat';
 import { DEFAULT_NARRATOR, parts } from './speech';
 import { StorageService } from './storage.service';
@@ -367,6 +367,7 @@ export class LeggiService {
           words: parsed.words ?? {},
           level: parsed.level,
           start: parsed.start ?? this.reachedStep(read, parsed.level),
+          ...(parsed.recent?.length ? { recent: parsed.recent } : {}),
           ...(parsed.hard ? { hard: parsed.hard } : {}),
           ...(parsed.paused ? { paused: true } : {}),
         });
@@ -468,13 +469,16 @@ export class LeggiService {
     const lookedCount = lookedKeys.length;
     const own = distinct.length ? Math.round((1 - lookedCount / distinct.length) * 100) : 100;
 
-    // Bara första läsningen flyttar nivån — en omläsning går alltid lättare.
+    // Bara första läsningen flyttar nivån — en omläsning går alltid lättare. Och den flyttas
+    // på snittet av de senaste läsningarna, inte på en enda text: en lätt eller tung text
+    // för sig säger lite.
     const steers = !!text?.level && !before.texts[id];
-    const shift = steers
-      ? understood
-        ? levelShift(own)
-        : (Math.min(0, levelShift(own)) as -1 | 0)
-      : null;
+    const recent = steers
+      ? [...(before.recent ?? []), own].slice(-TREND_WINDOW)
+      : (before.recent ?? []);
+    const trend = trendShift(recent);
+    const heavy = levelShift(own) === -1;
+    const shift = steers ? (understood ? trend : (Math.min(0, trend) as -1 | 0)) : null;
     // Nivån flyttar sig från läsarens, inte från textens: en text under nivån kan hålla
     // läsaren kvar eller, om den var tung, sänka den ett steg — men drar den inte ned till
     // textens nivå. En tung text på eller över nivån sätter den ett steg under textens.
@@ -489,17 +493,23 @@ export class LeggiService {
       // lätt: nivån följer med till steget där nästa olästa moment ligger. Utan förståelse
       // står den kvar på textens steg. Ett moment under nivån — ett överhoppat, till
       // exempel — flyttar den inte.
+      // En text som var för tung för sig följer inte heller med, även om snittet håller.
       const after = this.nextIn(before.texts, start, id);
       if (textLevel >= at) {
-        to = Math.max(textLevel, understood ? (after?.level ?? textLevel) : textLevel);
+        to = Math.max(textLevel, understood && !heavy ? (after?.level ?? textLevel) : textLevel);
       }
     } else {
-      // En bok eller en skriven text: lätt läst är ett steg över textens nivå.
-      to = textLevel >= at ? textLevel + (shift ?? 0) : at;
+      // En bok eller en skriven text: lätt läst är ett steg över textens nivå. En text över
+      // nivån som var för tung för sig drar inte upp nivån till sin, även om snittet håller.
+      to = textLevel >= at ? (shift === 0 && heavy ? at : textLevel + (shift ?? 0)) : at;
     }
     const level = steers ? Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, to)) : before.level;
     // Tunga texter i rad: två får grundkursen att vila, en som inte var tung bryter raden.
-    const hard = steers ? (shift === -1 ? (before.hard ?? 0) + 1 : 0) : (before.hard ?? 0);
+    // Här räknas varje text för sig.
+    const hard = steers ? (heavy ? (before.hard ?? 0) + 1 : 0) : (before.hard ?? 0);
+    // När snittet har sagt sitt börjar det om: samma läsningar ska inte flytta nivån en gång
+    // till. Att nivån följer med i Trappan eller till en svårare text gör det inte.
+    const trail = shift ? [] : recent;
 
     // Ett uppslaget ord börjar om i repetitionen; ett ord som lästes utan hjälp sitter.
     const now = Date.now();
@@ -532,6 +542,7 @@ export class LeggiService {
       words,
       level,
       ...(before.start ? { start: before.start } : {}),
+      ...(trail.length ? { recent: trail } : {}),
       ...(hard ? { hard } : {}),
       ...(paused ? { paused } : {}),
     });
@@ -707,7 +718,10 @@ export class LeggiService {
    */
   setLevel(n: number): void {
     const level = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.round(n)));
-    this.saveProgress({ ...this._progress(), level, start: level });
+    // En ny placering börjar snittet om.
+    const rest = { ...this._progress() };
+    delete rest.recent;
+    this.saveProgress({ ...rest, level, start: level });
   }
 
   /** Nollställer läsningen. Egna texter ligger kvar — de är innehåll, inte framsteg. */

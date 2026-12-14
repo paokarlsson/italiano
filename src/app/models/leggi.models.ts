@@ -265,6 +265,11 @@ export interface LeggiProgress {
    * läsa, men står inte på tur.
    */
   start?: number;
+  /**
+   * Andelen på egen hand i de senaste första läsningarna sedan nivån ändrades, äldst först
+   * och högst fyra. Nivån flyttas på snittet av dem — se `trendShift` i core/levels.ts.
+   */
+  recent?: number[];
   /** Så många texter i rad som lästs för tungt första gången — under 85 % på egen hand. */
   hard?: number;
   /**

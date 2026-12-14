@@ -95,8 +95,9 @@ describe('grundkursen vilar', () => {
 
     stock('egen-1', 2);
     expect(leggi.next()?.id).toBe('egen-1');
+    // En lätt text för sig lyfter inte nivån: snittet behöver två.
     leggi.complete('egen-1', NONE);
-    expect(leggi.level()).toBe(3);
+    expect(leggi.level()).toBe(2);
     expect(leggi.coursePaused()).toBe(true);
 
     stock('egen-2', 3);
