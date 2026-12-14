@@ -168,7 +168,7 @@
             <summary>Vad betyder färgerna?</summary>
             @for (p of pillars(); track p.id) {
               <p>
-                <b>{{ p.sv }}</b> (<i lang="it">{{ p.title }}</i
+                <b class="lt-key" [attr.data-p]="p.id">{{ p.sv }}</b> (<i lang="it">{{ p.title }}</i
                 >): {{ p.about }}
               </p>
             }
