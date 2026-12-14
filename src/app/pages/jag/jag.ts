@@ -51,6 +51,8 @@ export class Jag {
 
   /** Lästa texter och ord, omläsningar inte inräknade. Se `LeggiService.reading`. */
   protected readonly reading = this.leggi.reading;
+  /** Alla ord du har läst, varje ord en gång. Se sidan Dina ord. */
+  protected readonly vocabulary = this.leggi.vocabulary;
 
   /**
    * Om läsaren har några uppslagna ord alls. Repetitionen själv nås från kortet på Läs —

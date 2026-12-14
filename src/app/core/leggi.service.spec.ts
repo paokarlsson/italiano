@@ -66,6 +66,39 @@ describe('LeggiService', () => {
     expect(leggi.reading()).toEqual({ texts: 1, words: 2, forms: 4 });
   });
 
+  it('samlar orden i allt du har läst i en ordlista, ett ord per grundform', () => {
+    leggi.hydrate({
+      ...data,
+      lexicon: {
+        ...data.lexicon,
+        case: { p: 'D3', sv: 'hus (flera)', base: 'casa' },
+        grandi: { p: 'D3', sv: 'stora', base: 'grande' },
+      },
+      texts: [...data.texts, text('tre', 'Case grandi.')],
+    });
+    // En text från Claude utan grundformer lånar dem ur appens ordlista.
+    leggi.addUserText({
+      ...text('ai-1', 'Le case grandi.', 4),
+      source: 'ai',
+      createdAt: 1,
+      lexicon: { case: { p: 'D3', sv: 'hus' }, grandi: { p: 'D3', sv: 'stora' } },
+    });
+    leggi.complete('tre', new Set(['case']));
+    leggi.complete('due', new Set());
+    leggi.complete('ai-1', new Set(['case']));
+
+    const words = leggi.vocabulary();
+    expect(words.map((w) => w.base)).toEqual(['casa', 'è', 'grande', 'la']);
+    expect(words.find((w) => w.base === 'casa')).toEqual({
+      base: 'casa',
+      sv: 'hus',
+      forms: ['casa', 'case'],
+      seen: 3,
+      looked: 2,
+    });
+    expect(leggi.progress().texts['ai-1']).toMatchObject({ words: 2, base: 2 });
+  });
+
   it('räknar om en läsning från före grundformerna ur texten', () => {
     leggi.complete('due', new Set());
     const { base: _, ...old } = leggi.progress().texts['due'];

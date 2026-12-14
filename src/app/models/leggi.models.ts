@@ -287,6 +287,18 @@ export interface LeggiProgress {
 }
 
 /** Det som visas när en text är läst. */
+/** Ett ord i ordlistan över det du har läst: grundformen och formerna du har mött. */
+export interface VocabWord {
+  base: string;
+  /** Betydelsen — grundformens egen när den finns, annars formen `svOf`:s. */
+  sv: string;
+  svOf?: string;
+  forms: string[];
+  /** Hur många gånger formerna har stått i en läst text, och slagits upp. */
+  seen: number;
+  looked: number;
+}
+
 export interface ReadSummary {
   /** Olika ord, räknat per grundform: «bello» och «bella» är ett ord. */
   words: number;

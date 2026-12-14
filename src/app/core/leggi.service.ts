@@ -8,6 +8,7 @@ import {
   PillarId,
   ReadingProfile,
   ReadState,
+  VocabWord,
   ReadSummary,
   StoryData,
   StoryItem,
@@ -50,6 +51,75 @@ export class LeggiService {
   private readonly _userTexts = signal<UserText[]>([]);
   private readonly _progress = signal<LeggiProgress>(EMPTY);
   private _lexicon: Record<string, LexEntry> = {};
+  /** Flyttas fram när ordlistan byts, så att det som räknas ur den räknas om. */
+  private readonly lexiconVersion = signal(0);
+
+  /**
+   * Grundformerna i appens egna ordlistor, form för form. En text från Claude från före
+   * grundformerna saknar dem i sin ordlista — då lånas de härifrån.
+   */
+  private readonly knownBases = computed(() => {
+    this.lexiconVersion();
+    const bases = new Map<string, string>();
+    const meanings = new Map<string, string>();
+    const add = (lexicon: Readonly<Record<string, LexEntry>>) => {
+      for (const [key, e] of Object.entries(lexicon)) {
+        if (e.base && !bases.has(key)) bases.set(key, e.base);
+        if (!meanings.has(key)) meanings.set(key, e.sv);
+      }
+    };
+    add(this._lexicon);
+    for (const story of this.storyStore.stories()) add(story.lexicon);
+    return { bases, meanings };
+  });
+
+  /** Grundformen för en form: ur dess egen post, annars ur appens ordlistor, annars formen. */
+  baseOfKey(key: string, entry: LexEntry | null | undefined): string {
+    return entry?.base ?? this.knownBases().bases.get(key) ?? key;
+  }
+
+  /**
+   * Alla ord i texterna du har läst, per grundform och i bokstavsordning: formerna du har
+   * mött, vad ordet betyder, och hur många gånger du har läst och slagit upp det.
+   */
+  readonly vocabulary = computed((): VocabWord[] => {
+    const state = this._progress();
+    const byBase = new Map<string, VocabWord>();
+    const counted = new Set<string>();
+    for (const id of Object.keys(state.texts)) {
+      for (const t of this.tokens(id).flat()) {
+        if (!t.key || !t.entry) continue;
+        const base = this.baseOfKey(t.key, t.entry);
+        let word = byBase.get(base);
+        if (!word) {
+          word = { base, sv: t.entry.sv, svOf: t.key, forms: [], seen: 0, looked: 0 };
+          byBase.set(base, word);
+        }
+        // Grundformens egen betydelse går före en böjd forms.
+        if (t.key === base) {
+          word.sv = t.entry.sv;
+          delete word.svOf;
+        }
+        if (!word.forms.includes(t.key)) word.forms.push(t.key);
+        if (!counted.has(t.key)) {
+          counted.add(t.key);
+          word.seen += state.words[t.key]?.seen ?? 0;
+          word.looked += state.words[t.key]?.looked ?? 0;
+        }
+      }
+    }
+    const it = (a: string, b: string) => a.localeCompare(b, 'it');
+    const { meanings } = this.knownBases();
+    return [...byBase.values()]
+      .map((w) => {
+        // Grundformen har inte stått i en läst text: ta dess betydelse ur appens ordlistor.
+        const own = w.svOf !== undefined ? meanings.get(w.base) : undefined;
+        const { svOf, ...rest } = w;
+        const meaning = own ? { sv: own } : svOf !== undefined ? { sv: w.sv, svOf } : {};
+        return { ...rest, ...meaning, forms: [...w.forms].sort(it) };
+      })
+      .sort((a, b) => it(a.base, b.base));
+  });
   private names: string[] = [];
   /** Texten som delades och bitarna den gav — en ny text med samma id ger nya bitar. */
   private readonly tokenCache = new Map<string, { text: Lettura; tokens: Token[][] }>();
@@ -397,6 +467,7 @@ export class LeggiService {
   /** Lägger in texter och ordlista. Anropas av load() — och direkt av tester. */
   hydrate(data: LettureData): void {
     this._lexicon = data.lexicon;
+    this.lexiconVersion.update((n) => n + 1);
     this.names = data.names;
     this.tokenCache.clear();
     this._texts.set(data.texts);
@@ -476,7 +547,7 @@ export class LeggiService {
     const read = tokens ?? this.tokens(id);
     const distinct = [...new Set(keysOf(read))];
     // Ord räknas per grundform: «bello» och «bella» är två former men ett ord.
-    const bases = baseCount(read);
+    const bases = baseCount(read, (t) => this.baseOfKey(t.key!, t.entry));
     const before = this._progress();
     const text = this.text(id);
 
@@ -793,7 +864,7 @@ export class LeggiService {
   baseOf(id: string, r: ReadState): number {
     if (r.base !== undefined || !r.words) return r.base ?? 0;
     const tokens = this.tokens(id);
-    return tokens.length ? baseCount(tokens) : r.words;
+    return tokens.length ? baseCount(tokens, (t) => this.baseOfKey(t.key!, t.entry)) : r.words;
   }
 
   /** Alla uppslagbara bitar i texten, i ordning och med upprepningar. */
@@ -812,9 +883,12 @@ export class LeggiService {
 }
 
 /** Antal olika ord i texten räknat per grundform — böjformer av samma ord räknas en gång. */
-export function baseCount(tokens: Token[][]): number {
+export function baseCount(
+  tokens: Token[][],
+  baseOf: (t: Token) => string = (t) => t.entry?.base ?? t.key!,
+): number {
   const bases = new Set<string>();
-  for (const t of tokens.flat()) if (t.key) bases.add(t.entry?.base ?? t.key);
+  for (const t of tokens.flat()) if (t.key) bases.add(baseOf(t));
   return bases.size;
 }
 
