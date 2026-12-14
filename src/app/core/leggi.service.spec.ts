@@ -222,15 +222,82 @@ describe('LeggiService', () => {
 
   it('låter första läsningen flytta nivån — till textens steg, ned eller inte alls', () => {
     expect(leggi.level()).toBe(1);
-    // Inga uppslag: nivån följer med till textens steg, men inte förbi det.
-    expect(leggi.complete('uno', new Set()).levelShift).toBe(1);
+    // Inga uppslag: nivån följer med till textens steg, men inte förbi det. En enda läsning
+    // flyttar den inte uppåt — det gör snittet först.
+    expect(leggi.complete('uno', new Set()).levelShift).toBe(0);
     expect(leggi.level()).toBe(2);
     // En omläsning räknas inte.
     expect(leggi.complete('uno', new Set(['grande', 'è'])).levelShift).toBeNull();
     expect(leggi.level()).toBe(2);
-    // Hälften uppslaget: för tungt, ett steg under textens nivå.
+    // Hälften uppslaget: snittet (100 och 50) är för tungt, ett steg under textens nivå.
     expect(leggi.complete('due', new Set(['casa', 'la'])).levelShift).toBe(-1);
     expect(leggi.level()).toBe(1);
+  });
+
+  describe('trögheten', () => {
+    // Tio olika ord: ett uppslag är 90 % på egen hand, tre är 70 %.
+    const WORDS = [
+      'uno',
+      'due',
+      'tre',
+      'quattro',
+      'cinque',
+      'sei',
+      'sette',
+      'otto',
+      'nove',
+      'dieci',
+    ];
+    const written = (id: string, level = 3) =>
+      leggi.addUserText({
+        ...text(id, WORDS.join(' ') + '.', level),
+        source: 'ai',
+        createdAt: 1,
+        lexicon: Object.fromEntries(WORDS.map((w) => [w, { p: 'D1', sv: w }])),
+      });
+    const read = (id: string, looked: number) => {
+      written(id);
+      return leggi.complete(id, new Set(WORDS.slice(0, looked))).levelShift;
+    };
+
+    beforeEach(() => leggi.setLevel(3));
+
+    it('flyttar inte nivån på en enda text', () => {
+      expect(read('a', 0)).toBe(0);
+      expect(leggi.level()).toBe(3);
+      // En tung text över nivån drar inte heller upp den till sin.
+      leggi.addUserText({
+        ...text('b', WORDS.join(' ') + '.', 5),
+        source: 'ai',
+        createdAt: 1,
+        lexicon: Object.fromEntries(WORDS.map((w) => [w, { p: 'D1', sv: w }])),
+      });
+      leggi.setLevel(3);
+      expect(leggi.complete('b', new Set(WORDS.slice(0, 5))).levelShift).toBe(0);
+      expect(leggi.level()).toBe(3);
+    });
+
+    it('låter en tung text bland lagom stå utan att sänka nivån', () => {
+      for (const id of ['a', 'b', 'c', 'd']) expect(read(id, 1)).toBe(0);
+      // 90, 90, 90, 70: snittet är 85 % — ingen ändring, fast texten själv var för tung.
+      expect(read('e', 3)).toBe(0);
+      expect(leggi.level()).toBe(3);
+      expect(leggi.progress().recent).toEqual([90, 90, 90, 70]);
+      // En tung till: 90, 90, 70, 70 — nu sjunker nivån, och snittet börjar om.
+      expect(read('f', 3)).toBe(-1);
+      expect(leggi.level()).toBe(2);
+      expect(leggi.progress().recent).toBeUndefined();
+    });
+
+    it('räknar bara de fyra senaste läsningarna', () => {
+      for (const id of ['a', 'b', 'c', 'd']) read(id, 1);
+      // 90, 90, 90, 100 och 90, 90, 100, 100: kvar.
+      expect(read('e', 0)).toBe(0);
+      expect(read('f', 0)).toBe(0);
+      // 90, 100, 100, 100 är 97,5 %: upp. Med alla sju vore snittet 94 %.
+      expect(read('g', 0)).toBe(1);
+      expect(leggi.level()).toBe(4);
+    });
   });
 
   it('kliver upp i Trappan när stegets moment är lästa, inte för att en text gick lätt', () => {
@@ -285,14 +352,17 @@ describe('LeggiService', () => {
     expect(leggi.level()).toBe(2);
   });
 
-  it('låter en skriven text som går lätt lyfta nivån ett steg över textens', () => {
-    leggi.addUserText({
-      ...text('ai-3', 'La casa è grande.', 2),
-      source: 'ai',
-      createdAt: 1,
-      lexicon: data.lexicon,
-    });
+  it('låter skrivna texter som går lätt lyfta nivån ett steg över textens', () => {
+    for (const id of ['ai-3', 'ai-4'])
+      leggi.addUserText({
+        ...text(id, 'La casa è grande.', 2),
+        source: 'ai',
+        createdAt: 1,
+        lexicon: data.lexicon,
+      });
     leggi.complete('ai-3', new Set());
+    expect(leggi.level()).toBe(2);
+    leggi.complete('ai-4', new Set());
     expect(leggi.level()).toBe(3);
   });
 
@@ -412,7 +482,8 @@ describe('LeggiService', () => {
 
   it('behåller placeringen när en lätt text under nivån läses', () => {
     leggi.setLevel(6);
-    expect(leggi.complete('uno', new Set()).levelShift).toBe(1);
+    leggi.complete('uno', new Set());
+    expect(leggi.complete('due', new Set()).levelShift).toBe(1);
     expect(leggi.level()).toBe(6);
   });
 

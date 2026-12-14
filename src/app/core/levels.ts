@@ -72,11 +72,28 @@ export function level(n: number): Level {
   return LEVELS[Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.round(n))) - 1];
 }
 
+/**
+ * Trögheten: nivån flyttas på snittet av de senaste läsningarna, inte på en enda text.
+ * Snittet räknas på högst `TREND_WINDOW` första läsningar sedan nivån senast ändrades, och
+ * först när det finns minst `TREND_MIN` av dem.
+ */
+export const TREND_WINDOW = 4;
+export const TREND_MIN = 2;
+
 /** Vart nivån ska röra sig efter en läsning: ett steg upp, ett ned eller stilla. */
 export function levelShift(own: number): -1 | 0 | 1 {
   if (own >= TOO_EASY) return 1;
   if (own < TOO_HARD) return -1;
   return 0;
+}
+
+/**
+ * Vart nivån ska röra sig efter de senaste läsningarna: snittet av andelen på egen hand.
+ * Med färre än `TREND_MIN` läsningar står den stilla.
+ */
+export function trendShift(recent: readonly number[]): -1 | 0 | 1 {
+  if (recent.length < TREND_MIN) return 0;
+  return levelShift(recent.reduce((a, b) => a + b, 0) / recent.length);
 }
 
 /** Hur en bok eller kurs passar läsaren: lagom, lite över, eller för svår än. */

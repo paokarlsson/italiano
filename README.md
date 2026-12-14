@@ -301,9 +301,12 @@ public/          manifest.webmanifest och sw.js — det som gör appen installer
   vinna. Är underlaget tunt eller uppslagen jämnt spridda pekas ingenting ut.
 - **`levels.ts`** är stegen en text kan ligga på, 1–7. Första läsningen av en text flyttar
   nivån. I Trappan följer den platsen: man kliver upp när stegets moment är lästa, inte för
-  att en text gick lätt. En bok eller en skriven text ger ett steg upp vid 97 % eller mer på
-  egen hand. Under 85 % går nivån ett steg ned, var texten än står — det styr vilan och
-  vilken nivå nya texter skrivs på. Steget som visas (`LeggiService.standing`) är nivån, men
+  att en text gick lätt. Nivån flyttas på snittet av de senaste första läsningarna, högst
+  fyra och minst två sedan snittet senast flyttade den (`trendShift()`, `recent` i
+  framstegen), inte på en enda text. En bok eller en skriven text ger ett steg upp när
+  snittet är 97 % eller mer på egen hand. Under 85 % går nivån ett steg ned, var texten än
+  står — det styr vilken nivå nya texter skrivs på. En text som för sig var för tung följer
+  inte med upp till sitt steg, och vilan räknar fortfarande tunga texter en och en. Steget som visas (`LeggiService.standing`) är nivån, men
   aldrig under platsen i Trappan. Startsteget (`LeggiService.start`) är det korten gav:
   Trappans nästa moment söks därifrån och uppåt, och momenten under räknas som överhoppade.
   Den som läste innan startsteget sparades börjar på steget hen har hunnit till.
