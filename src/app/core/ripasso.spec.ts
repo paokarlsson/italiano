@@ -100,6 +100,16 @@ describe('buildRipasso', () => {
     expect(q.statKey).toBe('');
   });
 
+  it('låter en fråga byggd ur meningen spelas upp med meningens ljud', () => {
+    const sound = [{ text: 'Il cane è qui.', voice: 'f' as const }];
+    const [item] = build([{ ...open('cane', 'Il cane è qui.'), sound }]);
+    expect(item).toMatchObject({ source: 'context', sound });
+    // En fråga ur gymmet visar inte meningen — där finns inget att lyssna på.
+    const [gym] = build([{ ...open('anche', 'Ha anche un cane.'), sound }]);
+    expect(gym.source).toBe('gym');
+    expect(gym.sound).toBeUndefined();
+  });
+
   it('frågar på samma regel i ett annat ord när uppslaget är ett mönster', () => {
     for (let i = 0; i < 20; i++) {
       const [item] = build([open('soluzione', 'È una soluzione.')]);

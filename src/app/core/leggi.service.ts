@@ -17,6 +17,7 @@ import {
 } from '../models/leggi.models';
 import { levelShift, MAX_LEVEL, MIN_LEVEL } from './levels';
 import { answered, lookedUp, phase, urgency } from './repeat';
+import { DEFAULT_NARRATOR, parts } from './speech';
 import { StorageService } from './storage.service';
 import { startLevel, storyLexicon } from './story';
 import { StoryStore } from './story-store';
@@ -597,15 +598,20 @@ export class LeggiService {
       .map(([id]) => id);
     for (const key of keys) {
       for (const id of ids) {
-        const sentence = this.tokens(id).find((s) => s.some((t) => t.key === key));
+        const tokens = this.tokens(id);
+        const i = tokens.findIndex((s) => s.some((t) => t.key === key));
+        const sentence = tokens[i];
         const entry = sentence?.find((t) => t.key === key)?.entry;
         if (sentence && entry) {
-          const questions = this.text(id)?.questions?.filter((q) => q.form === key);
+          const text = this.text(id);
+          const questions = text?.questions?.filter((q) => q.form === key);
+          const said = text?.sentences[i];
           out.push({
             key,
             entry,
             looked: state.words[key].looked,
             sentence,
+            ...(text && said ? { sound: parts(said, text.narrator ?? DEFAULT_NARRATOR) } : {}),
             ...(questions?.length ? { questions } : {}),
           });
           break;

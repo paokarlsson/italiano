@@ -1,6 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { answerPrompt } from '../../core/ai-explain';
+import { AudioService } from '../../core/audio.service';
 import { DataService } from '../../core/data.service';
 import { LeggiService } from '../../core/leggi.service';
 import { buildRipasso, RipassoItem } from '../../core/ripasso';
@@ -24,6 +32,7 @@ export class Ripasso {
   private readonly data = inject(DataService);
   private readonly leggi = inject(LeggiService);
   private readonly stats = inject(StatsService);
+  protected readonly audio = inject(AudioService);
 
   /** Rundan väljs en gång — den ska inte bytas ut när ett ord stängs mitt i. */
   protected readonly items: RipassoItem[] = buildRipasso({
@@ -55,6 +64,16 @@ export class Ripasso {
   );
   protected readonly nextText = this.leggi.next;
 
+  /** Meningen i frågan att lyssna på — bara om hela den finns inläst eller går att läsa in. */
+  protected readonly sound = computed(() => {
+    const sound = this.current()?.sound;
+    return sound?.length && sound.every((p) => this.audio.can(p)) ? sound : null;
+  });
+  /** Sant medan meningen hämtas eller spelas. */
+  protected readonly speaking = computed(
+    () => this.audio.loading() || this.audio.playing()?.mark === 'ripasso',
+  );
+
   protected readonly bold = mdBold;
   protected asMc = (item: RipassoItem) => item.question as McQuestion;
   protected asTf = (item: RipassoItem) => item.question as TfQuestion;
@@ -62,6 +81,18 @@ export class Ripasso {
   constructor() {
     // Inget att repetera (t.ex. direktlänk hit) — tillbaka till startsidan.
     if (!this.items.length) void inject(Router).navigate(['/'], { replaceUrl: true });
+    inject(DestroyRef).onDestroy(() => this.audio.stop());
+  }
+
+  /** Spelar meningen i frågan, eller tystar den om den redan hörs. */
+  protected toggleSound(): void {
+    const sound = this.sound();
+    if (!sound) return;
+    if (this.speaking()) {
+      this.audio.stop();
+      return;
+    }
+    void this.audio.play(sound.map((p) => ({ ...p, mark: 'ripasso' })));
   }
 
   protected onAnswer(isCorrect: boolean): void {
@@ -82,6 +113,7 @@ export class Ripasso {
   }
 
   protected next(): void {
+    this.audio.stop();
     this.picked = null;
     this.why.set(null);
     this.answered.set(null);

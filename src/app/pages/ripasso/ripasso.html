@@ -22,6 +22,18 @@
         <div class="qtext" [class.rp-it]="item.source === 'context'">
           <span [innerHTML]="bold(asMc(item).q)"></span>
         </div>
+        @if (sound()) {
+          <div class="rp-sound">
+            <button
+              type="button"
+              [class.on]="speaking()"
+              title="Uppläst med AI-röst"
+              (click)="toggleSound()"
+            >
+              {{ speaking() ? '■ Tyst' : '▶ Lyssna på meningen' }}
+            </button>
+          </div>
+        }
         <app-hint-ladder
           [hints]="asMc(item).hints ?? []"
           [answer]="asMc(item).answer"

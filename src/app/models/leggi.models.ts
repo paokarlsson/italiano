@@ -295,6 +295,8 @@ export interface OpenWord {
   looked: number;
   /** Meningen ordet stod i, delad i bitar — för att kunna visa det i sitt sammanhang. */
   sentence: Token[];
+  /** Meningen som delar att spela upp, med rätt röst på varje — samma klipp som i läsningen. */
+  sound?: { text: string; voice: Voice }[];
   /** Frågor på just den här formen som följde med texten. */
   questions?: TextQuestion[];
 }

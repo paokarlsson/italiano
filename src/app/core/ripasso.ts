@@ -1,4 +1,4 @@
-import { LexEntry, OpenWord, TextQuestion, Token } from '../models/leggi.models';
+import { LexEntry, OpenWord, TextQuestion, Token, Voice } from '../models/leggi.models';
 import { McQuestion, Pillar, Question, TfQuestion } from '../models/quiz.models';
 import { WORDS_FIRST } from './levels';
 import { escapeHtml, mdBold, shuffle } from './utils';
@@ -27,6 +27,8 @@ export interface RipassoItem {
   source: 'gym' | 'text' | 'context';
   /** Varför frågan är med — visas ovanför den. */
   why: string;
+  /** Den italienska meningen i frågan, att lyssna på — bara när frågan visar meningen ur texten. */
+  sound?: { text: string; voice: Voice }[];
 }
 
 export interface RipassoInput {
@@ -166,6 +168,15 @@ export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoIte
       source: 'text',
       why: isPattern ? otherWord : lookedUp,
     });
+    // Frågan visar meningen ordet stod i — då går den att lyssna på, med samma ljud som i texten.
+    const contextItem = (question: McQuestion): RipassoItem => ({
+      question,
+      wordKey: word.key,
+      kind: 'word',
+      source: 'context',
+      why: lookedUp,
+      ...(word.sound?.length ? { sound: word.sound } : {}),
+    });
 
     if (isPattern) {
       // Textens egen fråga går på just den ändelsen eller regeln — närmare än ett helt mazzo.
@@ -192,7 +203,7 @@ export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoIte
       }
       const question = contextQuestion(word, input.lexicon);
       if (question) {
-        items.push({ question, wordKey: word.key, kind: 'word', source: 'context', why: lookedUp });
+        items.push(contextItem(question));
         continue;
       }
     }
@@ -208,7 +219,7 @@ export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoIte
     }
     const question = contextQuestion(word, input.lexicon);
     if (question) {
-      items.push({ question, wordKey: word.key, kind: 'word', source: 'context', why: lookedUp });
+      items.push(contextItem(question));
     }
   }
 
