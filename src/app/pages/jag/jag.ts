@@ -13,7 +13,6 @@ import { FullscreenService } from '../../core/fullscreen.service';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS, WORDS_FIRST } from '../../core/levels';
-import { whenLabel } from '../../core/repeat';
 import { VoiceService } from '../../core/voice.service';
 import { StatsService } from '../../core/stats.service';
 import { StorageService } from '../../core/storage.service';
@@ -57,18 +56,12 @@ export class Jag {
   });
 
   /**
-   * Det som är på väg att sitta, utan någon siffra: orden som är dags att repetera, det som
-   * håller på att glömmas först. Är inget dags säger kortet när nästa ord är det. Ord som
-   * troligen är glömda står inte här — de kommer tillbaka när de läggs in igen.
+   * Om läsaren har några uppslagna ord alls. Repetitionen själv nås från kortet på Läs —
+   * här styr det bara om sidan ska visa sin tomma text.
    */
   protected readonly open = computed(() => {
     const r = this.leggi.repetition();
-    return {
-      due: r.due.slice(0, 6),
-      next: r.next === null ? null : whenLabel(r.next, Date.now()),
-      faded: r.faded.length > 0,
-      any: r.due.length + r.waiting.length + r.faded.length > 0,
-    };
+    return { any: r.due.length + r.waiting.length + r.faded.length > 0 };
   });
 
   /** Vad som går att göra i biblioteket, med servern som finns. */

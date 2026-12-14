@@ -3290,26 +3290,6 @@ app-ciao {
 .jag-sec {
   margin-top: 24px;
 }
-.jag-open {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 15px;
-  margin-bottom: 9px;
-  border-radius: 14px;
-  background: var(--card);
-  border: 1.5px solid var(--line);
-  border-left: 5px solid var(--gold);
-}
-.jag-open > span {
-  display: flex;
-  flex-direction: column;
-}
-/* Inget är dags: orden vilar, och kortet säger när de kommer tillbaka. */
-.jag-open.jag-calm {
-  border-left-color: var(--verde);
-}
 .jag-go {
   flex-shrink: 0;
   padding: 7px 12px;
