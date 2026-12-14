@@ -91,8 +91,13 @@ export class Jag {
     return this.statsService.rows();
   });
 
+  /**
+   * Inom varje grupp står det som är närmast att sitta först: några rätt till och det flyttar
+   * upp. Vid lika andel går det med flest försök före — där är siffran säkrast. Ett enda fel
+   * (0 av 1) hamnar då sist, där det hör hemma tills det finns mer att gå på.
+   */
   protected readonly sections = computed(() => {
-    const rows = this.rows();
+    const rows = [...this.rows()].sort((a, b) => b.acc - a.acc || b.attempts - a.attempts);
     return [
       { title: 'Behöver jobb', rows: rows.filter((r) => r.acc < WEAK) },
       { title: 'På gång', rows: rows.filter((r) => r.acc >= WEAK && r.acc < STRONG) },
