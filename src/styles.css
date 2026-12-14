@@ -3755,3 +3755,24 @@ app-ciao {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+/* Lyssna på ordet och exempelmeningen i ordfrågornas ledtrådar */
+.hl-say {
+  background: none;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.hl-say.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.hl-say:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

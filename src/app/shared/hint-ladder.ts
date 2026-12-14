@@ -2,17 +2,30 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
+  inject,
   input,
   signal,
   untracked,
 } from '@angular/core';
+import { AudioService } from '../core/audio.service';
+import { ListenParts, Part } from '../core/speech';
 import { escapeHtml, mdBold } from '../core/utils';
+
+/** Markeringen som ljudet från ledtrådarna spelas under — så att knappen vet att det är dess. */
+const MARK = 'hint';
 
 /**
  * Ledtrådar till en fråga, en i taget: först en svensk mening där formen står
  * (**fetstil**), sedan en italiensk mening där ordet är borta (`___`).
- * När frågan är besvarad står alla ledtrådar framme, och luckan är ifylld med svaret.
+ *
+ * En ordfråga (`listen`) går åt andra hållet: först en italiensk mening med ordet i
+ * **fetstil**, sedan en annan mening på svenska där betydelsen är borta. Ordet går att
+ * lyssna på hela tiden, och den italienska meningen så snart den syns.
+ *
+ * När frågan är besvarad står alla ledtrådar framme, och luckan är ifylld med svaret
+ * (eller med `gap`, när det är en annan form av svaret som passar i meningen).
  */
 @Component({
   selector: 'app-hint-ladder',
@@ -20,8 +33,30 @@ import { escapeHtml, mdBold } from '../core/utils';
   template: `
     @if (hints().length) {
       <div class="hl">
+        @if (word(); as w) {
+          <button
+            type="button"
+            class="hl-say"
+            [class.on]="isPlaying(w)"
+            title="Uppläst med AI-röst"
+            (click)="say(w)"
+          >
+            {{ isPlaying(w) ? '■ Tyst' : '▶ Lyssna på ordet' }}
+          </button>
+        }
         @for (h of shown(); track $index) {
-          <p class="hl-line" [class.it]="isBlank(h)" [innerHTML]="render(h)"></p>
+          <p class="hl-line" [class.it]="isItalian($index, h)" [innerHTML]="render(h)"></p>
+          @if ($index === 0 && sentence(); as s) {
+            <button
+              type="button"
+              class="hl-say"
+              [class.on]="isPlaying(s)"
+              title="Uppläst med AI-röst"
+              (click)="say(s)"
+            >
+              {{ isPlaying(s) ? '■ Tyst' : '▶ Lyssna på meningen' }}
+            </button>
+          }
         }
         @if (!answered() && open() < hints().length) {
           <button class="hl-btn" type="button" (click)="more()">
@@ -33,19 +68,33 @@ import { escapeHtml, mdBold } from '../core/utils';
   `,
 })
 export class HintLadder {
+  private readonly audio = inject(AudioService);
+
   readonly hints = input<string[]>([]);
   readonly answer = input('');
   readonly answered = input(false);
+  /** Ordfrågornas uppläsning — då är första ledtråden italiensk och den andra svensk. */
+  readonly listen = input<ListenParts | null>(null);
 
   protected readonly open = signal(0);
   protected readonly shown = computed(() =>
     this.answered() ? this.hints() : this.hints().slice(0, this.open()),
   );
 
+  /** Ordet att lyssna på — bara om klippet finns eller går att läsa in. */
+  protected readonly word = computed(() => this.playable(this.listen()?.word));
+  protected readonly sentence = computed(() => this.playable(this.listen()?.sentence));
+
   constructor() {
     effect(() => {
       this.hints();
-      untracked(() => this.open.set(0));
+      untracked(() => {
+        this.open.set(0);
+        if (this.audio.playing()?.mark === MARK) this.audio.stop();
+      });
+    });
+    inject(DestroyRef).onDestroy(() => {
+      if (this.audio.playing()?.mark === MARK || this.audio.loading()) this.audio.stop();
     });
   }
 
@@ -53,8 +102,22 @@ export class HintLadder {
     this.open.update((n) => n + 1);
   }
 
-  protected isBlank(h: string): boolean {
-    return h.includes('___');
+  protected isItalian(index: number, h: string): boolean {
+    return this.listen() ? index === 0 : h.includes('___');
+  }
+
+  protected isPlaying(p: Part): boolean {
+    const now = this.audio.playing();
+    return now?.mark === MARK && now.text === p.text && now.voice === p.voice;
+  }
+
+  /** Spelar ordet eller meningen, eller tystar det om det redan hörs. */
+  protected say(p: Part): void {
+    if (this.isPlaying(p)) {
+      this.audio.stop();
+      return;
+    }
+    void this.audio.play([{ ...p, mark: MARK }]);
   }
 
   protected render(h: string): string {
@@ -62,5 +125,9 @@ export class HintLadder {
     if (!this.answered() || !this.answer())
       return html.replace(/_{3,}/g, '<span class="hl-gap">___</span>');
     return html.replace(/_{3,}/g, `<b>${escapeHtml(this.answer())}</b>`);
+  }
+
+  private playable(p: Part | null | undefined): Part | null {
+    return p && this.audio.can(p) ? p : null;
   }
 }

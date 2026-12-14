@@ -36,8 +36,9 @@
         }
         <app-hint-ladder
           [hints]="asMc(item).hints ?? []"
-          [answer]="asMc(item).answer"
+          [answer]="asMc(item).gap ?? asMc(item).answer"
           [answered]="answered() !== null"
+          [listen]="listen()"
         />
         <app-mc-question
           [question]="asMc(item)"

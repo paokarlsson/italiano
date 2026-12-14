@@ -1,4 +1,5 @@
 import { Lettura, Sentence, Voice } from '../models/leggi.models';
+import { McQuestion } from '../models/quiz.models';
 import { clipText } from './clip';
 
 /**
@@ -58,4 +59,18 @@ export function speakersFit(sentence: Sentence): boolean {
     (speakers.length === 0 || speakers.length === quoteCount(sentence.it)) &&
     speakers.every((v) => v === 'f' || v === 'm')
   );
+}
+
+/** Det som går att lyssna på i en ordfråga: ordet, och den italienska meningen i första ledtråden. */
+export interface ListenParts {
+  word: Part;
+  sentence: Part | null;
+}
+
+/** Klippen i en ordfråga med `listen` — meningen utan fetstilens stjärnor. Null utan `listen`. */
+export function listenParts(q: Pick<McQuestion, 'listen' | 'hints'>): ListenParts | null {
+  if (!q.listen) return null;
+  const word = { text: clipText(q.listen.word), voice: q.listen.wordVoice };
+  const said = q.hints?.[0] ? clipText(q.hints[0].replace(/\*\*/g, '')) : '';
+  return { word, sentence: said ? { text: said, voice: q.listen.sentenceVoice } : null };
 }
