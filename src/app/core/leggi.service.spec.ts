@@ -162,6 +162,12 @@ describe('LeggiService', () => {
     expect(second.key).toBe('casa');
   });
 
+  it('ger ett öppet ord meningens ljuddelar, samma som läsningen spelar', () => {
+    leggi.complete('uno', new Set(['grande']));
+    const [word] = leggi.wordDetails(['grande']);
+    expect(word.sound).toEqual([{ text: 'Maria è grande.', voice: 'f' }]);
+  });
+
   it('ger ett öppet ord frågorna som följde med texten där det stod', () => {
     const own: UserText = {
       ...text('ai-1', 'Il gatto è grande.', 4),
