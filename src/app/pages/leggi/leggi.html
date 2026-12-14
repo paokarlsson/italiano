@@ -118,6 +118,11 @@
               {{ leggi.isRead(next.id) ? 'Läs om' : 'Nästa text' }}: {{ next.title }} →
             </button>
           }
+          @if (ripassoNudge(); as n) {
+            <button class="cta ghost" type="button" routerLink="/ripasso">
+              Ta en titt på repetitionen · {{ n }} ord →
+            </button>
+          }
           @if (chosen()?.correct) {
             <button class="cta ghost" type="button" (click)="showText()">
               {{ withText() ? 'Dölj texten' : 'Läs igen med svenskan' }}
