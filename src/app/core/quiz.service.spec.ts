@@ -73,16 +73,26 @@ describe('QuizService', () => {
     expect(quiz.queue().length).toBe(deck.pool.length);
   });
 
-  it('lägger in en repetition på samma tagg efter ett fel svar', () => {
+  it('ställer samma fråga igen efter ett fel svar', () => {
     quiz.setDesiredCount(1);
     quiz.begin();
-    const statKey = quiz.current()!.statKey;
+    const k = quiz.current()!._k;
     const retried = quiz.submit(false);
 
     expect(retried).toBe(true);
     expect(quiz.queue().length).toBe(2);
-    expect(quiz.queue()[1].statKey).toBe(statKey);
+    expect(quiz.queue()[1]._k).toBe(k);
     expect(quiz.queue()[1]._retry).toBe(true);
+  });
+
+  it('lägger repetitionen några frågor längre fram', () => {
+    quiz.setDesiredCount(4);
+    quiz.begin();
+    const k = quiz.current()!._k;
+    quiz.submit(false);
+    expect(quiz.queue().length).toBe(5);
+    expect(quiz.queue()[3]._k).toBe(k);
+    expect(quiz.queue()[3]._retry).toBe(true);
   });
 
   it('ger ingen repetition på rätt svar', () => {
@@ -93,7 +103,7 @@ describe('QuizService', () => {
     expect(quiz.correct()).toBe(1);
   });
 
-  it('ger högst två repetitioner per tagg och runda', () => {
+  it('ställer en fråga igen högst en gång per runda', () => {
     quiz.setDesiredCount(1);
     quiz.begin();
     let retries = 0;
@@ -101,7 +111,19 @@ describe('QuizService', () => {
       if (quiz.submit(false)) retries++;
       quiz.advance();
     }
-    expect(retries).toBe(2);
+    expect(retries).toBe(1);
+  });
+
+  it('tar med en missad fråga i nästa runda', () => {
+    quiz.setDesiredCount(1);
+    quiz.begin();
+    const k = quiz.current()!._k;
+    quiz.submit(false);
+    quiz.advance();
+    quiz.submit(false);
+    quiz.advance();
+    quiz.begin();
+    expect(quiz.current()!._k).toBe(k);
   });
 
   it('markerar mazzot som klarat vid minst 60 % rätt', () => {
@@ -133,14 +155,7 @@ describe('QuizService', () => {
       quiz.advance();
     }
     expect(quiz.plannedCount()).toBe(1);
-    expect(quiz.asked()).toBe(3);
+    expect(quiz.asked()).toBe(2);
     expect(quiz.hasRepeats()).toBe(true);
-  });
-
-  it('repeterar inte när hela poolen redan ligger i kön', () => {
-    quiz.setDesiredCount(4);
-    quiz.begin();
-    expect(quiz.submit(false)).toBe(false);
-    expect(quiz.queue().length).toBe(4);
   });
 });

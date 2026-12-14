@@ -23,7 +23,7 @@
       <div class="qkind">
         {{ kindLabel() }}
         @if (quiz.isRetry()) {
-          <span class="rtag">samma sak igen</span>
+          <span class="rtag">en gång till</span>
         }
         @if (q.ai) {
           <span class="rtag ai" title="Frågan är skriven av Claude och inte granskad"
@@ -69,7 +69,7 @@
           <strong>{{ fb.headline }}</strong>
           <span [innerHTML]="' ' + fb.body"></span>
           @if (fb.retried) {
-            <span class="again">→ En till på samma sak strax.</span>
+            <span class="again">→ Den här frågan kommer tillbaka om en stund.</span>
           }
           @if (fb.why) {
             <app-perche [prompt]="fb.why" />

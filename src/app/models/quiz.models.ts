@@ -95,9 +95,21 @@ export interface TagStat {
   lastSeen: number | null;
 }
 
+/** Hur det har gått med en enskild fråga — underlag till vilka frågor en runda tar med. */
+export interface ItemStat {
+  seen: number;
+  /** Rätt i rad sedan senaste felet. */
+  streak: number;
+  /** Sant när frågan har missats någon gång. */
+  missed: boolean;
+  lastSeen: number;
+}
+
 export interface StatsData {
   tags: Record<string, TagStat>;
   deckDone: Record<string, boolean>;
+  /** Per mazzo och fråga (`_k`). Saknas i äldre sparad data. */
+  items?: Record<string, Record<string, ItemStat>>;
 }
 
 /** En rad i statistikvyn — en tagg med träffsäkerhet och trend. */

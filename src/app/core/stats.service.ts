@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Deck, StatRow, StatsData } from '../models/quiz.models';
+import { Deck, ItemStat, StatRow, StatsData } from '../models/quiz.models';
 import { DataService } from './data.service';
 import { StorageService } from './storage.service';
 
@@ -22,7 +22,11 @@ export class StatsService {
     if (!raw) return;
     try {
       const parsed = JSON.parse(raw) as Partial<StatsData>;
-      this._stats.set({ tags: parsed.tags ?? {}, deckDone: parsed.deckDone ?? {} });
+      this._stats.set({
+        tags: parsed.tags ?? {},
+        deckDone: parsed.deckDone ?? {},
+        items: parsed.items ?? {},
+      });
     } catch {
       /* trasig data ignoreras */
     }
@@ -46,6 +50,27 @@ export class StatsService {
       };
     });
     this.scheduleSave();
+  }
+
+  /** Bokför ett svar på en enskild fråga — se core/round.ts. */
+  recordItem(deckId: string, key: string, isCorrect: boolean): void {
+    this._stats.update((prev) => {
+      const deck = prev.items?.[deckId] ?? {};
+      const s: ItemStat = deck[key] ?? { seen: 0, streak: 0, missed: false, lastSeen: 0 };
+      const next: ItemStat = {
+        seen: s.seen + 1,
+        streak: isCorrect ? s.streak + 1 : 0,
+        missed: s.missed || !isCorrect,
+        lastSeen: Date.now(),
+      };
+      return { ...prev, items: { ...prev.items, [deckId]: { ...deck, [key]: next } } };
+    });
+    this.scheduleSave();
+  }
+
+  /** Frågornas historik i ett mazzo. */
+  itemsOf(deckId: string): Record<string, ItemStat> {
+    return this._stats().items?.[deckId] ?? {};
   }
 
   markDeckDone(deckId: string): void {
@@ -75,7 +100,7 @@ export class StatsService {
   }
 
   reset(): void {
-    this._stats.set({ tags: {}, deckDone: {} });
+    this._stats.set({ tags: {}, deckDone: {}, items: {} });
     if (this.saveTimer) clearTimeout(this.saveTimer);
     void this.storage.set(STATS_KEY, JSON.stringify(this._stats()));
   }
