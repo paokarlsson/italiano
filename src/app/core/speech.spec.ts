@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import letture from '../../../public/data/letture.json';
 import { LettureData } from '../models/leggi.models';
-import { parts, quoteCount, speakersFit, textParts } from './speech';
+import { listenParts, parts, quoteCount, speakersFit, textParts } from './speech';
 
 describe('vem som säger vad', () => {
   it('låter berättaren läsa det utanför replikerna och den som talar läsa repliken', () => {
@@ -65,5 +65,22 @@ describe('vem som säger vad', () => {
       ),
     );
     expect([...voices].sort()).toEqual(['f', 'm']);
+  });
+});
+
+describe('uppläsningen i ordfrågor', () => {
+  it('läser ordet och meningen i första ledtråden utan fetstil, med var sin röst', () => {
+    const got = listenParts({
+      hints: ['Cosa vuoi **fare** stasera?', 'Jag har mycket att ___ i dag.'],
+      listen: { word: 'fare', wordVoice: 'm', sentenceVoice: 'f' },
+    });
+    expect(got).toEqual({
+      word: { text: 'fare', voice: 'm' },
+      sentence: { text: 'Cosa vuoi fare stasera?', voice: 'f' },
+    });
+  });
+
+  it('har inget att läsa i frågor utan uppläsning', () => {
+    expect(listenParts({ hints: ['Ho **mangiato**.', 'Ho ___.'] })).toBeNull();
   });
 });

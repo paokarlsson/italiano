@@ -17,7 +17,16 @@
             "explain": "«ma» = men.",
             "kind": "Flerval",
             "_k": "D1.1_0",
-            "statKey": "D1.1::mean"
+            "statKey": "D1.1::mean",
+            "hints": [
+              "Mi piace il caffè, **ma** non il tè.",
+              "Jag är trött, ___ jag kan inte sova."
+            ],
+            "listen": {
+              "word": "ma",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -28,7 +37,13 @@
             "explain": "«è» (accent) = är. «e» = och.",
             "kind": "Flerval",
             "_k": "D1.1_1",
-            "statKey": "D1.1::mean"
+            "statKey": "D1.1::mean",
+            "hints": ["Il caffè **è** caldo.", "Himlen ___ blå i dag."],
+            "listen": {
+              "word": "è",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -39,7 +54,13 @@
             "explain": "«o» = eller. «ho» = jag har.",
             "kind": "Flerval",
             "_k": "D1.1_2",
-            "statKey": "D1.1::mean"
+            "statKey": "D1.1::mean",
+            "hints": ["Vuoi il tè **o** il caffè?", "Ska vi ta bussen ___ tåget?"],
+            "listen": {
+              "word": "o",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -50,7 +71,14 @@
             "explain": "«che» = att / som / vilken.",
             "kind": "Flerval",
             "_k": "D1.1_3",
-            "statKey": "D1.1::mean"
+            "statKey": "D1.1::mean",
+            "hints": ["So **che** sei stanco.", "Jag tror ___ det regnar i morgon."],
+            "gap": "att",
+            "listen": {
+              "word": "che",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -61,7 +89,13 @@
             "explain": "«non» = inte, står före verbet.",
             "kind": "Flerval",
             "_k": "D1.1_4",
-            "statKey": "D1.1::mean"
+            "statKey": "D1.1::mean",
+            "hints": ["Oggi **non** lavoro.", "Jag förstår ___ frågan, kan du säga den igen?"],
+            "listen": {
+              "word": "non",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -176,7 +210,13 @@
             "explain": "«siamo» = vi är (-iamo = \"vi\").",
             "kind": "Flerval",
             "_k": "D1.2_0",
-            "statKey": "D1.2::essere"
+            "statKey": "D1.2::essere",
+            "hints": ["Io e Marco **siamo** amici.", "Min syster och jag – ___ från Sverige."],
+            "listen": {
+              "word": "siamo",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -187,7 +227,14 @@
             "explain": "«siete» = ni är.",
             "kind": "Flerval",
             "_k": "D1.2_1",
-            "statKey": "D1.2::essere"
+            "statKey": "D1.2::essere",
+            "hints": ["Voi **siete** di Roma?", "Du och Anna, ___ trötta?"],
+            "gap": "är ni",
+            "listen": {
+              "word": "siete",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -198,7 +245,14 @@
             "explain": "«sei» = du är.",
             "kind": "Flerval",
             "_k": "D1.2_2",
-            "statKey": "D1.2::essere"
+            "statKey": "D1.2::essere",
+            "hints": ["Tu **sei** molto gentile.", "___ min bästa vän, vet du det?"],
+            "gap": "Du är",
+            "listen": {
+              "word": "sei",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -209,7 +263,14 @@
             "explain": "«è» = han/hon/den är.",
             "kind": "Flerval",
             "_k": "D1.2_3",
-            "statKey": "D1.2::essere"
+            "statKey": "D1.2::essere",
+            "hints": ["Anna **è** in cucina.", "Var är Marco? ___ på jobbet."],
+            "gap": "Han är",
+            "listen": {
+              "word": "è",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -231,7 +292,14 @@
             "explain": "«hanno» = de har (stumt h).",
             "kind": "Flerval",
             "_k": "D1.2_5",
-            "statKey": "D1.2::avere"
+            "statKey": "D1.2::avere",
+            "hints": ["I bambini **hanno** fame.", "Mina grannar? ___ tre hundar."],
+            "gap": "De har",
+            "listen": {
+              "word": "hanno",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -242,7 +310,14 @@
             "explain": "«avete» = ni har.",
             "kind": "Flerval",
             "_k": "D1.2_6",
-            "statKey": "D1.2::avere"
+            "statKey": "D1.2::avere",
+            "hints": ["**Avete** una macchina?", "Du och Pia, ___ tid i morgon?"],
+            "gap": "har ni",
+            "listen": {
+              "word": "avete",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -253,7 +328,16 @@
             "explain": "«abbiamo» = vi har.",
             "kind": "Flerval",
             "_k": "D1.2_7",
-            "statKey": "D1.2::avere"
+            "statKey": "D1.2::avere",
+            "hints": [
+              "Oggi **abbiamo** ospiti a cena.",
+              "Min bror och jag – ___ samma födelsedag."
+            ],
+            "listen": {
+              "word": "abbiamo",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -264,7 +348,14 @@
             "explain": "«hai» = du har.",
             "kind": "Flerval",
             "_k": "D1.2_8",
-            "statKey": "D1.2::avere"
+            "statKey": "D1.2::avere",
+            "hints": ["**Hai** un minuto?", "___ en penna jag kan låna?"],
+            "gap": "Har du",
+            "listen": {
+              "word": "hai",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -370,7 +461,13 @@
             "explain": "«noi» = vi. «voi» = ni.",
             "kind": "Flerval",
             "_k": "D1.3_0",
-            "statKey": "D1.3::mean"
+            "statKey": "D1.3::mean",
+            "hints": ["**Noi** andiamo al mare.", "Ni stannar hemma, men ___ går på bio."],
+            "listen": {
+              "word": "noi",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -381,7 +478,13 @@
             "explain": "«voi» = ni (plural).",
             "kind": "Flerval",
             "_k": "D1.3_1",
-            "statKey": "D1.3::mean"
+            "statKey": "D1.3::mean",
+            "hints": ["E **voi**, dove andate?", "Vi är klara. Är ___ också klara?"],
+            "listen": {
+              "word": "voi",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -392,7 +495,14 @@
             "explain": "«loro» = de.",
             "kind": "Flerval",
             "_k": "D1.3_2",
-            "statKey": "D1.3::mean"
+            "statKey": "D1.3::mean",
+            "hints": ["**Loro** abitano a Milano.", "Mina föräldrar? ___ bor i Göteborg."],
+            "gap": "De",
+            "listen": {
+              "word": "loro",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -403,7 +513,14 @@
             "explain": "«lui» = han.",
             "kind": "Flerval",
             "_k": "D1.3_3",
-            "statKey": "D1.3::mean"
+            "statKey": "D1.3::mean",
+            "hints": ["**Lui** è il mio vicino.", "Det där är Peter. ___ är min kusin."],
+            "gap": "Han",
+            "listen": {
+              "word": "lui",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -414,7 +531,17 @@
             "explain": "«lei» = hon.",
             "kind": "Flerval",
             "_k": "D1.3_4",
-            "statKey": "D1.3::mean"
+            "statKey": "D1.3::mean",
+            "hints": [
+              "**Lei** è la sorella di Marco.",
+              "Det där är Lisa. ___ jobbar på sjukhuset."
+            ],
+            "gap": "Hon",
+            "listen": {
+              "word": "lei",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -705,7 +832,13 @@
             "explain": "«con» = med.",
             "kind": "Flerval",
             "_k": "D1.5_0",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Vado al cinema **con** Luca.", "Jag dricker kaffe ___ mjölk."],
+            "listen": {
+              "word": "con",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -716,7 +849,13 @@
             "explain": "«da» = från/hos.",
             "kind": "Flerval",
             "_k": "D1.5_1",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Il treno arriva **da** Milano.", "Hon kommer ___ Norge."],
+            "listen": {
+              "word": "da",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -727,7 +866,13 @@
             "explain": "«su» = på/över.",
             "kind": "Flerval",
             "_k": "D1.5_2",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Il gatto dorme **su** una sedia.", "Nycklarna ligger ___ bordet."],
+            "listen": {
+              "word": "su",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -738,7 +883,13 @@
             "explain": "«per» = för/genom.",
             "kind": "Flerval",
             "_k": "D1.5_3",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Questo regalo è **per** te.", "Tack ___ hjälpen!"],
+            "listen": {
+              "word": "per",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -749,7 +900,13 @@
             "explain": "«di» = av/om (genitiv).",
             "kind": "Flerval",
             "_k": "D1.5_4",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Vorrei un bicchiere **di** acqua.", "En bok ___ Astrid Lindgren."],
+            "listen": {
+              "word": "di",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -760,7 +917,13 @@
             "explain": "«a» = till/vid.",
             "kind": "Flerval",
             "_k": "D1.5_5",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Domani vado **a** Roma.", "I morgon åker vi ___ Stockholm."],
+            "listen": {
+              "word": "a",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -771,7 +934,13 @@
             "explain": "«in» = i.",
             "kind": "Flerval",
             "_k": "D1.5_6",
-            "statKey": "D1.5::mean"
+            "statKey": "D1.5::mean",
+            "hints": ["Abito **in** Italia.", "Mjölken står ___ kylskåpet."],
+            "listen": {
+              "word": "in",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1037,7 +1206,14 @@
             "explain": "«perché» = varför / för att.",
             "kind": "Flerval",
             "_k": "D1.7_0",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["**Perché** ridi?", "___ är du så glad i dag?"],
+            "gap": "Varför",
+            "listen": {
+              "word": "perché",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1048,7 +1224,13 @@
             "explain": "«se» = om (villkor).",
             "kind": "Flerval",
             "_k": "D1.7_1",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["**Se** piove, resto a casa.", "Vi går ut ___ det slutar regna."],
+            "listen": {
+              "word": "se",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1059,7 +1241,14 @@
             "explain": "«quando» = när.",
             "kind": "Flerval",
             "_k": "D1.7_2",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["**Quando** arriva il treno?", "___ börjar filmen?"],
+            "gap": "När",
+            "listen": {
+              "word": "quando",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1070,7 +1259,13 @@
             "explain": "«mentre» = medan.",
             "kind": "Flerval",
             "_k": "D1.7_3",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["Canto **mentre** cucino.", "Hon läser ___ han diskar."],
+            "listen": {
+              "word": "mentre",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1081,7 +1276,13 @@
             "explain": "«però» = dock/men.",
             "kind": "Flerval",
             "_k": "D1.7_4",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["È caro, **però** è buono.", "Huset är litet. Det har ___ en stor trädgård."],
+            "listen": {
+              "word": "però",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1092,7 +1293,16 @@
             "explain": "«invece» = istället/däremot.",
             "kind": "Flerval",
             "_k": "D1.7_5",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": [
+              "Lui ama il mare, io **invece** preferisco la montagna.",
+              "Vi tar inte bilen, vi cyklar ___."
+            ],
+            "listen": {
+              "word": "invece",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1103,7 +1313,13 @@
             "explain": "«poi» = sedan/sen.",
             "kind": "Flerval",
             "_k": "D1.7_6",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["Prima mangio, **poi** studio.", "Först diskar vi, ___ tittar vi på film."],
+            "listen": {
+              "word": "poi",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1114,7 +1330,13 @@
             "explain": "«anche» = också.",
             "kind": "Flerval",
             "_k": "D1.7_7",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["Vengo **anche** io!", "Jag vill ___ ha glass!"],
+            "listen": {
+              "word": "anche",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1125,7 +1347,14 @@
             "explain": "«come» = hur/som/liksom.",
             "kind": "Flerval",
             "_k": "D1.7_8",
-            "statKey": "D1.7::mean"
+            "statKey": "D1.7::mean",
+            "hints": ["**Come** stai?", "___ gör man pannkakor?"],
+            "gap": "Hur",
+            "listen": {
+              "word": "come",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "tf",
@@ -1191,7 +1420,14 @@
             "explain": "«dove» = var/vart.",
             "kind": "Flerval",
             "_k": "D1.8_0",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Dove** abiti?", "___ ligger stationen?"],
+            "gap": "Var",
+            "listen": {
+              "word": "dove",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1202,7 +1438,14 @@
             "explain": "«chi» = vem.",
             "kind": "Flerval",
             "_k": "D1.8_1",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Chi** è quella ragazza?", "___ har ätit upp min kaka?"],
+            "gap": "Vem",
+            "listen": {
+              "word": "chi",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1213,7 +1456,14 @@
             "explain": "«quando» = när.",
             "kind": "Flerval",
             "_k": "D1.8_2",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Quando** parti per le vacanze?", "___ kommer du hem i kväll?"],
+            "gap": "När",
+            "listen": {
+              "word": "quando",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1224,7 +1474,14 @@
             "explain": "«come» = hur.",
             "kind": "Flerval",
             "_k": "D1.8_3",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Come** si chiama tuo fratello?", "___ mår din mamma?"],
+            "gap": "Hur",
+            "listen": {
+              "word": "come",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1235,7 +1492,14 @@
             "explain": "«quanto» = hur mycket/många.",
             "kind": "Flerval",
             "_k": "D1.8_4",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Quanto** costa il biglietto?", "___ kostar en kaffe här?"],
+            "gap": "Hur mycket",
+            "listen": {
+              "word": "quanto",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1246,7 +1510,14 @@
             "explain": "«quale» = vilken.",
             "kind": "Flerval",
             "_k": "D1.8_5",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Quale** preferisci, il rosso o il blu?", "___ buss går till centrum?"],
+            "gap": "Vilken",
+            "listen": {
+              "word": "quale",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1257,7 +1528,14 @@
             "explain": "«cosa / che cosa» = vad.",
             "kind": "Flerval",
             "_k": "D1.8_6",
-            "statKey": "D1.8::mean"
+            "statKey": "D1.8::mean",
+            "hints": ["**Cosa** mangi a pranzo?", "___ gör du i helgen?"],
+            "gap": "Vad",
+            "listen": {
+              "word": "cosa",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1336,7 +1614,16 @@
             "explain": "«sempre» = alltid.",
             "kind": "Flerval",
             "_k": "D1.9_0",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": [
+              "Lui arriva **sempre** in ritardo.",
+              "Hon dricker ___ kaffe på morgonen, varje dag."
+            ],
+            "listen": {
+              "word": "sempre",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1347,7 +1634,16 @@
             "explain": "«mai» = aldrig.",
             "kind": "Flerval",
             "_k": "D1.9_1",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": [
+              "Non bevo **mai** il caffè.",
+              "Han har ___ varit i Italien, inte en enda gång."
+            ],
+            "listen": {
+              "word": "mai",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1358,7 +1654,13 @@
             "explain": "«poco» = lite.",
             "kind": "Flerval",
             "_k": "D1.9_2",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Mangio **poco** la sera.", "Jag sov bara ___ i natt och är trött."],
+            "listen": {
+              "word": "poco",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1369,7 +1671,13 @@
             "explain": "«molto» = mycket/väldigt.",
             "kind": "Flerval",
             "_k": "D1.9_3",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Questo libro è **molto** bello.", "Tack så ___!"],
+            "listen": {
+              "word": "molto",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1380,7 +1688,13 @@
             "explain": "«già» = redan.",
             "kind": "Flerval",
             "_k": "D1.9_4",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Hai **già** mangiato?", "Är du ___ hemma? Det gick fort!"],
+            "listen": {
+              "word": "già",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1396,7 +1710,14 @@
             "explain": "«ancora» = ännu/fortfarande.",
             "kind": "Flerval",
             "_k": "D1.9_5",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Sei **ancora** al lavoro?", "Sover barnen ___? Klockan är tio!"],
+            "gap": "fortfarande",
+            "listen": {
+              "word": "ancora",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1407,7 +1728,16 @@
             "explain": "«spesso» = ofta.",
             "kind": "Flerval",
             "_k": "D1.9_6",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": [
+              "Vado **spesso** al mare d'estate.",
+              "Det regnar ___ i Bergen, nästan varje dag."
+            ],
+            "listen": {
+              "word": "spesso",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1418,7 +1748,13 @@
             "explain": "«adesso / ora» = nu.",
             "kind": "Flerval",
             "_k": "D1.9_7",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["**Adesso** non ho tempo.", "Kom hit, ___ med en gång!"],
+            "listen": {
+              "word": "adesso",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1429,7 +1765,13 @@
             "explain": "«qui / qua» = här.",
             "kind": "Flerval",
             "_k": "D1.9_8",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Vieni **qui**, per favore.", "Jag har bott ___ i Göteborg i tio år."],
+            "listen": {
+              "word": "qui",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1440,7 +1782,13 @@
             "explain": "«bene» = bra.",
             "kind": "Flerval",
             "_k": "D1.9_9",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Parli **bene** l'italiano!", "Hej! Jag mår ___, tack."],
+            "listen": {
+              "word": "bene",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1451,7 +1799,13 @@
             "explain": "«male» = dåligt.",
             "kind": "Flerval",
             "_k": "D1.9_10",
-            "statKey": "D1.9::mean"
+            "statKey": "D1.9::mean",
+            "hints": ["Stanotte ho dormito **male**.", "Han sjunger ___, ingen vill lyssna."],
+            "listen": {
+              "word": "male",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -1517,7 +1871,13 @@
             "explain": "«mi» = mig.",
             "kind": "Flerval",
             "_k": "D1.10_0",
-            "statKey": "D1.10::mean"
+            "statKey": "D1.10::mean",
+            "hints": ["**Mi** chiami stasera?", "Kan du hjälpa ___ med väskan?"],
+            "listen": {
+              "word": "mi",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1528,7 +1888,13 @@
             "explain": "«ti» = dig.",
             "kind": "Flerval",
             "_k": "D1.10_1",
-            "statKey": "D1.10::mean"
+            "statKey": "D1.10::mean",
+            "hints": ["**Ti** aspetto al bar.", "Jag ringer ___ i morgon."],
+            "listen": {
+              "word": "ti",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1539,7 +1905,13 @@
             "explain": "«ci» = oss (även \"där\": c’è).",
             "kind": "Flerval",
             "_k": "D1.10_2",
-            "statKey": "D1.10::mean"
+            "statKey": "D1.10::mean",
+            "hints": ["Marco **ci** invita a cena.", "Mormor bjuder ___ på middag på söndag."],
+            "listen": {
+              "word": "ci",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1550,7 +1922,13 @@
             "explain": "«vi» = er.",
             "kind": "Flerval",
             "_k": "D1.10_3",
-            "statKey": "D1.10::mean"
+            "statKey": "D1.10::mean",
+            "hints": ["Ragazzi, **vi** chiamo domani.", "Barn, jag hämtar ___ klockan tre."],
+            "listen": {
+              "word": "vi",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -1561,7 +1939,14 @@
             "explain": "«lo» = honom/den.",
             "kind": "Flerval",
             "_k": "D1.10_4",
-            "statKey": "D1.10::mean"
+            "statKey": "D1.10::mean",
+            "hints": ["Il libro? **Lo** leggo stasera.", "Har du sett Erik? Jag hittar ___ inte."],
+            "gap": "honom",
+            "listen": {
+              "word": "lo",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1572,14 +1957,24 @@
             "explain": "«la» = henne/den.",
             "kind": "Flerval",
             "_k": "D1.10_5",
-            "statKey": "D1.10::mean"
+            "statKey": "D1.10::mean",
+            "hints": [
+              "La pizza? **La** mangio subito.",
+              "Har du träffat Sara? Jag ser ___ varje dag."
+            ],
+            "gap": "henne",
+            "listen": {
+              "word": "la",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
             "tag": "ce",
             "q": "<b>c’è</b> betyder:",
-            "options": ["det finns (plural)", "det finns (singular)", "det är inte", "var är"],
-            "answer": "det finns (singular)",
+            "options": ["det finns (flertal)", "det finns (ental)", "det är inte", "var är"],
+            "answer": "det finns (ental)",
             "explain": "«c’è» = det finns (ental).",
             "kind": "Flerval",
             "_k": "D1.10_6",
@@ -1840,7 +2235,14 @@
             "answer": "det finns (ental)",
             "explain": "\"ci\" + \"è\". C'è un problema = Det finns ett problem.",
             "_k": "D1.12_0",
-            "statKey": "D1.12::esistenza"
+            "statKey": "D1.12::esistenza",
+            "hints": ["**C'è** un bar qui vicino?", "___ en mjölk kvar i kylen."],
+            "gap": "Det finns",
+            "listen": {
+              "word": "c'è",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1850,7 +2252,14 @@
             "answer": "det finns (flertal)",
             "explain": "Ci sono due problemi = Det finns två problem.",
             "_k": "D1.12_1",
-            "statKey": "D1.12::esistenza"
+            "statKey": "D1.12::esistenza",
+            "hints": ["In piazza **ci sono** molti turisti.", "___ många böcker på hyllan."],
+            "gap": "Det finns",
+            "listen": {
+              "word": "ci sono",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -1865,7 +2274,14 @@
             "answer": "här är / se här",
             "explain": "Ecco il caffè! = Här är kaffet! Man pekar på något som dyker upp.",
             "_k": "D1.12_2",
-            "statKey": "D1.12::esistenza"
+            "statKey": "D1.12::esistenza",
+            "hints": ["**Ecco** il tuo caffè!", "___ nycklarna du letade efter!"],
+            "gap": "Här är",
+            "listen": {
+              "word": "ecco",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -2271,7 +2687,14 @@
             "answer": "Om ändå! / Det vore något!",
             "explain": "Uttrycker önskan. Som adverb betyder magari \"kanske\".",
             "_k": "D1.14_1",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": ["Vieni in Italia con me? – **Magari**!", "En vecka på Sicilien? – ___!"],
+            "gap": "Om ändå",
+            "listen": {
+              "word": "magari",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2286,7 +2709,14 @@
             "answer": "Kom igen! / Lägg av!",
             "explain": "Bokstavligt \"du ger\", men används som uppmaning eller vantro.",
             "_k": "D1.14_2",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": ["**Dai**, andiamo, è tardi!", "___, du klarar det, spring!"],
+            "gap": "Kom igen",
+            "listen": {
+              "word": "dai",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2301,7 +2731,17 @@
             "answer": "Gör bara! / Varsågod!",
             "explain": "\"pure\" mjukar upp till ett tillåtande: Prego, entri pure.",
             "_k": "D1.14_3",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": [
+              "Posso aprire la finestra? – Apri **pure**!",
+              "Får jag ta en kaka? – ___, ta så många du vill!"
+            ],
+            "gap": "Varsågod",
+            "listen": {
+              "word": "pure",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -2316,7 +2756,17 @@
             "answer": "tvärtom / snarare",
             "explain": "Non è brutto, anzi! = Det är inte fult — tvärtom!",
             "_k": "D1.14_4",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": [
+              "Non è brutto, **anzi**, è bellissimo!",
+              "Jag är inte trött, ___, jag är full av energi!"
+            ],
+            "gap": "tvärtom",
+            "listen": {
+              "word": "anzi",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -2331,7 +2781,17 @@
             "answer": "just det / precis",
             "explain": "Bekräftar det den andra just sa.",
             "_k": "D1.14_5",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": [
+              "È caro! – **Appunto**, non lo compriamo.",
+              "Det regnar ju! – ___, därför tar vi bilen."
+            ],
+            "gap": "Just det",
+            "listen": {
+              "word": "appunto",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2346,7 +2806,17 @@
             "answer": "kort sagt / så där",
             "explain": "Com'era il film? — Insomma… = Ja, så där.",
             "_k": "D1.14_6",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": [
+              "Il film? **Insomma**, non mi è piaciuto molto.",
+              "Hur var maten? – ___, inte så god faktiskt."
+            ],
+            "gap": "Så där",
+            "listen": {
+              "word": "insomma",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2356,7 +2826,16 @@
             "answer": "Ingen aning",
             "explain": "Rent samtalsljud, extremt vanligt i tal.",
             "_k": "D1.14_7",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": [
+              "Dov'è Marco? – **Boh**, non lo so.",
+              "Vad är klockan? – ___, jag har ingen klocka."
+            ],
+            "listen": {
+              "word": "boh",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -2366,7 +2845,14 @@
             "answer": "nå / alltså",
             "explain": "Allora, cosa facciamo? = Nå, vad gör vi?",
             "_k": "D1.14_8",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": ["**Allora**, cosa facciamo stasera?", "___, vad ska vi äta i dag?"],
+            "gap": "Nå",
+            "listen": {
+              "word": "allora",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -2381,7 +2867,14 @@
             "answer": "i alla fall / hur som helst",
             "explain": "Comunque, ci vediamo domani.",
             "_k": "D1.14_9",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": ["Piove, ma esco **comunque**.", "Det är kallt, men vi badar ___."],
+            "gap": "i alla fall",
+            "listen": {
+              "word": "comunque",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2396,7 +2889,14 @@
             "answer": "till och med / rent av",
             "explain": "Ha addirittura pianto = Han grät till och med.",
             "_k": "D1.14_10",
-            "statKey": "D1.14::particella"
+            "statKey": "D1.14::particella",
+            "hints": ["Ha mangiato **addirittura** tre pizze!", "Hon kan ___ prata japanska!"],
+            "gap": "till och med",
+            "listen": {
+              "word": "addirittura",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2590,7 +3090,7 @@
           {
             "type": "mc",
             "tag": "fwd",
-            "q": "Engelska <b>television</b> →  (-sion!)",
+            "q": "Engelska <b>television</b> → (-sion!)",
             "options": ["televizione", "televisione", "televisssione", "televictione"],
             "answer": "televisione",
             "explain": "-sion → -sione: televisione.",
@@ -2618,7 +3118,13 @@
             "explain": "situazione = situation.",
             "kind": "Vad betyder",
             "_k": "D2.1_7",
-            "statKey": "D2.1::back"
+            "statKey": "D2.1::back",
+            "hints": ["La **situazione** è difficile.", "Det var en konstig ___ på jobbet i dag."],
+            "listen": {
+              "word": "situazione",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2629,7 +3135,17 @@
             "explain": "stazione = station.",
             "kind": "Vad betyder",
             "_k": "D2.1_8",
-            "statKey": "D2.1::back"
+            "statKey": "D2.1::back",
+            "hints": [
+              "Il treno parte dalla **stazione** centrale.",
+              "Vi ses vid ___, tåget går klockan åtta."
+            ],
+            "gap": "stationen",
+            "listen": {
+              "word": "stazione",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2783,7 +3299,13 @@
             "explain": "città = stad.",
             "kind": "Vad betyder",
             "_k": "D2.2_7",
-            "statKey": "D2.2::back"
+            "statKey": "D2.2::back",
+            "hints": ["Roma è una **città** antica.", "Stockholm är Sveriges största ___."],
+            "listen": {
+              "word": "città",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2794,7 +3316,13 @@
             "explain": "libertà = frihet.",
             "kind": "Vad betyder",
             "_k": "D2.2_8",
-            "statKey": "D2.2::back"
+            "statKey": "D2.2::back",
+            "hints": ["La **libertà** è importante.", "Fågeln flög ut ur buren, äntligen i ___."],
+            "listen": {
+              "word": "libertà",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2933,7 +3461,17 @@
             "explain": "naturale = naturlig.",
             "kind": "Vad betyder",
             "_k": "D2.3_7",
-            "statKey": "D2.3::back"
+            "statKey": "D2.3::back",
+            "hints": [
+              "Preferisco l'acqua **naturale**.",
+              "Det är helt ___ att vara nervös första dagen."
+            ],
+            "gap": "naturligt",
+            "listen": {
+              "word": "naturale",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -2944,7 +3482,13 @@
             "explain": "speciale = speciell/särskild.",
             "kind": "Vad betyder",
             "_k": "D2.3_8",
-            "statKey": "D2.3::back"
+            "statKey": "D2.3::back",
+            "hints": ["Oggi è un giorno **speciale**.", "Det här är en ___ present, bara för dig."],
+            "listen": {
+              "word": "speciale",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3063,7 +3607,14 @@
             "explain": "famoso = berömd.",
             "kind": "Vad betyder",
             "_k": "D2.4_6",
-            "statKey": "D2.4::back"
+            "statKey": "D2.4::back",
+            "hints": ["Questo ristorante è **famoso**.", "Abba är ett ___ band i hela världen."],
+            "gap": "berömt",
+            "listen": {
+              "word": "famoso",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3074,7 +3625,13 @@
             "explain": "curioso = nyfiken.",
             "kind": "Vad betyder",
             "_k": "D2.4_7",
-            "statKey": "D2.4::back"
+            "statKey": "D2.4::back",
+            "hints": ["Il gatto è molto **curioso**.", "Barnet frågar om allt, hon är så ___."],
+            "listen": {
+              "word": "curioso",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3085,7 +3642,13 @@
             "explain": "delizioso = läcker.",
             "kind": "Vad betyder",
             "_k": "D2.4_8",
-            "statKey": "D2.4::back"
+            "statKey": "D2.4::back",
+            "hints": ["Questo gelato è **delizioso**!", "Mmm, vilken ___ kaka!"],
+            "listen": {
+              "word": "delizioso",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -3187,7 +3750,7 @@
           {
             "type": "mc",
             "tag": "fwd",
-            "q": "Engelska <b>horrible</b> →  (inget h!)",
+            "q": "Engelska <b>horrible</b> → (inget h!)",
             "options": ["horribile", "orribile", "horrible", "orrible"],
             "answer": "orribile",
             "explain": "Inget h: orribile.",
@@ -3215,7 +3778,17 @@
             "explain": "possibile = möjlig.",
             "kind": "Vad betyder",
             "_k": "D2.5_7",
-            "statKey": "D2.5::back"
+            "statKey": "D2.5::back",
+            "hints": [
+              "È **possibile** pagare con la carta?",
+              "Är det ___ att boka bord till i kväll?"
+            ],
+            "gap": "möjligt",
+            "listen": {
+              "word": "possibile",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3356,7 +3929,13 @@
             "explain": "differenza = skillnad.",
             "kind": "Vad betyder",
             "_k": "D2.6_7",
-            "statKey": "D2.6::back"
+            "statKey": "D2.6::back",
+            "hints": ["Qual è la **differenza**?", "Ser du någon ___ mellan de två bilderna?"],
+            "listen": {
+              "word": "differenza",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3367,7 +3946,16 @@
             "explain": "esperienza = erfarenhet.",
             "kind": "Vad betyder",
             "_k": "D2.6_8",
-            "statKey": "D2.6::back"
+            "statKey": "D2.6::back",
+            "hints": [
+              "Ho molta **esperienza** in questo lavoro.",
+              "Att bo utomlands var en fin ___."
+            ],
+            "listen": {
+              "word": "esperienza",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3486,7 +4074,14 @@
             "explain": "documento = dokument.",
             "kind": "Vad betyder",
             "_k": "D2.7_6",
-            "statKey": "D2.7::back"
+            "statKey": "D2.7::back",
+            "hints": ["Un **documento**, per favore.", "Spara ___ innan du stänger datorn."],
+            "gap": "dokumentet",
+            "listen": {
+              "word": "documento",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3497,7 +4092,16 @@
             "explain": "movimento = rörelse.",
             "kind": "Vad betyder",
             "_k": "D2.7_7",
-            "statKey": "D2.7::back"
+            "statKey": "D2.7::back",
+            "hints": [
+              "Il **movimento** fa bene alla salute.",
+              "Katten låg stilla, utan minsta ___."
+            ],
+            "listen": {
+              "word": "movimento",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3636,7 +4240,16 @@
             "explain": "musica = musik.",
             "kind": "Vad betyder",
             "_k": "D2.8_7",
-            "statKey": "D2.8::back"
+            "statKey": "D2.8::back",
+            "hints": [
+              "Ascolto la **musica** in macchina.",
+              "Vilken ___ tycker du om, pop eller jazz?"
+            ],
+            "listen": {
+              "word": "musica",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3647,7 +4260,17 @@
             "explain": "storico = historisk.",
             "kind": "Vad betyder",
             "_k": "D2.8_8",
-            "statKey": "D2.8::back"
+            "statKey": "D2.8::back",
+            "hints": [
+              "Il centro **storico** è bellissimo.",
+              "1969 var ett ___ år: människan landade på månen."
+            ],
+            "gap": "historiskt",
+            "listen": {
+              "word": "storico",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3766,7 +4389,13 @@
             "explain": "turista = turist.",
             "kind": "Vad betyder",
             "_k": "D2.9_6",
-            "statKey": "D2.9::back"
+            "statKey": "D2.9::back",
+            "hints": ["Il **turista** fa una foto.", "En ___ frågade mig om vägen till museet."],
+            "listen": {
+              "word": "turista",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3777,7 +4406,13 @@
             "explain": "giornalista = journalist.",
             "kind": "Vad betyder",
             "_k": "D2.9_7",
-            "statKey": "D2.9::back"
+            "statKey": "D2.9::back",
+            "hints": ["Mia sorella fa la **giornalista**.", "En ___ skrev en artikel om branden."],
+            "listen": {
+              "word": "giornalista",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -3835,7 +4470,7 @@
           {
             "type": "mc",
             "tag": "fwd",
-            "q": "Engelska <b>act</b> →  (-ct → -tto)",
+            "q": "Engelska <b>act</b> → (-ct → -tto)",
             "options": ["acto", "atto", "akto", "ato"],
             "answer": "atto",
             "explain": "act → atto.",
@@ -3879,7 +4514,7 @@
           {
             "type": "mc",
             "tag": "fwd",
-            "q": "Engelska <b>necessary</b> →  (-ary → -ario)",
+            "q": "Engelska <b>necessary</b> → (-ary → -ario)",
             "options": ["necessario", "necessary", "nesessario", "neccessario"],
             "answer": "necessario",
             "explain": "necessary → necessario.",
@@ -3912,7 +4547,7 @@
           {
             "type": "mc",
             "tag": "fwd",
-            "q": "Engelska <b>photo</b> →  (-ph → -f)",
+            "q": "Engelska <b>photo</b> → (-ph → -f)",
             "options": ["photo", "foto", "fotto", "fhoto"],
             "answer": "foto",
             "explain": "photo → foto.",
@@ -3951,7 +4586,13 @@
             "explain": "perfetto = perfekt.",
             "kind": "Vad betyder",
             "_k": "D2.10_10",
-            "statKey": "D2.10::back"
+            "statKey": "D2.10::back",
+            "hints": ["Il tuo italiano è **perfetto**!", "Vädret är ___ för en picknick."],
+            "listen": {
+              "word": "perfetto",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "tf",
@@ -4047,7 +4688,13 @@
             "explain": "libreria = bokhandel.",
             "kind": "Vad betyder",
             "_k": "D2.11_6",
-            "statKey": "D2.11::ff"
+            "statKey": "D2.11::ff",
+            "hints": ["Compro un libro in **libreria**.", "Jag köpte boken i en ___ vid torget."],
+            "listen": {
+              "word": "libreria",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4058,7 +4705,16 @@
             "explain": "camera = rum. Kamera = macchina fotografica.",
             "kind": "Vad betyder",
             "_k": "D2.11_7",
-            "statKey": "D2.11::ff"
+            "statKey": "D2.11::ff",
+            "hints": [
+              "Prenoto una **camera** in albergo.",
+              "Hotellet har ett ___ med utsikt över havet."
+            ],
+            "listen": {
+              "word": "camera",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4069,7 +4725,13 @@
             "explain": "morbido = mjuk (inte \"morbid\").",
             "kind": "Vad betyder",
             "_k": "D2.11_8",
-            "statKey": "D2.11::ff"
+            "statKey": "D2.11::ff",
+            "hints": ["Il letto è **morbido**.", "Kudden är så ___, som ett moln."],
+            "listen": {
+              "word": "morbido",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4080,7 +4742,17 @@
             "explain": "attualmente = för närvarande. Faktiskt = in realtà.",
             "kind": "Vad betyder",
             "_k": "D2.11_9",
-            "statKey": "D2.11::ff"
+            "statKey": "D2.11::ff",
+            "hints": [
+              "**Attualmente** vivo a Torino.",
+              "___ arbetar hon i Berlin, men hon flyttar snart."
+            ],
+            "gap": "För närvarande",
+            "listen": {
+              "word": "attualmente",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4091,7 +4763,13 @@
             "explain": "magazzino = lager/förråd. Tidning = rivista.",
             "kind": "Vad betyder",
             "_k": "D2.11_10",
-            "statKey": "D2.11::ff"
+            "statKey": "D2.11::ff",
+            "hints": ["La merce è in **magazzino**.", "Varorna ligger på ___ tills de säljs."],
+            "listen": {
+              "word": "magazzino",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4102,7 +4780,16 @@
             "explain": "pretendere = kräva. Låtsas = fingere.",
             "kind": "Vad betyder",
             "_k": "D2.11_11",
-            "statKey": "D2.11::ff"
+            "statKey": "D2.11::ff",
+            "hints": [
+              "Non puoi **pretendere** tutto subito.",
+              "Kunden började ___ sina pengar tillbaka."
+            ],
+            "listen": {
+              "word": "pretendere",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "match",
@@ -4149,7 +4836,13 @@
             "answer": "snabbt",
             "explain": "rapid + ly → rapido + mente.",
             "_k": "D2.12_0",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": ["Il tempo passa **rapidamente**.", "Han åt ___ och sprang till bussen."],
+            "listen": {
+              "word": "rapidamente",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4159,7 +4852,13 @@
             "answer": "långsamt",
             "explain": "Adjektivet böjs till FEMININUM först: lento → lenta → lentamente.",
             "_k": "D2.12_1",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": ["Parla **lentamente**, per favore.", "Sköldpaddan gick ___ över vägen."],
+            "listen": {
+              "word": "lentamente",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4169,7 +4868,16 @@
             "answer": "lätt",
             "explain": "facile → facil + mente (slut-e faller bort efter -le).",
             "_k": "D2.12_2",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": [
+              "Si arriva **facilmente** in treno.",
+              "Hon vann loppet ___, utan att anstränga sig."
+            ],
+            "listen": {
+              "word": "facilmente",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4179,7 +4887,13 @@
             "answer": "verkligen",
             "explain": "vero → vera → veramente.",
             "_k": "D2.12_3",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": ["Sei **veramente** gentile.", "Menar du det ___? Är det sant?"],
+            "listen": {
+              "word": "veramente",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4189,7 +4903,13 @@
             "answer": "antagligen",
             "explain": "probabile → probabil + mente.",
             "_k": "D2.12_4",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": ["**Probabilmente** domani piove.", "Han är ___ sen igen, som vanligt."],
+            "listen": {
+              "word": "probabilmente",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4199,7 +4919,14 @@
             "answer": "naturligtvis",
             "explain": "naturale → natural + mente.",
             "_k": "D2.12_5",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": ["Vieni anche tu? – **Naturalmente**!", "Kan du hjälpa mig? – ___!"],
+            "gap": "Naturligtvis",
+            "listen": {
+              "word": "naturalmente",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4209,7 +4936,13 @@
             "answer": "äntligen",
             "explain": "Obs: betyder \"äntligen\" (lättnad), inte \"slutligen\". Det senare är \"infine\".",
             "_k": "D2.12_6",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": ["**Finalmente** sei arrivato!", "Efter tre timmars väntan kom tåget ___."],
+            "listen": {
+              "word": "finalmente",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4219,7 +4952,16 @@
             "answer": "säkerligen",
             "explain": "certo → certa → certamente.",
             "_k": "D2.12_7",
-            "statKey": "D2.12::mente"
+            "statKey": "D2.12::mente",
+            "hints": [
+              "Lui verrà **certamente** alla festa.",
+              "Det blir ___ regn i dag, titta på molnen."
+            ],
+            "listen": {
+              "word": "certamente",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4372,7 +5114,14 @@
             "answer": "positiv",
             "explain": "-ive → -ivo.",
             "_k": "D2.13_0",
-            "statKey": "D2.13::ivo"
+            "statKey": "D2.13::ivo",
+            "hints": ["Ha un carattere **positivo**.", "Testet var ___: hon är gravid!"],
+            "gap": "positivt",
+            "listen": {
+              "word": "positivo",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4382,7 +5131,16 @@
             "answer": "kreativ",
             "explain": "creative → creativo.",
             "_k": "D2.13_1",
-            "statKey": "D2.13::ivo"
+            "statKey": "D2.13::ivo",
+            "hints": [
+              "Mio figlio è molto **creativo**.",
+              "En ___ person hittar alltid nya lösningar."
+            ],
+            "listen": {
+              "word": "creativo",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4412,7 +5170,13 @@
             "answer": "fel",
             "explain": "-or → -ore.",
             "_k": "D2.13_4",
-            "statKey": "D2.13::ore"
+            "statKey": "D2.13::ore",
+            "hints": ["Ho fatto un **errore**.", "Det finns ett ___ i räkningen."],
+            "listen": {
+              "word": "errore",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4422,7 +5186,16 @@
             "answer": "motor",
             "explain": "-or → -ore.",
             "_k": "D2.13_5",
-            "statKey": "D2.13::ore"
+            "statKey": "D2.13::ore",
+            "hints": [
+              "Il **motore** della macchina fa rumore.",
+              "Bilens ___ startar inte i kylan."
+            ],
+            "listen": {
+              "word": "motore",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4432,7 +5205,13 @@
             "answer": "färg",
             "explain": "color → colore.",
             "_k": "D2.13_6",
-            "statKey": "D2.13::ore"
+            "statKey": "D2.13::ore",
+            "hints": ["Qual è il tuo **colore** preferito?", "Vilken ___ ska vi måla väggen i?"],
+            "listen": {
+              "word": "colore",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4462,7 +5241,16 @@
             "answer": "kultur",
             "explain": "-ure → -ura.",
             "_k": "D2.13_9",
-            "statKey": "D2.13::ura"
+            "statKey": "D2.13::ura",
+            "hints": [
+              "L'Italia ha una **cultura** ricca.",
+              "Musik och konst är en del av ett lands ___."
+            ],
+            "listen": {
+              "word": "cultura",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4472,7 +5260,14 @@
             "answer": "natur",
             "explain": "-ure → -ura: nature → natura.",
             "_k": "D2.13_10",
-            "statKey": "D2.13::ura"
+            "statKey": "D2.13::ura",
+            "hints": ["Amo camminare nella **natura**.", "Vi bor på landet, nära ___."],
+            "gap": "naturen",
+            "listen": {
+              "word": "natura",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4482,7 +5277,16 @@
             "answer": "äventyr",
             "explain": "adventure → avventura.",
             "_k": "D2.13_11",
-            "statKey": "D2.13::ura"
+            "statKey": "D2.13::ura",
+            "hints": [
+              "Il viaggio è stato un'**avventura**.",
+              "Att segla över havet var ett riktigt ___."
+            ],
+            "listen": {
+              "word": "avventura",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4512,7 +5316,13 @@
             "answer": "organisera",
             "explain": "-ize → -izzare (dubbelt z!).",
             "_k": "D2.13_14",
-            "statKey": "D2.13::izzare"
+            "statKey": "D2.13::izzare",
+            "hints": ["Devo **organizzare** una festa.", "Vem ska ___ resan i år?"],
+            "listen": {
+              "word": "organizzare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4527,7 +5337,17 @@
             "answer": "förverkliga / inse",
             "explain": "-ize → -izzare.",
             "_k": "D2.13_15",
-            "statKey": "D2.13::izzare"
+            "statKey": "D2.13::izzare",
+            "hints": [
+              "Voglio **realizzare** il mio sogno.",
+              "Hon lyckades ___ sin dröm om ett eget kafé."
+            ],
+            "gap": "förverkliga",
+            "listen": {
+              "word": "realizzare",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -4557,7 +5377,16 @@
             "answer": "turism",
             "explain": "-ism → -ismo.",
             "_k": "D2.13_18",
-            "statKey": "D2.13::ismo"
+            "statKey": "D2.13::ismo",
+            "hints": [
+              "Il **turismo** è importante per Venezia.",
+              "Många jobbar med ___ i Alperna."
+            ],
+            "listen": {
+              "word": "turismo",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -4592,7 +5421,14 @@
             "answer": "teknik / teknologi",
             "explain": "-logy → -logia: technology → tecnologia.",
             "_k": "D2.13_21",
-            "statKey": "D2.13::logia"
+            "statKey": "D2.13::logia",
+            "hints": ["La **tecnologia** cambia in fretta.", "Mobiler och datorer är modern ___."],
+            "gap": "teknik",
+            "listen": {
+              "word": "tecnologia",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -5579,7 +6415,14 @@
             "explain": "piccolo = liten.",
             "kind": "Vad betyder",
             "_k": "D3.3_8",
-            "statKey": "D3.3::voc"
+            "statKey": "D3.3::voc",
+            "hints": ["Ho un cane **piccolo**.", "Musen är ett ___ djur."],
+            "gap": "litet",
+            "listen": {
+              "word": "piccolo",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "tf",
@@ -5672,7 +6515,13 @@
             "explain": "parlare = tala.",
             "kind": "Vad betyder",
             "_k": "D3.4_4",
-            "statKey": "D3.4::voc"
+            "statKey": "D3.4::voc",
+            "hints": ["Mi piace **parlare** con te.", "Kan du ___ lite högre? Jag hör inte."],
+            "listen": {
+              "word": "parlare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -5683,7 +6532,13 @@
             "explain": "mangiare = äta.",
             "kind": "Vad betyder",
             "_k": "D3.4_5",
-            "statKey": "D3.4::voc"
+            "statKey": "D3.4::voc",
+            "hints": ["Andiamo a **mangiare** una pizza?", "Jag är hungrig, ska vi ___?"],
+            "listen": {
+              "word": "mangiare",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -5694,7 +6549,16 @@
             "explain": "dormire = sova.",
             "kind": "Vad betyder",
             "_k": "D3.4_6",
-            "statKey": "D3.4::voc"
+            "statKey": "D3.4::voc",
+            "hints": [
+              "Domenica voglio **dormire** fino a tardi.",
+              "Jag är så trött att jag måste ___."
+            ],
+            "listen": {
+              "word": "dormire",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -5705,7 +6569,13 @@
             "explain": "leggere = läsa.",
             "kind": "Vad betyder",
             "_k": "D3.4_7",
-            "statKey": "D3.4::voc"
+            "statKey": "D3.4::voc",
+            "hints": ["Mi piace **leggere** a letto.", "Kan du ___ en saga för barnen?"],
+            "listen": {
+              "word": "leggere",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -5716,14 +6586,23 @@
             "explain": "scrivere = skriva.",
             "kind": "Vad betyder",
             "_k": "D3.4_8",
-            "statKey": "D3.4::voc"
+            "statKey": "D3.4::voc",
+            "hints": [
+              "Devo **scrivere** una lettera.",
+              "Glöm inte att ___ ett vykort till mormor."
+            ],
+            "listen": {
+              "word": "scrivere",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "tf",
             "tag": "grp",
-            "q": "Alla italienska infinitiver slutar på -are, -ere eller -ire.",
+            "q": "Nästan alla italienska infinitiver slutar på -are, -ere eller -ire.",
             "answer": true,
-            "explain": "Rätt (så gott som alla).",
+            "explain": "Rätt – några få slutar på -rre: porre (ställa), tradurre (översätta).",
             "_k": "D3.4_9",
             "statKey": "D3.4::grp"
           },
@@ -8254,7 +9133,7 @@
             "pairs": [
               ["avslutad enskild händelse", "perfekt (passato prossimo)"],
               ["vana i dåtid", "imperfekt"],
-              ["pågående när något avbröt", "imperfekt (avbrottet i perfekt (passato prossimo))"],
+              ["pågående när något avbröt", "imperfekt (avbrottet i perfekt)"],
               ["klockslag, ålder, väder", "nästan alltid imperfekt"]
             ],
             "_k": "D3.15_18",
@@ -9330,7 +10209,13 @@
             "explain": "fare = göra/laga.",
             "kind": "Flerval",
             "_k": "D4.1_0",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["Cosa vuoi **fare** stasera?", "Jag har mycket att ___ på jobbet i dag."],
+            "listen": {
+              "word": "fare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9341,7 +10226,16 @@
             "explain": "dire = säga.",
             "kind": "Flerval",
             "_k": "D4.1_1",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": [
+              "Devo **dire** una cosa a Luca.",
+              "Vad ska jag ___ till henne? Jag hittar inga ord."
+            ],
+            "listen": {
+              "word": "dire",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9352,7 +10246,14 @@
             "explain": "andare = gå/åka.",
             "kind": "Flerval",
             "_k": "D4.1_2",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["Domani voglio **andare** al mare.", "Vi ska ___ till Italien i sommar."],
+            "gap": "åka",
+            "listen": {
+              "word": "andare",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9363,7 +10264,13 @@
             "explain": "venire = komma.",
             "kind": "Flerval",
             "_k": "D4.1_3",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["Vuoi **venire** alla festa?", "Kan du ___ hit en stund?"],
+            "listen": {
+              "word": "venire",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9374,7 +10281,16 @@
             "explain": "dare = ge.",
             "kind": "Flerval",
             "_k": "D4.1_4",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": [
+              "Puoi **dare** questo libro a Marco?",
+              "Vad ska vi ___ mamma i födelsedagspresent?"
+            ],
+            "listen": {
+              "word": "dare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9385,7 +10301,13 @@
             "explain": "vedere = se.",
             "kind": "Flerval",
             "_k": "D4.1_5",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["Voglio **vedere** quel film.", "Jag kan inte ___ något utan glasögon."],
+            "listen": {
+              "word": "vedere",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9396,7 +10318,14 @@
             "explain": "sapere = veta / kunna (ha kunskap).",
             "kind": "Flerval",
             "_k": "D4.1_6",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["Vorrei **sapere** che ore sono.", "Vill du ___ en hemlighet?"],
+            "gap": "veta",
+            "listen": {
+              "word": "sapere",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9407,7 +10336,14 @@
             "explain": "volere = vilja.",
             "kind": "Flerval",
             "_k": "D4.1_7",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["**Volere** è potere.", "Vad ___ du ha till middag?"],
+            "gap": "vill",
+            "listen": {
+              "word": "volere",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9418,7 +10354,13 @@
             "explain": "dovere = måste / vara skyldig.",
             "kind": "Flerval",
             "_k": "D4.1_8",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": ["Domani **devo** lavorare.", "Jag ___ gå nu, annars missar jag bussen."],
+            "listen": {
+              "word": "dovere",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9429,7 +10371,16 @@
             "explain": "prendere = ta.",
             "kind": "Flerval",
             "_k": "D4.1_9",
-            "statKey": "D4.1::v"
+            "statKey": "D4.1::v",
+            "hints": [
+              "Devo **prendere** il treno alle otto.",
+              "Jag brukar ___ bussen till jobbet."
+            ],
+            "listen": {
+              "word": "prendere",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9517,7 +10468,16 @@
             "explain": "pensare = tänka.",
             "kind": "Flerval",
             "_k": "D4.2_0",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "Non voglio **pensare** al lavoro.",
+              "Vänta, låt mig ___ en stund innan jag svarar."
+            ],
+            "listen": {
+              "word": "pensare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9528,7 +10488,16 @@
             "explain": "trovare = hitta.",
             "kind": "Flerval",
             "_k": "D4.2_1",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "Non riesco a **trovare** le chiavi!",
+              "Jag kan inte ___ mina glasögon någonstans."
+            ],
+            "listen": {
+              "word": "trovare",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9539,7 +10508,17 @@
             "explain": "sentire = höra/känna.",
             "kind": "Flerval",
             "_k": "D4.2_2",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "Non riesco a **sentire** la musica.",
+              "Jag kan inte ___ vad du säger, det är för mycket ljud."
+            ],
+            "gap": "höra",
+            "listen": {
+              "word": "sentire",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9550,7 +10529,13 @@
             "explain": "aspettare = vänta.",
             "kind": "Flerval",
             "_k": "D4.2_3",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": ["Puoi **aspettare** un momento?", "Kan du ___ här? Jag kommer strax."],
+            "listen": {
+              "word": "aspettare",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9561,7 +10546,17 @@
             "explain": "cercare = leta/söka.",
             "kind": "Flerval",
             "_k": "D4.2_4",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "Devo **cercare** il mio telefono.",
+              "Hjälp mig att ___ efter katten, den har sprungit bort."
+            ],
+            "gap": "leta",
+            "listen": {
+              "word": "cercare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9572,7 +10567,14 @@
             "explain": "chiedere = fråga/be om.",
             "kind": "Flerval",
             "_k": "D4.2_5",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": ["Posso **chiedere** una cosa?", "Om du går vilse, ___ någon om vägen."],
+            "gap": "fråga",
+            "listen": {
+              "word": "chiedere",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9583,7 +10585,14 @@
             "explain": "portare = bära/ta med.",
             "kind": "Flerval",
             "_k": "D4.2_6",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": ["Posso **portare** il vino alla cena?", "Kan du ___ in väskorna i huset?"],
+            "gap": "bära",
+            "listen": {
+              "word": "portare",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9594,7 +10603,16 @@
             "explain": "tornare = återvända.",
             "kind": "Flerval",
             "_k": "D4.2_7",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "A che ora vuoi **tornare** a casa?",
+              "Efter semestern måste vi ___ hem till Sverige."
+            ],
+            "listen": {
+              "word": "tornare",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9605,7 +10623,16 @@
             "explain": "capire = förstå.",
             "kind": "Flerval",
             "_k": "D4.2_8",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "Non è facile **capire** questa domanda.",
+              "Kan du förklara igen? Jag vill ___."
+            ],
+            "listen": {
+              "word": "capire",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9616,7 +10643,16 @@
             "explain": "ricordare = minnas.",
             "kind": "Flerval",
             "_k": "D4.2_9",
-            "statKey": "D4.2::v"
+            "statKey": "D4.2::v",
+            "hints": [
+              "Non riesco a **ricordare** il suo nome.",
+              "Jag kan inte ___ var jag parkerade bilen."
+            ],
+            "listen": {
+              "word": "ricordare",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9704,7 +10740,13 @@
             "explain": "uomo = man (pl uomini).",
             "kind": "Flerval",
             "_k": "D4.3_0",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": ["Quell'**uomo** è mio zio.", "En äldre ___ med hatt satt på bänken."],
+            "listen": {
+              "word": "uomo",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9715,7 +10757,16 @@
             "explain": "donna = kvinna.",
             "kind": "Flerval",
             "_k": "D4.3_1",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": [
+              "Quella **donna** fa la dottoressa.",
+              "En ___ i röd klänning sjöng på scenen."
+            ],
+            "listen": {
+              "word": "donna",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9726,7 +10777,14 @@
             "explain": "bambino = (litet) barn, bambina = liten flicka.",
             "kind": "Flerval",
             "_k": "D4.3_2",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": ["Il **bambino** gioca in giardino.", "___ sover i sin vagn."],
+            "gap": "Barnet",
+            "listen": {
+              "word": "bambino",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9737,7 +10795,13 @@
             "explain": "gente = folk (femininum).",
             "kind": "Flerval",
             "_k": "D4.3_3",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": ["C'è tanta **gente** in centro.", "På festivalen var det mycket ___."],
+            "listen": {
+              "word": "gente",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9748,7 +10812,16 @@
             "explain": "figlio = son (figlia = dotter).",
             "kind": "Flerval",
             "_k": "D4.3_4",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": [
+              "Mio **figlio** ha dieci anni.",
+              "Kungen och drottningen har en ___ och två döttrar."
+            ],
+            "listen": {
+              "word": "figlio",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9759,7 +10832,16 @@
             "explain": "sorella = syster.",
             "kind": "Flerval",
             "_k": "D4.3_5",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": [
+              "Mia **sorella** abita a Napoli.",
+              "Min ___ är två år äldre än jag; vi har samma föräldrar."
+            ],
+            "listen": {
+              "word": "sorella",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9770,7 +10852,16 @@
             "explain": "moglie = fru.",
             "kind": "Flerval",
             "_k": "D4.3_6",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": [
+              "Luca è sposato, sua **moglie** si chiama Lucia.",
+              "Han firade bröllopsdagen med sin ___."
+            ],
+            "listen": {
+              "word": "moglie",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9781,7 +10872,16 @@
             "explain": "marito = make.",
             "kind": "Flerval",
             "_k": "D4.3_7",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": [
+              "Il **marito** di Anna fa il cuoco.",
+              "Hon och hennes ___ har varit gifta i tjugo år."
+            ],
+            "listen": {
+              "word": "marito",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9792,7 +10892,13 @@
             "explain": "madre = mor (mamma = mamma).",
             "kind": "Flerval",
             "_k": "D4.3_8",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": ["Mia **madre** cucina benissimo.", "Barnet sprang hem till sin ___."],
+            "listen": {
+              "word": "madre",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9803,7 +10909,13 @@
             "explain": "padre = far (papà = pappa).",
             "kind": "Flerval",
             "_k": "D4.3_9",
-            "statKey": "D4.3::p"
+            "statKey": "D4.3::p",
+            "hints": ["Suo **padre** lavora in banca.", "Min ___ lärde mig att cykla."],
+            "listen": {
+              "word": "padre",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9891,7 +11003,13 @@
             "explain": "mano = hand (f, pl mani).",
             "kind": "Flerval",
             "_k": "D4.4_0",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Dammi la **mano**.", "Hon skriver med vänster ___."],
+            "listen": {
+              "word": "mano",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9902,7 +11020,14 @@
             "explain": "occhio = öga (pl occhi).",
             "kind": "Flerval",
             "_k": "D4.4_1",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Ho qualcosa nell'**occhio**.", "Han blinkade med ena ___."],
+            "gap": "ögat",
+            "listen": {
+              "word": "occhio",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9913,7 +11038,14 @@
             "explain": "testa = huvud.",
             "kind": "Flerval",
             "_k": "D4.4_2",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Ho mal di **testa**.", "Ta på dig mössan på ___, det är kallt."],
+            "gap": "huvudet",
+            "listen": {
+              "word": "testa",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9924,7 +11056,13 @@
             "explain": "cuore = hjärta.",
             "kind": "Flerval",
             "_k": "D4.4_3",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Il **cuore** batte forte.", "Hon älskar honom av hela sitt ___."],
+            "listen": {
+              "word": "cuore",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9935,7 +11073,13 @@
             "explain": "piede = fot.",
             "kind": "Flerval",
             "_k": "D4.4_4",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Mi fa male il **piede**.", "Han sparkade bollen med höger ___."],
+            "listen": {
+              "word": "piede",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9946,7 +11090,13 @@
             "explain": "gamba = ben.",
             "kind": "Flerval",
             "_k": "D4.4_5",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Luca si è rotto una **gamba**.", "Hunden har ett skadat ___ och haltar."],
+            "listen": {
+              "word": "gamba",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9957,7 +11107,14 @@
             "explain": "bocca = mun.",
             "kind": "Flerval",
             "_k": "D4.4_6",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Apri la **bocca**, per favore.", "Tala inte med maten i ___!"],
+            "gap": "munnen",
+            "listen": {
+              "word": "bocca",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9968,7 +11125,14 @@
             "explain": "capelli = hår (plural).",
             "kind": "Flerval",
             "_k": "D4.4_7",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Lei ha i **capelli** lunghi.", "Han tvättar ___ med schampo."],
+            "gap": "håret",
+            "listen": {
+              "word": "capelli",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -9979,7 +11143,13 @@
             "explain": "dente = tand.",
             "kind": "Flerval",
             "_k": "D4.4_8",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Mi fa male un **dente**.", "Barnet har tappat sin första ___."],
+            "listen": {
+              "word": "dente",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -9990,7 +11160,13 @@
             "explain": "naso = näsa.",
             "kind": "Flerval",
             "_k": "D4.4_9",
-            "statKey": "D4.4::b"
+            "statKey": "D4.4::b",
+            "hints": ["Ho il **naso** rosso per il freddo.", "Clownen har en röd ___."],
+            "listen": {
+              "word": "naso",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10078,7 +11254,13 @@
             "explain": "giorno = dag.",
             "kind": "Flerval",
             "_k": "D4.5_0",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Che bel **giorno**!", "Det är en vacker ___ med mycket sol."],
+            "listen": {
+              "word": "giorno",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10089,7 +11271,14 @@
             "explain": "notte = natt.",
             "kind": "Flerval",
             "_k": "D4.5_1",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Buona **notte**!", "Det är mörkt ute mitt i ___."],
+            "gap": "natten",
+            "listen": {
+              "word": "notte",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10100,7 +11289,13 @@
             "explain": "anno = år.",
             "kind": "Flerval",
             "_k": "D4.5_2",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Quest'**anno** vado in Giappone.", "Gott nytt ___!"],
+            "listen": {
+              "word": "anno",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10111,7 +11306,13 @@
             "explain": "settimana = vecka.",
             "kind": "Flerval",
             "_k": "D4.5_3",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Lavoro cinque giorni alla **settimana**.", "Det är sju dagar i en ___."],
+            "listen": {
+              "word": "settimana",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10122,7 +11323,13 @@
             "explain": "mese = månad.",
             "kind": "Flerval",
             "_k": "D4.5_4",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Agosto è il **mese** delle vacanze.", "Februari är årets kortaste ___."],
+            "listen": {
+              "word": "mese",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10133,7 +11340,14 @@
             "explain": "sera = kväll.",
             "kind": "Flerval",
             "_k": "D4.5_5",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Ci vediamo questa **sera**?", "Vi äter middag klockan sju på ___."],
+            "gap": "kvällen",
+            "listen": {
+              "word": "sera",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10144,7 +11358,16 @@
             "explain": "mattina = morgon.",
             "kind": "Flerval",
             "_k": "D4.5_6",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": [
+              "Mi alzo presto la **mattina**.",
+              "Jag dricker kaffe varje ___ innan jobbet."
+            ],
+            "listen": {
+              "word": "mattina",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10155,7 +11378,13 @@
             "explain": "oggi = idag.",
             "kind": "Flerval",
             "_k": "D4.5_7",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["**Oggi** fa caldo.", "Vilken dag är det ___? Är det tisdag?"],
+            "listen": {
+              "word": "oggi",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10166,7 +11395,17 @@
             "explain": "ieri = igår.",
             "kind": "Flerval",
             "_k": "D4.5_8",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": [
+              "**Ieri** ha piovuto tutto il giorno.",
+              "___ var det söndag, så i dag är det måndag."
+            ],
+            "gap": "Igår",
+            "listen": {
+              "word": "ieri",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10177,7 +11416,13 @@
             "explain": "domani = imorgon.",
             "kind": "Flerval",
             "_k": "D4.5_9",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Ci vediamo **domani**!", "I dag är det fredag, ___ är det lördag."],
+            "listen": {
+              "word": "domani",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10199,7 +11444,14 @@
             "explain": "tempo = tid / väder.",
             "kind": "Flerval",
             "_k": "D4.5_11",
-            "statKey": "D4.5::t"
+            "statKey": "D4.5::t",
+            "hints": ["Non ho **tempo** oggi.", "Har du ___ att fika i eftermiddag?"],
+            "gap": "tid",
+            "listen": {
+              "word": "tempo",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -10265,7 +11517,14 @@
             "explain": "casa = hus/hem.",
             "kind": "Flerval",
             "_k": "D4.6_0",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["Torno a **casa** alle sei.", "Efter jobbet går jag ___ och lagar mat."],
+            "gap": "hem",
+            "listen": {
+              "word": "casa",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10276,7 +11535,13 @@
             "explain": "città = stad.",
             "kind": "Flerval",
             "_k": "D4.6_1",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["Milano è una **città** grande.", "Malmö är en ___ i södra Sverige."],
+            "listen": {
+              "word": "città",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10287,7 +11552,17 @@
             "explain": "paese = land / by.",
             "kind": "Flerval",
             "_k": "D4.6_2",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": [
+              "Abito in un piccolo **paese** di montagna.",
+              "Vi bor i en liten ___ med bara en affär."
+            ],
+            "gap": "by",
+            "listen": {
+              "word": "paese",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10298,7 +11573,14 @@
             "explain": "mondo = värld.",
             "kind": "Flerval",
             "_k": "D4.6_3",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["Voglio girare il **mondo**.", "Hon har rest jorden runt och sett hela ___."],
+            "gap": "världen",
+            "listen": {
+              "word": "mondo",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10309,7 +11591,17 @@
             "explain": "strada = gata/väg.",
             "kind": "Flerval",
             "_k": "D4.6_4",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": [
+              "Attraversa la **strada** con attenzione.",
+              "Titta åt båda håll innan du går över ___."
+            ],
+            "gap": "gatan",
+            "listen": {
+              "word": "strada",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10320,7 +11612,14 @@
             "explain": "porta = dörr.",
             "kind": "Flerval",
             "_k": "D4.6_5",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["Chiudi la **porta**, per favore.", "Någon knackar på ___, kan du öppna?"],
+            "gap": "dörren",
+            "listen": {
+              "word": "porta",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10331,7 +11630,13 @@
             "explain": "sopra = ovanför/över.",
             "kind": "Flerval",
             "_k": "D4.6_6",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["La lampada è **sopra** il tavolo.", "Flygplanet flög högt ___ molnen."],
+            "listen": {
+              "word": "sopra",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10342,7 +11647,13 @@
             "explain": "sotto = under.",
             "kind": "Flerval",
             "_k": "D4.6_7",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["Il gatto dorme **sotto** il letto.", "Skorna står ___ sängen."],
+            "listen": {
+              "word": "sotto",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10353,7 +11664,17 @@
             "explain": "fuori = ute/utanför.",
             "kind": "Flerval",
             "_k": "D4.6_8",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": [
+              "I bambini giocano **fuori**.",
+              "Det är fint väder, ska vi äta ___ i trädgården?"
+            ],
+            "gap": "ute",
+            "listen": {
+              "word": "fuori",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10364,7 +11685,13 @@
             "explain": "vicino = nära.",
             "kind": "Flerval",
             "_k": "D4.6_9",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": ["Il bar è qui **vicino**.", "Vi bor ___ havet, bara fem minuter bort."],
+            "listen": {
+              "word": "vicino",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10386,7 +11713,16 @@
             "explain": "sinistra = vänster.",
             "kind": "Flerval",
             "_k": "D4.6_11",
-            "statKey": "D4.6::l"
+            "statKey": "D4.6::l",
+            "hints": [
+              "Gira a **sinistra** dopo la chiesa.",
+              "I Sverige kör man på höger sida, i England på ___."
+            ],
+            "listen": {
+              "word": "sinistra",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -10452,7 +11788,13 @@
             "explain": "cosa = sak (även \"vad?\").",
             "kind": "Flerval",
             "_k": "D4.7_0",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Questa **cosa** è strana.", "Vilken konstig ___ – vad är det?"],
+            "listen": {
+              "word": "cosa",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10463,7 +11805,14 @@
             "explain": "macchina = bil/maskin.",
             "kind": "Flerval",
             "_k": "D4.7_1",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Vado al lavoro in **macchina**.", "Vi tar ___ till landet."],
+            "gap": "bilen",
+            "listen": {
+              "word": "macchina",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10474,7 +11823,13 @@
             "explain": "soldi = pengar (plural).",
             "kind": "Flerval",
             "_k": "D4.7_2",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Non ho **soldi** per il cinema.", "Jag sparar ___ till en ny cykel."],
+            "listen": {
+              "word": "soldi",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10485,7 +11840,16 @@
             "explain": "lavoro = arbete/jobb.",
             "kind": "Flerval",
             "_k": "D4.7_3",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": [
+              "Il mio **lavoro** è interessante.",
+              "Hon går till sitt ___ klockan åtta varje dag."
+            ],
+            "listen": {
+              "word": "lavoro",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10496,7 +11860,14 @@
             "explain": "parola = ord.",
             "kind": "Flerval",
             "_k": "D4.7_4",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Non conosco questa **parola**.", "Slå upp ___ i ordboken."],
+            "gap": "ordet",
+            "listen": {
+              "word": "parola",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10507,7 +11878,14 @@
             "explain": "tavolo = bord.",
             "kind": "Flerval",
             "_k": "D4.7_5",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Il pranzo è sul **tavolo**.", "Duka ___ med tallrikar och glas."],
+            "gap": "bordet",
+            "listen": {
+              "word": "tavolo",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10518,7 +11896,14 @@
             "explain": "sedia = stol.",
             "kind": "Flerval",
             "_k": "D4.7_6",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Prendi una **sedia** e siediti.", "Sätt dig på ___ vid fönstret."],
+            "gap": "stolen",
+            "listen": {
+              "word": "sedia",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10529,7 +11914,14 @@
             "explain": "letto = säng.",
             "kind": "Flerval",
             "_k": "D4.7_7",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Vado a **letto** presto.", "Bädda ___ innan du går till skolan."],
+            "gap": "sängen",
+            "listen": {
+              "word": "letto",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10540,7 +11932,14 @@
             "explain": "chiave = nyckel.",
             "kind": "Flerval",
             "_k": "D4.7_8",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Hai la **chiave** di casa?", "Jag har tappat ___ till ytterdörren."],
+            "gap": "nyckeln",
+            "listen": {
+              "word": "chiave",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10551,7 +11950,14 @@
             "explain": "finestra = fönster.",
             "kind": "Flerval",
             "_k": "D4.7_9",
-            "statKey": "D4.7::s"
+            "statKey": "D4.7::s",
+            "hints": ["Apri la **finestra**, fa caldo.", "Från ___ ser jag hela parken."],
+            "gap": "fönstret",
+            "listen": {
+              "word": "finestra",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10639,7 +12045,13 @@
             "explain": "acqua = vatten.",
             "kind": "Flerval",
             "_k": "D4.8_0",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Un bicchiere d'**acqua**, per favore.", "Blommorna behöver ___ varje dag."],
+            "listen": {
+              "word": "acqua",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10650,7 +12062,13 @@
             "explain": "pane = bröd.",
             "kind": "Flerval",
             "_k": "D4.8_1",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Compro il **pane** dal fornaio.", "Bagaren bakar färskt ___ varje morgon."],
+            "listen": {
+              "word": "pane",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10661,7 +12079,13 @@
             "explain": "latte = mjölk.",
             "kind": "Flerval",
             "_k": "D4.8_2",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Bevo il caffè con il **latte**.", "Kon ger ___."],
+            "listen": {
+              "word": "latte",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10672,7 +12096,13 @@
             "explain": "formaggio = ost.",
             "kind": "Flerval",
             "_k": "D4.8_3",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Il parmigiano è un **formaggio** italiano.", "Hon lägger ___ på smörgåsen."],
+            "listen": {
+              "word": "formaggio",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10683,7 +12113,13 @@
             "explain": "carne = kött.",
             "kind": "Flerval",
             "_k": "D4.8_4",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Lui non mangia **carne**.", "Vegetarianer äter inte ___."],
+            "listen": {
+              "word": "carne",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10694,7 +12130,16 @@
             "explain": "pesce = fisk.",
             "kind": "Flerval",
             "_k": "D4.8_5",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": [
+              "A Venezia si mangia molto **pesce**.",
+              "I hamnen säljer de färsk ___ varje morgon."
+            ],
+            "listen": {
+              "word": "pesce",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10705,7 +12150,13 @@
             "explain": "verdura = grönsaker.",
             "kind": "Flerval",
             "_k": "D4.8_6",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Mangia più **verdura**!", "Morötter och broccoli är nyttiga ___."],
+            "listen": {
+              "word": "verdura",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10716,7 +12167,13 @@
             "explain": "uovo = ägg (pl uova).",
             "kind": "Flerval",
             "_k": "D4.8_7",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["Per colazione mangio un **uovo**.", "Hönan har värpt ett ___."],
+            "listen": {
+              "word": "uovo",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10727,7 +12184,16 @@
             "explain": "sale = salt.",
             "kind": "Flerval",
             "_k": "D4.8_8",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": [
+              "Passami il **sale**, per favore.",
+              "Soppan smakar inget, den behöver mer ___."
+            ],
+            "listen": {
+              "word": "sale",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10738,7 +12204,13 @@
             "explain": "cena = middag.",
             "kind": "Flerval",
             "_k": "D4.8_9",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": ["La **cena** è pronta!", "Vi äter ___ klockan sju på kvällen."],
+            "listen": {
+              "word": "cena",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10760,7 +12232,16 @@
             "explain": "fame = hunger (sete = törst).",
             "kind": "Flerval",
             "_k": "D4.8_11",
-            "statKey": "D4.8::f"
+            "statKey": "D4.8::f",
+            "hints": [
+              "Ho una **fame** da lupi!",
+              "Efter den långa vandringen var vår ___ stor, vi åt allt."
+            ],
+            "listen": {
+              "word": "fame",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -10826,7 +12307,14 @@
             "explain": "sole = sol.",
             "kind": "Flerval",
             "_k": "D4.9_0",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["Oggi c'è il **sole**.", "___ går upp i öster."],
+            "gap": "Solen",
+            "listen": {
+              "word": "sole",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10837,7 +12325,14 @@
             "explain": "luna = måne.",
             "kind": "Flerval",
             "_k": "D4.9_1",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["Stanotte la **luna** è piena.", "På natten lyser ___ på himlen."],
+            "gap": "månen",
+            "listen": {
+              "word": "luna",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10848,7 +12343,14 @@
             "explain": "cielo = himmel.",
             "kind": "Flerval",
             "_k": "D4.9_2",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["Il **cielo** è azzurro.", "Fåglarna flyger högt upp på ___."],
+            "gap": "himlen",
+            "listen": {
+              "word": "cielo",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10859,7 +12361,14 @@
             "explain": "mare = hav.",
             "kind": "Flerval",
             "_k": "D4.9_3",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["D'estate andiamo al **mare**.", "Vi badar i ___ vid stranden."],
+            "gap": "havet",
+            "listen": {
+              "word": "mare",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10870,7 +12379,14 @@
             "explain": "vento = vind.",
             "kind": "Flerval",
             "_k": "D4.9_4",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["C'è molto **vento** oggi.", "Det blåser! ___ tog min hatt."],
+            "gap": "Vinden",
+            "listen": {
+              "word": "vento",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10881,7 +12397,13 @@
             "explain": "pioggia = regn.",
             "kind": "Flerval",
             "_k": "D4.9_5",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["Non esco con questa **pioggia**.", "Ta med paraplyet, det kommer ___."],
+            "listen": {
+              "word": "pioggia",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10892,7 +12414,13 @@
             "explain": "neve = snö.",
             "kind": "Flerval",
             "_k": "D4.9_6",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["In montagna c'è la **neve**.", "På vintern är marken vit av ___."],
+            "listen": {
+              "word": "neve",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10903,7 +12431,17 @@
             "explain": "albero = träd.",
             "kind": "Flerval",
             "_k": "D4.9_7",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": [
+              "C'è un **albero** davanti a casa.",
+              "Katten klättrade upp i ___ och kom inte ner."
+            ],
+            "gap": "trädet",
+            "listen": {
+              "word": "albero",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -10914,7 +12452,13 @@
             "explain": "fiore = blomma.",
             "kind": "Flerval",
             "_k": "D4.9_8",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["Che bel **fiore**!", "Han gav henne en ___ på alla hjärtans dag."],
+            "listen": {
+              "word": "fiore",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10925,7 +12469,13 @@
             "explain": "montagna = berg.",
             "kind": "Flerval",
             "_k": "D4.9_9",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["D'inverno andiamo in **montagna**.", "Kebnekaise är Sveriges högsta ___."],
+            "listen": {
+              "word": "montagna",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -10947,7 +12497,14 @@
             "explain": "fuoco = eld.",
             "kind": "Flerval",
             "_k": "D4.9_11",
-            "statKey": "D4.9::n"
+            "statKey": "D4.9::n",
+            "hints": ["Il **fuoco** nel camino è caldo.", "Vi grillade korv över ___."],
+            "gap": "elden",
+            "listen": {
+              "word": "fuoco",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -11013,7 +12570,14 @@
             "explain": "grande = stor.",
             "kind": "Flerval",
             "_k": "D4.10_0",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": ["Hanno una casa **grande**.", "En elefant är ett mycket ___ djur."],
+            "gap": "stort",
+            "listen": {
+              "word": "grande",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11035,7 +12599,13 @@
             "explain": "buono = god/bra.",
             "kind": "Flerval",
             "_k": "D4.10_2",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": ["Questo caffè è **buono**.", "Mmm, vilken ___ soppa!"],
+            "listen": {
+              "word": "buono",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11057,7 +12627,13 @@
             "explain": "bello = vacker/fin.",
             "kind": "Flerval",
             "_k": "D4.10_4",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": ["Che **bello** questo posto!", "Solnedgången över havet var så ___."],
+            "listen": {
+              "word": "bello",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11079,7 +12655,17 @@
             "explain": "facile = lätt/enkel.",
             "kind": "Flerval",
             "_k": "D4.10_6",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": [
+              "L'esame è stato **facile**.",
+              "Det här korsordet är ___, jag löste det på två minuter."
+            ],
+            "gap": "enkelt",
+            "listen": {
+              "word": "facile",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11101,7 +12687,14 @@
             "explain": "veloce = snabb.",
             "kind": "Flerval",
             "_k": "D4.10_8",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": ["Il treno è molto **veloce**.", "En gepard är ett väldigt ___ djur."],
+            "gap": "snabbt",
+            "listen": {
+              "word": "veloce",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11112,7 +12705,13 @@
             "explain": "pieno = full.",
             "kind": "Flerval",
             "_k": "D4.10_9",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": ["Il bicchiere è **pieno**.", "Bussen var så ___ att vi fick stå."],
+            "listen": {
+              "word": "pieno",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11123,7 +12722,13 @@
             "explain": "felice = glad.",
             "kind": "Flerval",
             "_k": "D4.10_10",
-            "statKey": "D4.10::a"
+            "statKey": "D4.10::a",
+            "hints": ["Oggi sono **felice**.", "Hon log, hon var så ___ över presenten."],
+            "listen": {
+              "word": "felice",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11200,7 +12805,13 @@
             "explain": "bianco = vit.",
             "kind": "Flerval",
             "_k": "D4.11_0",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Il latte è **bianco**.", "Snön är ___."],
+            "listen": {
+              "word": "bianco",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11211,7 +12822,13 @@
             "explain": "nero = svart.",
             "kind": "Flerval",
             "_k": "D4.11_1",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Il mio gatto è **nero**.", "Natten var helt ___ utan månsken."],
+            "listen": {
+              "word": "nero",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11222,7 +12839,14 @@
             "explain": "giallo = gul.",
             "kind": "Flerval",
             "_k": "D4.11_2",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Il limone è **giallo**.", "Bananer är ___ när de är mogna."],
+            "gap": "gula",
+            "listen": {
+              "word": "giallo",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11233,7 +12857,14 @@
             "explain": "verde = grön.",
             "kind": "Flerval",
             "_k": "D4.11_3",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["L'erba è **verde**.", "Gå när trafikljuset blir ___."],
+            "gap": "grönt",
+            "listen": {
+              "word": "verde",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11244,7 +12875,14 @@
             "explain": "grigio = grå.",
             "kind": "Flerval",
             "_k": "D4.11_4",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Oggi il cielo è **grigio**.", "Mormor har ___ hår."],
+            "gap": "grått",
+            "listen": {
+              "word": "grigio",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11255,7 +12893,13 @@
             "explain": "marrone = brun.",
             "kind": "Flerval",
             "_k": "D4.11_5",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Il cioccolato è **marrone**.", "Björnen har tjock ___ päls."],
+            "listen": {
+              "word": "marrone",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11266,7 +12910,13 @@
             "explain": "rosa = rosa.",
             "kind": "Flerval",
             "_k": "D4.11_6",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Lei ha un vestito **rosa**.", "Flamingon är ___."],
+            "listen": {
+              "word": "rosa",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11299,7 +12949,13 @@
             "explain": "azzurro = ljusblå.",
             "kind": "Flerval",
             "_k": "D4.11_9",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Il cielo è **azzurro**.", "En klar sommardag är himlen ___."],
+            "listen": {
+              "word": "azzurro",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11310,7 +12966,13 @@
             "explain": "viola = lila.",
             "kind": "Flerval",
             "_k": "D4.11_10",
-            "statKey": "D4.11::c"
+            "statKey": "D4.11::c",
+            "hints": ["Mi piacciono i fiori **viola**.", "Lavendel är ___."],
+            "listen": {
+              "word": "viola",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "tf",
@@ -11376,7 +13038,13 @@
             "explain": "tutto = allt.",
             "kind": "Flerval",
             "_k": "D4.12_0",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Ho capito **tutto**!", "Hunden åt upp ___, inget var kvar."],
+            "listen": {
+              "word": "tutto",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11387,7 +13055,13 @@
             "explain": "niente = inget (nulla).",
             "kind": "Flerval",
             "_k": "D4.12_1",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Oggi non ho mangiato **niente**.", "Kylen är tom, det finns ___ att äta."],
+            "listen": {
+              "word": "niente",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11398,7 +13072,13 @@
             "explain": "qualcosa = något.",
             "kind": "Flerval",
             "_k": "D4.12_2",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Vuoi **qualcosa** da bere?", "Jag hörde ___ i köket, vad var det?"],
+            "listen": {
+              "word": "qualcosa",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11409,7 +13089,14 @@
             "explain": "qualcuno = någon.",
             "kind": "Flerval",
             "_k": "D4.12_3",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["C'è **qualcuno** alla porta.", "___ har glömt sin jacka här, vems är den?"],
+            "gap": "Någon",
+            "listen": {
+              "word": "qualcuno",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11420,7 +13107,13 @@
             "explain": "nessuno = ingen.",
             "kind": "Flerval",
             "_k": "D4.12_4",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Non c'è **nessuno** in casa.", "Jag ringde, men ___ svarade."],
+            "listen": {
+              "word": "nessuno",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11431,7 +13124,13 @@
             "explain": "ogni = varje.",
             "kind": "Flerval",
             "_k": "D4.12_5",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Vado in palestra **ogni** giorno.", "Hon tränar ___ morgon, utan undantag."],
+            "listen": {
+              "word": "ogni",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11442,7 +13141,13 @@
             "explain": "quasi = nästan.",
             "kind": "Flerval",
             "_k": "D4.12_6",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Sono **quasi** le otto.", "Vi är ___ framme, bara fem minuter kvar."],
+            "listen": {
+              "word": "quasi",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11453,7 +13158,13 @@
             "explain": "insieme = tillsammans.",
             "kind": "Flerval",
             "_k": "D4.12_7",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Mangiamo **insieme** stasera?", "Jag och min syster bor ___ i en lägenhet."],
+            "listen": {
+              "word": "insieme",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -11464,7 +13175,13 @@
             "explain": "forse = kanske.",
             "kind": "Flerval",
             "_k": "D4.12_8",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["**Forse** domani piove.", "Jag vet inte om jag kommer, men ___."],
+            "listen": {
+              "word": "forse",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11475,7 +13192,13 @@
             "explain": "abbastanza = tillräckligt.",
             "kind": "Flerval",
             "_k": "D4.12_9",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["Hai **abbastanza** soldi?", "Vi har inte ___ stolar till alla gäster."],
+            "listen": {
+              "word": "abbastanza",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11502,7 +13225,14 @@
             "explain": "magari = kanske / om ändå.",
             "kind": "Flerval",
             "_k": "D4.12_11",
-            "statKey": "D4.12::q"
+            "statKey": "D4.12::q",
+            "hints": ["**Magari** domani vengo da te.", "Jag vet inte än, ___ ses vi i helgen."],
+            "gap": "kanske",
+            "listen": {
+              "word": "magari",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",
@@ -11572,7 +13302,14 @@
             "answer": "veta (fakta) / kunna (färdighet)",
             "explain": "So che sei qui. So nuotare.",
             "_k": "D4.13_0",
-            "statKey": "D4.13::sap-con"
+            "statKey": "D4.13::sap-con",
+            "hints": ["Vorrei **sapere** nuotare.", "Jag ___ inte vad klockan är."],
+            "gap": "vet",
+            "listen": {
+              "word": "sapere",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11587,7 +13324,14 @@
             "answer": "känna / vara bekant med (personer, platser)",
             "explain": "Conosco Maria. Conosco Roma.",
             "_k": "D4.13_1",
-            "statKey": "D4.13::sap-con"
+            "statKey": "D4.13::sap-con",
+            "hints": ["Vorrei **conoscere** tua sorella.", "___ du min bror? Han heter Erik."],
+            "gap": "Känner",
+            "listen": {
+              "word": "conoscere",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11955,7 +13699,14 @@
             "answer": "god (om mat, saker, kvalitet)",
             "explain": "Un buon vino. La pizza è buona.",
             "_k": "D4.15_0",
-            "statKey": "D4.15::buono"
+            "statKey": "D4.15::buono",
+            "hints": ["Il gelato è **buono**.", "Vilket ___ bröd! Var har du köpt det?"],
+            "gap": "gott",
+            "listen": {
+              "word": "buono",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11970,7 +13721,14 @@
             "answer": "duktig (om personer)",
             "explain": "È bravo a scuola. Obs: INTE \"modig\" — det är \"coraggioso\".",
             "_k": "D4.15_1",
-            "statKey": "D4.15::buono"
+            "statKey": "D4.15::buono",
+            "hints": ["Mio fratello è **bravo** a scuola.", "Vilken ___ pianist hon är!"],
+            "gap": "duktig",
+            "listen": {
+              "word": "bravo",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -11985,7 +13743,14 @@
             "answer": "bra (om hur något görs)",
             "explain": "Parla bene. Sto bene. Oböjligt.",
             "_k": "D4.15_2",
-            "statKey": "D4.15::buono"
+            "statKey": "D4.15::buono",
+            "hints": ["Lei canta molto **bene**.", "Du har gjort det ___, jag är nöjd."],
+            "gap": "bra",
+            "listen": {
+              "word": "bene",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -12035,7 +13800,17 @@
             "answer": "dålig / elak",
             "explain": "Motsatsen till buono. Un bambino cattivo = ett elakt barn.",
             "_k": "D4.15_7",
-            "statKey": "D4.15::buono"
+            "statKey": "D4.15::buono",
+            "hints": [
+              "Il cane non è **cattivo**, è solo vecchio.",
+              "Häxan i sagan är ___ mot alla barn."
+            ],
+            "gap": "elak",
+            "listen": {
+              "word": "cattivo",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -12045,7 +13820,14 @@
             "answer": "dåligt / illa",
             "explain": "Sto male = Jag mår dåligt. Motsatsen till bene.",
             "_k": "D4.15_8",
-            "statKey": "D4.15::buono"
+            "statKey": "D4.15::buono",
+            "hints": ["Lui guida **male**.", "Jag sov ___ i natt, sängen var för hård."],
+            "gap": "dåligt",
+            "listen": {
+              "word": "male",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12176,7 +13958,14 @@
             "answer": "mycket / väldigt",
             "explain": "Molto bello = väldigt vacker.",
             "_k": "D4.16_0",
-            "statKey": "D4.16::quant"
+            "statKey": "D4.16::quant",
+            "hints": ["Oggi fa **molto** caldo.", "Det är ___ kallt ute i dag, ta på dig vantar."],
+            "gap": "väldigt",
+            "listen": {
+              "word": "molto",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12186,7 +13975,17 @@
             "answer": "för mycket / alltför",
             "explain": "Troppo caro = för dyrt.",
             "_k": "D4.16_1",
-            "statKey": "D4.16::quant"
+            "statKey": "D4.16::quant",
+            "hints": [
+              "Questo caffè è **troppo** caldo.",
+              "Jag har ätit ___, nu har jag ont i magen."
+            ],
+            "gap": "för mycket",
+            "listen": {
+              "word": "troppo",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12196,7 +13995,14 @@
             "answer": "lite / få",
             "explain": "Poco tempo = lite tid.",
             "_k": "D4.16_2",
-            "statKey": "D4.16::quant"
+            "statKey": "D4.16::quant",
+            "hints": ["C'è **poco** tempo.", "Det finns ___ mjölk kvar, bara en skvätt."],
+            "gap": "lite",
+            "listen": {
+              "word": "poco",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -12211,7 +14017,17 @@
             "answer": "tillräckligt / ganska",
             "explain": "Abbastanza bene = ganska bra.",
             "_k": "D4.16_3",
-            "statKey": "D4.16::quant"
+            "statKey": "D4.16::quant",
+            "hints": [
+              "Il film è **abbastanza** bello.",
+              "Filmen var ___ bra, men inte fantastisk."
+            ],
+            "gap": "ganska",
+            "listen": {
+              "word": "abbastanza",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -12299,7 +14115,7 @@
               "tanto finns bara i plural"
             ],
             "answer": "Ingen större – tanto är mer vardagligt",
-            "explain": "Grazie mille! / Grazie tante! Båda böjs likadant som adjektiv.",
+            "explain": "Grazie molte! / Grazie tante! Båda böjs likadant som adjektiv.",
             "_k": "D4.16_11",
             "statKey": "D4.16::quant"
           },
@@ -12324,7 +14140,7 @@
             "q": "\"Parlo ___ italiano.\" (Jag talar lite italienska)",
             "options": ["un po' di", "poco di", "molto", "troppo"],
             "answer": "un po' di",
-            "explain": "\"un po' di\" = lite av. (Även \"parlo poco l'italiano\" fungerar.)",
+            "explain": "\"un po' di\" = lite av. («Parlo poco l'italiano» går också, men betyder snarare att man talar det dåligt eller sällan.)",
             "_k": "D4.16_13",
             "statKey": "D4.16::quant"
           },
@@ -12719,7 +14535,17 @@
             "answer": "leta efter / söka",
             "explain": "Obs: \"cercare\" behöver ingen preposition — cerco le chiavi.",
             "_k": "D4.18_8",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": [
+              "Vado a **cercare** un regalo per mia madre.",
+              "Polisen hjälper till att ___ efter den försvunna hunden."
+            ],
+            "gap": "leta",
+            "listen": {
+              "word": "cercare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12729,7 +14555,17 @@
             "answer": "hitta / finna",
             "explain": "Ho trovato le chiavi = Jag hittade nycklarna.",
             "_k": "D4.18_9",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": [
+              "È difficile **trovare** casa a Milano.",
+              "Efter en timmes letande lyckades jag ___ nycklarna."
+            ],
+            "gap": "hitta",
+            "listen": {
+              "word": "trovare",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12739,7 +14575,17 @@
             "answer": "fråga / be om",
             "explain": "Chiedere ≠ domandare i nyans: chiedere kan även betyda \"be om något\".",
             "_k": "D4.18_10",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": [
+              "Devo **chiedere** il conto al cameriere.",
+              "Om du vill ha mer kaffe kan du ___ servitören."
+            ],
+            "gap": "fråga",
+            "listen": {
+              "word": "chiedere",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -12754,7 +14600,17 @@
             "answer": "lyckas / klara av",
             "explain": "Non riesco a capire = Jag lyckas inte förstå. Mycket vanligt verb.",
             "_k": "D4.18_11",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": [
+              "Spero di **riuscire** ad aprire la porta.",
+              "Hon tränade hårt och ___ till slut att springa maraton."
+            ],
+            "gap": "lyckades",
+            "listen": {
+              "word": "riuscire",
+              "wordVoice": "m",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "mc",
@@ -12764,7 +14620,13 @@
             "answer": "bli",
             "explain": "Tar essere i perfekt: sono diventato.",
             "_k": "D4.18_12",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": ["Voglio **diventare** medico.", "Larven ska ___ en fjäril."],
+            "listen": {
+              "word": "diventare",
+              "wordVoice": "f",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12779,7 +14641,17 @@
             "answer": "verka / förefalla",
             "explain": "Sembra facile = Det verkar lätt.",
             "_k": "D4.18_13",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": [
+              "Può **sembrare** strano, ma è vero.",
+              "Han ___ trött i dag, har han sovit dåligt?"
+            ],
+            "gap": "verkar",
+            "listen": {
+              "word": "sembrare",
+              "wordVoice": "m",
+              "sentenceVoice": "f"
+            }
           },
           {
             "type": "mc",
@@ -12789,7 +14661,17 @@
             "answer": "lämna / låta vara",
             "explain": "Lascia stare = Låt det vara.",
             "_k": "D4.18_14",
-            "statKey": "D4.18::coppie"
+            "statKey": "D4.18::coppie",
+            "hints": [
+              "Posso **lasciare** la macchina qui?",
+              "Glöm inte att ___ nyckeln i receptionen."
+            ],
+            "gap": "lämna",
+            "listen": {
+              "word": "lasciare",
+              "wordVoice": "f",
+              "sentenceVoice": "m"
+            }
           },
           {
             "type": "tf",

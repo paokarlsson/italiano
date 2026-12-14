@@ -10,6 +10,7 @@ import {
 import { Router } from '@angular/router';
 import { answerPrompt } from '../../core/ai-explain';
 import { QuizService } from '../../core/quiz.service';
+import { listenParts } from '../../core/speech';
 import { mdBold } from '../../core/utils';
 import { McQuestion, MatchQuestion, QueuedQuestion, TfQuestion } from '../../models/quiz.models';
 import { HintLadder } from '../../shared/hint-ladder';
@@ -51,6 +52,12 @@ export class Quiz {
   protected readonly feedback = signal<Feedback | null>(null);
   /** Alternativet som valdes på den aktuella flervalsfrågan. */
   private picked: string | null = null;
+
+  /** Ordet och exempelmeningen att lyssna på, i en ordfråga. */
+  protected readonly listen = computed(() => {
+    const q = this.quiz.current();
+    return q?.type === 'mc' ? listenParts(q) : null;
+  });
 
   protected readonly kindLabel = computed(() => {
     const q = this.quiz.current();

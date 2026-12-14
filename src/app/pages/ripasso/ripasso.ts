@@ -12,6 +12,7 @@ import { AudioService } from '../../core/audio.service';
 import { DataService } from '../../core/data.service';
 import { LeggiService } from '../../core/leggi.service';
 import { buildRipasso, RipassoItem } from '../../core/ripasso';
+import { listenParts } from '../../core/speech';
 import { StatsService } from '../../core/stats.service';
 import { mdBold } from '../../core/utils';
 import { McQuestion, TfQuestion } from '../../models/quiz.models';
@@ -63,6 +64,12 @@ export class Ripasso {
     ),
   );
   protected readonly nextText = this.leggi.next;
+
+  /** Ordet och exempelmeningen att lyssna på, när frågan kommer ur gymmets ordfrågor. */
+  protected readonly listen = computed(() => {
+    const q = this.current()?.question;
+    return q?.type === 'mc' ? listenParts(q) : null;
+  });
 
   /** Meningen i frågan att lyssna på — bara om hela den finns inläst eller går att läsa in. */
   protected readonly sound = computed(() => {

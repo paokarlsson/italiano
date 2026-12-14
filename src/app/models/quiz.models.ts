@@ -1,3 +1,5 @@
+import { Voice } from './leggi.models';
+
 /** Datamodellen bakom app-data.json — fyra pelare, 66 mazzi, ~1 000 frågor. */
 
 export type QuestionType = 'mc' | 'tf' | 'match';
@@ -23,8 +25,23 @@ export interface McQuestion extends QuestionBase {
   /**
    * Ledtrådar som visas en i taget före svaret: en svensk mening med formen i
    * **fetstil**, sedan en italiensk mening där ordet är bytt mot `___`.
+   * På ordfrågor med `listen` är det omvänt: först en italiensk mening med ordet i
+   * **fetstil**, sedan en annan, svensk mening där betydelsen är bytt mot `___`.
    */
   hints?: string[];
+  /** Det som fyller luckan när frågan är besvarad, när det inte är svaret självt («vill» för «vilja»). */
+  gap?: string;
+  /** Ordfrågor: ordet och den italienska ledtråden går att lyssna på, var och en med sin röst. */
+  listen?: Listen;
+}
+
+/** Vad som läses upp i en ordfråga, och med vilken röst — ibland den kvinnliga, ibland den manliga. */
+export interface Listen {
+  /** Ordet som frågan gäller, som det sägs. */
+  word: string;
+  wordVoice: Voice;
+  /** Rösten som läser den italienska meningen i första ledtråden. */
+  sentenceVoice: Voice;
 }
 
 export interface TfQuestion extends QuestionBase {

@@ -37,8 +37,9 @@
           <div class="qtext" [innerHTML]="bold(asMc(q).q)"></div>
           <app-hint-ladder
             [hints]="asMc(q).hints ?? []"
-            [answer]="asMc(q).answer"
+            [answer]="asMc(q).gap ?? asMc(q).answer"
             [answered]="!!feedback()"
+            [listen]="listen()"
           />
           <app-mc-question
             [question]="asMc(q)"

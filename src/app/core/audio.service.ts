@@ -2,8 +2,9 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { Voice } from '../models/leggi.models';
 import { clipText } from './clip';
 import { AudioStore } from './audio-store';
+import { DataService } from './data.service';
 import { LeggiService } from './leggi.service';
-import { Part, textParts, WORD_VOICE } from './speech';
+import { listenParts, Part, textParts, WORD_VOICE } from './speech';
 import { VoiceError, VoiceService } from './voice.service';
 
 /** Så många inläsningar som görs samtidigt när allt som saknas läses in. */
@@ -29,6 +30,7 @@ export class AudioService {
   private readonly store = inject(AudioStore);
   private readonly voice = inject(VoiceService);
   private readonly leggi = inject(LeggiService);
+  private readonly data = inject(DataService);
 
   private readonly inflight = new Map<string, Promise<Uint8Array>>();
   private player: HTMLAudioElement | null = null;
@@ -47,8 +49,8 @@ export class AudioService {
 
   /**
    * Allt som är värt att ha ljud på: varje del av varje mening i varje text, med rätt röst,
-   * och varje form i ordlistorna. En form som slutar på apostrof («l'») går inte att säga
-   * för sig och hoppas över.
+   * varje form i ordlistorna, och ordet och exempelmeningen i gymmets ordfrågor. En form som
+   * slutar på apostrof («l'») går inte att säga för sig och hoppas över.
    */
   readonly wanted = computed(() => {
     const out = new Map<string, Part>();
@@ -63,6 +65,10 @@ export class AudioService {
     for (const form of forms) {
       const text = clipText(form);
       if (text && !text.endsWith("'")) add({ text, voice: WORD_VOICE });
+    }
+    for (const q of this.data.pillars().flatMap((p) => p.decks.flatMap((d) => d.pool))) {
+      const listen = q.type === 'mc' ? listenParts(q) : null;
+      if (listen) [listen.word, listen.sentence].forEach((p) => p && add(p));
     }
     return [...out.values()];
   });

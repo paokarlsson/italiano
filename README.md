@@ -481,6 +481,10 @@ ordlistorna (`AudioService.wanted`); en form som slutar på apostrof, som «l'»
 - **Läsvyn.** «Lyssna» spelar texten mening för mening med riktigt ljud om hela texten har
   det, annars med webbläsarens egen italienska röst som förut. Uppslaget har knappar för
   att höra ordet och meningen.
+- **Gymmets ordfrågor.** «Vad betyder fare?» har två ledtrådar: en italiensk mening med
+  ordet, sedan en annan mening på svenska där betydelsen är bortplockad. Ordet och den
+  italienska meningen går att lyssna på, och vilken röst som läser vad står i frågan
+  (`listen`), så att det ibland är den kvinnliga och ibland den manliga rösten.
 - **Rösterna** väljs av sig själva när appen startar: Samanta och Daniele om de finns bland
   kontots röster. Språket låses till italienska i anropet där
   modellen tar emot det, så att ett ensamt «come» inte läses på engelska.
