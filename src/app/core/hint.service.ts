@@ -20,7 +20,7 @@ export const HINT_PHRASES = [
   'Tio suffixregler känner igen tusentals ord du aldrig pluggat.',
   'Falska vänner får extra repetition — de riskabla behöver det mest.',
   '«caldo» betyder varm, inte kall. Just därför drillas den.',
-  'Passato prossimo eller imperfetto? Bakgrunden i imperfetto, händelsen i passato prossimo.',
+  'Perfekt eller imperfekt? Bakgrunden i imperfekt, händelsen i perfekt.',
   'Ändelsen räcker för att avgöra både person och tempus — därför utelämnas pronomenet.',
   'Missar du en fråga kommer en ny på samma punkt direkt efter.',
   'Varje runda drar nya, blandade exempel — inget hinner bli inaktuellt.',

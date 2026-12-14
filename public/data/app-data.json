@@ -1930,7 +1930,7 @@
           {
             "type": "mc",
             "tag": "esistenza",
-            "q": "\"Quante persone ___ alla festa?\" (Hur många var på festen — imperfetto)",
+            "q": "\"Quante persone ___ alla festa?\" (Hur många var på festen — imperfekt)",
             "options": ["c'era", "ci erano", "c'erano", "ecco"],
             "answer": "c'erano",
             "explain": "\"persone\" är plural → c'erano.",
@@ -6997,7 +6997,11 @@
             "answer": "avere eller essere + formen efter «har» (mangiato)",
             "explain": "Ho mangiato. Sono andato. Exakt som svenskans \"har ätit\".",
             "_k": "D3.12_0",
-            "statKey": "D3.12::pp-bygg"
+            "statKey": "D3.12::pp-bygg",
+            "hints": [
+              "Tänk på svenskans «jag **har ätit**»: ett hjälpverb plus en form av verbet.",
+              "Ho mangiato. · Sono andato."
+            ]
           },
           {
             "type": "mc",
@@ -7012,7 +7016,11 @@
             "answer": "Jag har ätit / jag åt",
             "explain": "Perfekt (passato prossimo) täcker BÅDE svenskans «har ätit» och «åt» för avslutade händelser.",
             "_k": "D3.12_1",
-            "statKey": "D3.12::pp-bygg"
+            "statKey": "D3.12::pp-bygg",
+            "hints": [
+              "**ho** = jag har, **mangiato** = formen efter «har» av mangiare (äta).",
+              "Ieri ho mangiato una pizza."
+            ]
           },
           {
             "type": "mc",
@@ -7022,7 +7030,11 @@
             "answer": "avere",
             "explain": "avere är standard; essere är undantaget man måste lära sig.",
             "_k": "D3.12_2",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "Tänk på svenskans «jag **har** ätit», «jag **har** sett».",
+              "Ho mangiato. · Ho visto. · Ho comprato."
+            ]
           },
           {
             "type": "mc",
@@ -7037,7 +7049,11 @@
             "answer": "Verb för förflyttning och förändring (gå, komma, bli) + sig-verb",
             "explain": "andare, venire, arrivare, partire, nascere, morire, diventare, restare… plus alla reflexiva.",
             "_k": "D3.12_3",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "Jämför svenskans «hon **är** borta», «han **är** född»: någon flyttar sig eller förändras.",
+              "Sono andato. · Sono nato. · Mi sono alzato."
+            ]
           },
           {
             "type": "mc",
@@ -7047,7 +7063,8 @@
             "answer": "Sono",
             "explain": "andare tar essere.",
             "_k": "D3.12_4",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": ["andare (gå, åka) är ett rörelseverb.", "Jämför: Marco è partito ieri."]
           },
           {
             "type": "mc",
@@ -7057,7 +7074,11 @@
             "answer": "Ho",
             "explain": "comprare tar avere.",
             "_k": "D3.12_5",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "comprare (köpa) tar ett objekt: man köper **något**.",
+              "Jämför: Ho mangiato una mela."
+            ]
           },
           {
             "type": "mc",
@@ -7067,7 +7088,11 @@
             "answer": "è",
             "explain": "arrivare tar essere — och participet blir arrivatA.",
             "_k": "D3.12_6",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "arrivare (komma fram) är ett rörelseverb. Lägg också märke till -a i arrivata.",
+              "Jämför: Marco è partito presto."
+            ]
           },
           {
             "type": "mc",
@@ -7077,7 +7102,11 @@
             "answer": "ha",
             "explain": "vedere tar avere.",
             "_k": "D3.12_7",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "vedere (se) tar ett objekt: man ser **något**.",
+              "Jämför: Anna ha letto il libro."
+            ]
           },
           {
             "type": "mc",
@@ -7087,7 +7116,11 @@
             "answer": "partire",
             "explain": "Rörelseverb: sono partito.",
             "_k": "D3.12_8",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "Leta efter verbet där någon förflyttar sig.",
+              "mangiare = äta · partire = åka iväg · leggere = läsa · comprare = köpa"
+            ]
           },
           {
             "type": "mc",
@@ -7097,7 +7130,11 @@
             "answer": "scrivere",
             "explain": "De andra tre är rörelse/tillstånd → essere.",
             "_k": "D3.12_9",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "Tre av verben handlar om att röra sig eller födas. Vilket tar ett objekt?",
+              "venire = komma · nascere = födas · scrivere = skriva · tornare = komma tillbaka"
+            ]
           },
           {
             "type": "mc",
@@ -7112,7 +7149,11 @@
             "answer": "Den böjs efter subjektet (-o/-a/-i/-e)",
             "explain": "Maria è andatA. I ragazzi sono andatI.",
             "_k": "D3.12_10",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Jämför Marco è andat**o** och Maria è andat**a**.",
+              "I ragazzi sono andati. · Le ragazze sono andate."
+            ]
           },
           {
             "type": "mc",
@@ -7127,7 +7168,11 @@
             "answer": "Den står oböjd på -o (normalfallet)",
             "explain": "Maria ha mangiatO. (Undantag finns när ett objektspronomen står före: le ho viste.)",
             "_k": "D3.12_11",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Jämför Marco ha mangiat**o** och Maria ha mangiat**o**.",
+              "Anna ha mangiato. · I ragazzi hanno mangiato."
+            ]
           },
           {
             "type": "mc",
@@ -7137,7 +7182,11 @@
             "answer": "partita",
             "explain": "Kvinnligt subjekt → -a.",
             "_k": "D3.12_12",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Med essere böjs formen efter den som gör något. Anna är en kvinna.",
+              "Marco è partito. · Anna è ___."
+            ]
           },
           {
             "type": "mc",
@@ -7147,7 +7196,11 @@
             "answer": "venuti",
             "explain": "Maskulint plural → -i.",
             "_k": "D3.12_13",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Med essere böjs formen efter den som gör något: flera pojkar.",
+              "Marco è venuto. · I ragazzi sono ___."
+            ]
           },
           {
             "type": "mc",
@@ -7157,7 +7210,11 @@
             "answer": "venute",
             "explain": "Feminint plural → -e.",
             "_k": "D3.12_14",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Med essere böjs formen efter den som gör något: flera flickor.",
+              "Maria è venuta. · Le ragazze sono ___."
+            ]
           },
           {
             "type": "mc",
@@ -7167,7 +7224,11 @@
             "answer": "mangiato",
             "explain": "Med avere böjs participet INTE efter subjektet — trots att Anna är kvinna.",
             "_k": "D3.12_15",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Hjälpverbet är avere. Böjs formen då efter Anna?",
+              "Marco ha mangiato. · Anna ha ___ la pizza."
+            ]
           },
           {
             "type": "mc",
@@ -7177,7 +7238,11 @@
             "answer": "è stata",
             "explain": "essere tar essere som hjälpverb, och participet böjs: giornata är feminint.",
             "_k": "D3.12_16",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "essere tar själv essere som hjälpverb, och giornata (dag) är feminint.",
+              "Jämför: Il viaggio è stato bello. (viaggio är maskulint)"
+            ]
           },
           {
             "type": "mc",
@@ -7187,7 +7252,11 @@
             "answer": "Abbiamo",
             "explain": "avere tar avere som hjälpverb: abbiamo avuto.",
             "_k": "D3.12_17",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "avere tar sig självt som hjälpverb, precis som svenskans «har haft».",
+              "Ho avuto un'idea. · ___ avuto fortuna."
+            ]
           },
           {
             "type": "mc",
@@ -7197,7 +7266,11 @@
             "answer": "essere",
             "explain": "ALLA reflexiva verb tar essere — utan undantag.",
             "_k": "D3.12_18",
-            "statKey": "D3.12::riflessivo"
+            "statKey": "D3.12::riflessivo",
+            "hints": [
+              "Titta på exemplet: mi **sono** alzato.",
+              "Mi sono svegliato. · Ci siamo divertiti."
+            ]
           },
           {
             "type": "mc",
@@ -7207,7 +7280,11 @@
             "answer": "svegliata",
             "explain": "Reflexivt + essere → participet böjs efter subjektet.",
             "_k": "D3.12_19",
-            "statKey": "D3.12::riflessivo"
+            "statKey": "D3.12::riflessivo",
+            "hints": [
+              "Sig-verb tar essere, så formen böjs efter den som gör något. Maria är en kvinna.",
+              "Marco si è svegliato. · Maria si è ___."
+            ]
           },
           {
             "type": "tf",
@@ -7216,7 +7293,11 @@
             "answer": true,
             "explain": "Rörelse mellan platser eller övergång mellan tillstånd → essere.",
             "_k": "D3.12_20",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "Tänk på hur man säger «jag har åkt», «jag har kommit», «jag är född».",
+              "Sono andato. · Sono venuto. · Sono nato."
+            ]
           },
           {
             "type": "tf",
@@ -7225,16 +7306,24 @@
             "answer": false,
             "explain": "Ska vara \"Maria è andata\" — med essere böjs participet efter subjektet.",
             "_k": "D3.12_21",
-            "statKey": "D3.12::accordo"
+            "statKey": "D3.12::accordo",
+            "hints": [
+              "Med essere böjs formen efter den som gör något. Vilken ändelse passar en kvinna?",
+              "Marco è andato. · Le ragazze sono andate."
+            ]
           },
           {
             "type": "tf",
             "tag": "aux",
-            "q": "Passato prossimo används i tal även om händelsen ligger långt tillbaka i tiden.",
+            "q": "Perfekt används i tal även om händelsen ligger långt tillbaka i tiden.",
             "answer": true,
-            "explain": "I norra och mellersta Italien har passato prossimo i praktiken ersatt passato remoto i tal.",
+            "explain": "I norra och mellersta Italien har perfekt i praktiken ersatt den enkla dåtiden (passato remoto) i tal.",
             "_k": "D3.12_22",
-            "statKey": "D3.12::aux"
+            "statKey": "D3.12::aux",
+            "hints": [
+              "Tänk på hur en italienare berättar om sin barndom vid middagsbordet.",
+              "Sono nato nel 1980. · Da bambino ho visto Roma per la prima volta."
+            ]
           },
           {
             "type": "match",
@@ -7293,7 +7382,8 @@
             "answer": "att stiga upp",
             "explain": "Slutet -si visar att verbet är reflexivt.",
             "_k": "D3.13_0",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Slutet -si betyder «sig». alzare = lyfta.", "Mi alzo alle sette."]
           },
           {
             "type": "mc",
@@ -7308,7 +7398,11 @@
             "answer": "mi, ti, si, ci, vi, si",
             "explain": "mi, ti, si, ci, vi, si — samma för alla sig-verb.",
             "_k": "D3.13_1",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "Det är orden för «mig, dig, sig», inte de vanliga pronomenen io, tu, lui.",
+              "Mi chiamo Marco. = Jag heter Marco (ordagrant: jag kallar mig Marco)."
+            ]
           },
           {
             "type": "mc",
@@ -7318,7 +7412,8 @@
             "answer": "mi",
             "explain": "io → mi: mi alzo = jag stiger upp.",
             "_k": "D3.13_2",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Ordet ska betyda «mig».", "Io ___ chiamo Marco."]
           },
           {
             "type": "mc",
@@ -7328,7 +7423,8 @@
             "answer": "ti",
             "explain": "chiamarsi = att heta. Bokstavligt \"kalla sig\".",
             "_k": "D3.13_3",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Ordet ska betyda «dig».", "Come ___ chiami?"]
           },
           {
             "type": "mc",
@@ -7338,7 +7434,8 @@
             "answer": "si",
             "explain": "lui/lei → si: si chiama = hon heter.",
             "_k": "D3.13_4",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Ordet ska betyda «sig», för han eller hon.", "Lui ___ chiama Marco."]
           },
           {
             "type": "mc",
@@ -7348,7 +7445,8 @@
             "answer": "ci",
             "explain": "noi → ci: ci svegliamo = vi vaknar.",
             "_k": "D3.13_5",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Ordet ska betyda «oss».", "Noi ___ alziamo alle sette."]
           },
           {
             "type": "mc",
@@ -7358,7 +7456,11 @@
             "answer": "si",
             "explain": "3:e person plural använder samma \"si\" som singular.",
             "_k": "D3.13_6",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "För «de» används samma ord som för «han» och «hon».",
+              "Loro ___ chiamano Marco e Anna."
+            ]
           },
           {
             "type": "mc",
@@ -7373,7 +7475,8 @@
             "answer": "Före det böjda verbet",
             "explain": "Mi alzo. Ti svegli. — men det fäster på infinitiven: voglio alzarmi.",
             "_k": "D3.13_7",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Titta på «Mi alzo» och «Ti svegli».", "Mi alzo alle sette."]
           },
           {
             "type": "mc",
@@ -7383,7 +7486,11 @@
             "answer": "alzarmi",
             "explain": "Infinitiven tappar -e och pronomenet fäster på slutet.",
             "_k": "D3.13_8",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "Efter voglio kommer grundformen, och då sitter det lilla ordet ihop med verbet.",
+              "Devo ___. (Jag måste stiga upp.)"
+            ]
           },
           {
             "type": "mc",
@@ -7393,7 +7500,8 @@
             "answer": "att vakna",
             "explain": "sveglia = väckarklocka. svegliarsi = att vakna.",
             "_k": "D3.13_9",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["sveglia = väckarklocka.", "Mi sveglio quando suona la sveglia."]
           },
           {
             "type": "mc",
@@ -7403,7 +7511,8 @@
             "answer": "att tvätta sig",
             "explain": "lavare = tvätta (något). lavarsi = tvätta SIG.",
             "_k": "D3.13_10",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["lavare = tvätta. Slutet -si betyder «sig».", "Mi lavo le mani."]
           },
           {
             "type": "mc",
@@ -7413,7 +7522,8 @@
             "answer": "att klä på sig",
             "explain": "vestito = klänning, kostym. vestirsi = att klä på sig.",
             "_k": "D3.13_11",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["vestito = klänning, kostym.", "Mi vesto ed esco di casa."]
           },
           {
             "type": "mc",
@@ -7423,7 +7533,11 @@
             "answer": "att ha roligt",
             "explain": "Mi diverto = Jag har kul.",
             "_k": "D3.13_12",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "Jämför engelskans «divert»: något som drar bort tankarna.",
+              "Alla festa ci siamo divertiti molto."
+            ]
           },
           {
             "type": "mc",
@@ -7433,7 +7547,11 @@
             "answer": "att känna sig",
             "explain": "Mi sento bene = Jag mår bra. Jämför sentire = höra/känna (något).",
             "_k": "D3.13_13",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "sentire = höra eller känna (något). Med -si handlar det om en själv.",
+              "Come ti senti? – Mi sento bene."
+            ]
           },
           {
             "type": "mc",
@@ -7443,7 +7561,8 @@
             "answer": "att komma ihåg",
             "explain": "Mi ricordo di te = Jag minns dig.",
             "_k": "D3.13_14",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": ["Jämför engelskans «record».", "Ti ricordi di me?"]
           },
           {
             "type": "mc",
@@ -7453,7 +7572,11 @@
             "answer": "ti",
             "explain": "Den absolut vanligaste reflexiva frasen i språket.",
             "_k": "D3.13_15",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "Frågan riktar sig till «du»: vad kallar du dig?",
+              "Io mi chiamo Ola. E tu, come ___ chiami?"
+            ]
           },
           {
             "type": "mc",
@@ -7463,7 +7586,8 @@
             "answer": "essere",
             "explain": "Alltid essere — och då böjs participet efter subjektet.",
             "_k": "D3.13_16",
-            "statKey": "D3.13::rifl-pass"
+            "statKey": "D3.13::rifl-pass",
+            "hints": ["Tänk på «mi sono alzato».", "Mi sono svegliato presto."]
           },
           {
             "type": "mc",
@@ -7473,7 +7597,11 @@
             "answer": "si è",
             "explain": "Reflexivt pronomen först, sedan essere, sedan böjt particip.",
             "_k": "D3.13_17",
-            "statKey": "D3.13::rifl-pass"
+            "statKey": "D3.13::rifl-pass",
+            "hints": [
+              "Först det lilla ordet för «sig», sedan hjälpverbet.",
+              "Marco ___ alzato tardi."
+            ]
           },
           {
             "type": "mc",
@@ -7483,7 +7611,8 @@
             "answer": "ci siamo",
             "explain": "noi → ci, och sig-verb tar essere: ci siamo divertiti.",
             "_k": "D3.13_18",
-            "statKey": "D3.13::rifl-pass"
+            "statKey": "D3.13::rifl-pass",
+            "hints": ["noi → ci, och sig-verb tar essere.", "Noi ___ svegliati presto."]
           },
           {
             "type": "tf",
@@ -7492,16 +7621,21 @@
             "answer": true,
             "explain": "Lavo la macchina = jag tvättar bilen. Mi lavo = jag tvättar mig.",
             "_k": "D3.13_19",
-            "statKey": "D3.13::rifl"
+            "statKey": "D3.13::rifl",
+            "hints": [
+              "Jämför «jag tvättar bilen» och «jag tvättar mig».",
+              "Lavo la macchina. · Mi lavo."
+            ]
           },
           {
             "type": "tf",
             "tag": "rifl-pass",
-            "q": "Reflexiva verb kan ta avere i passato prossimo om objektet är utsatt.",
+            "q": "Reflexiva verb kan ta avere i perfekt om objektet är utsatt.",
             "answer": false,
             "explain": "Aldrig — reflexiva verb tar alltid essere.",
             "_k": "D3.13_20",
-            "statKey": "D3.13::rifl-pass"
+            "statKey": "D3.13::rifl-pass",
+            "hints": ["Hur säger man «jag har stigit upp»?", "Mi sono alzato. · Ci siamo lavati."]
           },
           {
             "type": "match",
@@ -7542,32 +7676,35 @@
           {
             "type": "mc",
             "tag": "imp-form",
-            "q": "Vad är imperfetto av **parlare** i 1:a person (io)?",
+            "q": "Vad är imperfekt av **parlare** i 1:a person (io)?",
             "options": ["parlavo", "parlai", "parlerò", "parlato"],
             "answer": "parlavo",
             "explain": "-are → -avo, -avi, -ava, -avamo, -avate, -avano.",
             "_k": "D3.14_0",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": ["Jag **talade** med Marco varje dag.", "Ogni giorno ___ con Marco."]
           },
           {
             "type": "mc",
             "tag": "imp-form",
-            "q": "Vad är imperfetto av **leggere** (io)?",
+            "q": "Vad är imperfekt av **leggere** (io)?",
             "options": ["leggevo", "leggavo", "leggivo", "leggerò"],
             "answer": "leggevo",
             "explain": "-ere → -evo.",
             "_k": "D3.14_1",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": ["Jag **läste** mycket när jag var liten.", "Da piccolo ___ molto."]
           },
           {
             "type": "mc",
             "tag": "imp-form",
-            "q": "Vad är imperfetto av **dormire** (io)?",
+            "q": "Vad är imperfekt av **dormire** (io)?",
             "options": ["dormivo", "dormavo", "dormevo", "dormirò"],
             "answer": "dormivo",
             "explain": "-ire → -ivo.",
             "_k": "D3.14_2",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": ["Jag **sov** när du ringde.", "Ieri sera ___ quando hai chiamato."]
           },
           {
             "type": "mc",
@@ -7582,7 +7719,11 @@
             "answer": "Vokalen från grundformen: a / e / i",
             "explain": "parl-A-vo, legg-E-vo, dorm-I-vo. Sedan är ändelserna identiska: -vo, -vi, -va, -vamo, -vate, -vano.",
             "_k": "D3.14_3",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": [
+              "Jämför parlare, leggere och dormire: vilken vokal står före -re?",
+              "parlavo · leggevo · dormivo"
+            ]
           },
           {
             "type": "mc",
@@ -7592,7 +7733,11 @@
             "answer": "arrivavi",
             "explain": "2:a person singular → -vi.",
             "_k": "D3.14_4",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": [
+              "Ändelsen för «du» slutar på -i, som i presens (arrivi).",
+              "Jämför: Tu parlavi molto."
+            ]
           },
           {
             "type": "mc",
@@ -7602,7 +7747,8 @@
             "answer": "leggeva",
             "explain": "3:e person singular → -va.",
             "_k": "D3.14_5",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": ["Ändelsen för «han» och «hon» slutar på -a.", "Jämför: Lei parlava molto."]
           },
           {
             "type": "mc",
@@ -7612,7 +7758,11 @@
             "answer": "abitavamo",
             "explain": "1:a person plural → -vamo.",
             "_k": "D3.14_6",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": [
+              "Ändelsen för «vi» slutar på -amo, som i presens (abitiamo).",
+              "Jämför: Noi parlavamo italiano."
+            ]
           },
           {
             "type": "mc",
@@ -7622,57 +7772,72 @@
             "answer": "lavoravano",
             "explain": "3:e person plural → -vano (betoning på a: lavoRAvano).",
             "_k": "D3.14_7",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": [
+              "Ändelsen för «de» slutar på -ano, som i presens (lavorano).",
+              "Jämför: Loro parlavano molto."
+            ]
           },
           {
             "type": "mc",
             "tag": "imp-irr",
-            "q": "Vad är imperfetto av **essere** (io)?",
+            "q": "Vad är imperfekt av **essere** (io)?",
             "options": ["ero", "essevo", "stavo", "fui"],
             "answer": "ero",
             "explain": "Helt oregelbunden: ero, eri, era, eravamo, eravate, erano.",
             "_k": "D3.14_8",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": ["Jag **var** trött i går kväll.", "Ieri sera ___ stanco."]
           },
           {
             "type": "mc",
             "tag": "imp-irr",
-            "q": "Vad är imperfetto av **avere** (io)?",
+            "q": "Vad är imperfekt av **avere** (io)?",
             "options": ["avevo", "abevo", "avavo", "ebbi"],
             "answer": "avevo",
             "explain": "Regelbunden på -ere: avevo.",
             "_k": "D3.14_9",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": ["Jag **hade** en hund när jag var liten.", "Da piccolo ___ un cane."]
           },
           {
             "type": "mc",
             "tag": "imp-irr",
-            "q": "Vad är imperfetto av **fare** (io)?",
+            "q": "Vad är imperfekt av **fare** (io)?",
             "options": ["facevo", "favo", "facivo", "feci"],
             "answer": "facevo",
             "explain": "Stammen är fac- (som i facciamo).",
             "_k": "D3.14_10",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": [
+              "Jag **gjorde** alltid läxorna på kvällen.",
+              "Di solito ___ i compiti la sera."
+            ]
           },
           {
             "type": "mc",
             "tag": "imp-irr",
-            "q": "Vad är imperfetto av **dire** (io)?",
+            "q": "Vad är imperfekt av **dire** (io)?",
             "options": ["dicevo", "divo", "dievo", "dissi"],
             "answer": "dicevo",
             "explain": "Stammen är dic-.",
             "_k": "D3.14_11",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": ["Jag **sa** alltid samma sak.", "Ogni volta ___ la stessa cosa."]
           },
           {
             "type": "mc",
             "tag": "imp-irr",
-            "q": "Vad är imperfetto av **bere** (io)?",
+            "q": "Vad är imperfekt av **bere** (io)?",
             "options": ["bevevo", "bevo", "berevo", "bevvi"],
             "answer": "bevevo",
             "explain": "Stammen är bev-.",
             "_k": "D3.14_12",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": [
+              "Jag **drack** ett glas mjölk varje morgon.",
+              "Ogni mattina ___ un bicchiere di latte."
+            ]
           },
           {
             "type": "mc",
@@ -7680,9 +7845,13 @@
             "q": "\"___ una volta un re.\" (Det var en gång en kung)",
             "options": ["C'era", "Ci sono", "C'è", "Erano"],
             "answer": "C'era",
-            "explain": "Sagans imperfetto — och en gratis minnesregel.",
+            "explain": "Sagans imperfekt — och en gratis minnesregel.",
             "_k": "D3.14_13",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": [
+              "Sagor börjar med «Det **var** en gång…»: en beskrivning, inte en händelse.",
+              "Nu: C'è un re. · Förr: ___ un re."
+            ]
           },
           {
             "type": "mc",
@@ -7697,7 +7866,11 @@
             "answer": "Bakgrund, vanor och pågående tillstånd i dåtid",
             "explain": "\"Brukade göra\", \"höll på att göra\", \"var…\".",
             "_k": "D3.14_14",
-            "statKey": "D3.14::imp-uso"
+            "statKey": "D3.14::imp-uso",
+            "hints": [
+              "Tänk på svenskans «brukade», «höll på att» och «var».",
+              "Da bambino giocavo sempre. · Era tardi e pioveva."
+            ]
           },
           {
             "type": "mc",
@@ -7710,9 +7883,10 @@
               "Gioco a calcio"
             ],
             "answer": "Giocavo a calcio",
-            "explain": "Vana i dåtid → imperfetto.",
+            "explain": "Vana i dåtid → imperfekt.",
             "_k": "D3.14_15",
-            "statKey": "D3.14::imp-uso"
+            "statKey": "D3.14::imp-uso",
+            "hints": ["«Brukade» är en vana i dåtid.", "Jämför: Da bambino nuotavo ogni estate."]
           },
           {
             "type": "mc",
@@ -7720,9 +7894,13 @@
             "q": "Hur säger man \"Det regnade (medan något annat pågick)\"?",
             "options": ["Ha piovuto", "Pioveva", "Pioverà", "Piove"],
             "answer": "Pioveva",
-            "explain": "Bakgrundsbeskrivning → imperfetto.",
+            "explain": "Bakgrundsbeskrivning → imperfekt.",
             "_k": "D3.14_16",
-            "statKey": "D3.14::imp-uso"
+            "statKey": "D3.14::imp-uso",
+            "hints": [
+              "Vädret är bakgrund till något annat som händer.",
+              "Jämför: Faceva freddo quando sono uscito."
+            ]
           },
           {
             "type": "mc",
@@ -7735,27 +7913,39 @@
               "Ebbi dieci anni"
             ],
             "answer": "Avevo dieci anni",
-            "explain": "Ålder, tid, väder och känslor i dåtid → nästan alltid imperfetto.",
+            "explain": "Ålder, tid, väder och känslor i dåtid → nästan alltid imperfekt.",
             "_k": "D3.14_17",
-            "statKey": "D3.14::imp-uso"
+            "statKey": "D3.14::imp-uso",
+            "hints": [
+              "Ålder i dåtid är ett tillstånd, inte en händelse.",
+              "Jämför: Mio nonno aveva ottant'anni."
+            ]
           },
           {
             "type": "tf",
             "tag": "imp-form",
-            "q": "Ändelserna i imperfetto är identiska för alla tre verbgrupperna — bara vokalen före ändras.",
+            "q": "Ändelserna i imperfekt är identiska för alla tre verbgrupperna — bara vokalen före ändras.",
             "answer": true,
-            "explain": "-vo, -vi, -va, -vamo, -vate, -vano. Det gör imperfetto till det lättaste tempuset i italienskan.",
+            "explain": "-vo, -vi, -va, -vamo, -vate, -vano. Det gör imperfekt till det lättaste tempuset i italienskan.",
             "_k": "D3.14_18",
-            "statKey": "D3.14::imp-form"
+            "statKey": "D3.14::imp-form",
+            "hints": [
+              "Jämför parlavo, leggevo och dormivo. Vad är lika och vad skiljer?",
+              "parl-a-vo · legg-e-vo · dorm-i-vo"
+            ]
           },
           {
             "type": "tf",
             "tag": "imp-irr",
-            "q": "\"essere\" är i praktiken det enda helt oregelbundna verbet i imperfetto.",
+            "q": "\"essere\" är i praktiken det enda helt oregelbundna verbet i imperfekt.",
             "answer": true,
             "explain": "ero/eri/era… Fare, dire och bere använder bara sina gamla stammar (fac-, dic-, bev-).",
             "_k": "D3.14_19",
-            "statKey": "D3.14::imp-irr"
+            "statKey": "D3.14::imp-irr",
+            "hints": [
+              "Jämför ero med facevo, dicevo och bevevo.",
+              "fare → facevo bygger på den gamla stammen fac-, som i facciamo."
+            ]
           },
           {
             "type": "match",
@@ -7775,7 +7965,7 @@
           {
             "type": "match",
             "tag": "imp-irr",
-            "instr": "Para ihop infinitiv → imperfetto (io).",
+            "instr": "Para ihop infinitiv → imperfekt (io).",
             "pairs": [
               ["essere", "ero"],
               ["avere", "avevo"],
@@ -7801,7 +7991,11 @@
             "answer": "perfekt (passato prossimo)",
             "explain": "Ieri ho mangiato una pizza. Något som hände, en gång, klart.",
             "_k": "D3.15_0",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Tänk på «I går **åt** jag en pizza»: en gång, och sedan klart.",
+              "Ieri ho mangiato una pizza."
+            ]
           },
           {
             "type": "mc",
@@ -7811,7 +8005,11 @@
             "answer": "imperfekt (imperfetto)",
             "explain": "Da bambino mangiavo sempre la pizza.",
             "_k": "D3.15_1",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "«Som barn **brukade** jag äta pizza varje söndag.»",
+              "Da bambino mangiavo la pizza ogni domenica."
+            ]
           },
           {
             "type": "mc",
@@ -7821,7 +8019,11 @@
             "answer": "imperfekt (imperfetto)",
             "explain": "Era tardi, pioveva, ero stanco…",
             "_k": "D3.15_2",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "«Det **var** sent och det **regnade**.» Det beskriver läget, inget händer.",
+              "Era tardi e pioveva."
+            ]
           },
           {
             "type": "mc",
@@ -7829,9 +8031,13 @@
             "q": "\"Mentre ___ , è suonato il telefono.\" (Medan jag åt ringde telefonen)",
             "options": ["mangiavo", "ho mangiato"],
             "answer": "mangiavo",
-            "explain": "Det som PÅGICK = imperfetto. Det som AVBRÖT = passato prossimo. Klassiskt par.",
+            "explain": "Det som PÅGICK = imperfekt. Det som AVBRÖT = perfekt. Klassiskt par.",
             "_k": "D3.15_3",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Vilken av handlingarna pågick, och vilken avbröt?",
+              "Jämför: Mentre leggevo, è arrivata Maria."
+            ]
           },
           {
             "type": "mc",
@@ -7841,7 +8047,11 @@
             "answer": "ho visto",
             "explain": "En avslutad händelse igår.",
             "_k": "D3.15_4",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Det hände en gång, i går, och är klart.",
+              "Jämför: Ieri ho mangiato una pizza."
+            ]
           },
           {
             "type": "mc",
@@ -7849,9 +8059,13 @@
             "q": "\"Da piccolo ___ a Milano.\" (Som liten bodde jag i Milano)",
             "options": ["abitavo", "ho abitato"],
             "answer": "abitavo",
-            "explain": "Tillstånd som varade → imperfetto.",
+            "explain": "Tillstånd som varade → imperfekt.",
             "_k": "D3.15_5",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Att bo någonstans som liten är ett tillstånd som varade.",
+              "Jämför: Da piccolo avevo un cane."
+            ]
           },
           {
             "type": "mc",
@@ -7859,9 +8073,13 @@
             "q": "\"___ le otto quando sono uscito.\" (Klockan var åtta när jag gick ut)",
             "options": ["Erano", "Sono state"],
             "answer": "Erano",
-            "explain": "Klockslag = bakgrund → imperfetto (och \"le otto\" är plural).",
+            "explain": "Klockslag = bakgrund → imperfekt (och \"le otto\" är plural).",
             "_k": "D3.15_6",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Klockslag beskriver läget när något hände.",
+              "Jämför: Era mezzogiorno quando sono arrivato."
+            ]
           },
           {
             "type": "mc",
@@ -7869,9 +8087,13 @@
             "q": "\"___ tre volte a Roma.\" (Jag har varit i Rom tre gånger)",
             "options": ["Ero", "Sono stato"],
             "answer": "Sono stato",
-            "explain": "Räknade, avslutade tillfällen → passato prossimo.",
+            "explain": "Räknade, avslutade tillfällen → perfekt.",
             "_k": "D3.15_7",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Tre gånger: tillfällen man kan räkna, och som är avslutade.",
+              "Jämför: Ho visto quel film due volte."
+            ]
           },
           {
             "type": "mc",
@@ -7879,9 +8101,13 @@
             "q": "\"___ freddo, così ho chiuso la finestra.\" (Det var kallt, så jag stängde fönstret)",
             "options": ["Faceva", "Ha fatto"],
             "answer": "Faceva",
-            "explain": "Väder som bakgrund → imperfetto; handlingen som följde → passato prossimo.",
+            "explain": "Väder som bakgrund → imperfekt; handlingen som följde → perfekt.",
             "_k": "D3.15_8",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Vädret är bakgrund. Handlingen som följde (stängde fönstret) står i perfekt.",
+              "Jämför: Pioveva, così sono rimasto a casa."
+            ]
           },
           {
             "type": "mc",
@@ -7889,9 +8115,13 @@
             "q": "Vilket ord brukar signalera <b>imperfekt</b> (imperfetto)?",
             "options": ["di solito", "ieri", "due volte", "improvvisamente"],
             "answer": "di solito",
-            "explain": "«di solito» = vanligtvis → en vana → imperfetto. De andra pekar mot passato prossimo: «ieri» = igår, «due volte» = två gånger, «improvvisamente» = plötsligt.",
+            "explain": "«di solito» = vanligtvis → en vana → imperfekt. De andra pekar mot perfekt: «ieri» = igår, «due volte» = två gånger, «improvvisamente» = plötsligt.",
             "_k": "D3.15_9",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Imperfekt används för vanor och sådant som upprepas.",
+              "Ett av orden betyder «vanligtvis», ett annat «plötsligt»."
+            ]
           },
           {
             "type": "mc",
@@ -7899,9 +8129,13 @@
             "q": "Vilket ord brukar signalera <b>perfekt</b> (passato prossimo)?",
             "options": ["spesso", "ogni giorno", "improvvisamente", "da bambino"],
             "answer": "improvvisamente",
-            "explain": "«improvvisamente» = plötsligt → en avgränsad händelse → passato prossimo. De andra pekar mot imperfetto: «spesso» = ofta, «ogni giorno» = varje dag, «da bambino» = som barn.",
+            "explain": "«improvvisamente» = plötsligt → en avgränsad händelse → perfekt. De andra pekar mot imperfekt: «spesso» = ofta, «ogni giorno» = varje dag, «da bambino» = som barn.",
             "_k": "D3.15_10",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Perfekt används för en enskild händelse vid en viss tidpunkt.",
+              "Tre av orden handlar om upprepning eller en lång period: «ofta», «varje dag», «som barn»."
+            ]
           },
           {
             "type": "mc",
@@ -7916,7 +8150,11 @@
             "answer": "\"sapevo\" = jag visste (tillstånd); \"ho saputo\" = jag fick veta (händelse)",
             "explain": "Vissa verb byter betydelse med aspekten. Samma sak: conoscevo (kände till) vs ho conosciuto (lärde känna).",
             "_k": "D3.15_11",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Imperfekt beskriver ett tillstånd, perfekt ett ögonblick då något hände.",
+              "Sapevo la verità. · Ieri ho saputo la verità."
+            ]
           },
           {
             "type": "mc",
@@ -7929,9 +8167,13 @@
               "Jag hälsade på hos Maria igår"
             ],
             "answer": "Jag lärde känna Maria igår",
-            "explain": "Passato prossimo av conoscere = ögonblicket man lärde känna någon.",
+            "explain": "Perfekt av conoscere = ögonblicket man lärde känna någon.",
             "_k": "D3.15_12",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Perfekt markerar ett ögonblick: något hände i går.",
+              "Jämför: Conoscevo Maria da anni."
+            ]
           },
           {
             "type": "mc",
@@ -7944,28 +8186,40 @@
               "ha letto … cucinavo"
             ],
             "answer": "leggeva … cucinavo",
-            "explain": "Två samtidiga pågående handlingar → båda i imperfetto.",
+            "explain": "Två samtidiga pågående handlingar → båda i imperfekt.",
             "_k": "D3.15_13",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Båda handlingarna pågick samtidigt. Ingen av dem avbröt den andra.",
+              "Jämför: Mentre io studiavo, lui dormiva."
+            ]
           },
           {
             "type": "mc",
             "tag": "aspetto",
-            "q": "Hur många gånger används imperfetto i \"Era tardi e pioveva quando è arrivato\"?",
+            "q": "Hur många gånger används imperfekt i \"Era tardi e pioveva quando è arrivato\"?",
             "options": ["En gång", "Två gånger", "Tre gånger", "Ingen gång"],
             "answer": "Två gånger",
             "explain": "era + pioveva = bakgrund; è arrivato = händelsen som klipper in.",
             "_k": "D3.15_14",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Leta efter ändelser med -v-, och efter era.",
+              "era = det var · pioveva = det regnade · è arrivato = han kom"
+            ]
           },
           {
             "type": "tf",
             "tag": "aspetto",
-            "q": "Regeln är: bakgrunden i imperfetto, händelsen i passato prossimo.",
+            "q": "Regeln är: bakgrunden i imperfekt, händelsen i perfekt.",
             "answer": true,
-            "explain": "Tänk på det som film: imperfetto är kulissen, passato prossimo är det som händer i den.",
+            "explain": "Tänk på det som film: imperfekt är kulissen, perfekt är det som händer i den.",
             "_k": "D3.15_15",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Tänk på en scen: «Det **regnade** när han **kom**.»",
+              "Pioveva quando è arrivato."
+            ]
           },
           {
             "type": "tf",
@@ -7974,16 +8228,24 @@
             "answer": false,
             "explain": "Det styrs av ASPEKT (avslutad händelse vs pågående/vanemässig), inte av avstånd i tid.",
             "_k": "D3.15_16",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Kan något som hände för länge sedan stå i perfekt?",
+              "Nel 1990 ho visto Roma per la prima volta. · Ieri pioveva."
+            ]
           },
           {
             "type": "tf",
             "tag": "aspetto",
             "q": "\"Volevo un caffè\" är mjukare/artigare än \"Ho voluto un caffè\".",
             "answer": true,
-            "explain": "Imperfetto används ofta för att mjuka upp önskemål: Volevo chiederti una cosa…",
+            "explain": "Imperfekt används ofta för att mjuka upp önskemål: Volevo chiederti una cosa…",
             "_k": "D3.15_17",
-            "statKey": "D3.15::aspetto"
+            "statKey": "D3.15::aspetto",
+            "hints": [
+              "Jämför svenskans «Jag **ville** bara fråga…» med «Jag vill fråga».",
+              "Volevo chiederti una cosa…"
+            ]
           },
           {
             "type": "match",
@@ -8026,7 +8288,8 @@
             "answer": "parlerò",
             "explain": "-are byter a → e: parl-e-rò. Ändelser: -rò, -rai, -rà, -remo, -rete, -ranno.",
             "_k": "D3.16_0",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["I morgon **ska** jag **tala** med Marco.", "Domani ___ con Marco."]
           },
           {
             "type": "mc",
@@ -8036,7 +8299,8 @@
             "answer": "prenderò",
             "explain": "-ere behåller e.",
             "_k": "D3.16_1",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["I morgon **ska** jag **ta** tåget.", "Domani ___ il treno."]
           },
           {
             "type": "mc",
@@ -8046,7 +8310,8 @@
             "answer": "dormirò",
             "explain": "-ire behåller i.",
             "_k": "D3.16_2",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["I natt **ska** jag **sova** länge.", "Stanotte ___ a lungo."]
           },
           {
             "type": "mc",
@@ -8056,7 +8321,11 @@
             "answer": "verrai",
             "explain": "venire är oregelbunden: verrò, verrai, verrà…",
             "_k": "D3.16_3",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "venire är oregelbundet i futurum: stammen blir verr-.",
+              "Ändelsen för «du» i futurum är -ai: parlerai, dormirai."
+            ]
           },
           {
             "type": "mc",
@@ -8066,7 +8335,11 @@
             "answer": "andrà",
             "explain": "andare tappar vokalen: andrò, andrai, andrà…",
             "_k": "D3.16_4",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "andare tappar e före ändelsen, som avere → avrò.",
+              "Ändelsen för «han» och «hon» i futurum är -à: parlerà, sarà."
+            ]
           },
           {
             "type": "mc",
@@ -8076,7 +8349,8 @@
             "answer": "sarò",
             "explain": "sarò, sarai, sarà, saremo, sarete, saranno.",
             "_k": "D3.16_5",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["I morgon **ska** jag **vara** hemma.", "Domani ___ a casa."]
           },
           {
             "type": "mc",
@@ -8086,7 +8360,8 @@
             "answer": "avrò",
             "explain": "Vokalen faller: avrò, avrai, avrà…",
             "_k": "D3.16_6",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["I morgon **kommer** jag **att ha** tid.", "Domani ___ tempo."]
           },
           {
             "type": "mc",
@@ -8096,7 +8371,8 @@
             "answer": "farò",
             "explain": "Kort stam: farò, farai, farà …",
             "_k": "D3.16_7",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["Det **ska** jag **göra** i morgon.", "Lo ___ domani."]
           },
           {
             "type": "mc",
@@ -8106,7 +8382,8 @@
             "answer": "potrò",
             "explain": "Samma vokalbortfall som avere/andare: potrò, dovrò, saprò, vedrò.",
             "_k": "D3.16_8",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["I morgon **kommer** jag **att kunna** komma.", "Domani ___ venire."]
           },
           {
             "type": "mc",
@@ -8116,7 +8393,8 @@
             "answer": "vorrò",
             "explain": "Dubbelt r: vorrò, verrò, rimarrò, berrò.",
             "_k": "D3.16_9",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["Futurum och «skulle»-formen har samma stam.", "vorrei = jag skulle vilja"]
           },
           {
             "type": "mc",
@@ -8126,7 +8404,11 @@
             "answer": "partiremo",
             "explain": "1:a person plural → -remo.",
             "_k": "D3.16_10",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "Stammen behåller i: partir-.",
+              "Ändelsen för «vi» i futurum är -emo: parleremo, saremo."
+            ]
           },
           {
             "type": "mc",
@@ -8136,7 +8418,11 @@
             "answer": "saranno",
             "explain": "3:e person plural → -ranno (dubbelt n).",
             "_k": "D3.16_11",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "Stammen i futurum för essere är sar-.",
+              "Ändelsen för «de» i futurum är -anno, med dubbelt n."
+            ]
           },
           {
             "type": "mc",
@@ -8146,7 +8432,11 @@
             "answer": "Kan det vara sant?",
             "explain": "Futurum används också för ANTAGANDEN om nuet: \"Saranno le otto\" = Klockan är väl åtta.",
             "_k": "D3.16_12",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "Futurum kan också uttrycka en gissning om nuet.",
+              "Dove sarà Marco? (Var kan Marco vara?)"
+            ]
           },
           {
             "type": "mc",
@@ -8155,13 +8445,17 @@
             "options": [
               "Endast: Domani andrò a Roma",
               "Ofta bara presens: Domani vado a Roma",
-              "Endast imperfetto",
-              "Endast condizionale"
+              "Endast imperfekt",
+              "Endast konditionalis"
             ],
             "answer": "Ofta bara presens: Domani vado a Roma",
             "explain": "Precis som svenskans \"Imorgon åker jag\" — presens täcker planerad framtid.",
             "_k": "D3.16_13",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "Hur säger man det på svenska? «I morgon **åker** jag till Rom.»",
+              "Stasera mangio da Anna. (I kväll äter jag hos Anna.)"
+            ]
           },
           {
             "type": "tf",
@@ -8170,16 +8464,21 @@
             "answer": true,
             "explain": "-rò, -rai, -rà, -remo, -rete, -ranno.",
             "_k": "D3.16_14",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": ["Jämför parlerò, prenderò och dormirò.", "parler-ò · prender-ò · dormir-ò"]
           },
           {
             "type": "tf",
             "tag": "fut",
-            "q": "Verb som tappar en vokal i futurum (avrò, potrò, saprò) gör det också i condizionale.",
+            "q": "Verb som tappar en vokal i futurum (avrò, potrò, saprò) gör det också i konditionalis.",
             "answer": true,
             "explain": "Samma stam: avrò/avrei, potrò/potrei, vorrò/vorrei. Lär dig stammen en gång, få två tempus.",
             "_k": "D3.16_15",
-            "statKey": "D3.16::fut"
+            "statKey": "D3.16::fut",
+            "hints": [
+              "Jämför avrò och avrei, potrò och potrei.",
+              "Konditionalis är «skulle»-formen: vorrei, potrei."
+            ]
           },
           {
             "type": "match",
@@ -8226,7 +8525,11 @@
             "answer": "jag skulle vilja",
             "explain": "Den artiga formen. \"Voglio un caffè\" låter nästan burdust; \"Vorrei un caffè\" är normalt.",
             "_k": "D3.17_0",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "Det är den artiga formen man använder i baren.",
+              "Vorrei un caffè, per favore."
+            ]
           },
           {
             "type": "mc",
@@ -8236,7 +8539,8 @@
             "answer": "jag skulle kunna",
             "explain": "potere → potrei. «Potrei aiutarti» = jag skulle kunna hjälpa dig.",
             "_k": "D3.17_1",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": ["potere = kunna. Slutet -rei betyder «skulle».", "Potrei aiutarti domani."]
           },
           {
             "type": "mc",
@@ -8246,7 +8550,11 @@
             "answer": "jag borde",
             "explain": "dovere → dovrei = jag borde. «Dovrei studiare» = jag borde plugga.",
             "_k": "D3.17_2",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "dovere = måste. Slutet -rei gör det mjukare.",
+              "Dovrei studiare, ma sono stanco."
+            ]
           },
           {
             "type": "mc",
@@ -8256,7 +8564,11 @@
             "answer": "jag skulle gilla",
             "explain": "= jag skulle vilja / det vore trevligt. Mi piacerebbe andare in Italia.",
             "_k": "D3.17_3",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "mi piace = jag gillar. Slutet -rebbe betyder «skulle».",
+              "Mi piacerebbe andare in Italia."
+            ]
           },
           {
             "type": "mc",
@@ -8271,7 +8583,8 @@
             "answer": "-rei, -resti, -rebbe, -remmo, -reste, -rebbero",
             "explain": "Samma stam som futurum, andra ändelser.",
             "_k": "D3.17_4",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": ["Tänk på vorrei, potresti och sarebbe.", "vorr-ei · potr-esti · sar-ebbe"]
           },
           {
             "type": "mc",
@@ -8281,7 +8594,8 @@
             "answer": "sarei",
             "explain": "Stammen sar- + ändelsen -ei.",
             "_k": "D3.17_5",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": ["Jag **skulle vara** glad om du kom.", "Io ___ felice se tu venissi."]
           },
           {
             "type": "mc",
@@ -8291,7 +8605,8 @@
             "answer": "avrei",
             "explain": "Samma stam som futurum (avrò): avrei = jag skulle ha.",
             "_k": "D3.17_6",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": ["I morgon **skulle** jag **ha** tid.", "Domani ___ tempo."]
           },
           {
             "type": "mc",
@@ -8301,7 +8616,11 @@
             "answer": "parlerei",
             "explain": "Samma a→e-byte som i futurum.",
             "_k": "D3.17_7",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "Jag **skulle tala** med henne, men hon är inte här.",
+              "Io ___ con lei, ma non c'è."
+            ]
           },
           {
             "type": "mc",
@@ -8311,7 +8630,11 @@
             "answer": "Vorrei",
             "explain": "Standardfrasen i varje bar i Italien.",
             "_k": "D3.17_8",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "I baren beställer man artigt: «Jag **skulle vilja** ha…»",
+              "volere = vilja. Den artiga formen slutar på -rei."
+            ]
           },
           {
             "type": "mc",
@@ -8319,9 +8642,13 @@
             "q": "\"___ aiutarmi?\" (Skulle du kunna hjälpa mig?)",
             "options": ["Puoi", "Potresti", "Potrai", "Potevi"],
             "answer": "Potresti",
-            "explain": "2:a person singular condizionale → -resti.",
+            "explain": "2:a person singular konditionalis → -resti.",
             "_k": "D3.17_9",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "En artig fråga: «Skulle du kunna…?» Ändelsen för «du» är -resti.",
+              "Jämför: Vorresti un caffè?"
+            ]
           },
           {
             "type": "mc",
@@ -8331,7 +8658,11 @@
             "answer": "Potrebbe",
             "explain": "3:e person singular → -rebbe.",
             "_k": "D3.17_10",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "Det som gör något är «det», alltså tredje person. Ändelsen är -rebbe.",
+              "Jämför: Sarebbe bello. (Det vore fint.)"
+            ]
           },
           {
             "type": "mc",
@@ -8339,9 +8670,13 @@
             "q": "\"___ andare al cinema.\" (Vi skulle kunna gå på bio)",
             "options": ["Potremmo", "Potremo", "Potrebbero", "Potreste"],
             "answer": "Potremmo",
-            "explain": "Obs dubbelt m i condizionale (-remmo) mot enkelt i futurum (-remo). Enda skillnaden!",
+            "explain": "Obs dubbelt m i konditionalis (-remmo) mot enkelt i futurum (-remo). Enda skillnaden!",
             "_k": "D3.17_11",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "«Vi skulle kunna»: ändelsen för «vi» i «skulle»-formen har dubbelt m.",
+              "Jämför: Vorremmo un tavolo per due."
+            ]
           },
           {
             "type": "mc",
@@ -8356,7 +8691,11 @@
             "answer": "potremo = vi kommer att kunna; potremmo = vi skulle kunna",
             "explain": "Ett enda m avgör. Ett av språkets mest lömska par.",
             "_k": "D3.17_12",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "Jämför futurum (-remo) med «skulle»-formen (-remmo).",
+              "Domani potremo uscire. · Potremmo uscire, se non piovesse."
+            ]
           },
           {
             "type": "mc",
@@ -8371,25 +8710,34 @@
             "answer": "Villkor och gissningar (\"skulle\")",
             "explain": "Sarebbe bello = Det vore fint.",
             "_k": "D3.17_13",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "Tänk på «Det **vore** fint» och «Om jag hade tid **skulle** jag komma».",
+              "Sarebbe bello. · Se avessi tempo, verrei."
+            ]
           },
           {
             "type": "tf",
             "tag": "cond",
-            "q": "Condizionale delar stam med futurum.",
+            "q": "Konditionalis delar stam med futurum.",
             "answer": true,
-            "explain": "Kan man futurum (vorrò, potrò, sarò) får man condizionale nästan gratis (vorrei, potrei, sarei).",
+            "explain": "Kan man futurum (vorrò, potrò, sarò) får man konditionalis nästan gratis (vorrei, potrei, sarei).",
             "_k": "D3.17_14",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": ["Jämför vorrò och vorrei, sarò och sarei.", "vorr-ò · vorr-ei"]
           },
           {
             "type": "tf",
             "tag": "cond",
             "q": "\"Vorrei\" är artigare än \"voglio\".",
             "answer": true,
-            "explain": "Använd condizionale i butiker, barer och till främlingar.",
+            "explain": "Använd konditionalis i butiker, barer och till främlingar.",
             "_k": "D3.17_15",
-            "statKey": "D3.17::cond"
+            "statKey": "D3.17::cond",
+            "hints": [
+              "Jämför «Jag vill ha en kaffe» med «Jag skulle vilja ha en kaffe».",
+              "Voglio un caffè. · Vorrei un caffè."
+            ]
           },
           {
             "type": "match",
@@ -8408,7 +8756,7 @@
           {
             "type": "match",
             "tag": "cond",
-            "instr": "Futurum eller condizionale? Para ihop.",
+            "instr": "Futurum eller konditionalis? Para ihop.",
             "pairs": [
               ["sarò", "jag kommer att vara"],
               ["sarei", "jag skulle vara"],
@@ -8438,7 +8786,11 @@
             "answer": "Jag äter (just nu)",
             "explain": "stare + -ando/-endo-formen = det pågår i detta ögonblick.",
             "_k": "D3.18_0",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "stare + -ando/-endo motsvarar svenskans «håller på att».",
+              "Jämför: Sto leggendo un libro."
+            ]
           },
           {
             "type": "mc",
@@ -8448,7 +8800,8 @@
             "answer": "-ando",
             "explain": "parlare → parlando.",
             "_k": "D3.18_1",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["-are-verben behåller sitt a.", "Jämför: cantare → sto cant…"]
           },
           {
             "type": "mc",
@@ -8458,7 +8811,11 @@
             "answer": "-endo",
             "explain": "leggere → leggendo, dormire → dormendo. Bara TVÅ ändelser totalt.",
             "_k": "D3.18_2",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "-ere- och -ire-verben delar samma ändelse, och den har inget a.",
+              "Jämför: scrivere → sto scriv…"
+            ]
           },
           {
             "type": "mc",
@@ -8466,9 +8823,10 @@
             "q": "Vilken form av **fare** står efter «sto» (jag håller på att göra)?",
             "options": ["facendo", "fando", "fendo", "fatto"],
             "answer": "facendo",
-            "explain": "Stammen fac- igen — samma som i imperfetto.",
+            "explain": "Stammen fac- igen — samma som i imperfekt.",
             "_k": "D3.18_3",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["fare använder sin gamla stam fac-, som i facevo.", "Che cosa stai ___?"]
           },
           {
             "type": "mc",
@@ -8478,7 +8836,8 @@
             "answer": "dicendo",
             "explain": "Stammen dic-.",
             "_k": "D3.18_4",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["dire använder sin gamla stam dic-, som i dicevo.", "Che cosa stai ___?"]
           },
           {
             "type": "mc",
@@ -8488,7 +8847,8 @@
             "answer": "bevendo",
             "explain": "Stammen bev-.",
             "_k": "D3.18_5",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["bere använder sin gamla stam bev-, som i bevevo.", "Che cosa stai ___?"]
           },
           {
             "type": "mc",
@@ -8498,7 +8858,11 @@
             "answer": "stai",
             "explain": "Alltid STARE, aldrig essere.",
             "_k": "D3.18_6",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "«Håller på att» byggs med stare, inte essere.",
+              "Jämför: Io sto leggendo. E tu?"
+            ]
           },
           {
             "type": "mc",
@@ -8508,7 +8872,11 @@
             "answer": "Sta",
             "explain": "lei → sta: sta leggendo = hon håller på att läsa.",
             "_k": "D3.18_7",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "Pågående form byggs med stare, och lei är tredje person.",
+              "Jämför: Io sto mangiando."
+            ]
           },
           {
             "type": "mc",
@@ -8518,7 +8886,8 @@
             "answer": "Stiamo",
             "explain": "noi → stiamo: stiamo studiando = vi håller på att plugga.",
             "_k": "D3.18_8",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["Pågående form byggs med stare, i «vi»-form.", "Jämför: Io sto studiando."]
           },
           {
             "type": "mc",
@@ -8533,7 +8902,11 @@
             "answer": "Jag sov (höll på att sova)",
             "explain": "stare i imperfekt + -endo = det pågick i dåtid.",
             "_k": "D3.18_9",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "stavo är imperfekt av stare.",
+              "Jämför: Stavo leggendo quando è arrivata Maria."
+            ]
           },
           {
             "type": "mc",
@@ -8548,7 +8921,11 @@
             "answer": "Jag ska strax gå ut",
             "explain": "stare per + grundform = något ska hända strax. Inte samma som sto + -ando!",
             "_k": "D3.18_10",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "stare per + grundform är inte samma sak som sto + -ando.",
+              "Jämför: Il treno sta per partire."
+            ]
           },
           {
             "type": "mc",
@@ -8563,7 +8940,11 @@
             "answer": "\"mangio\" är allmänt; \"sto mangiando\" betonar att det pågår NU",
             "explain": "Italienskan kan alltid använda presens — sto + -ando används bara när man vill markera att det pågår.",
             "_k": "D3.18_11",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "Jämför «jag äter pasta (brukar)» med «jag håller på att äta».",
+              "Mangio la pasta ogni giorno. · Ora sto mangiando."
+            ]
           },
           {
             "type": "tf",
@@ -8572,7 +8953,11 @@
             "answer": true,
             "explain": "Det gör den till en av språkets enklaste former.",
             "_k": "D3.18_12",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": [
+              "Jämför parlando, leggendo och dormendo.",
+              "parl-ando · legg-endo · dorm-endo"
+            ]
           },
           {
             "type": "tf",
@@ -8581,7 +8966,8 @@
             "answer": false,
             "explain": "Aldrig essere — alltid stare: sto mangiando.",
             "_k": "D3.18_13",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["Vilket verb används i «sto mangiando»?", "Sto mangiando. · Stai dormendo?"]
           },
           {
             "type": "tf",
@@ -8590,7 +8976,8 @@
             "answer": true,
             "explain": "\"Domani sto andando\" är fel. Säg \"Domani vado\" eller \"Domani andrò\".",
             "_k": "D3.18_14",
-            "statKey": "D3.18::ger"
+            "statKey": "D3.18::ger",
+            "hints": ["Hur säger man «I morgon åker jag» på italienska?", "Domani vado a Roma."]
           },
           {
             "type": "match",
@@ -8640,7 +9027,8 @@
             "answer": "imperfekt (imperfetto)",
             "explain": "-vo = imperfekt: «jag talade / brukade tala».",
             "_k": "D3.19_0",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["Ändelsen -vo: jämför ero, avevo och facevo.", "Da piccolo parlavo poco."]
           },
           {
             "type": "mc",
@@ -8655,7 +9043,8 @@
             "answer": "futurum",
             "explain": "-rò = futurum: «jag ska tala».",
             "_k": "D3.19_1",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["Ändelsen -rò: jämför sarò, avrò och farò.", "Domani parlerò con Marco."]
           },
           {
             "type": "mc",
@@ -8670,7 +9059,11 @@
             "answer": "konditionalis (condizionale)",
             "explain": "-rei = konditionalis: «jag skulle tala».",
             "_k": "D3.19_2",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "Ändelsen -rei: jämför vorrei, potrei och sarei.",
+              "Parlerei con lei, ma non c'è."
+            ]
           },
           {
             "type": "mc",
@@ -8685,7 +9078,11 @@
             "answer": "perfekt (passato prossimo)",
             "explain": "hjälpverb + formen efter «har» = perfekt: «jag har talat».",
             "_k": "D3.19_3",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "Hjälpverb plus formen efter «har»: jämför ho mangiato.",
+              "Ieri ho parlato con Marco."
+            ]
           },
           {
             "type": "mc",
@@ -8700,7 +9097,8 @@
             "answer": "pågående form (stare + -ando)",
             "explain": "sto + parlando = «jag håller på att tala».",
             "_k": "D3.19_4",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["sto är en form av stare.", "Sto parlando al telefono."]
           },
           {
             "type": "mc",
@@ -8710,7 +9108,11 @@
             "answer": "vi var",
             "explain": "-vamo = vi, imperfekt (dåtid).",
             "_k": "D3.19_5",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "era- är stammen i imperfekt av essere: ero, eri, era…",
+              "-vamo är ändelsen för «vi» i imperfekt."
+            ]
           },
           {
             "type": "mc",
@@ -8720,7 +9122,11 @@
             "answer": "de kommer att vara",
             "explain": "-ranno = loro, futurum.",
             "_k": "D3.19_6",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "sar- är stammen i futurum av essere: sarò, sarai…",
+              "-anno är ändelsen för «de» i futurum."
+            ]
           },
           {
             "type": "mc",
@@ -8728,9 +9134,13 @@
             "q": "Vem och när: **avrei**?",
             "options": ["jag skulle ha", "jag hade", "jag kommer att ha", "jag har"],
             "answer": "jag skulle ha",
-            "explain": "-rei = io, condizionale.",
+            "explain": "-rei = io, konditionalis.",
             "_k": "D3.19_7",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "avr- är samma stam som i futurum (avrò).",
+              "-ei är ändelsen för «jag» i «skulle»-formen: vorrei, potrei."
+            ]
           },
           {
             "type": "mc",
@@ -8740,7 +9150,11 @@
             "answer": "de sov",
             "explain": "-ivano = de, imperfekt (dåtid).",
             "_k": "D3.19_8",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "dormi- plus -vano.",
+              "-vano är ändelsen för «de» i imperfekt: parlavano, leggevano."
+            ]
           },
           {
             "type": "mc",
@@ -8750,7 +9164,11 @@
             "answer": "vi har åkt",
             "explain": "siamo + andati = vi har åkt. -i på slutet visar att det är flera (män eller en blandad grupp).",
             "_k": "D3.19_9",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "siamo = vi är. Med rörelseverb är det hjälpverbet i perfekt.",
+              "Jämför: Sono andato a Roma. (Jag har åkt till Rom.)"
+            ]
           },
           {
             "type": "mc",
@@ -8760,7 +9178,8 @@
             "answer": "konditionalis, vi",
             "explain": "Dubbelt m: potremmo, vorremmo = vi skulle … Enkelt m (-remo) = futurum: vi ska …",
             "_k": "D3.19_10",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["Jämför potremo och potremmo.", "vorremmo = vi skulle vilja"]
           },
           {
             "type": "mc",
@@ -8775,7 +9194,8 @@
             "answer": "konditionalis, han/hon",
             "explain": "sarebbe, potrebbe, vorrebbe = han/hon skulle …",
             "_k": "D3.19_11",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["Jämför sarebbe och vorrebbe.", "Sarebbe bello. (Det vore fint.)"]
           },
           {
             "type": "mc",
@@ -8790,7 +9210,8 @@
             "answer": "-ando-formen: håller på att …",
             "explain": "parlando, leggendo. Används efter stare: sto parlando = jag håller på att tala.",
             "_k": "D3.19_12",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["Jämför sto parlando och sto leggendo.", "Sto mangiando. (Jag äter just nu.)"]
           },
           {
             "type": "mc",
@@ -8805,7 +9226,11 @@
             "answer": "formen efter «har»: har gjort …",
             "explain": "parlato, creduto, dormito: ho parlato = jag har talat.",
             "_k": "D3.19_13",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "Jämför ho parlato, ho creduto och ho dormito.",
+              "Ho mangiato. (Jag har ätit.)"
+            ]
           },
           {
             "type": "mc",
@@ -8820,7 +9245,8 @@
             "answer": "Ett (imperfekt, två gånger)",
             "explain": "ero + andavo: båda imperfekt. Ren bakgrund och vana.",
             "_k": "D3.19_14",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": ["Titta på ändelserna i ero och andavo.", "Båda beskriver bakgrund och vana."]
           },
           {
             "type": "mc",
@@ -8835,7 +9261,11 @@
             "answer": "leggevo = imperfekt, è arrivata = perfekt",
             "explain": "Bakgrund (imperfekt) + avbrott (perfekt). Det klassiska mönstret.",
             "_k": "D3.19_15",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "Vilken handling pågick, och vilken avbröt?",
+              "-vo hör till imperfekt. è + -ata är hjälpverb plus formen efter «har»."
+            ]
           },
           {
             "type": "tf",
@@ -8844,7 +9274,11 @@
             "answer": true,
             "explain": "Därför utelämnas io/tu/lui så ofta. Motorn sitter i ändelsen.",
             "_k": "D3.19_16",
-            "statKey": "D3.19::leggi"
+            "statKey": "D3.19::leggi",
+            "hints": [
+              "Kan du se vem som talar i parlo, parli och parliamo?",
+              "Parlo italiano. · Parliamo italiano."
+            ]
           },
           {
             "type": "match",
@@ -11246,7 +11680,7 @@
               "Jag berättade nyheten"
             ],
             "answer": "Jag fick veta nyheten",
-            "explain": "sapere i passato prossimo = ögonblicket då man FICK veta.",
+            "explain": "sapere i perfekt = ögonblicket då man FICK veta.",
             "_k": "D4.13_10",
             "statKey": "D4.13::sap-con"
           },
@@ -11271,7 +11705,7 @@
             "q": "\"Da bambino ___ già leggere.\" (Som barn kunde jag redan läsa)",
             "options": ["sapevo", "conoscevo", "potevo", "ero"],
             "answer": "sapevo",
-            "explain": "Färdighet → sapere, i imperfetto eftersom det är ett tillstånd.",
+            "explain": "Färdighet → sapere, i imperfekt eftersom det är ett tillstånd.",
             "_k": "D4.13_12",
             "statKey": "D4.13::sap-con"
           },
@@ -12099,7 +12533,7 @@
           {
             "type": "mc",
             "tag": "piacere",
-            "q": "Vilket hjälpverb tar piacere i passato prossimo?",
+            "q": "Vilket hjälpverb tar piacere i perfekt?",
             "options": ["avere", "essere", "stare", "fare"],
             "answer": "essere",
             "explain": "Mi è piaciuta la pizza (participet böjs efter pizzan!).",
@@ -12328,7 +12762,7 @@
             "q": "Vad betyder **diventare**?",
             "options": ["bli", "vara", "verka", "stanna"],
             "answer": "bli",
-            "explain": "Tar essere i passato prossimo: sono diventato.",
+            "explain": "Tar essere i perfekt: sono diventato.",
             "_k": "D4.18_12",
             "statKey": "D4.18::coppie"
           },

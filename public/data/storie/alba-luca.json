@@ -655,13 +655,13 @@
     "ero": {
       "p": "D3",
       "sv": "jag var",
-      "note": "imperfetto av essere",
+      "note": "imperfekt av essere",
       "deck": "D3.14"
     },
     "avevo": {
       "p": "D3",
       "sv": "jag hade",
-      "note": "imperfetto av avere",
+      "note": "imperfekt av avere",
       "deck": "D3.14"
     },
     "avere": {
@@ -1738,91 +1738,91 @@
     "lavava": {
       "p": "D3",
       "sv": "tvättade",
-      "note": "imperfetto av lavare: det brukade hända",
+      "note": "imperfekt av lavare: det brukade hända",
       "deck": "D3.14"
     },
     "cantava": {
       "p": "D3",
       "sv": "sjöng",
-      "note": "imperfetto av cantare",
+      "note": "imperfekt av cantare",
       "deck": "D3.14"
     },
     "ridevo": {
       "p": "D3",
       "sv": "jag skrattade",
-      "note": "imperfetto av ridere",
+      "note": "imperfekt av ridere",
       "deck": "D3.14"
     },
     "prendevo": {
       "p": "D3",
       "sv": "jag tog",
-      "note": "imperfetto av prendere — varje år",
+      "note": "imperfekt av prendere — varje år",
       "deck": "D3.14"
     },
     "funzionava": {
       "p": "D3",
       "sv": "fungerade",
-      "note": "imperfetto av funzionare",
+      "note": "imperfekt av funzionare",
       "deck": "D3.14"
     },
     "diceva": {
       "p": "D3",
       "sv": "sa",
-      "note": "imperfetto av dire",
+      "note": "imperfekt av dire",
       "deck": "D3.14"
     },
     "andava": {
       "p": "D3",
       "sv": "gick",
-      "note": "imperfetto av andare · cosa non andava = vad som var fel",
+      "note": "imperfekt av andare · cosa non andava = vad som var fel",
       "deck": "D3.14"
     },
     "potevi": {
       "p": "D3",
       "sv": "du kunde",
-      "note": "imperfetto av potere",
+      "note": "imperfekt av potere",
       "deck": "D3.14"
     },
     "dovevo": {
       "p": "D3",
       "sv": "jag borde",
-      "note": "imperfetto av dovere",
+      "note": "imperfekt av dovere",
       "deck": "D3.14"
     },
     "dovevi": {
       "p": "D3",
       "sv": "du borde",
-      "note": "imperfetto av dovere",
+      "note": "imperfekt av dovere",
       "deck": "D3.14"
     },
     "sapevo": {
       "p": "D3",
       "sv": "jag visste",
-      "note": "imperfetto av sapere · lo sapevo = jag visste det",
+      "note": "imperfekt av sapere · lo sapevo = jag visste det",
       "deck": "D3.14"
     },
     "spariva": {
       "p": "D3",
       "sv": "försvann",
-      "note": "imperfetto av sparire",
+      "note": "imperfekt av sparire",
       "deck": "D3.14"
     },
     "sorridevo": {
       "p": "D3",
       "sv": "jag log",
-      "note": "imperfetto av sorridere",
+      "note": "imperfekt av sorridere",
       "deck": "D3.14"
     },
     "sentivo": {
       "p": "D3",
       "sv": "jag hörde",
-      "note": "imperfetto av sentire",
+      "note": "imperfekt av sentire",
       "deck": "D3.14"
     },
     "chiedeva": {
       "p": "D3",
       "sv": "bad",
-      "note": "imperfetto av chiedere",
+      "note": "imperfekt av chiedere",
       "deck": "D3.14"
     },
     "fare": {
@@ -3976,7 +3976,7 @@
           "part": 1,
           "title": "Il mercato",
           "sv": "Marknaden",
-          "nota": "«Non ho mai visto» — passato prossimo: ho + visto (av vedere). Resten av sidan går i presens.",
+          "nota": "«Non ho mai visto» — perfekt: ho + visto (av vedere). Resten av sidan går i presens.",
           "level": 4,
           "narrator": "m",
           "scene": "Torsdagsmarknaden, kvinnan som luktar på en gammal diktsamling.",
@@ -4280,7 +4280,7 @@
           "part": 3,
           "title": "Gli occhi",
           "sv": "Ögonen",
-          "nota": "«Che ho mai sentito» — passato prossimo i en bisats. «È nata» = hon föddes: nascere går med essere.",
+          "nota": "«Che ho mai sentito» — perfekt i en bisats. «È nata» = hon föddes: nascere går med essere.",
           "level": 4,
           "narrator": "m",
           "scene": "Kaffe efter sex, att hon är halvsvensk, ögonen.",
@@ -4702,7 +4702,7 @@
           "part": 2,
           "title": "La canzone",
           "sv": "Sången",
-          "nota": "Imperfetto för det som brukade hända: lavava, faceva, cantava. «Mi fa male» = det gör ont i mig.",
+          "nota": "Imperfekt för det som brukade hända: lavava, faceva, cantava. «Mi fa male» = det gör ont i mig.",
           "level": 5,
           "narrator": "m",
           "scene": "Hon berättar om mamman som sjöng när hon tvättade hennes hår. Han kan sången (hans nonna sjöng den) men säger det inte. Han lyssnar utan att laga något.",
@@ -4809,7 +4809,7 @@
           "part": 4,
           "title": "La mano",
           "sv": "Handen",
-          "nota": "Imperfetto (era) för hur det brukade vara med Chiara, presens för i kväll. «Trattenere il respiro» = hålla andan.",
+          "nota": "Imperfekt (era) för hur det brukade vara med Chiara, presens för i kväll. «Trattenere il respiro» = hålla andan.",
           "level": 5,
           "narrator": "m",
           "scene": "Lång tystnad, sedan tar hon hans hand.",
@@ -5105,7 +5105,7 @@
           "part": 3,
           "title": "Le chiavi",
           "sv": "Nycklarna",
-          "nota": "«Le cerco, le nascondo» — le = dem (nycklarna). «Ridevo, avevo» — imperfetto för hur det var förut.",
+          "nota": "«Le cerco, le nascondo» — le = dem (nycklarna). «Ridevo, avevo» — imperfekt för hur det var förut.",
           "level": 5,
           "narrator": "m",
           "scene": "Måndagsnycklarna, tisdagsgömmandet, rädslan att förlora det här.",
@@ -5204,7 +5204,7 @@
           "part": 1,
           "title": "Dicembre",
           "sv": "December",
-          "nota": "«Prendevo l'aereo» — imperfetto för något som brukade hända varje år. «Quest'anno» = i år.",
+          "nota": "«Prendevo l'aereo» — imperfekt för något som brukade hända varje år. «Quest'anno» = i år.",
           "level": 5,
           "narrator": "f",
           "scene": "Ingen julresa hem för första gången. Elin blir tyst.",
@@ -5255,7 +5255,7 @@
           "part": 2,
           "title": "Pepparkakor",
           "sv": "Pepparkakor",
-          "nota": "«Funzionava» — imperfetto: det brukade fungera. Pesto görs i mortaio, mortel — aldrig i mixer, enligt Luca.",
+          "nota": "«Funzionava» — imperfekt: det brukade fungera. Pesto görs i mortaio, mortel — aldrig i mixer, enligt Luca.",
           "level": 5,
           "narrator": "m",
           "scene": "De brända pepparkakorna, pesto i mortel mot mixer.",
@@ -5669,7 +5669,7 @@
           "part": 2,
           "title": "Dopo mezzanotte",
           "sv": "Efter midnatt",
-          "nota": "«Devi darle tempo» = du måste ge henne tid: darle = dare + le. «Non andava» = var fel (imperfetto).",
+          "nota": "«Devi darle tempo» = du måste ge henne tid: darle = dare + le. «Non andava» = var fel (imperfekt).",
           "level": 5,
           "narrator": "m",
           "scene": "Den släckta trattorian, vinet, samtalet med Davide, rädslan för tiden. Han går inte. Inte än.",
@@ -5878,7 +5878,7 @@
           "part": 3,
           "title": "Tre settimane",
           "sv": "Tre veckor",
-          "nota": "«Dovevo, dovevi, potevi» — imperfetto av dovere och potere: jag borde, du borde, du kunde.",
+          "nota": "«Dovevo, dovevi, potevi» — imperfekt av dovere och potere: jag borde, du borde, du kunde.",
           "level": 5,
           "narrator": "f",
           "scene": "Hans sårade fråga och hennes sanning.",
@@ -6089,7 +6089,7 @@
           "part": 2,
           "title": "La sua faccia",
           "sv": "Hans ansikte",
-          "nota": "«Lo sapevo» = jag visste det (imperfetto). «Voler bene» = tycka om, hålla av.",
+          "nota": "«Lo sapevo» = jag visste det (imperfekt). «Voler bene» = tycka om, hålla av.",
           "level": 5,
           "narrator": "f",
           "scene": "Hon känner igen mönstret. Hans ansikte var sårat, inte argt.",
@@ -6247,7 +6247,7 @@
           "part": 1,
           "title": "Il soffitto",
           "sv": "Taket",
-          "nota": "«È cambiato, è sparito» — passato prossimo med essere. «Morbida come il cotone» = mjuk som bomull.",
+          "nota": "«È cambiato, è sparito» — perfekt med essere. «Morbida come il cotone» = mjuk som bomull.",
           "level": 5,
           "narrator": "m",
           "scene": "En stilla morgon med mjukt ljus. Hon sover. Något har förändrats för alltid.",
@@ -6400,7 +6400,7 @@
           "part": 1,
           "title": "Febbraio",
           "sv": "Februari",
-          "nota": "«Spariva, sorridevo» — imperfetto för hur de brukade vara. «Ci ridiamo sopra» = vi skrattar åt det.",
+          "nota": "«Spariva, sorridevo» — imperfekt för hur de brukade vara. «Ci ridiamo sopra» = vi skrattar åt det.",
           "level": 5,
           "narrator": "m",
           "scene": "Söndagspromenad, misstagen som gamla foton.",
