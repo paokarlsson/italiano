@@ -22,6 +22,42 @@
       (input)="query.set($any($event.target).value)"
     />
 
+    <div class="ord-tools">
+      <div class="ord-chips" role="group" aria-label="Visa">
+        <button
+          type="button"
+          class="ord-chip"
+          [class.on]="!onlyLooked()"
+          [attr.aria-pressed]="!onlyLooked()"
+          (click)="onlyLooked.set(false)"
+        >
+          Alla
+        </button>
+        <button
+          type="button"
+          class="ord-chip"
+          [class.on]="onlyLooked()"
+          [attr.aria-pressed]="onlyLooked()"
+          (click)="onlyLooked.set(true)"
+        >
+          Uppslagna ({{ lookedCount() }})
+        </button>
+      </div>
+      <div class="ord-chips" role="group" aria-label="Sortera">
+        @for (s of sorts; track s.id) {
+          <button
+            type="button"
+            class="ord-chip"
+            [class.on]="sort() === s.id"
+            [attr.aria-pressed]="sort() === s.id"
+            (click)="sort.set(s.id)"
+          >
+            {{ s.label }}
+          </button>
+        }
+      </div>
+    </div>
+
     <ul class="ord-list">
       @for (w of shown(); track w.base) {
         <li class="ord-row">
@@ -39,6 +75,9 @@
             @if (more.length) {
               <span lang="it">{{ more.join(' · ') }}</span>
             }
+            @if (sort() === 'seen') {
+              <span>läst {{ w.seen }} {{ w.seen === 1 ? 'gång' : 'gånger' }}</span>
+            }
             @if (w.looked) {
               <span class="ord-looked"
                 >uppslaget {{ w.looked }} {{ w.looked === 1 ? 'gång' : 'gånger' }}</span
@@ -47,7 +86,13 @@
           </div>
         </li>
       } @empty {
-        <li class="lib-empty">Inget ord matchar «{{ query() }}».</li>
+        <li class="lib-empty">
+          @if (query().trim()) {
+            Inget ord matchar «{{ query() }}».
+          } @else {
+            Du har inte slagit upp något ord än.
+          }
+        </li>
       }
     </ul>
   }

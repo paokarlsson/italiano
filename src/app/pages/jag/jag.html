@@ -33,8 +33,8 @@
     <div class="jag-row jag-figures">
       @if (wordsFirst()) {
         <span>
-          <b class="jag-big">{{ reading().words }}</b>
-          <span class="jag-label">ord lästa, i {{ reading().forms }} former</span>
+          <b class="jag-big">{{ vocabulary().length }}</b>
+          <span class="jag-label">olika ord lästa</span>
         </span>
         <span class="jag-count">
           <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}<br />
@@ -46,16 +46,10 @@
           <span class="jag-label">på egen hand, alla texter</span>
         </span>
         <span class="jag-count">
-          <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}<br />
-          <b>{{ reading().words }}</b> ord lästa, i {{ reading().forms }} former
+          <b>{{ reading().texts }}</b> {{ reading().texts === 1 ? 'text' : 'texter' }}
         </span>
       }
     </div>
-    <p class="jag-label jag-how">
-      Böjformer av samma ord räknas som ett ord: <i lang="it">bello</i> och
-      <i lang="it">bella</i> är ett ord i två former. Varje text räknas för sig, så ett ord som står
-      i tio texter räknas tio gånger.
-    </p>
     <a class="jag-words" routerLink="/ord">
       Dina ord: {{ vocabulary().length }} olika ord i allt du har läst →
     </a>
