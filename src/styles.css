@@ -1113,6 +1113,37 @@ textarea.export-box {
   color: var(--ink);
   margin-bottom: 12px;
 }
+.ord-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ord-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ord-chip {
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ord-chip.on {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--card);
+}
+.ord-chip:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
 .ord-list {
   list-style: none;
   margin: 0;
