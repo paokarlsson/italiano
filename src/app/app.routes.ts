@@ -29,6 +29,11 @@ export const routes: Routes = [
     title: 'Jag · Italiano',
     loadComponent: () => import('./pages/jag/jag').then((m) => m.Jag),
   },
+  {
+    path: 'ord',
+    title: 'Dina ord · Italiano',
+    loadComponent: () => import('./pages/ord/ord').then((m) => m.Ord),
+  },
   // Statistiken ligger nu under Jag — gamla länkar och bokmärken hamnar rätt.
   { path: 'stats', redirectTo: 'jag' },
   {

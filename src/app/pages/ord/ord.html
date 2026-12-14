@@ -1,0 +1,54 @@
+<app-topbar step="Jag" title="Dina ord" />
+
+<div class="stage">
+  <div class="lib-head">
+    @if (words().length) {
+      <p>
+        <b>{{ words().length }}</b> olika ord i <b>{{ forms() }}</b> former, ur texterna du har
+        läst. Här räknas varje ord en gång, hur många texter det än stod i.
+      </p>
+    } @else {
+      <p>När du har läst en text samlas dess ord här.</p>
+    }
+  </div>
+
+  @if (words().length) {
+    <input
+      class="ord-search"
+      type="search"
+      placeholder="Sök på italienska eller svenska"
+      aria-label="Sök bland dina ord"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+
+    <ul class="ord-list">
+      @for (w of shown(); track w.base) {
+        <li class="ord-row">
+          <div class="ord-top">
+            <b lang="it">{{ w.base }}</b>
+            <span class="ord-sv">
+              @if (w.svOf) {
+                <i lang="it">{{ w.svOf }}</i> =
+              }
+              {{ w.sv }}
+            </span>
+          </div>
+          @let more = others(w.base, w.forms);
+          <div class="ord-meta">
+            @if (more.length) {
+              <span lang="it">{{ more.join(' · ') }}</span>
+            }
+            @if (w.looked) {
+              <span class="ord-looked"
+                >uppslaget {{ w.looked }} {{ w.looked === 1 ? 'gång' : 'gånger' }}</span
+              >
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="lib-empty">Inget ord matchar «{{ query() }}».</li>
+      }
+    </ul>
+  }
+</div>

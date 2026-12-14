@@ -53,8 +53,12 @@
     </div>
     <p class="jag-label jag-how">
       Böjformer av samma ord räknas som ett ord: <i lang="it">bello</i> och
-      <i lang="it">bella</i> är ett ord i två former. Varje text räknas för sig.
+      <i lang="it">bella</i> är ett ord i två former. Varje text räknas för sig, så ett ord som står
+      i tio texter räknas tio gånger.
     </p>
+    <a class="jag-words" routerLink="/ord">
+      Dina ord: {{ vocabulary().length }} olika ord i allt du har läst →
+    </a>
   } @else {
     <p class="jag-label">När du har läst en text syns här hur mycket du läser på egen hand.</p>
   }
