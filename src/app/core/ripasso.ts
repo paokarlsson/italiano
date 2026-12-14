@@ -46,6 +46,13 @@ export interface RipassoInput {
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const isQuick = (q: Question): q is RipassoQuestion => q.type === 'mc' || q.type === 'tf';
 
+/**
+ * Sant om frågan har italienska att arbeta med: en lucka, eller ett ord eller en mening
+ * markerad eller citerad. En fråga om regeln själv («Vilket tempus för en avslutad händelse?»)
+ * hör till gymmet, inte till repetitionen.
+ */
+const concrete = (q: RipassoQuestion) => /___|<b>|\*\*|«|"/.test(q.q);
+
 /** Sant om frågan handlar om just den här formen — den står markerad i frågan eller är svaret. */
 function targets(q: Question, form: string): boolean {
   if (q.type !== 'mc') return false;
@@ -144,7 +151,10 @@ export function buildRipasso(input: RipassoInput, max = RIPASSO_MAX): RipassoIte
   const take = (candidates: Question[]): RipassoQuestion | null => {
     const q = shuffle(candidates).find(
       (c): c is RipassoQuestion =>
-        isQuick(c) && !used.has(c._k) && (perDeck.get(deckOf(c)) ?? 0) < MAX_PER_DECK,
+        isQuick(c) &&
+        concrete(c) &&
+        !used.has(c._k) &&
+        (perDeck.get(deckOf(c)) ?? 0) < MAX_PER_DECK,
     );
     if (!q) return null;
     used.add(q._k);
