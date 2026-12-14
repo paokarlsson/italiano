@@ -7,6 +7,7 @@ import {
   OpenWord,
   PillarId,
   ReadingProfile,
+  ReadState,
   ReadSummary,
   StoryData,
   StoryItem,
@@ -82,6 +83,21 @@ export class LeggiService {
       looked += r.looked;
     }
     return words ? Math.round((1 - looked / words) * 100) : null;
+  });
+
+  /**
+   * Lästa texter och ord, omläsningar inte inräknade. `words` räknar per grundform och text,
+   * `forms` varje böjform för sig.
+   */
+  readonly reading = computed(() => {
+    let words = 0;
+    let forms = 0;
+    const read = Object.entries(this._progress().texts);
+    for (const [id, r] of read) {
+      forms += r.words;
+      words += this.baseOf(id, r);
+    }
+    return { texts: read.length, words, forms };
   });
 
   /** Flyttas fram av `tick()`: säger åt repetitionen att räkna om från klockan nu. */
@@ -457,8 +473,10 @@ export class LeggiService {
     tokens?: Token[][],
     understood = true,
   ): ReadSummary {
-    const keys = tokens ? keysOf(tokens) : this.keys(id);
-    const distinct = [...new Set(keys)];
+    const read = tokens ?? this.tokens(id);
+    const distinct = [...new Set(keysOf(read))];
+    // Ord räknas per grundform: «bello» och «bella» är två former men ett ord.
+    const bases = baseCount(read);
     const before = this._progress();
     const text = this.text(id);
 
@@ -526,6 +544,7 @@ export class LeggiService {
         at: now,
         words: distinct.length,
         looked: lookedCount,
+        base: bases,
         times: (before.texts[id]?.times ?? 0) + 1,
         ...this.edition(id),
       },
@@ -548,7 +567,8 @@ export class LeggiService {
     });
 
     return {
-      words: distinct.length,
+      words: bases,
+      forms: distinct.length,
       looked: lookedCount,
       own,
       lookedKeys,
@@ -766,6 +786,16 @@ export class LeggiService {
     return Math.max(MIN_LEVEL, ...read.map((t) => t.level!));
   }
 
+  /**
+   * Olika ord per grundform i en läsning. En läsning från före grundformerna räknas om ur
+   * texten, och med sina former om texten inte finns till hands.
+   */
+  baseOf(id: string, r: ReadState): number {
+    if (r.base !== undefined || !r.words) return r.base ?? 0;
+    const tokens = this.tokens(id);
+    return tokens.length ? baseCount(tokens) : r.words;
+  }
+
   /** Alla uppslagbara bitar i texten, i ordning och med upprepningar. */
   private keys(id: string): string[] {
     return keysOf(this.tokens(id));
@@ -779,6 +809,13 @@ export class LeggiService {
   private saveUserTexts(): void {
     void this.storage.set(TEXTS_KEY, JSON.stringify(this._userTexts()));
   }
+}
+
+/** Antal olika ord i texten räknat per grundform — böjformer av samma ord räknas en gång. */
+export function baseCount(tokens: Token[][]): number {
+  const bases = new Set<string>();
+  for (const t of tokens.flat()) if (t.key) bases.add(t.entry?.base ?? t.key);
+  return bases.size;
 }
 
 /** Alla uppslagbara bitar, i ordning och med upprepningar. */

@@ -3267,6 +3267,10 @@ app-ciao {
   font-weight: 500;
   color: var(--ink-soft);
 }
+.jag-how {
+  margin: 2px 0 0;
+  line-height: 1.4;
+}
 .jag-figures {
   align-items: flex-end;
   margin-top: 4px;

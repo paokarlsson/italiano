@@ -26,11 +26,12 @@ const PILLARS: readonly PillarId[] = ['D1', 'D2', 'D3', 'D4'];
 const LEXICON_ITEM = {
   type: 'object',
   additionalProperties: false,
-  required: ['form', 'p', 'sv', 'note', 'deck'],
+  required: ['form', 'p', 'sv', 'base', 'note', 'deck'],
   properties: {
     form: { type: 'string' },
     p: { type: 'string', enum: PILLARS },
     sv: { type: 'string' },
+    base: { type: 'string' },
     note: { type: 'string' },
     deck: { type: 'string' },
   },
@@ -117,6 +118,8 @@ export interface RawEntry {
   form: string;
   p: string;
   sv: string;
+  /** Grundformen, eller tom — saknas i svar från före grundformerna. */
+  base?: string;
   note: string;
   deck: string;
 }
@@ -197,6 +200,7 @@ En post per form som står i texten, exakt som den står men i gemener. Varje or
 - Det som läses som en enhet blir EN post, med mellanslag i formen: sammansatta verbformer («ho mangiato», «sono andata», «sto leggendo»), reflexiva verb («mi alzo»), piacere med sitt pronomen («mi piace»), fasta fraser («ci sono», «di solito», «che cosa»). Högst tre ord, och de måste stå intill varandra i texten utan skiljetecken emellan. Står något emellan («ho sempre mangiato») får orden var sin post.
 - Ett ord med apostrof delas efter apostrofen: «l'amico» ger posterna «l'» och «amico». Undantag är enheter som «c'è» och «dov'è», som får en egen post.
 - sv: betydelsen i just den här texten, kort. Verb anges med person: «de pratar», «jag åt».
+- base: ordets grundform, så att böjformer av samma ord räknas som ett ord. Verb i infinitiv utan -si («parlano», «ho mangiato», «mi alzo» → «parlare», «mangiare», «alzare»), substantiv i singular («amici» → «amico»), adjektiv och pronomen i maskulin singular («bella» → «bello», «nostre» → «nostro»), bestämd artikel som «il» och obestämd som «un», sammandragna prepositioner som prepositionen («alla», «dei» → «a», «di»). Fasta fraser som inte är en verbform står för sig själva («di solito»). Tom sträng när formen redan är grundformen.
 - note: en rad om hur man ser igenom formen, eller tom sträng om det inte finns något att säga.
   - D2: härledningen. «station → stazione · -tion → -zione»
   - D3: delningen med mittpunkt och vad ändelsen säger. «parl·ano — -ano = de (parlare)», «avere + mangi·ato (mangiare)», «essere + andat·a — rörelseverb tar essere»
@@ -354,6 +358,7 @@ export function exampleFrom(
         form: token.key,
         p: token.entry.p,
         sv: token.entry.sv,
+        base: token.entry.base ?? '',
         note: token.entry.note ?? '',
         deck: token.entry.deck ?? '',
       });
@@ -405,6 +410,8 @@ export function cleanEntries(
     const sv = (e.sv ?? '').trim();
     if (!form || !sv || !PILLARS.includes(e.p as PillarId) || Object.hasOwn(out, form)) continue;
     const entry: LexEntry = { p: e.p as PillarId, sv };
+    const base = normalizeForm(e.base ?? '');
+    if (base && base !== form) entry.base = base;
     if (e.note?.trim()) entry.note = e.note.trim();
     if (deckIds.has(e.deck)) entry.deck = e.deck;
     out[form] = entry;

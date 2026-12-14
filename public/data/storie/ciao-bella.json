@@ -21,6 +21,7 @@
     "accetta": {
       "p": "D3",
       "sv": "accepterar, tar emot",
+      "base": "accettare",
       "note": "accett·a — -a = han/hon (accettare)",
       "deck": "D3.7"
     },
@@ -43,12 +44,14 @@
     "alta": {
       "p": "D4",
       "sv": "lång",
+      "base": "alto",
       "note": "alt·a — feminin av alto · alto = lång (om en person) och hög",
       "deck": "D4.10"
     },
     "altra": {
       "p": "D4",
       "sv": "annan",
+      "base": "altro",
       "note": "un'altra frase = en annan replik · altr·a — feminin av altro",
       "deck": "D4.12"
     },
@@ -60,6 +63,7 @@
     "aperta": {
       "p": "D3",
       "sv": "öppen, uppknäppt",
+      "base": "aperto",
       "note": "apert·a — feminin, som la camicia",
       "deck": "D3.3"
     },
@@ -84,6 +88,7 @@
     "bianca": {
       "p": "D4",
       "sv": "vit",
+      "base": "bianco",
       "note": "bianc·a — feminin av bianco, som la camicia",
       "deck": "D4.11"
     },
@@ -102,6 +107,7 @@
     "bionda": {
       "p": "D4",
       "sv": "blond",
+      "base": "biondo",
       "note": "biond·a — feminin av biondo",
       "deck": "D4.11"
     },
@@ -125,18 +131,21 @@
     "catene d'oro": {
       "p": "D3",
       "sv": "guldkedjor",
+      "base": "catena d'oro",
       "note": "caten·e — plural av catena: -a blir -e",
       "deck": "D3.2"
     },
     "chiama": {
       "p": "D3",
       "sv": "ropar på, ringer",
+      "base": "chiamare",
       "note": "chiam·a — -a = han/hon (chiamare)",
       "deck": "D3.7"
     },
     "chiude": {
       "p": "D3",
       "sv": "stänger, låser",
+      "base": "chiudere",
       "note": "chiud·e — -e = han/hon (chiudere)",
       "deck": "D3.8"
     },
@@ -159,12 +168,14 @@
     "corre": {
       "p": "D3",
       "sv": "springer",
+      "base": "correre",
       "note": "corr·e — -e = han/hon (correre)",
       "deck": "D3.8"
     },
     "corri": {
       "p": "D3",
       "sv": "springer (du)",
+      "base": "correre",
       "note": "corr·i — -i = du (correre)",
       "deck": "D3.5"
     },
@@ -189,6 +200,7 @@
     "diventa": {
       "p": "D3",
       "sv": "blir",
+      "base": "diventare",
       "note": "divent·a — -a = han/hon (diventare)",
       "deck": "D3.7"
     },
@@ -231,18 +243,21 @@
     "guarda": {
       "p": "D3",
       "sv": "tittar",
+      "base": "guardare",
       "note": "guard·a — -a = han/hon (guardare)",
       "deck": "D3.7"
     },
     "hai": {
       "p": "D1",
       "sv": "har (du)",
+      "base": "avere",
       "note": "avere · tu hai — h:et hörs inte",
       "deck": "D1.2"
     },
     "ho sonno": {
       "p": "D4",
       "sv": "jag är sömnig",
+      "base": "avere sonno",
       "note": "avere sonno = vara sömnig — man har sömn, som ho fame",
       "deck": "D4.8"
     },
@@ -270,6 +285,7 @@
     "lava": {
       "p": "D3",
       "sv": "tvättar, diskar",
+      "base": "lavare",
       "note": "lav·a — -a = han/hon (lavare)",
       "deck": "D3.7"
     },
@@ -293,6 +309,7 @@
     "nella": {
       "p": "D1",
       "sv": "i",
+      "base": "in",
       "note": "in + la · nella mia testa = i mitt huvud",
       "deck": "D1.6"
     },
@@ -322,6 +339,7 @@
     "ordina": {
       "p": "D3",
       "sv": "beställer",
+      "base": "ordinare",
       "note": "ordin·a — -a = han/hon (ordinare)",
       "deck": "D3.7"
     },
@@ -333,12 +351,14 @@
     "paga": {
       "p": "D3",
       "sv": "betalar",
+      "base": "pagare",
       "note": "pag·a — -a = han/hon (pagare)",
       "deck": "D3.7"
     },
     "parla": {
       "p": "D3",
       "sv": "pratar",
+      "base": "parlare",
       "note": "parl·a — -a = han/hon (parlare)",
       "deck": "D3.7"
     },
@@ -350,6 +370,7 @@
     "pensa": {
       "p": "D3",
       "sv": "tänker",
+      "base": "pensare",
       "note": "pens·a — -a = han/hon (pensare)",
       "deck": "D3.7"
     },
@@ -391,6 +412,7 @@
     "prepara": {
       "p": "D3",
       "sv": "gör i ordning, lagar",
+      "base": "preparare",
       "note": "prepar·a — -a = han/hon (preparare)",
       "deck": "D3.7"
     },
@@ -414,6 +436,7 @@
     "ride": {
       "p": "D3",
       "sv": "skrattar",
+      "base": "ridere",
       "note": "rid·e — -e = han/hon (ridere)",
       "deck": "D3.8"
     },
@@ -436,12 +459,14 @@
     "scuote": {
       "p": "D3",
       "sv": "skakar",
+      "base": "scuotere",
       "note": "scuot·e — -e = han/hon (scuotere)",
       "deck": "D3.8"
     },
     "sei": {
       "p": "D1",
       "sv": "är (du)",
+      "base": "essere",
       "note": "essere · tu sei",
       "deck": "D1.2"
     },
@@ -454,6 +479,7 @@
     "sola": {
       "p": "D4",
       "sv": "ensam",
+      "base": "solo",
       "note": "sol·a — feminin av solo",
       "deck": "D4.10"
     },
@@ -483,6 +509,7 @@
     "sorride": {
       "p": "D3",
       "sv": "ler",
+      "base": "sorridere",
       "note": "sorrid·e — -e = han/hon (sorridere)",
       "deck": "D3.8"
     },
@@ -507,6 +534,7 @@
     "stanca": {
       "p": "D3",
       "sv": "trött",
+      "base": "stanco",
       "note": "stanc·a — feminin av stanco",
       "deck": "D3.3"
     },
@@ -531,6 +559,7 @@
     "suona": {
       "p": "D3",
       "sv": "ringer, låter",
+      "base": "suonare",
       "note": "suon·a — -a = han/hon (suonare)",
       "deck": "D3.7"
     },
@@ -570,6 +599,7 @@
     "un'": {
       "p": "D1",
       "sv": "en, ett (före vokal)",
+      "base": "un",
       "note": "un' framför feminint ord på vokal: un'ingegnera, un'altra",
       "deck": "D1.4"
     },

@@ -19,6 +19,7 @@
     "alla": {
       "p": "D1",
       "sv": "på, till",
+      "base": "a",
       "note": "a + la · alla stazione = på stationen",
       "deck": "D1.6"
     },
@@ -31,18 +32,21 @@
     "anni": {
       "p": "D3",
       "sv": "år",
+      "base": "anno",
       "note": "ann·i — plural av anno · avere … anni = vara … år",
       "deck": "D3.2"
     },
     "arriva": {
       "p": "D3",
       "sv": "kommer",
+      "base": "arrivare",
       "note": "arriv·a — -a = han/hon (arrivare)",
       "deck": "D3.7"
     },
     "aspetta": {
       "p": "D3",
       "sv": "väntar",
+      "base": "aspettare",
       "note": "aspett·a — -a = han/hon (aspettare)",
       "deck": "D3.7"
     },
@@ -55,6 +59,7 @@
     "bellissima": {
       "p": "D3",
       "sv": "jättevacker",
+      "base": "bello",
       "note": "bell·issima — -issimo/-issima = mycket",
       "deck": "D3.3"
     },
@@ -78,6 +83,7 @@
     "comincia": {
       "p": "D3",
       "sv": "börjar",
+      "base": "cominciare",
       "note": "cominci·a — -a = han/hon/den (cominciare)",
       "deck": "D3.7"
     },
@@ -89,6 +95,7 @@
     "contenta": {
       "p": "D3",
       "sv": "glad, nöjd",
+      "base": "contento",
       "note": "content·a — feminin av contento",
       "deck": "D3.3"
     },
@@ -119,6 +126,7 @@
     "ed": {
       "p": "D1",
       "sv": "och",
+      "base": "e",
       "note": "e blir ed före vokal: ed è",
       "deck": "D1.1"
     },
@@ -130,18 +138,21 @@
     "guarda": {
       "p": "D3",
       "sv": "tittar",
+      "base": "guardare",
       "note": "guard·a — -a = han/hon (guardare)",
       "deck": "D3.7"
     },
     "hai": {
       "p": "D1",
       "sv": "har du",
+      "base": "avere",
       "note": "avere · tu hai — h:et hörs inte",
       "deck": "D1.2"
     },
     "lavori": {
       "p": "D3",
       "sv": "du jobbar",
+      "base": "lavorare",
       "note": "lavor·i — -i = du (lavorare)",
       "deck": "D3.5"
     },
@@ -185,6 +196,7 @@
     "ordina": {
       "p": "D3",
       "sv": "beställer",
+      "base": "ordinare",
       "note": "ordin·a — -a = han/hon (ordinare)",
       "deck": "D3.7"
     },
@@ -200,6 +212,7 @@
     "parla": {
       "p": "D3",
       "sv": "pratar",
+      "base": "parlare",
       "note": "parl·a — -a = han/hon (parlare)",
       "deck": "D3.7"
     },
@@ -218,6 +231,7 @@
     "piena": {
       "p": "D3",
       "sv": "full",
+      "base": "pieno",
       "note": "pien·a — feminin av pieno",
       "deck": "D3.3"
     },
@@ -252,6 +266,7 @@
     "ride": {
       "p": "D3",
       "sv": "skrattar",
+      "base": "ridere",
       "note": "rid·e — -e = han/hon (ridere)",
       "deck": "D3.8"
     },
@@ -289,18 +304,21 @@
     "stanca": {
       "p": "D3",
       "sv": "trött",
+      "base": "stanco",
       "note": "stanc·a — feminin av stanco",
       "deck": "D3.3"
     },
     "strana": {
       "p": "D3",
       "sv": "konstig",
+      "base": "strano",
       "note": "stran·a — feminin av strano",
       "deck": "D3.3"
     },
     "suona": {
       "p": "D3",
       "sv": "spelar",
+      "base": "suonare",
       "note": "suon·a — -a = han/hon (suonare) · suonare = spela ett instrument",
       "deck": "D3.7"
     },
@@ -318,6 +336,7 @@
     "tua": {
       "p": "D1",
       "sv": "din",
+      "base": "tuo",
       "note": "tua med feminint: la tua valigia",
       "deck": "D1.3"
     },
@@ -335,18 +354,21 @@
     "valigie": {
       "p": "D3",
       "sv": "resväskor",
+      "base": "valigia",
       "note": "valigi·e — plural av valigia: -a blir -e",
       "deck": "D3.2"
     },
     "vecchia": {
       "p": "D4",
       "sv": "gammal",
+      "base": "vecchio",
       "note": "vecchi·a — feminin av vecchio",
       "deck": "D4.10"
     },
     "vede": {
       "p": "D3",
       "sv": "ser",
+      "base": "vedere",
       "note": "ved·e — -e = han/hon (vedere)",
       "deck": "D3.8"
     },
@@ -369,6 +391,7 @@
     "vicine": {
       "p": "D3",
       "sv": "nära, bredvid varandra",
+      "base": "vicino",
       "note": "vicin·e — feminin plural av vicino",
       "deck": "D3.2"
     }

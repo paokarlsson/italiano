@@ -50,6 +50,33 @@ describe('LeggiService', () => {
     expect(leggi.readCount()).toBe(1);
   });
 
+  it('räknar böjformer av samma ord som ett ord, och säger hur många former det var', () => {
+    leggi.hydrate({
+      ...data,
+      lexicon: {
+        ...data.lexicon,
+        case: { p: 'D3', sv: 'hus', base: 'casa' },
+        grandi: { p: 'D3', sv: 'stora', base: 'grande' },
+      },
+      texts: [...data.texts, text('tre', 'Casa, case, grande, grandi.')],
+    });
+    const summary = leggi.complete('tre', new Set(['case']));
+    expect(summary).toMatchObject({ words: 2, forms: 4, looked: 1, own: 75 });
+    expect(leggi.progress().texts['tre']).toMatchObject({ words: 4, base: 2 });
+    expect(leggi.reading()).toEqual({ texts: 1, words: 2, forms: 4 });
+  });
+
+  it('räknar om en läsning från före grundformerna ur texten', () => {
+    leggi.complete('due', new Set());
+    const { base: _, ...old } = leggi.progress().texts['due'];
+    leggi.hydrate({
+      ...data,
+      lexicon: { ...data.lexicon, la: { p: 'D1', sv: 'artikel', base: 'il' } },
+    });
+    expect(leggi.baseOf('due', old)).toBe(4);
+    expect(leggi.baseOf('saknas', { ...old, words: 7 })).toBe(7);
+  });
+
   it('håller ett uppslaget ord öppet tills det läses utan hjälp', () => {
     leggi.complete('uno', new Set(['grande']));
     expect(leggi.openWords()).toEqual(['grande']);

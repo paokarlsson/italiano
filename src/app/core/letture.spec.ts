@@ -23,6 +23,13 @@ describe('letture.json', () => {
     expect(unknown).toEqual([]);
   });
 
+  it('ger en grundform bara när den skiljer sig från formen', () => {
+    const odd = Object.entries(data.lexicon)
+      .filter(([key, e]) => e.base !== undefined && (!e.base.trim() || e.base === key))
+      .map(([key]) => key);
+    expect(odd).toEqual([]);
+  });
+
   it('har inga poster i ordlistan som ingen text använder', () => {
     const used = new Set(tokens.map(({ tok }) => tok.key));
     expect(Object.keys(data.lexicon).filter((key) => !used.has(key))).toEqual([]);

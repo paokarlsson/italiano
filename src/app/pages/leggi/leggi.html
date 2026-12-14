@@ -41,13 +41,15 @@
               {{ s.looked === 1 ? 'nytt ord' : 'nya ord' }} på väg att sitta
             </div>
             <div class="lt-own-meta">
-              {{ s.words }} olika ord · {{ s.own }} % läste du på egen hand
+              {{ s.words }} olika ord{{ s.forms > s.words ? ' i ' + s.forms + ' former' : '' }} ·
+              {{ s.own }} % läste du på egen hand
             </div>
           } @else {
             <div class="lt-own">{{ s.own }}<span> %</span></div>
             <div class="lt-own-label">läste du på egen hand</div>
             <div class="lt-own-meta">
-              {{ s.words }} olika ord · {{ s.looked }}
+              {{ s.words }} olika ord{{ s.forms > s.words ? ' i ' + s.forms + ' former' : '' }} ·
+              {{ s.looked }}
               {{ s.looked === 1 ? 'uppslaget' : 'uppslagna' }}
             </div>
           }

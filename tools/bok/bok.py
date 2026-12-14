@@ -18,6 +18,7 @@ Se README.md i samma mapp.
     b.write(title='…', sv='…', cover='…')
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,9 +37,15 @@ def S(it, sv, *speakers):
 
 # ---------------------------------------------------------------- ordlistan
 
-def e(p, sv, deck=None, note=None):
-    """En post: pelare (D1–D4), betydelse, mazzo (t.ex. 'D3.7') och not."""
+def e(p, sv, deck=None, note=None, base=None):
+    """En post: pelare (D1–D4), betydelse, mazzo (t.ex. 'D3.7'), not och grundform.
+
+    Grundformen ('bello' för 'bella', 'mangiare' för 'ho mangiato') gör att böjformer av
+    samma ord räknas som ett ord. Den skrivs inte ut när den är formen själv.
+    """
     d = {'p': p, 'sv': sv}
+    if base:
+        d['base'] = base
     if note:
         d['note'] = note
     if deck:
@@ -54,23 +61,25 @@ LORO_A, LORO_O = ('ano', 'de'), ('ono', 'de')
 def are(form, sv, inf, who):
     """Ett -are-verb i presens: are('parlo', 'pratar', 'parlare', IO)."""
     stem, end = form[:-len(who[0])], who[0]
-    return e('D3', sv, 'D3.7', f'{stem}·{end} — -{end} = {who[1]} ({inf})')
+    return e('D3', sv, 'D3.7', f'{stem}·{end} — -{end} = {who[1]} ({inf})', inf)
 
 
 def ere(form, sv, inf, who):
     """Ett -ere- eller -ire-verb i presens: ere('prendo', 'tar', 'prendere', IO)."""
     stem, end = form[:-len(who[0])], who[0]
-    return e('D3', sv, 'D3.8', f'{stem}·{end} — -{end} = {who[1]} ({inf})')
+    return e('D3', sv, 'D3.8', f'{stem}·{end} — -{end} = {who[1]} ({inf})', inf)
 
 
 def irr(sv, inf, note=None):
     """Ett oregelbundet verb: irr('kommer', 'venire', 'vengo, vieni, viene')."""
-    return e('D3', sv, 'D3.10', f'{inf} — {note}' if note else inf)
+    return e('D3', sv, 'D3.10', f'{inf} — {note}' if note else inf, inf)
 
 
-def pp(sv, note, deck='D3.11'):
-    """Passato prossimo som en enhet: 'ho visto': pp('har sett', 'avere + visto (vedere)')."""
-    return e('D3', sv, deck, note)
+def pp(sv, note, deck='D3.11', base=None):
+    """Passato prossimo som en enhet: 'ho visto': pp('har sett', 'avere + visto (vedere)').
+    Grundformen tas ur parentesen i noten om den inte ges."""
+    m = re.search(r'\((\w+)\)\s*$', note)
+    return e('D3', sv, deck, note, base or (m.group(1) if m else None))
 
 
 # ---------------------------------------------------------------- boken
@@ -117,7 +126,9 @@ class Book:
     def write(self, title, sv, cover='', **extra):
         """Skriver public/data/storie/<id>.json. Kör sedan prettier och npm test."""
         book = {'id': self.id, 'title': title, 'sv': sv, **extra, 'cover': cover,
-                'names': self.names, 'lexicon': self.lexicon, 'chapters': self.chapters}
+                'names': self.names,
+                'lexicon': {k: {f: x for f, x in v.items() if not (f == 'base' and x == k)}
+                            for k, v in self.lexicon.items()}, 'chapters': self.chapters}
         out = STORIE / f'{self.id}.json'
         out.write_text(json.dumps(book, ensure_ascii=False, indent=2) + '\n')
         return out

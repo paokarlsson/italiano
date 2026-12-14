@@ -56,8 +56,12 @@ export interface BookSummary {
   total: number;
   /** Sant när allt är läst. */
   done: boolean;
-  /** Ord på de lästa sidorna, uppslag, och hur stor del som lästes på egen hand. */
+  /**
+   * Ord på de lästa sidorna — per grundform och sida — och samma sak räknat i former, uppslag,
+   * och hur stor del av formerna som lästes på egen hand.
+   */
   words: number;
+  forms: number;
   looked: number;
   own: number;
   /** När den första och den sista sidan lästes — den senaste läsningen av varje. */
@@ -69,11 +73,13 @@ export interface BookSummary {
 export function bookSummary(
   items: readonly StoryItem[],
   texts: Readonly<Record<string, ReadState>>,
+  baseOf: (id: string, r: ReadState) => number = (_, r) => r.base ?? r.words,
 ): BookSummary {
   const read = items.filter((i) => texts[i.id]);
-  const pages = read.filter((i) => i.kind === 'page').map((i) => texts[i.id]);
-  const words = pages.reduce((n, r) => n + r.words, 0);
-  const looked = pages.reduce((n, r) => n + r.looked, 0);
+  const pages = read.filter((i) => i.kind === 'page');
+  const forms = pages.reduce((n, i) => n + texts[i.id].words, 0);
+  const words = pages.reduce((n, i) => n + baseOf(i.id, texts[i.id]), 0);
+  const looked = pages.reduce((n, i) => n + texts[i.id].looked, 0);
   const times = read.map((i) => texts[i.id].at);
   return {
     pages: items.filter((i) => i.kind === 'page').length,
@@ -82,8 +88,9 @@ export function bookSummary(
     total: items.length,
     done: items.length > 0 && read.length === items.length,
     words,
+    forms,
     looked,
-    own: words ? Math.round((100 * (words - looked)) / words) : 100,
+    own: forms ? Math.round((100 * (forms - looked)) / forms) : 100,
     first: times.length ? Math.min(...times) : null,
     last: times.length ? Math.max(...times) : null,
   };

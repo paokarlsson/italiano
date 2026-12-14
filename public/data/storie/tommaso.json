@@ -8,126 +8,147 @@
     "sul": {
       "p": "D1",
       "sv": "på, vid",
+      "base": "su",
       "note": "su + il · sul mare = vid havet",
       "deck": "D1.6"
     },
     "sull'": {
       "p": "D1",
       "sv": "på",
+      "base": "su",
       "note": "su + l' · sull'acqua = på vattnet",
       "deck": "D1.6"
     },
     "sulle": {
       "p": "D1",
       "sv": "på",
+      "base": "su",
       "note": "su + le · sulle sedie = på stolarna",
       "deck": "D1.6"
     },
     "sui": {
       "p": "D1",
       "sv": "på",
+      "base": "su",
       "note": "su + i · sui gradini = på trappstegen",
       "deck": "D1.6"
     },
     "nel": {
       "p": "D1",
       "sv": "i",
+      "base": "in",
       "note": "in + il · nel paese = i staden",
       "deck": "D1.6"
     },
     "nella": {
       "p": "D1",
       "sv": "i",
+      "base": "in",
       "note": "in + la · nella piazza = på torget",
       "deck": "D1.6"
     },
     "nelle": {
       "p": "D1",
       "sv": "i, på",
+      "base": "in",
       "note": "in + le · nelle strade = på gatorna",
       "deck": "D1.6"
     },
     "nei": {
       "p": "D1",
       "sv": "i",
+      "base": "in",
       "note": "in + i · nei miei ricordi = i mina minnen",
       "deck": "D1.6"
     },
     "dalla": {
       "p": "D1",
       "sv": "från, genom",
+      "base": "da",
       "note": "da + la · fuori dalla finestra = ut genom fönstret",
       "deck": "D1.6"
     },
     "dal": {
       "p": "D1",
       "sv": "från",
+      "base": "da",
       "note": "da + il · dal tavolo = från bordet",
       "deck": "D1.6"
     },
     "all'": {
       "p": "D1",
       "sv": "till, på",
+      "base": "a",
       "note": "a + l' · all'università = på universitetet",
       "deck": "D1.6"
     },
     "alla": {
       "p": "D1",
       "sv": "på, vid, till",
+      "base": "a",
       "note": "a + la · alla stazione = på stationen",
       "deck": "D1.6"
     },
     "ai": {
       "p": "D1",
       "sv": "i, på",
+      "base": "a",
       "note": "a + i · appese ai fili = hängande i vajrarna",
       "deck": "D1.6"
     },
     "delle": {
       "p": "D1",
       "sv": "-s, av, med",
+      "base": "di",
       "note": "di + le · l'autobus delle nove = nio-bussen",
       "deck": "D1.6"
     },
     "del": {
       "p": "D1",
       "sv": "-s, i, av",
+      "base": "di",
       "note": "di + il · del mondo = i världen",
       "deck": "D1.6"
     },
     "dell'": {
       "p": "D1",
       "sv": "om, från",
+      "base": "di",
       "note": "di + l' · una canzone dell'estate = en sång om sommaren",
       "deck": "D1.6"
     },
     "dei": {
       "p": "D1",
       "sv": "-s, av",
+      "base": "di",
       "note": "di + i · la fattoria dei suoi = hans föräldrars gård",
       "deck": "D1.6"
     },
     "ad": {
       "p": "D1",
       "sv": "i, till",
+      "base": "a",
       "note": "a blir ad före vokal: ad agosto",
       "deck": "D1.5"
     },
     "ed": {
       "p": "D1",
       "sv": "och",
+      "base": "e",
       "note": "e blir ed före vokal: ed è",
       "deck": "D1.1"
     },
     "un'": {
       "p": "D1",
       "sv": "en",
+      "base": "un",
       "note": "una blir un' före vokal: un'ora",
       "deck": "D1.4"
     },
     "d'": {
       "p": "D1",
       "sv": "av, -",
+      "base": "di",
       "note": "di blir d' före vokal: camera d'hotel = hotellrum",
       "deck": "D1.5"
     },
@@ -140,12 +161,14 @@
     "gli": {
       "p": "D1",
       "sv": "bestämd artikel, maskulin plural",
+      "base": "il",
       "note": "gli före vokal och s+konsonant: gli anni, gli occhi",
       "deck": "D1.4"
     },
     "quest'": {
       "p": "D1",
       "sv": "den här, det här",
+      "base": "questo",
       "note": "questa/questo blir quest' före vokal: quest'estate",
       "deck": "D1.3"
     },
@@ -174,6 +197,7 @@
     "si vede": {
       "p": "D1",
       "sv": "syns, man ser",
+      "base": "vedere",
       "note": "si + verb = man: da qui si vede il ponte",
       "deck": "D1.10"
     },
@@ -186,24 +210,28 @@
     "lo chiamo": {
       "p": "D1",
       "sv": "ringer honom",
+      "base": "chiamare",
       "note": "lo = honom, står före verbet",
       "deck": "D1.10"
     },
     "lo capisce": {
       "p": "D1",
       "sv": "förstår det",
+      "base": "capire",
       "note": "lo = det, står före verbet",
       "deck": "D1.10"
     },
     "lo vedo": {
       "p": "D1",
       "sv": "ser honom",
+      "base": "vedere",
       "note": "lo = honom · non lo vedo = jag har inte sett honom",
       "deck": "D1.10"
     },
     "lo prendo": {
       "p": "D1",
       "sv": "tar det",
+      "base": "prendere",
       "note": "lo = det (tåget)",
       "deck": "D1.10"
     },
@@ -216,30 +244,35 @@
     "le ho scritto": {
       "p": "D3",
       "sv": "jag har skrivit till henne",
+      "base": "scrivere",
       "note": "le = till henne · scritto = particip av scrivere",
       "deck": "D3.11"
     },
     "le dico": {
       "p": "D1",
       "sv": "säger till henne",
+      "base": "dire",
       "note": "le = till henne",
       "deck": "D1.10"
     },
     "le prendo": {
       "p": "D1",
       "sv": "jag tar hennes",
+      "base": "prendere",
       "note": "le prendo la mano = jag tar hennes hand",
       "deck": "D1.10"
     },
     "gli do": {
       "p": "D1",
       "sv": "ger honom",
+      "base": "dare",
       "note": "gli = till honom · do = jag ger (dare)",
       "deck": "D1.10"
     },
     "gli dico": {
       "p": "D1",
       "sv": "säger till honom",
+      "base": "dire",
       "note": "gli = till honom · dico = jag säger (dire)",
       "deck": "D1.10"
     },
@@ -252,18 +285,21 @@
     "sua": {
       "p": "D1",
       "sv": "hans, hennes",
+      "base": "suo",
       "note": "rättar sig efter saken: la sua maglietta = hennes T-shirt",
       "deck": "D1.3"
     },
     "suoi": {
       "p": "D1",
       "sv": "hans, hennes",
+      "base": "suo",
       "note": "i suoi libri = hennes böcker · i suoi = hans familj",
       "deck": "D1.3"
     },
     "sue": {
       "p": "D1",
       "sv": "dess, hans, hennes",
+      "base": "suo",
       "note": "le sue finestre = dess fönster",
       "deck": "D1.3"
     },
@@ -276,17 +312,20 @@
     "nostra": {
       "p": "D1",
       "sv": "vår",
+      "base": "nostro",
       "deck": "D1.3"
     },
     "nostri": {
       "p": "D1",
       "sv": "våra",
+      "base": "nostro",
       "note": "maskulin plural: i nostri amici",
       "deck": "D1.3"
     },
     "nostre": {
       "p": "D1",
       "sv": "våra",
+      "base": "nostro",
       "note": "feminin plural: le nostre fotografie",
       "deck": "D1.3"
     },
@@ -298,18 +337,21 @@
     "quella": {
       "p": "D1",
       "sv": "den där",
+      "base": "quello",
       "note": "come quella sera = som den kvällen",
       "deck": "D1.3"
     },
     "stessa": {
       "p": "D3",
       "sv": "samma",
+      "base": "stesso",
       "note": "stess·a — feminin av stesso",
       "deck": "D3.3"
     },
     "altra": {
       "p": "D3",
       "sv": "andra",
+      "base": "altro",
       "note": "l'altra finestra = det andra fönstret",
       "deck": "D3.3"
     },
@@ -363,6 +405,7 @@
     "tutti": {
       "p": "D1",
       "sv": "alla",
+      "base": "tutto",
       "deck": "D1.9"
     },
     "tutti e due": {
@@ -373,12 +416,14 @@
     "tutte": {
       "p": "D3",
       "sv": "alla",
+      "base": "tutto",
       "note": "tutt·e — feminin plural: le sedie sono tutte fuori",
       "deck": "D3.3"
     },
     "tutta": {
       "p": "D3",
       "sv": "hela",
+      "base": "tutto",
       "note": "tutta la notte = hela natten",
       "deck": "D3.3"
     },
@@ -396,6 +441,7 @@
     "sola": {
       "p": "D3",
       "sv": "enda; ensam",
+      "base": "solo",
       "note": "sol·a — feminin: una frase sola = en enda mening",
       "deck": "D3.3"
     },
@@ -479,17 +525,20 @@
     "tanta": {
       "p": "D4",
       "sv": "mycket, massor av",
+      "base": "tanto",
       "deck": "D4.16"
     },
     "tanti": {
       "p": "D4",
       "sv": "många",
+      "base": "tanto",
       "note": "tanti tavoli = många bord",
       "deck": "D4.16"
     },
     "tante": {
       "p": "D4",
       "sv": "många",
+      "base": "tanto",
       "note": "feminin plural: tante luci",
       "deck": "D4.16"
     },
@@ -621,6 +670,7 @@
     "scusi": {
       "p": "D1",
       "sv": "ursäkta",
+      "base": "scusare",
       "note": "artigt, till någon man niar · scusa till en vän",
       "deck": "D1.14"
     },
@@ -687,24 +737,28 @@
     "va": {
       "p": "D3",
       "sv": "går",
+      "base": "andare",
       "note": "andare — oregelbundet: vado, vai, va · va al lavoro = går till jobbet",
       "deck": "D3.10"
     },
     "vado via": {
       "p": "D1",
       "sv": "jag åker härifrån",
+      "base": "andare via",
       "note": "andare via = gå, åka bort",
       "deck": "D1.11"
     },
     "va via": {
       "p": "D1",
       "sv": "går bort, försvinner",
+      "base": "andare via",
       "note": "andare via = gå härifrån",
       "deck": "D1.11"
     },
     "vanno via": {
       "p": "D1",
       "sv": "går, försvinner",
+      "base": "andare via",
       "note": "gli anni vanno via = åren går",
       "deck": "D1.11"
     },
@@ -728,6 +782,7 @@
     "fa colazione": {
       "p": "D1",
       "sv": "äter frukost",
+      "base": "fare colazione",
       "deck": "D1.11"
     },
     "fa più rumore": {
@@ -744,17 +799,20 @@
     "non so": {
       "p": "D1",
       "sv": "jag vet inte",
+      "base": "sapere",
       "note": "sapere · io so — en fast fras",
       "deck": "D1.11"
     },
     "ho bisogno di": {
       "p": "D1",
       "sv": "jag behöver",
+      "base": "avere bisogno di",
       "deck": "D1.11"
     },
     "mi manchi": {
       "p": "D4",
       "sv": "jag saknar dig",
+      "base": "mancare",
       "note": "mancare fungerar som piacere: du fattas mig",
       "deck": "D4.17"
     },
@@ -795,114 +853,133 @@
     "sei": {
       "p": "D1",
       "sv": "du är; sex",
+      "base": "essere",
       "note": "tu sei = du är · alle sei = klockan sex",
       "deck": "D1.2"
     },
     "siamo": {
       "p": "D1",
       "sv": "vi är",
+      "base": "essere",
       "note": "essere · noi siamo",
       "deck": "D1.2"
     },
     "stai": {
       "p": "D3",
       "sv": "mår du",
+      "base": "stare",
       "note": "stare · come stai? = hur mår du?",
       "deck": "D3.10"
     },
     "sto": {
       "p": "D3",
       "sv": "jag mår",
+      "base": "stare",
       "note": "stare · sto bene = jag mår bra",
       "deck": "D3.10"
     },
     "stiamo": {
       "p": "D3",
       "sv": "vi är, sitter",
+      "base": "stare",
       "note": "stare · stiamo sui gradini",
       "deck": "D3.10"
     },
     "abito": {
       "p": "D3",
       "sv": "jag bor",
+      "base": "abitare",
       "note": "abit·o — -o = jag (abitare)",
       "deck": "D3.7"
     },
     "abita": {
       "p": "D3",
       "sv": "bor",
+      "base": "abitare",
       "note": "abit·a — -a = han/hon (abitare)",
       "deck": "D3.7"
     },
     "abitiamo": {
       "p": "D3",
       "sv": "vi bor",
+      "base": "abitare",
       "note": "abit·iamo — -iamo = vi (abitare)",
       "deck": "D3.7"
     },
     "guardo": {
       "p": "D3",
       "sv": "jag tittar",
+      "base": "guardare",
       "note": "guard·o — -o = jag (guardare)",
       "deck": "D3.7"
     },
     "guarda": {
       "p": "D3",
       "sv": "tittar",
+      "base": "guardare",
       "note": "guard·a — -a = han/hon (guardare)",
       "deck": "D3.7"
     },
     "penso": {
       "p": "D3",
       "sv": "jag tänker",
+      "base": "pensare",
       "note": "pens·o — -o = jag (pensare)",
       "deck": "D3.7"
     },
     "pensa": {
       "p": "D3",
       "sv": "tänker",
+      "base": "pensare",
       "note": "pens·a — -a = han/hon (pensare)",
       "deck": "D3.7"
     },
     "lava": {
       "p": "D3",
       "sv": "diskar, tvättar",
+      "base": "lavare",
       "note": "lav·a — -a = han/hon (lavare)",
       "deck": "D3.7"
     },
     "canta": {
       "p": "D3",
       "sv": "sjunger",
+      "base": "cantare",
       "note": "cant·a — -a = han/hon (cantare)",
       "deck": "D3.7"
     },
     "canto": {
       "p": "D3",
       "sv": "jag sjunger",
+      "base": "cantare",
       "note": "cant·o — -o = jag (cantare)",
       "deck": "D3.7"
     },
     "cantano": {
       "p": "D3",
       "sv": "de sjunger",
+      "base": "cantare",
       "note": "cant·ano — -ano = de (cantare)",
       "deck": "D3.7"
     },
     "ascolto": {
       "p": "D3",
       "sv": "jag lyssnar",
+      "base": "ascoltare",
       "note": "ascolt·o — -o = jag (ascoltare)",
       "deck": "D3.7"
     },
     "parla": {
       "p": "D3",
       "sv": "pratar; handlar om",
+      "base": "parlare",
       "note": "parl·a — -a = han/hon (parlare)",
       "deck": "D3.7"
     },
     "parlo": {
       "p": "D3",
       "sv": "jag pratar",
+      "base": "parlare",
       "note": "parl·o — -o = jag (parlare)",
       "deck": "D3.7"
     },
@@ -915,120 +992,140 @@
     "telefona": {
       "p": "D3",
       "sv": "ringer",
+      "base": "telefonare",
       "note": "telefon·a — -a = han/hon (telefonare)",
       "deck": "D3.7"
     },
     "mangi": {
       "p": "D3",
       "sv": "äter du",
+      "base": "mangiare",
       "note": "mang·i — -i = du (mangiare)",
       "deck": "D3.7"
     },
     "mangio": {
       "p": "D3",
       "sv": "jag äter",
+      "base": "mangiare",
       "note": "mangi·o — -o = jag (mangiare)",
       "deck": "D3.7"
     },
     "torni": {
       "p": "D3",
       "sv": "kommer du tillbaka",
+      "base": "tornare",
       "note": "torn·i — -i = du (tornare)",
       "deck": "D3.7"
     },
     "torno": {
       "p": "D3",
       "sv": "jag kommer tillbaka, åker hem",
+      "base": "tornare",
       "note": "torn·o — -o = jag (tornare)",
       "deck": "D3.7"
     },
     "studia": {
       "p": "D3",
       "sv": "studerar",
+      "base": "studiare",
       "note": "studi·a — -a = han/hon (studiare)",
       "deck": "D3.7"
     },
     "studio": {
       "p": "D3",
       "sv": "jag pluggar",
+      "base": "studiare",
       "note": "studi·o — -o = jag (studiare)",
       "deck": "D3.7"
     },
     "studi": {
       "p": "D3",
       "sv": "du pluggar",
+      "base": "studiare",
       "note": "stud·i — -i = du (studiare)",
       "deck": "D3.7"
     },
     "prepara": {
       "p": "D3",
       "sv": "gör, lagar",
+      "base": "preparare",
       "note": "prepar·a — -a = han/hon (preparare)",
       "deck": "D3.7"
     },
     "preparo": {
       "p": "D3",
       "sv": "jag gör, lagar",
+      "base": "preparare",
       "note": "prepar·o — -o = jag (preparare)",
       "deck": "D3.7"
     },
     "arriva": {
       "p": "D3",
       "sv": "kommer",
+      "base": "arrivare",
       "note": "arriv·a — -a = han/hon (arrivare)",
       "deck": "D3.7"
     },
     "arriviamo": {
       "p": "D3",
       "sv": "vi kommer fram",
+      "base": "arrivare",
       "note": "arriv·iamo — -iamo = vi (arrivare)",
       "deck": "D3.7"
     },
     "entra": {
       "p": "D3",
       "sv": "går in, kliver på",
+      "base": "entrare",
       "note": "entr·a — -a = han/hon (entrare)",
       "deck": "D3.7"
     },
     "resto": {
       "p": "D3",
       "sv": "jag stannar",
+      "base": "restare",
       "note": "rest·o — -o = jag (restare)",
       "deck": "D3.7"
     },
     "resta": {
       "p": "D3",
       "sv": "stanna!",
+      "base": "restare",
       "note": "rest·a — uppmaning till du (restare)",
       "deck": "D3.7"
     },
     "restiamo": {
       "p": "D3",
       "sv": "vi stannar",
+      "base": "restare",
       "note": "rest·iamo — -iamo = vi (restare)",
       "deck": "D3.7"
     },
     "aspetta": {
       "p": "D3",
       "sv": "väntar",
+      "base": "aspettare",
       "note": "aspett·a — -a = han/hon (aspettare)",
       "deck": "D3.7"
     },
     "cammino": {
       "p": "D3",
       "sv": "jag går",
+      "base": "camminare",
       "note": "cammin·o — -o = jag (camminare)",
       "deck": "D3.7"
     },
     "camminiamo": {
       "p": "D3",
       "sv": "vi går",
+      "base": "camminare",
       "note": "cammin·iamo — -iamo = vi (camminare)",
       "deck": "D3.7"
     },
     "contiamo": {
       "p": "D3",
       "sv": "vi räknar",
+      "base": "contare",
       "note": "cont·iamo — -iamo = vi (contare)",
       "deck": "D3.7"
     },
@@ -1041,30 +1138,35 @@
     "alzo": {
       "p": "D3",
       "sv": "jag lyfter",
+      "base": "alzare",
       "note": "alz·o — -o = jag (alzare)",
       "deck": "D3.7"
     },
     "alza": {
       "p": "D3",
       "sv": "lyfter",
+      "base": "alzare",
       "note": "alz·a — -a = han/hon (alzare)",
       "deck": "D3.7"
     },
     "somiglia": {
       "p": "D3",
       "sv": "liknar",
+      "base": "somigliare",
       "note": "somigli·a — -a = han/hon (somigliare)",
       "deck": "D3.7"
     },
     "chiamo": {
       "p": "D3",
       "sv": "jag ringer",
+      "base": "chiamare",
       "note": "chiam·o — -o = jag (chiamare)",
       "deck": "D3.7"
     },
     "saluta": {
       "p": "D3",
       "sv": "hälsar, säger hej då",
+      "base": "salutare",
       "note": "salut·a — -a = han/hon (salutare)",
       "deck": "D3.7"
     },
@@ -1077,168 +1179,196 @@
     "lasciamo": {
       "p": "D3",
       "sv": "vi lämnar",
+      "base": "lasciare",
       "note": "lasc·iamo — -iamo = vi (lasciare)",
       "deck": "D3.7"
     },
     "diventa": {
       "p": "D3",
       "sv": "blir",
+      "base": "diventare",
       "note": "divent·a — -a = han/hon (diventare)",
       "deck": "D3.7"
     },
     "passa": {
       "p": "D3",
       "sv": "går, åker förbi",
+      "base": "passare",
       "note": "pass·a — -a = han/hon (passare)",
       "deck": "D3.7"
     },
     "passano": {
       "p": "D3",
       "sv": "far förbi",
+      "base": "passare",
       "note": "pass·ano — -ano = de (passare)",
       "deck": "D3.7"
     },
     "si gira": {
       "p": "D3",
       "sv": "vänder sig om",
+      "base": "girare",
       "note": "girarsi",
       "deck": "D3.13"
     },
     "cerco": {
       "p": "D3",
       "sv": "jag söker",
+      "base": "cercare",
       "note": "cerc·o — -o = jag (cercare)",
       "deck": "D3.7"
     },
     "busso": {
       "p": "D3",
       "sv": "jag knackar",
+      "base": "bussare",
       "note": "buss·o — -o = jag (bussare)",
       "deck": "D3.7"
     },
     "sembra": {
       "p": "D3",
       "sv": "verkar, ser ut",
+      "base": "sembrare",
       "note": "sembr·a — -a = han/hon (sembrare)",
       "deck": "D3.7"
     },
     "lavora": {
       "p": "D3",
       "sv": "jobbar",
+      "base": "lavorare",
       "note": "lavor·a — -a = han/hon (lavorare)",
       "deck": "D3.7"
     },
     "chiede": {
       "p": "D3",
       "sv": "frågar",
+      "base": "chiedere",
       "note": "chied·e — -e = han/hon (chiedere)",
       "deck": "D3.8"
     },
     "chiedo": {
       "p": "D3",
       "sv": "jag frågar",
+      "base": "chiedere",
       "note": "chied·o — -o = jag (chiedere)",
       "deck": "D3.8"
     },
     "beve": {
       "p": "D3",
       "sv": "dricker",
+      "base": "bere",
       "note": "bev·e — -e = han/hon (bere)",
       "deck": "D3.8"
     },
     "bevo": {
       "p": "D3",
       "sv": "jag dricker",
+      "base": "bere",
       "note": "bev·o — -o = jag (bere)",
       "deck": "D3.8"
     },
     "ride": {
       "p": "D3",
       "sv": "skrattar",
+      "base": "ridere",
       "note": "rid·e — -e = han/hon (ridere)",
       "deck": "D3.8"
     },
     "ridono": {
       "p": "D3",
       "sv": "de skrattar",
+      "base": "ridere",
       "note": "rid·ono — -ono = de (ridere)",
       "deck": "D3.8"
     },
     "sorride": {
       "p": "D3",
       "sv": "ler",
+      "base": "sorridere",
       "note": "sorrid·e — -e = han/hon (sorridere)",
       "deck": "D3.8"
     },
     "scrive": {
       "p": "D3",
       "sv": "skriver",
+      "base": "scrivere",
       "note": "scriv·e — -e = han/hon (scrivere)",
       "deck": "D3.8"
     },
     "chiude": {
       "p": "D3",
       "sv": "stänger",
+      "base": "chiudere",
       "note": "chiud·e — -e = han/hon (chiudere)",
       "deck": "D3.8"
     },
     "corre": {
       "p": "D3",
       "sv": "springer",
+      "base": "correre",
       "note": "corr·e — -e = han/hon (correre)",
       "deck": "D3.8"
     },
     "corro": {
       "p": "D3",
       "sv": "jag springer",
+      "base": "correre",
       "note": "corr·o — -o = jag (correre)",
       "deck": "D3.8"
     },
     "corrono": {
       "p": "D3",
       "sv": "de springer",
+      "base": "correre",
       "note": "corr·ono — -ono = de (correre)",
       "deck": "D3.8"
     },
     "corriamo": {
       "p": "D3",
       "sv": "vi springer",
+      "base": "correre",
       "note": "corr·iamo — -iamo = vi (correre)",
       "deck": "D3.8"
     },
     "conosco": {
       "p": "D3",
       "sv": "jag känner (igen)",
+      "base": "conoscere",
       "note": "conosc·o — -o = jag (conoscere)",
       "deck": "D3.8"
     },
     "sente": {
       "p": "D3",
       "sv": "hör",
+      "base": "sentire",
       "note": "sent·e — -e = han/hon (sentire)",
       "deck": "D3.8"
     },
     "mi sento": {
       "p": "D3",
       "sv": "jag känner mig",
+      "base": "sentire",
       "note": "sentirsi",
       "deck": "D3.13"
     },
     "apre": {
       "p": "D3",
       "sv": "öppnar",
+      "base": "aprire",
       "note": "apr·e — -e = han/hon (aprire)",
       "deck": "D3.8"
     },
     "dorme": {
       "p": "D3",
       "sv": "sover",
+      "base": "dormire",
       "note": "dorm·e — -e = han/hon (dormire)",
       "deck": "D3.8"
     },
     "dormono": {
       "p": "D3",
       "sv": "de sover",
+      "base": "dormire",
       "note": "dorm·ono — -ono = de (dormire)",
       "deck": "D3.8"
     },
@@ -1251,6 +1381,7 @@
     "parto": {
       "p": "D3",
       "sv": "jag åker",
+      "base": "partire",
       "note": "part·o — -o = jag (partire)",
       "deck": "D3.8"
     },
@@ -1263,54 +1394,63 @@
     "capisce": {
       "p": "D3",
       "sv": "förstår",
+      "base": "capire",
       "note": "cap·isce — -ire med -isc-: capisco, capisci, capisce",
       "deck": "D3.8"
     },
     "risponde": {
       "p": "D3",
       "sv": "svarar",
+      "base": "rispondere",
       "note": "rispond·e — -e = han/hon (rispondere)",
       "deck": "D3.8"
     },
     "spengo": {
       "p": "D3",
       "sv": "jag släcker",
+      "base": "spegnere",
       "note": "spegnere — oregelbundet: spengo, spegni, spegne",
       "deck": "D3.10"
     },
     "piove": {
       "p": "D4",
       "sv": "det regnar",
+      "base": "piovere",
       "note": "piovere",
       "deck": "D4.9"
     },
     "escono": {
       "p": "D3",
       "sv": "kommer ut",
+      "base": "uscire",
       "note": "uscire — oregelbundet: esco, esci, esce, escono",
       "deck": "D3.10"
     },
     "vanno": {
       "p": "D3",
       "sv": "de går",
+      "base": "andare",
       "note": "andare — oregelbundet: vado, vai, va, vanno",
       "deck": "D3.10"
     },
     "vado": {
       "p": "D3",
       "sv": "jag går, åker",
+      "base": "andare",
       "note": "andare — oregelbundet: vado, vai, va",
       "deck": "D3.10"
     },
     "voglio": {
       "p": "D3",
       "sv": "jag vill",
+      "base": "volere",
       "note": "volere — oregelbundet: voglio, vuoi, vuole",
       "deck": "D3.10"
     },
     "tengo": {
       "p": "D3",
       "sv": "jag håller",
+      "base": "tenere",
       "note": "tenere — oregelbundet: tengo, tieni, tiene",
       "deck": "D3.10"
     },
@@ -1323,186 +1463,217 @@
     "mi siedo": {
       "p": "D3",
       "sv": "jag sätter mig",
+      "base": "sedere",
       "note": "sedersi — oregelbundet: mi siedo, ti siedi, si siede",
       "deck": "D3.13"
     },
     "mi fermo": {
       "p": "D3",
       "sv": "jag stannar",
+      "base": "fermare",
       "note": "fermarsi — stå still",
       "deck": "D3.13"
     },
     "mi ricordo": {
       "p": "D3",
       "sv": "jag minns",
+      "base": "ricordare",
       "note": "ricordarsi",
       "deck": "D3.13"
     },
     "ti ricordi": {
       "p": "D3",
       "sv": "minns du",
+      "base": "ricordare",
       "note": "ricordarsi · ti ricordi? = minns du?",
       "deck": "D3.13"
     },
     "mi chiamo": {
       "p": "D3",
       "sv": "jag kallar mig, heter",
+      "base": "chiamare",
       "note": "chiamarsi",
       "deck": "D3.13"
     },
     "abbiamo passato": {
       "p": "D3",
       "sv": "vi tillbringade",
+      "base": "passare",
       "note": "passare → passato · med avere",
       "deck": "D3.11"
     },
     "ha trovato": {
       "p": "D3",
       "sv": "hon har hittat",
+      "base": "trovare",
       "note": "trovare → trovato · med avere",
       "deck": "D3.11"
     },
     "l'ho trovato": {
       "p": "D3",
       "sv": "jag har hittat det",
+      "base": "trovare",
       "note": "l' = lo, det · trovare → trovato",
       "deck": "D3.11"
     },
     "ho cambiato": {
       "p": "D3",
       "sv": "jag har bytt",
+      "base": "cambiare",
       "note": "cambiare → cambiato",
       "deck": "D3.11"
     },
     "abbiamo corso": {
       "p": "D3",
       "sv": "vi sprang",
+      "base": "correre",
       "note": "correre → corso",
       "deck": "D3.11"
     },
     "è partita": {
       "p": "D3",
       "sv": "hon har rest",
+      "base": "partire",
       "note": "partire → partito · med essere: -a för att det är Sara",
       "deck": "D3.12"
     },
     "mi ha detto": {
       "p": "D3",
       "sv": "hon sa till mig",
+      "base": "dire",
       "note": "dire → detto · mi = till mig",
       "deck": "D3.11"
     },
     "ha detto": {
       "p": "D3",
       "sv": "sa hon",
+      "base": "dire",
       "note": "dire → detto",
       "deck": "D3.11"
     },
     "è tornata": {
       "p": "D3",
       "sv": "har kommit tillbaka",
+      "base": "tornare",
       "note": "tornare → tornato · med essere: -a för la voce",
       "deck": "D3.12"
     },
     "è tornato": {
       "p": "D3",
       "sv": "har kommit tillbaka",
+      "base": "tornare",
       "note": "tornare → tornato · med essere",
       "deck": "D3.12"
     },
     "sono tornato": {
       "p": "D3",
       "sv": "jag åkte hem",
+      "base": "tornare",
       "note": "tornare → tornato · med essere",
       "deck": "D3.12"
     },
     "ha risposto": {
       "p": "D3",
       "sv": "hon har svarat",
+      "base": "rispondere",
       "note": "rispondere → risposto",
       "deck": "D3.11"
     },
     "ho guardato": {
       "p": "D3",
       "sv": "jag har tittat på",
+      "base": "guardare",
       "note": "guardare → guardato",
       "deck": "D3.11"
     },
     "è passato": {
       "p": "D3",
       "sv": "har gått",
+      "base": "passare",
       "note": "passare → passato · om tid: med essere",
       "deck": "D3.12"
     },
     "ho lavorato": {
       "p": "D3",
       "sv": "jag har jobbat",
+      "base": "lavorare",
       "note": "lavorare → lavorato",
       "deck": "D3.11"
     },
     "ho dormito": {
       "p": "D3",
       "sv": "jag har sovit",
+      "base": "dormire",
       "note": "dormire → dormito",
       "deck": "D3.11"
     },
     "ha mai scritto": {
       "p": "D3",
       "sv": "har aldrig skrivit",
+      "base": "scrivere",
       "note": "non … mai = aldrig · scrivere → scritto",
       "deck": "D3.11"
     },
     "ho preso": {
       "p": "D3",
       "sv": "jag tog",
+      "base": "prendere",
       "note": "prendere → preso",
       "deck": "D3.11"
     },
     "ti ho portato": {
       "p": "D3",
       "sv": "jag har tagit med till dig",
+      "base": "portare",
       "note": "ti = till dig · portare → portato",
       "deck": "D3.11"
     },
     "sei venuto": {
       "p": "D3",
       "sv": "du har kommit",
+      "base": "venire",
       "note": "venire → venuto · med essere",
       "deck": "D3.12"
     },
     "ha telefonato": {
       "p": "D3",
       "sv": "ringde",
+      "base": "telefonare",
       "note": "telefonare → telefonato",
       "deck": "D3.11"
     },
     "ho cercato": {
       "p": "D3",
       "sv": "jag sökte",
+      "base": "cercare",
       "note": "cercare → cercato",
       "deck": "D3.11"
     },
     "ho lasciato": {
       "p": "D3",
       "sv": "jag har lämnat",
+      "base": "lasciare",
       "note": "lasciare → lasciato",
       "deck": "D3.11"
     },
     "ha cantato": {
       "p": "D3",
       "sv": "sjöng",
+      "base": "cantare",
       "note": "cantare → cantato",
       "deck": "D3.11"
     },
     "ha acceso": {
       "p": "D3",
       "sv": "har satt på",
+      "base": "accendere",
       "note": "accendere → acceso",
       "deck": "D3.11"
     },
     "abbiamo parlato": {
       "p": "D3",
       "sv": "vi har pratat",
+      "base": "parlare",
       "note": "parlare → parlato",
       "deck": "D3.11"
     },
@@ -1515,18 +1686,21 @@
     "grigia": {
       "p": "D3",
       "sv": "grå",
+      "base": "grigio",
       "note": "grigi·a — feminin av grigio",
       "deck": "D3.3"
     },
     "vuota": {
       "p": "D3",
       "sv": "tom",
+      "base": "vuoto",
       "note": "vuot·a — feminin av vuoto",
       "deck": "D3.3"
     },
     "vuoti": {
       "p": "D3",
       "sv": "tomma",
+      "base": "vuoto",
       "note": "vuot·i — maskulin plural av vuoto",
       "deck": "D3.3"
     },
@@ -1539,12 +1713,14 @@
     "vecchia": {
       "p": "D3",
       "sv": "gammal",
+      "base": "vecchio",
       "note": "vecchi·a — feminin av vecchio",
       "deck": "D3.3"
     },
     "vecchie": {
       "p": "D3",
       "sv": "gamla",
+      "base": "vecchio",
       "note": "vecchi·e — feminin plural av vecchio",
       "deck": "D3.3"
     },
@@ -1563,6 +1739,7 @@
     "nera": {
       "p": "D3",
       "sv": "svart",
+      "base": "nero",
       "note": "ner·a — feminin av nero",
       "deck": "D3.3"
     },
@@ -1575,18 +1752,21 @@
     "gialle": {
       "p": "D3",
       "sv": "gula",
+      "base": "giallo",
       "note": "giall·e — feminin plural av giallo",
       "deck": "D3.3"
     },
     "bianche": {
       "p": "D3",
       "sv": "vita",
+      "base": "bianco",
       "note": "bianch·e — feminin plural av bianco · h:et behåller k-ljudet",
       "deck": "D3.3"
     },
     "bianchi": {
       "p": "D3",
       "sv": "vita",
+      "base": "bianco",
       "note": "bianch·i — maskulin plural av bianco",
       "deck": "D3.3"
     },
@@ -1598,24 +1778,28 @@
     "piena": {
       "p": "D3",
       "sv": "full",
+      "base": "pieno",
       "note": "pien·a — feminin av pieno · piena di = full av",
       "deck": "D3.3"
     },
     "calda": {
       "p": "D3",
       "sv": "varm",
+      "base": "caldo",
       "note": "cald·a — feminin av caldo",
       "deck": "D3.3"
     },
     "fredda": {
       "p": "D3",
       "sv": "kall",
+      "base": "freddo",
       "note": "fredd·a — feminin av freddo",
       "deck": "D3.3"
     },
     "stanca": {
       "p": "D3",
       "sv": "trött",
+      "base": "stanco",
       "note": "stanc·a — feminin av stanco",
       "deck": "D3.3"
     },
@@ -1632,6 +1816,7 @@
     "nuove": {
       "p": "D3",
       "sv": "nya",
+      "base": "nuovo",
       "note": "nuov·e — feminin plural av nuovo",
       "deck": "D3.3"
     },
@@ -1650,6 +1835,7 @@
     "lunga": {
       "p": "D3",
       "sv": "lång",
+      "base": "lungo",
       "note": "lung·a — feminin av lungo",
       "deck": "D3.3"
     },
@@ -1674,6 +1860,7 @@
     "brutta": {
       "p": "D3",
       "sv": "ful",
+      "base": "brutto",
       "note": "brutt·a — feminin av brutto",
       "deck": "D3.3"
     },
@@ -1707,12 +1894,14 @@
     "uguali": {
       "p": "D3",
       "sv": "likadana",
+      "base": "uguale",
       "note": "ugual·i — plural av uguale",
       "deck": "D3.3"
     },
     "diversa": {
       "p": "D3",
       "sv": "annorlunda",
+      "base": "diverso",
       "note": "divers·a — feminin av diverso",
       "deck": "D3.3"
     },
@@ -1725,60 +1914,70 @@
     "stretta": {
       "p": "D3",
       "sv": "smal, trång",
+      "base": "stretto",
       "note": "strett·a — feminin av stretto",
       "deck": "D3.3"
     },
     "dritta": {
       "p": "D3",
       "sv": "rak",
+      "base": "dritto",
       "note": "dritt·a — feminin av dritto",
       "deck": "D3.3"
     },
     "appese": {
       "p": "D3",
       "sv": "upphängda",
+      "base": "appeso",
       "note": "appes·e — feminin plural, particip av appendere",
       "deck": "D3.11"
     },
     "accesa": {
       "p": "D3",
       "sv": "tänd",
+      "base": "acceso",
       "note": "acces·a — feminin av acceso (accendere)",
       "deck": "D3.11"
     },
     "accese": {
       "p": "D3",
       "sv": "tända",
+      "base": "acceso",
       "note": "acces·e — feminin plural av acceso",
       "deck": "D3.11"
     },
     "vicine": {
       "p": "D3",
       "sv": "nära",
+      "base": "vicino",
       "note": "vicin·e — feminin plural av vicino",
       "deck": "D3.3"
     },
     "lontana": {
       "p": "D3",
       "sv": "avlägsen, långt borta",
+      "base": "lontano",
       "note": "lontan·a — feminin av lontano",
       "deck": "D3.3"
     },
     "lontane": {
       "p": "D3",
       "sv": "långt borta",
+      "base": "lontano",
       "note": "lontan·e — feminin plural av lontano",
       "deck": "D3.3"
     },
     "ultima": {
       "p": "D3",
       "sv": "sista",
+      "base": "ultimo",
       "note": "ultim·a — feminin av ultimo",
       "deck": "D3.3"
     },
     "unica": {
       "p": "D3",
       "sv": "enda",
+      "base": "unico",
       "note": "unic·a — feminin av unico",
       "deck": "D3.3"
     },
@@ -1791,210 +1990,245 @@
     "anni": {
       "p": "D3",
       "sv": "år",
+      "base": "anno",
       "note": "ann·i — plural av anno · avere … anni = vara … år",
       "deck": "D3.2"
     },
     "tazze": {
       "p": "D3",
       "sv": "koppar",
+      "base": "tazza",
       "note": "tazz·e — plural av tazza",
       "deck": "D3.2"
     },
     "libri": {
       "p": "D3",
       "sv": "böcker",
+      "base": "libro",
       "note": "libr·i — plural av libro",
       "deck": "D3.2"
     },
     "studenti": {
       "p": "D3",
       "sv": "studenter",
+      "base": "studente",
       "note": "student·i — plural av studente",
       "deck": "D3.2"
     },
     "dita": {
       "p": "D3",
       "sv": "fingrar",
+      "base": "dito",
       "note": "il dito → le dita — oregelbunden plural",
       "deck": "D3.2"
     },
     "porte": {
       "p": "D3",
       "sv": "dörrar",
+      "base": "porta",
       "note": "port·e — plural av porta",
       "deck": "D3.2"
     },
     "luci": {
       "p": "D3",
       "sv": "ljus, lampor",
+      "base": "luce",
       "note": "luc·i — plural av la luce",
       "deck": "D3.2"
     },
     "giorni": {
       "p": "D3",
       "sv": "dagar",
+      "base": "giorno",
       "note": "giorn·i — plural av giorno",
       "deck": "D3.2"
     },
     "ore": {
       "p": "D3",
       "sv": "timmar",
+      "base": "ora",
       "note": "or·e — plural av ora",
       "deck": "D3.2"
     },
     "strade": {
       "p": "D3",
       "sv": "gator",
+      "base": "strada",
       "note": "strad·e — plural av strada",
       "deck": "D3.2"
     },
     "tovaglie": {
       "p": "D3",
       "sv": "dukar",
+      "base": "tovaglia",
       "note": "tovagli·e — plural av tovaglia",
       "deck": "D3.2"
     },
     "tavoli": {
       "p": "D3",
       "sv": "bord",
+      "base": "tavolo",
       "note": "tavol·i — plural av tavolo",
       "deck": "D3.2"
     },
     "sedie": {
       "p": "D3",
       "sv": "stolar",
+      "base": "sedia",
       "note": "sedi·e — plural av sedia",
       "deck": "D3.2"
     },
     "tetti": {
       "p": "D3",
       "sv": "tak",
+      "base": "tetto",
       "note": "tett·i — plural av tetto",
       "deck": "D3.2"
     },
     "finestre": {
       "p": "D3",
       "sv": "fönster",
+      "base": "finestra",
       "note": "finestr·e — plural av finestra",
       "deck": "D3.2"
     },
     "mani": {
       "p": "D3",
       "sv": "händer",
+      "base": "mano",
       "note": "la mano → le mani",
       "deck": "D3.2"
     },
     "binari": {
       "p": "D3",
       "sv": "spår",
+      "base": "binario",
       "note": "binar·i — plural av binario",
       "deck": "D3.2"
     },
     "amici": {
       "p": "D3",
       "sv": "vänner",
+      "base": "amico",
       "note": "amic·i — plural av amico: c låter tj",
       "deck": "D3.2"
     },
     "gradini": {
       "p": "D3",
       "sv": "trappsteg",
+      "base": "gradino",
       "note": "gradin·i — plural av gradino",
       "deck": "D3.2"
     },
     "bicchieri": {
       "p": "D3",
       "sv": "glas",
+      "base": "bicchiere",
       "note": "bicchier·i — plural av bicchiere",
       "deck": "D3.2"
     },
     "messaggi": {
       "p": "D3",
       "sv": "meddelanden",
+      "base": "messaggio",
       "note": "messagg·i — plural av messaggio",
       "deck": "D3.2"
     },
     "vetri": {
       "p": "D3",
       "sv": "rutor",
+      "base": "vetro",
       "note": "vetr·i — plural av vetro",
       "deck": "D3.2"
     },
     "fili": {
       "p": "D3",
       "sv": "vajrar, trådar",
+      "base": "filo",
       "note": "fil·i — plural av filo",
       "deck": "D3.2"
     },
     "scale": {
       "p": "D3",
       "sv": "trappa",
+      "base": "scala",
       "note": "le scale = trappan — alltid plural",
       "deck": "D3.2"
     },
     "alberi": {
       "p": "D3",
       "sv": "träd",
+      "base": "albero",
       "note": "alber·i — plural av albero",
       "deck": "D3.2"
     },
     "campi": {
       "p": "D3",
       "sv": "fält",
+      "base": "campo",
       "note": "camp·i — plural av campo",
       "deck": "D3.2"
     },
     "settimane": {
       "p": "D3",
       "sv": "veckor",
+      "base": "settimana",
       "note": "settiman·e — plural av settimana",
       "deck": "D3.2"
     },
     "case": {
       "p": "D3",
       "sv": "hus",
+      "base": "casa",
       "note": "cas·e — plural av casa",
       "deck": "D3.2"
     },
     "foglie": {
       "p": "D3",
       "sv": "löv",
+      "base": "foglia",
       "note": "fogli·e — plural av foglia",
       "deck": "D3.2"
     },
     "colline": {
       "p": "D3",
       "sv": "kullar, berg",
+      "base": "collina",
       "note": "collin·e — plural av collina",
       "deck": "D3.2"
     },
     "camere": {
       "p": "D3",
       "sv": "rum",
+      "base": "camera",
       "note": "camer·e — plural av camera",
       "deck": "D3.2"
     },
     "fotografie": {
       "p": "D3",
       "sv": "fotografier",
+      "base": "fotografia",
       "note": "fotografi·e — plural av fotografia",
       "deck": "D3.2"
     },
     "occhi": {
       "p": "D3",
       "sv": "ögon",
+      "base": "occhio",
       "note": "occh·i — plural av occhio",
       "deck": "D3.2"
     },
     "eroi": {
       "p": "D3",
       "sv": "hjältar",
+      "base": "eroe",
       "note": "ero·i — plural av eroe",
       "deck": "D3.2"
     },
     "ricordi": {
       "p": "D3",
       "sv": "minnen",
+      "base": "ricordo",
       "note": "ricord·i — plural av ricordo",
       "deck": "D3.2"
     },
@@ -2596,6 +2830,7 @@
     "parlami": {
       "p": "D3",
       "sv": "prata med mig",
+      "base": "parlare",
       "note": "parla + mi — uppmaning, mi sitter fast vid verbet",
       "deck": "D3.10"
     }
