@@ -1145,61 +1145,61 @@
     "abitavo": {
       "p": "D3",
       "sv": "jag bodde",
-      "note": "abit·avo — -avo = jag, imperfetto (abitare)",
+      "note": "abit·avo — -avo = jag, imperfekt (abitare)",
       "deck": "D3.14"
     },
     "andavamo": {
       "p": "D3",
       "sv": "vi brukade åka",
-      "note": "and·avamo — -avamo = vi, imperfetto (andare)",
+      "note": "and·avamo — -avamo = vi, imperfekt (andare)",
       "deck": "D3.14"
     },
     "cucinava": {
       "p": "D3",
       "sv": "lagade mat",
-      "note": "cucin·ava — -ava = han/hon, imperfetto: något som brukade ske",
+      "note": "cucin·ava — -ava = han/hon, imperfekt: något som brukade ske",
       "deck": "D3.14"
     },
     "raccontava": {
       "p": "D3",
       "sv": "berättade",
-      "note": "raccont·ava — imperfetto (raccontare)",
+      "note": "raccont·ava — imperfekt (raccontare)",
       "deck": "D3.14"
     },
     "avevamo": {
       "p": "D3",
       "sv": "vi hade",
-      "note": "av·evamo — -evamo = vi, imperfetto (avere)",
+      "note": "av·evamo — -evamo = vi, imperfekt (avere)",
       "deck": "D3.14"
     },
     "eravamo": {
       "p": "D3",
       "sv": "vi var",
-      "note": "essere i imperfetto: ero, eri, era, eravamo",
+      "note": "essere i imperfekt: ero, eri, era, eravamo",
       "deck": "D3.14"
     },
     "era": {
       "p": "D3",
       "sv": "var",
-      "note": "essere i imperfetto: ero, eri, era",
+      "note": "essere i imperfekt: ero, eri, era",
       "deck": "D3.14"
     },
     "pioveva": {
       "p": "D3",
       "sv": "det regnade",
-      "note": "piov·eva — imperfetto: bakgrunden (piovere)",
+      "note": "piov·eva — imperfekt: bakgrunden (piovere)",
       "deck": "D3.15"
     },
     "faceva": {
       "p": "D3",
       "sv": "det var (om väder)",
-      "note": "fac·eva — imperfetto av fare · faceva freddo = det var kallt",
+      "note": "fac·eva — imperfekt av fare · faceva freddo = det var kallt",
       "deck": "D3.15"
     },
     "leggevo": {
       "p": "D3",
       "sv": "jag läste, höll på att läsa",
-      "note": "legg·evo — -evo = jag, imperfetto: det som pågick",
+      "note": "legg·evo — -evo = jag, imperfekt: det som pågick",
       "deck": "D3.15"
     },
     "stai facendo": {
@@ -1559,25 +1559,25 @@
     "vedevo": {
       "p": "D3",
       "sv": "jag såg",
-      "note": "ved·evo — -evo = jag, imperfetto (vedere) · non vedevo da anni = jag hade inte sett på flera år",
+      "note": "ved·evo — -evo = jag, imperfekt (vedere) · non vedevo da anni = jag hade inte sett på flera år",
       "deck": "D3.14"
     },
     "passavamo": {
       "p": "D3",
       "sv": "vi tillbringade",
-      "note": "pass·avamo — -avamo = vi, imperfetto: något som brukade ske",
+      "note": "pass·avamo — -avamo = vi, imperfekt: något som brukade ske",
       "deck": "D3.14"
     },
     "giocavo": {
       "p": "D3",
       "sv": "jag lekte",
-      "note": "gioc·avo — -avo = jag, imperfetto (giocare)",
+      "note": "gioc·avo — -avo = jag, imperfekt (giocare)",
       "deck": "D3.14"
     },
     "stavo guardando": {
       "p": "D3",
       "sv": "jag höll på att titta på",
-      "note": "stare i imperfetto + guard·ando — det som pågick",
+      "note": "stare i imperfekt + guard·ando — det som pågick",
       "deck": "D3.18"
     },
     "sto lavorando": {
@@ -2629,7 +2629,7 @@
       "id": "da-bambino",
       "title": "Da bambino",
       "sv": "Som barn",
-      "nota": "Imperfetto (-avo, -ava, -avamo) berättar hur det brukade vara.",
+      "nota": "Imperfekt (-avo, -ava, -avamo) berättar hur det brukade vara.",
       "level": 5,
       "narrator": "m",
       "sentences": [
@@ -2664,7 +2664,7 @@
       "id": "mentre-leggevo",
       "title": "Mentre leggevo",
       "sv": "Medan jag läste",
-      "nota": "Imperfetto är bakgrunden, passato prossimo är det som händer.",
+      "nota": "Imperfekt är bakgrunden, perfekt är det som händer.",
       "level": 5,
       "narrator": "f",
       "sentences": [

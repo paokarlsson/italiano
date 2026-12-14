@@ -32,13 +32,13 @@ export const LEVELS: readonly Level[] = [
   },
   {
     n: 4,
-    label: 'dåtid: passato prossimo',
+    label: 'dåtid: perfekt',
     scope: 'Passato prossimo med avere och essere, regelbundna och vanliga oregelbundna particip.',
     maxWords: 12,
   },
   {
     n: 5,
-    label: 'dåtid: imperfetto',
+    label: 'dåtid: imperfekt',
     scope: 'Imperfetto, imperfetto mot passato prossimo, stare + gerundio.',
     maxWords: 12,
   },

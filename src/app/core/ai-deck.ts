@@ -92,6 +92,7 @@ Du får mazzots frågor som de ser ut i dag. De visar både vad mazzot övar och
 # Gemensamt
 
 - tag: vilken av mazzots taggar frågan hör till. Använd bara dem som anges.
+- Skriv grammatiktermer på svenska: perfekt, imperfekt, futurum, konditionalis, «formen efter har». Den italienska termen får stå inom parentes efter, men aldrig ensam i en svensk mening.
 - Italienskan ska vara rätt. Skriv bara former och betydelser du är säker på, och håll ordförrådet till vanliga ord.
 - Skriv hellre färre frågor än en som är tveksam.`;
 
