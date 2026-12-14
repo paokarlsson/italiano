@@ -5,6 +5,11 @@ import { escapeHtml, mdBold, shuffle } from './utils';
 
 /** Så många frågor en repetition har som mest. */
 export const RIPASSO_MAX = 6;
+/**
+ * Är fler ord än så här dags att repetera puffar läsningen om repetitionen: då börjar
+ * det bli en hög, inte bara en vanlig dag.
+ */
+export const RIPASSO_NUDGE = 18;
 /** Så många frågor ett och samma mazzo får bidra med. */
 const MAX_PER_DECK = 2;
 /** Så många svaga punkter ur gymmet som får fylla ut en kort repetition. */

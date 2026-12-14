@@ -19,6 +19,7 @@ import { textParts, WORD_VOICE } from '../../core/speech';
 import { DataService } from '../../core/data.service';
 import { LeggiService } from '../../core/leggi.service';
 import { WORDS_FIRST } from '../../core/levels';
+import { RIPASSO_NUDGE } from '../../core/ripasso';
 import { chapterLabel } from '../../core/story';
 import { StoryStore } from '../../core/story-store';
 import { PILLAR_ABOUT, PILLAR_NAMES } from '../../core/profile';
@@ -252,6 +253,14 @@ export class Leggi {
   protected readonly nextIsNew = computed(() => {
     const next = this.nextText();
     return !!next && !this.leggi.isRead(next.id);
+  });
+  /**
+   * Antalet ord som är dags att repetera, när de är fler än RIPASSO_NUDGE —
+   * annars 0. När Trappan vilar länkar rutan där redan till repetitionen.
+   */
+  protected readonly ripassoNudge = computed(() => {
+    const due = this.leggi.dueWords().length;
+    return due > RIPASSO_NUDGE && !this.leggi.coursePaused() ? due : 0;
   });
   /** Sant när nästa text bör beställas: allt är läst, eller kursen vilar, och servern finns. */
   protected readonly writeNext = computed(
