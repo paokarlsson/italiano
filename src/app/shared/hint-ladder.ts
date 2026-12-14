@@ -24,8 +24,9 @@ const MARK = 'hint';
  * **fetstil**, sedan en annan mening på svenska där betydelsen är borta. Ordet går att
  * lyssna på hela tiden, och den italienska meningen så snart den syns.
  *
- * När frågan är besvarad står alla ledtrådar framme, och luckan är ifylld med svaret
- * (eller med `gap`, när det är en annan form av svaret som passar i meningen).
+ * När frågan är besvarad fylls luckan i med svaret (eller med `gap`, när det är en annan
+ * form av svaret som passar i meningen). Bara de ledtrådar som öppnades står framme: den
+ * som klarade frågan utan dem får dem inte utvecklade, men kan öppna dem efteråt.
  */
 @Component({
   selector: 'app-hint-ladder',
@@ -58,7 +59,7 @@ const MARK = 'hint';
             </button>
           }
         }
-        @if (!answered() && open() < hints().length) {
+        @if (open() < hints().length) {
           <button class="hl-btn" type="button" (click)="more()">
             {{ open() === 0 ? 'Ledtråd' : 'En ledtråd till' }}
           </button>
@@ -77,9 +78,7 @@ export class HintLadder {
   readonly listen = input<ListenParts | null>(null);
 
   protected readonly open = signal(0);
-  protected readonly shown = computed(() =>
-    this.answered() ? this.hints() : this.hints().slice(0, this.open()),
-  );
+  protected readonly shown = computed(() => this.hints().slice(0, this.open()));
 
   /** Ordet att lyssna på — bara om klippet finns eller går att läsa in. */
   protected readonly word = computed(() => this.playable(this.listen()?.word));
