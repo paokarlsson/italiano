@@ -49,11 +49,8 @@ export class Jag {
    */
   protected readonly wordsFirst = computed(() => this.leggi.level() <= WORDS_FIRST);
 
-  /** Lästa texter och ord, omläsningar inte inräknade. */
-  protected readonly reading = computed(() => {
-    const read = Object.values(this.leggi.progress().texts);
-    return { texts: read.length, words: read.reduce((n, r) => n + r.words, 0) };
-  });
+  /** Lästa texter och ord, omläsningar inte inräknade. Se `LeggiService.reading`. */
+  protected readonly reading = this.leggi.reading;
 
   /**
    * Om läsaren har några uppslagna ord alls. Repetitionen själv nås från kortet på Läs —

@@ -30,10 +30,17 @@ const raw = (patch: Partial<RawText> = {}): RawText => ({
     { it: 'Ha mangiato troppo!', sv: 'Den har ätit för mycket!' },
   ],
   lexicon: [
-    { form: 'il', p: 'D1', sv: 'bestämd artikel', note: '', deck: '' },
+    { form: 'il', p: 'D1', sv: 'bestämd artikel', base: 'il', note: '', deck: '' },
     { form: 'di', p: 'D1', sv: 'av', note: '', deck: '' },
     { form: 'Gatto', p: 'D4', sv: 'katt', note: '', deck: '' },
-    { form: 'dorme', p: 'D3', sv: 'sover', note: 'dorm·e — -e = han/hon (dormire)', deck: 'D3.8' },
+    {
+      form: 'dorme',
+      p: 'D3',
+      sv: 'sover',
+      base: ' Dormire ',
+      note: 'dorm·e — -e = han/hon (dormire)',
+      deck: 'D3.8',
+    },
     { form: 'ha mangiato', p: 'D3', sv: 'har ätit', note: '', deck: 'D9.99' },
     { form: 'ha', p: 'D1', sv: 'har', note: '', deck: '' },
     { form: 'troppo', p: 'D5', sv: 'för mycket', note: '', deck: '' },
@@ -64,6 +71,9 @@ describe('assembleText', () => {
     expect(text.lexicon['dorme'].deck).toBe('D3.8');
     expect(text.lexicon['ha mangiato'].deck).toBeUndefined();
     expect(text.lexicon['gatto'].note).toBeUndefined();
+    // Grundformen tvättas, och följer bara med när den skiljer sig från formen.
+    expect(text.lexicon['dorme'].base).toBe('dormire');
+    expect(text.lexicon['il'].base).toBeUndefined();
   });
 
   it('fyller i det som saknades med en komplettering', () => {

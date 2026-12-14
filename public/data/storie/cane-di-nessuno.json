@@ -15,12 +15,14 @@
     "abbaia": {
       "p": "D3",
       "sv": "skäller",
+      "base": "abbaiare",
       "note": "abbai·a — -a = han/hon/den (abbaiare)",
       "deck": "D3.7"
     },
     "abbraccia": {
       "p": "D3",
       "sv": "kramar",
+      "base": "abbracciare",
       "note": "abbracci·a — -a = han/hon (abbracciare)",
       "deck": "D3.7"
     },
@@ -37,12 +39,14 @@
     "alla": {
       "p": "D1",
       "sv": "till, på",
+      "base": "a",
       "note": "a + la · bussa alla porta = knackar på dörren",
       "deck": "D1.6"
     },
     "ama": {
       "p": "D3",
       "sv": "älskar, tycker om",
+      "base": "amare",
       "note": "am·a — -a = han/hon/den (amare)",
       "deck": "D3.7"
     },
@@ -55,6 +59,7 @@
     "apre": {
       "p": "D3",
       "sv": "öppnar",
+      "base": "aprire",
       "note": "apr·e — -e = han/hon (aprire)",
       "deck": "D3.8"
     },
@@ -79,24 +84,28 @@
     "bussa": {
       "p": "D3",
       "sv": "knackar",
+      "base": "bussare",
       "note": "buss·a — -a = han/hon (bussare)",
       "deck": "D3.7"
     },
     "calda": {
       "p": "D3",
       "sv": "varm",
+      "base": "caldo",
       "note": "cald·a — feminin av caldo, som l'acqua",
       "deck": "D3.3"
     },
     "camminano": {
       "p": "D3",
       "sv": "går, promenerar",
+      "base": "camminare",
       "note": "cammin·ano — -ano = de (camminare)",
       "deck": "D3.7"
     },
     "chiude": {
       "p": "D3",
       "sv": "stänger",
+      "base": "chiudere",
       "note": "chiud·e — -e = han/hon (chiudere)",
       "deck": "D3.8"
     },
@@ -113,12 +122,14 @@
     "clienti": {
       "p": "D3",
       "sv": "kunder",
+      "base": "cliente",
       "note": "client·i — plural av cliente: -e blir -i",
       "deck": "D3.2"
     },
     "conosco": {
       "p": "D3",
       "sv": "jag känner",
+      "base": "conoscere",
       "note": "conosc·o — -o = jag (conoscere) · känna en person eller ett djur",
       "deck": "D4.13"
     },
@@ -142,6 +153,7 @@
     "del": {
       "p": "D1",
       "sv": "av, …s",
+      "base": "di",
       "note": "di + il · il giorno del bagno = baddagen",
       "deck": "D1.6"
     },
@@ -176,6 +188,7 @@
     "diventa": {
       "p": "D3",
       "sv": "blir",
+      "base": "diventare",
       "note": "divent·a — -a = han/hon/den (diventare)",
       "deck": "D3.7"
     },
@@ -202,6 +215,7 @@
     "gialla": {
       "p": "D4",
       "sv": "gul",
+      "base": "giallo",
       "note": "giall·a — feminin av giallo, som la casa",
       "deck": "D4.11"
     },
@@ -219,18 +233,21 @@
     "guarda": {
       "p": "D3",
       "sv": "tittar",
+      "base": "guardare",
       "note": "guard·a — -a = han/hon (guardare)",
       "deck": "D3.7"
     },
     "ha fame": {
       "p": "D4",
       "sv": "är hungrig",
+      "base": "avere fame",
       "note": "avere fame = vara hungrig — man har hunger",
       "deck": "D4.8"
     },
     "lava": {
       "p": "D3",
       "sv": "tvättar",
+      "base": "lavare",
       "note": "lav·a — -a = han/hon (lavare)",
       "deck": "D3.7"
     },
@@ -284,6 +301,7 @@
     "pensa": {
       "p": "D3",
       "sv": "tänker",
+      "base": "pensare",
       "note": "pens·a — -a = han/hon (pensare) · pensa a = tänker på",
       "deck": "D3.7"
     },
@@ -323,35 +341,41 @@
     "resta": {
       "p": "D3",
       "sv": "förblir, stannar",
+      "base": "restare",
       "note": "rest·a — -a = han/hon/den (restare)",
       "deck": "D3.7"
     },
     "ride": {
       "p": "D3",
       "sv": "skrattar",
+      "base": "ridere",
       "note": "rid·e — -e = han/hon (ridere)",
       "deck": "D3.8"
     },
     "salta": {
       "p": "D3",
       "sv": "hoppar",
+      "base": "saltare",
       "note": "salt·a — -a = han/hon/den (saltare)",
       "deck": "D3.7"
     },
     "scappa": {
       "p": "D3",
       "sv": "rymmer, smiter",
+      "base": "scappare",
       "note": "scapp·a — -a = han/hon/den (scappare)",
       "deck": "D3.7"
     },
     "seconda": {
       "p": "D4",
       "sv": "andra",
+      "base": "secondo",
       "note": "second·a — feminin av secondo: la seconda cliente"
     },
     "sei": {
       "p": "D1",
       "sv": "är (du)",
+      "base": "essere",
       "note": "essere · tu sei",
       "deck": "D1.2"
     },
@@ -373,6 +397,7 @@
     "speciali": {
       "p": "D3",
       "sv": "speciella",
+      "base": "speciale",
       "note": "special·i — plural av speciale",
       "deck": "D3.2"
     },
@@ -397,12 +422,14 @@
     "tornano": {
       "p": "D3",
       "sv": "går hem, återvänder",
+      "base": "tornare",
       "note": "torn·ano — -ano = de (tornare)",
       "deck": "D3.7"
     },
     "tristi": {
       "p": "D3",
       "sv": "ledsna",
+      "base": "triste",
       "note": "trist·i — plural av triste",
       "deck": "D3.2"
     },
@@ -421,6 +448,7 @@
     "vecchia": {
       "p": "D4",
       "sv": "gammal",
+      "base": "vecchio",
       "note": "vecchi·a — feminin av vecchio",
       "deck": "D4.10"
     },
@@ -433,6 +461,7 @@
     "vuota": {
       "p": "D3",
       "sv": "tom",
+      "base": "vuoto",
       "note": "vuot·a — feminin av vuoto, som la coperta",
       "deck": "D3.3"
     }

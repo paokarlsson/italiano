@@ -8,6 +8,11 @@ export interface LexEntry {
   p: PillarId;
   /** Vad formen betyder här. */
   sv: string;
+  /**
+   * Grundformen, när den inte är formen själv: «bella» → «bello», «ho mangiato» → «mangiare».
+   * Ord räknas per grundform, så böjformer av samma ord blir ett ord.
+   */
+  base?: string;
   /** Hur man ser igenom den: regeln, ändelsen, fällan. */
   note?: string;
   /** Mazzot där samma punkt går att nöta. */
@@ -249,9 +254,11 @@ export interface ReadState {
   at: number;
   /** Utgåvan av boken sidan eller låten lästes i — bara i böcker med utgåva. */
   edition?: number;
-  /** Antal olika ord i texten och hur många av dem som slogs upp, senaste läsningen. */
+  /** Antal olika former i texten och hur många av dem som slogs upp, senaste läsningen. */
   words: number;
   looked: number;
+  /** Antal olika ord i texten räknat per grundform. Saknas i läsningar från före grundformerna. */
+  base?: number;
   times: number;
 }
 
@@ -281,7 +288,10 @@ export interface LeggiProgress {
 
 /** Det som visas när en text är läst. */
 export interface ReadSummary {
+  /** Olika ord, räknat per grundform: «bello» och «bella» är ett ord. */
   words: number;
+  /** Olika former: «bello» och «bella» är två. */
+  forms: number;
   looked: number;
   /** Andel av orden som lästes utan uppslag, 0–100. */
   own: number;

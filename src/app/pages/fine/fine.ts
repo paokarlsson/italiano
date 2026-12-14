@@ -46,7 +46,11 @@ export class Fine {
   protected readonly cover = computed(() => this.covers.url(this.storyId()));
   protected readonly summary = computed(() => {
     const book = this.book();
-    return book ? bookSummary(this.saga.itemsOf(book), this.leggi.progress().texts) : null;
+    return book
+      ? bookSummary(this.saga.itemsOf(book), this.leggi.progress().texts, (id, r) =>
+          this.leggi.baseOf(id, r),
+        )
+      : null;
   });
 
   /** «på 3 dagar», «i dag» — hur länge läsningen pågick, när det går att säga. */
