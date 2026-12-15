@@ -3411,6 +3411,45 @@ app-ciao {
 .jag-links {
   margin-top: 24px;
 }
+/* Kursen på Jag: hur mycket som är klarat, per steg och för hela. */
+.kurs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+}
+.kurs-title {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.kurs-total {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--verde);
+}
+.kurs-steps > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--verde);
+}
+.kurs-steps .stat-row:first-of-type {
+  margin-top: 8px;
+}
+.kurs-skip {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
 /* Helskärm: överst till höger på Jag. */
 .jag-head {
   display: flex;

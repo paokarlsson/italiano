@@ -103,6 +103,10 @@ export interface ItemStat {
   /** Sant när frågan har missats någon gång. */
   missed: boolean;
   lastSeen: number;
+  /** Antal olika dagar frågan har besvarats rätt — se core/kurs.ts. Saknas i äldre data. */
+  rightDays?: number;
+  /** Dagen frågan senast besvarades rätt, «ÅÅÅÅ-MM-DD» i läsarens tidszon. */
+  lastRightDay?: string;
 }
 
 export interface StatsData {

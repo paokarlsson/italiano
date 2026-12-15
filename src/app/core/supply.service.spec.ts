@@ -194,29 +194,13 @@ describe('SupplyService', () => {
     expect(supply.error()).toBe('');
   });
 
-  it('bygger ut ett mazzo som är genomgånget utan att sitta — efter texterna', async () => {
+  it('fyller inte på gymmets mazzi — kursen är ändlig', async () => {
     for (let i = 0; i < 4; i++) stats.recordAnswer('D1.1::a', i === 0);
     supply.start();
     await settle();
     expect(ai.writes).toBe(STOCK_TARGET);
-    expect(ai.extended).toEqual(['D1.1']);
-    expect(TestBed.inject(DataService).deck('D1.1')?.pool.length).toBe(5);
-
-    // Nästa påbyggnad räknas från den förra: elva försök till räcker inte, tolv gör det.
-    for (let i = 0; i < 11; i++) stats.recordAnswer('D1.1::a', false);
-    await settle();
-    expect(ai.extended).toEqual(['D1.1']);
-    stats.recordAnswer('D1.1::a', false);
-    await settle();
-    expect(ai.extended).toEqual(['D1.1', 'D1.1']);
-  });
-
-  it('prövar inte samma mazzo igen när inget användbart kom tillbaka', async () => {
-    ai.added = 0;
-    for (let i = 0; i < 4; i++) stats.recordAnswer('D1.1::a', false);
-    supply.start();
-    await settle();
-    expect(ai.extended).toEqual(['D1.1']);
+    expect(ai.extended).toEqual([]);
+    expect(TestBed.inject(DataService).deck('D1.1')?.pool.length).toBe(2);
   });
 
   it('vilar när taket för ett besök är nått', async () => {

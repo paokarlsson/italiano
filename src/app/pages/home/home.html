@@ -88,9 +88,7 @@
 
 @if (supply.active() && supply.working()) {
   <div class="stock-row">
-    <span class="stock-busy">
-      {{ supply.working() === 'text' ? 'nästa del skrivs…' : 'en kortlek byggs ut…' }}
-    </span>
+    <span class="stock-busy"> nästa del skrivs… </span>
   </div>
 }
 @if (drawing(); as d) {

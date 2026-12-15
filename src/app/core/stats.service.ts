@@ -1,6 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { Deck, ItemStat, StatRow, StatsData } from '../models/quiz.models';
 import { DataService } from './data.service';
+import { dayKey } from './kurs';
 import { StorageService } from './storage.service';
 
 const STATS_KEY = 'it_companion_stats_v1';
@@ -57,12 +58,22 @@ export class StatsService {
     this._stats.update((prev) => {
       const deck = prev.items?.[deckId] ?? {};
       const s: ItemStat = deck[key] ?? { seen: 0, streak: 0, missed: false, lastSeen: 0 };
+      const now = Date.now();
       const next: ItemStat = {
+        ...s,
         seen: s.seen + 1,
         streak: isCorrect ? s.streak + 1 : 0,
         missed: s.missed || !isCorrect,
-        lastSeen: Date.now(),
+        lastSeen: now,
       };
+      if (isCorrect) {
+        const today = dayKey(now);
+        // Äldre data saknar dagarna: ett rätt svar i rad räknas då som en dag, den senaste.
+        const last = s.lastRightDay ?? (s.streak > 0 ? dayKey(s.lastSeen) : undefined);
+        const days = s.rightDays ?? (s.streak > 0 ? 1 : 0);
+        next.rightDays = last === today ? Math.max(1, days) : days + 1;
+        next.lastRightDay = today;
+      }
       return { ...prev, items: { ...prev.items, [deckId]: { ...deck, [key]: next } } };
     });
     this.scheduleSave();

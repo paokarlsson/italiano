@@ -21,7 +21,7 @@ import { levelShift, MAX_LEVEL, MIN_LEVEL, TREND_WINDOW, trendShift } from './le
 import { answered, lookedUp, lookupFade, phase, urgency } from './repeat';
 import { DEFAULT_NARRATOR, parts } from './speech';
 import { StorageService } from './storage.service';
-import { startLevel, storyLexicon } from './story';
+import { startLevel, storyItems, storyLexicon } from './story';
 import { StoryStore } from './story-store';
 import { tokenize } from './tokenize';
 
@@ -353,6 +353,26 @@ export class LeggiService {
     return this.storyStore.itemsOf(book).find((i) => !read[i.id]) ?? null;
   });
 
+  /**
+   * Det i kursen som går att klara, utöver gymmet: Trappans texter, sidorna i böckerna som
+   * följer med appen, och orden i dem per steg — se core/kurs.ts. Egna texter och böcker
+   * står utanför.
+   */
+  readonly courseUnits = computed(() => {
+    this.lexiconVersion();
+    const pages = this.storyStore
+      .builtIn()
+      .flatMap(storyItems)
+      .flatMap((item) => (item.kind === 'page' ? [{ id: item.id, level: item.page.level }] : []));
+    const texts = this._texts();
+    const stepWords = Array.from({ length: MAX_LEVEL }, () => new Set<string>());
+    for (const unit of [...texts, ...pages]) {
+      const step = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, unit.level ?? MIN_LEVEL));
+      for (const key of this.keys(unit.id)) stepWords[step - 1].add(key);
+    }
+    return { texts, pages, stepWords: stepWords.map((set) => [...set]) };
+  });
+
   /** Antal lästa sidor och hörda låtar i följetongerna. */
   readonly storyRead = computed(() => {
     const read = this._progress().texts;
@@ -618,6 +638,10 @@ export class LeggiService {
         base: bases,
         times: (before.texts[id]?.times ?? 0) + 1,
         ...this.edition(id),
+        // Rätt en gång räcker: en text som har förståtts är klar, även om en omläsning missar.
+        ...(understood || (before.texts[id] && before.texts[id].right !== false)
+          ? {}
+          : { right: false as const }),
       },
     };
     // Vilan håller så länge kursens nästa text ligger över nivån; sedan är den över.

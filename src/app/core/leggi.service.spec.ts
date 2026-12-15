@@ -43,6 +43,22 @@ describe('LeggiService', () => {
     expect(leggi.next()?.id).toBe('due');
   });
 
+  it('minns om frågan efter texten någon gång blev rätt', () => {
+    leggi.complete('uno', new Set(), undefined, false);
+    expect(leggi.progress().texts['uno'].right).toBe(false);
+    leggi.complete('uno', new Set(), undefined, true);
+    expect(leggi.progress().texts['uno']).not.toHaveProperty('right');
+    leggi.complete('uno', new Set(), undefined, false);
+    expect(leggi.progress().texts['uno']).not.toHaveProperty('right');
+  });
+
+  it('samlar kursens texter och orden på varje steg', () => {
+    const units = leggi.courseUnits();
+    expect(units.texts.map((t) => t.id)).toEqual(['uno', 'due']);
+    expect(units.stepWords[1].sort()).toEqual(['grande', 'la', 'casa', 'è'].sort());
+    expect(units.stepWords[0]).toEqual([]);
+  });
+
   it('räknar egen läsning på uppslagbara ord, inte på egennamn', () => {
     const summary = leggi.complete('uno', new Set(['grande']));
     expect(summary).toMatchObject({ words: 2, looked: 1, own: 50, lookedKeys: ['grande'] });

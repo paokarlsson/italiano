@@ -1,10 +1,7 @@
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { AiService } from './ai.service';
 import { AiError } from './ai-text';
-import { DataService } from './data.service';
 import { LeggiService } from './leggi.service';
-import { decksToExtend } from './recommend';
-import { StatsService } from './stats.service';
 
 /** Så många olästa texter på läsarens nivå som ska ligga färdiga. */
 export const STOCK_TARGET = 2;
@@ -13,11 +10,15 @@ export const MAX_JOBS = 4;
 /** Det som sägs före statusraden när beställningen inte är läsarens egen. */
 const LABEL = 'Fyller på · ';
 
-type Job = { kind: 'text' } | { kind: 'deck'; deckId: string };
+type Job = { kind: 'text' };
 
 /**
  * Påfyllningen. Från första lästa texten ser den till att det ligger två olästa texter på
- * läsarens nivå färdiga — delade texter räknas, och saknas det skrivs nya — och ger ett mazzo som läsaren har gått igenom utan att det sitter nya frågor. Den gör en sak i taget och väntar medan läsaren själv beställer något.
+ * läsarens nivå färdiga — delade texter räknas, och saknas det skrivs nya. Den gör en sak i
+ * taget och väntar medan läsaren själv beställer något.
+ *
+ * Gymmets mazzi fylls inte på: kursen är ändlig, och ett mazzo blir klart när dess egna frågor
+ * sitter — se core/kurs.ts.
  *
  * Ett fel stoppar den tills läsaren har läst en text till, ber den försöka igen eller
  * öppnar appen på nytt — den prövar inte om och om igen på ett konto som säger nej.
@@ -25,9 +26,7 @@ type Job = { kind: 'text' } | { kind: 'deck'; deckId: string };
 @Injectable({ providedIn: 'root' })
 export class SupplyService {
   private readonly ai = inject(AiService);
-  private readonly data = inject(DataService);
   private readonly leggi = inject(LeggiService);
-  private readonly stats = inject(StatsService);
 
   /** Sant när allt är inläst — innan dess ser lagret tomt ut fast det inte är det. */
   private readonly ready = signal(false);
@@ -47,17 +46,8 @@ export class SupplyService {
     () => this.stalledAt() === this.leggi.reads() || this.jobs() >= MAX_JOBS,
   );
 
-  /** Nästa sak att göra: texterna först, sedan mazzot som övats senast. */
-  private readonly next = computed<Job | null>(() => {
-    if (this.wantsText()) return { kind: 'text' };
-    const [deckId] = decksToExtend(
-      this.data.pillars(),
-      this.stats.stats().tags,
-      this.data.extras(),
-      this.data.marks(),
-    );
-    return deckId ? { kind: 'deck', deckId } : null;
-  });
+  /** Nästa sak att göra: en text, när lagret behöver en. */
+  private readonly next = computed<Job | null>(() => (this.wantsText() ? { kind: 'text' } : null));
 
   /**
    * Sant när lagret behöver en text: läsaren har läst något, och färre än två olästa
@@ -95,11 +85,7 @@ export class SupplyService {
     this.working.set(job.kind);
     this.jobs.update((n) => n + 1);
     try {
-      if (job.kind === 'text') {
-        await this.ai.write('', true, LABEL);
-      } else {
-        await this.ai.extend(job.deckId, LABEL);
-      }
+      await this.ai.write('', true, LABEL);
       this.error.set('');
       if (this.jobs() >= MAX_JOBS) {
         this.error.set(`Påfyllningen vilar efter ${MAX_JOBS} beställningar sedan appen öppnades.`);

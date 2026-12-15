@@ -84,7 +84,14 @@ delar som bygger på samma fyra pelare:
 - **Öva** — gymmet (Palestra). 66 mazzi och drygt tusen frågor för den som vill nöta en
   enskild punkt, i de fyra områdena. Motorn drar nya, blandade frågor varje runda och
   skjuter in en repetition på det du just missade.
-- **Jag** — det appen vet om dig: steget, hur mycket du har läst och hur stor del på egen
+- **Kursen går att klara.** Appen är en ändlig kurs: på Jag står hur många procent av kursen
+  som är klar, och under den de sju stegen. Varje steg har tre delar som väger lika: _läsa_
+  (Trappans texter, där frågan efter texten ska ha blivit rätt någon gång, och sidorna i
+  böckerna som följer med appen), _öva_ (gymmets mazzi på steget, där en fråga är klar när den
+  har besvarats rätt på två olika dagar och senast var rätt) och _ord_ (orden i stegets texter
+  som sitter). Egna texter och böcker från Claude är extra och räknas inte. Vilket steg varje
+  mazzo hör till står i `core/kurs.ts`.
+- **Jag** — det appen vet om dig: kursen i procent, steget, hur mycket du har läst och hur stor del på egen
   hand (på de två första stegen leder antalet lästa ord, sedan andelen), och det som
   är på väg att sitta — orden som är dags att repetera, utan någon siffra, och gymmets svaga
   punkter, var och en med en väg till rätt övning. Är inget ord dags säger kortet när nästa
@@ -137,8 +144,8 @@ ElevenLabs eller Gemini — påfyllning, röster och omslag sköter sig själva.
 (Google Drive, ljudet i webbläsaren, Exportera) fälls ut när man trycker; en länk till
 `/installningar#google` (eller `#ljudfiler`, `#export`) öppnar rätt rad.
 
-- **Påfyllning** — med appens server ligger det alltid två olästa texter färdiga, och ett
-  mazzo som är genomgånget utan att sitta får nya frågor. Ingenting behöver beställas.
+- **Påfyllning** — med appens server ligger det alltid två olästa texter färdiga. Ingenting
+  behöver beställas. Gymmets mazzi fylls inte på av sig själva, så att kursen har ett slut.
 - **Perché?** — valfritt, via samma server. En knapp, «Varför?», i uppslaget och under facit
   i gymmet och repetitionen: Claude förklarar varför formen ser ut som den gör, eller varför
   svaret var fel, när appens egen rad inte räcker. I uppslaget finns knappen bara när det
@@ -444,23 +451,20 @@ framsteg.
 ### Påfyllning
 
 Med appens server och rutan «Fyll på av sig själv» ikryssad (förvalt) gör
-`SupplyService` två saker i bakgrunden, en i taget, medan appen är öppen:
+`SupplyService` en sak i bakgrunden medan appen är öppen:
 
 - **Två texter på lager.** När grundkursen är läst eller vilar, och färre än två texter från
   Claude är olästa, beställs en till, som nästa del i berättelsen. Läskortet och «Nästa
   text» går vidare till lagret när de inbyggda är lästa eller kursen vilar. Är lagret tomt står det att nästa text skrivs, och knappen blir
   levande när den är klar. En text i lagret är skriven på nivån som gällde när den
   beställdes, så en nivåändring slår igenom först ett par texter senare.
-- **Mazzin som byggs ut.** `decksToExtend()` pekar ut ett mazzo när det har övats en och en
-  halv gång sin egen storlek, övats de senaste två veckorna och ändå ligger under 85 %.
-  Claude får mazzots frågor och läsarens träffsäkerhet per tagg och skriver åtta nya på
-  samma punkt (`ai-deck.ts`). Nästa påbyggnad räknas från den förra — tolv försök till —
-  och ett mazzo får högst 40 tillskrivna frågor. De märks «ny · Claude» i rundan och sparas
-  lokalt.
+- **Inga mazzin byggs ut.** Kursen är ändlig: ett mazzo blir klart när dess egna frågor sitter,
+  så påfyllningen skriver inte till frågor av sig själv. Frågor som redan har skrivits till
+  (märkta «ny · Claude») finns kvar i rundorna men räknas inte i kursens procent.
 
 Det här drar från serverns dagsbudget utan att någon trycker på något, så det finns spärrar: ett
 fel stoppar påfyllningen tills en text till har lästs eller läsaren ber den försöka igen,
-och ett besök får högst fyra beställningar i bakgrunden (`MAX_JOBS`). Frågorna som skrivs till är inte granskade av någon människa.
+och ett besök får högst fyra beställningar i bakgrunden (`MAX_JOBS`). Texterna som skrivs är inte granskade av någon människa.
 
 ### Ljud
 
