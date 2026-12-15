@@ -88,12 +88,40 @@
           </span>
           <span class="stat-pct" [class.strong]="s.pct === 100">{{ s.pct }} %</span>
         </div>
-        <div class="stat-meta">
-          Läsa {{ part(s.read) }} · Öva {{ part(s.drill) }} frågor · Ord {{ part(s.words) }}
-        </div>
         <div class="stat-bar">
           <div class="stat-bar-fill" [style.width.%]="s.pct" style="background: var(--verde)"></div>
         </div>
+        @let t = todo().get(s.step)!;
+        <ul class="kurs-parts">
+          <li>
+            <span class="kurs-part">Läsa {{ part(s.read) }}</span>
+            @if (t.read; as r) {
+              <a class="kurs-go" [routerLink]="r.link">{{ r.label }} →</a>
+            } @else {
+              <span class="kurs-done">klart</span>
+            }
+          </li>
+          <li>
+            <span class="kurs-part">Öva {{ part(s.drill) }} frågor</span>
+            @if (t.drill; as d) {
+              <a class="kurs-go" [routerLink]="d.link">{{ d.label }} →</a>
+            } @else {
+              <span class="kurs-done">klart</span>
+            }
+          </li>
+          <li>
+            <span class="kurs-part">Ord {{ part(s.words) }}</span>
+            @if (t.words; as w) {
+              <a class="kurs-go" [routerLink]="w.link">{{ w.label }} →</a>
+            } @else if (t.waiting) {
+              <span class="kurs-done">{{ t.waiting }}</span>
+            } @else if (s.words.done === s.words.of) {
+              <span class="kurs-done">klart</span>
+            } @else {
+              <span class="kurs-done">kommer med läsningen</span>
+            }
+          </li>
+        </ul>
       </div>
     }
   </details>

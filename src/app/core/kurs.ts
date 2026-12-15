@@ -137,6 +137,12 @@ export interface StepProgress {
   pct: number;
   /** Under steget korten gav: överhoppat, men det går att klara ändå. */
   skipped: boolean;
+  /** Det första att läsa som inte är klart: en text i Trappan, annars en boksida. */
+  nextRead: string | null;
+  /** Det första mazzot på steget som har frågor kvar. */
+  nextDeck: string | null;
+  /** Stegets ord som är uppe för repetition — slagna upp och inte satta än. */
+  openWords: string[];
 }
 
 export interface CourseProgress {
@@ -179,6 +185,10 @@ export function courseProgress(input: CourseInput): CourseProgress {
   for (let step = 1; step <= MAX_LEVEL; step++) {
     const texts = input.texts.filter((t) => (t.level ?? 1) === step);
     const pages = input.pages.filter((p) => p.level === step);
+    const nextRead =
+      texts.find((t) => !textDone(input.read[t.id]))?.id ??
+      pages.find((p) => !input.read[p.id])?.id ??
+      null;
     const read: Part = {
       of: texts.length + pages.length,
       done:
@@ -187,6 +197,7 @@ export function courseProgress(input: CourseInput): CourseProgress {
     };
 
     const drill: Part = { done: 0, of: 0 };
+    let nextDeck: string | null = null;
     for (const deck of input.decks) {
       if (deckStep(deck.deckId) !== step) continue;
       const items = input.items[deck.deckId] ?? {};
@@ -194,6 +205,7 @@ export function courseProgress(input: CourseInput): CourseProgress {
         if (q.ai) continue;
         drill.of++;
         if (itemDone(items[q._k])) drill.done++;
+        else nextDeck ??= deck.deckId;
       }
     }
 
@@ -202,11 +214,22 @@ export function courseProgress(input: CourseInput): CourseProgress {
       of: keys.length,
       done: keys.filter((k) => wordDone(input.words[k])).length,
     };
+    const openWords = keys.filter((k) => input.words[k]?.open);
 
     const parts = [read, drill, words].map(share).filter((x): x is number => x !== null);
     const fraction = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0;
     fractions.push(fraction);
-    steps.push({ step, read, drill, words, pct: pctOf(fraction), skipped: step < input.start });
+    steps.push({
+      step,
+      read,
+      drill,
+      words,
+      pct: pctOf(fraction),
+      skipped: step < input.start,
+      nextRead,
+      nextDeck,
+      openWords,
+    });
   }
   const total = fractions.reduce((a, b) => a + b, 0) / fractions.length;
   return { steps, pct: pctOf(total), done: steps.every((s) => s.pct === 100) };

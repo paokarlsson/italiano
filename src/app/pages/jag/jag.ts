@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
 import { buildAIReport } from '../../core/ai-report';
 import { DataService } from '../../core/data.service';
 import { FullscreenService } from '../../core/fullscreen.service';
-import { courseProgress, Part } from '../../core/kurs';
+import { courseProgress, Part, StepProgress } from '../../core/kurs';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS, WORDS_FIRST } from '../../core/levels';
@@ -94,6 +94,32 @@ export class Jag {
     });
   });
   protected readonly stepLabel = (n: number) => level(n).label;
+
+  /**
+   * Vad som är kvar att göra på ett steg, del för del, med en länk dit: nästa text att
+   * läsa, nästa mazzo med frågor kvar, och orden som är dags att repetera. En klar del har
+   * ingen länk.
+   */
+  protected readonly todo = computed(() => {
+    const due = new Set(this.leggi.repetition().due);
+    return new Map(
+      this.course().steps.map((s: StepProgress) => {
+        const text = s.nextRead ? this.leggi.text(s.nextRead) : null;
+        const deck = s.nextDeck ? this.data.deck(s.nextDeck) : null;
+        const dueHere = s.openWords.filter((k) => due.has(k)).length;
+        const waiting = s.openWords.length - dueHere;
+        return [
+          s.step,
+          {
+            read: text ? { label: `Läs «${text.title}»`, link: ['/leggi', text.id] } : null,
+            drill: deck ? { label: `Öva ${deck.title}`, link: ['/deck', deck.deckId] } : null,
+            words: dueHere ? { label: `Repetera ${dueHere} ord`, link: ['/ripasso'] } : null,
+            waiting: !dueHere && waiting ? `${waiting} ord väntar på repetition` : null,
+          },
+        ] as const;
+      }),
+    );
+  });
   protected readonly part = (p: Part) => `${p.done} av ${p.of}`;
 
   private readonly statsService = inject(StatsService);
