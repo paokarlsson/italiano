@@ -108,6 +108,11 @@ describe('kursen', () => {
     expect(one.drill).toEqual({ done: 1, of: 2 });
     expect(one.words).toEqual({ done: 1, of: 2 });
     expect(one.pct).toBe(55);
+    // Nästa sak att göra: texten vars fråga inte blev rätt, mazzot med frågor kvar, ordet uppe.
+    expect(one.nextRead).toBe('t2');
+    expect(one.nextDeck).toBe('D1.1');
+    expect(one.openWords).toEqual(['y']);
+    expect(steps[1].nextRead).toBeNull();
     expect(steps).toHaveLength(MAX_LEVEL);
     // Tomma steg är 0 %: de har inget klarat.
     expect(steps[1].pct).toBe(0);
@@ -132,6 +137,7 @@ describe('kursen', () => {
     expect(result.done).toBe(true);
     expect(result.steps[0].skipped).toBe(true);
     expect(result.steps[2].skipped).toBe(false);
+    expect(result.steps.every((s) => s.nextRead === null && s.nextDeck === null)).toBe(true);
   });
 });
 
