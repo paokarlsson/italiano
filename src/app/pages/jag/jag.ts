@@ -9,7 +9,9 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { buildAIReport } from '../../core/ai-report';
+import { DataService } from '../../core/data.service';
 import { FullscreenService } from '../../core/fullscreen.service';
+import { courseProgress, Part } from '../../core/kurs';
 import { GeminiService } from '../../core/gemini.service';
 import { LeggiService } from '../../core/leggi.service';
 import { level, LEVELS, WORDS_FIRST } from '../../core/levels';
@@ -72,6 +74,27 @@ export class Jag {
     if (!can.length) return 'Ljudet och omslagen i den här webbläsaren';
     return can.length > 1 ? `${can.slice(0, -1).join(', ')} och ${can.at(-1)}` : can[0];
   });
+
+  private readonly data = inject(DataService);
+
+  /**
+   * Hur långt kursen är klarad: per steg och för hela — se core/kurs.ts. Egna texter och
+   * böcker räknas inte; de är extra.
+   */
+  protected readonly course = computed(() => {
+    const units = this.leggi.courseUnits();
+    const progress = this.leggi.progress();
+    return courseProgress({
+      ...units,
+      read: progress.texts,
+      words: progress.words,
+      decks: this.data.pillars().flatMap((p) => p.decks),
+      items: this.statsService.stats().items ?? {},
+      start: this.leggi.start(),
+    });
+  });
+  protected readonly stepLabel = (n: number) => level(n).label;
+  protected readonly part = (p: Part) => `${p.done} av ${p.of}`;
 
   private readonly statsService = inject(StatsService);
   private readonly storage = inject(StorageService);

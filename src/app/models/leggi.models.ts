@@ -260,6 +260,11 @@ export interface ReadState {
   /** Antal olika ord i texten räknat per grundform. Saknas i läsningar från före grundformerna. */
   base?: number;
   times: number;
+  /**
+   * Falskt när frågan efter texten aldrig har besvarats rätt. Saknas när den har det — och i
+   * läsningar från innan svaret sparades, som räknas som rätt. Se core/kurs.ts.
+   */
+  right?: false;
 }
 
 export interface LeggiProgress {

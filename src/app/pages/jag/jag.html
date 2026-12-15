@@ -58,6 +58,47 @@
   }
 </div>
 
+@let c = course();
+<section class="kurs" aria-labelledby="kurs-title">
+  <div class="jag-row">
+    <h2 class="kurs-title" id="kurs-title">Kursen</h2>
+    <span class="kurs-total">{{ c.done ? 'Klar!' : c.pct + ' %' }}</span>
+  </div>
+  <div class="stat-bar">
+    <div class="stat-bar-fill" [style.width.%]="c.pct" style="background: var(--verde)"></div>
+  </div>
+  <p class="jag-label">
+    @if (c.done) {
+      Du har klarat hela kursen. Repetitionen finns kvar för att hålla orden vid liv.
+    } @else {
+      Ett steg är klart när texterna är lästa, gymmets frågor har suttit två olika dagar och orden
+      sitter. Egna texter är extra och räknas inte.
+    }
+  </p>
+  <details class="kurs-steps">
+    <summary>De sju stegen</summary>
+    @for (s of c.steps; track s.step) {
+      <div class="stat-row">
+        <div class="stat-top">
+          <span class="stat-name">
+            Steg {{ s.step }} · {{ stepLabel(s.step) }}
+            @if (s.skipped && s.pct < 100) {
+              <span class="kurs-skip">överhoppat</span>
+            }
+          </span>
+          <span class="stat-pct" [class.strong]="s.pct === 100">{{ s.pct }} %</span>
+        </div>
+        <div class="stat-meta">
+          Läsa {{ part(s.read) }} · Öva {{ part(s.drill) }} frågor · Ord {{ part(s.words) }}
+        </div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width.%]="s.pct" style="background: var(--verde)"></div>
+        </div>
+      </div>
+    }
+  </details>
+</section>
+
 @let o = open();
 @if (!rows().length && !o.any) {
   <div class="stat-empty">

@@ -38,6 +38,8 @@ export class StoryStore {
 
   /** Följetongerna, i läsordning: de som följer med appen, sedan de egna böckerna. */
   readonly stories = computed(() => [...this._stories(), ...this._books()]);
+  /** Följetongerna som följer med appen — de som hör till kursen. */
+  readonly builtIn = this._stories.asReadonly();
   /** De egna böckerna, den senaste först. */
   readonly books = computed(() => [...this._books()].reverse());
   /** Allt i alla följetonger: per följetong kapitlets sidor, sedan dess låtar. */
