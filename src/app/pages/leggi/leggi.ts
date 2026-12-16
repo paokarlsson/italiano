@@ -272,6 +272,8 @@ export class Leggi {
   private readonly synth = typeof speechSynthesis === 'undefined' ? null : speechSynthesis;
   protected readonly voice = signal<SpeechSynthesisVoice | null>(null);
   private readonly synthSpeaking = signal(false);
+  /** Varför «Lyssna» inte gick att spela — visas under knapparna. */
+  protected readonly speechError = signal('');
 
   /**
    * Texten som delar att spela, mening för mening: det berättaren läser och replikerna,
@@ -446,18 +448,43 @@ export class Leggi {
       this.stopSpeaking();
       return;
     }
+    this.speechError.set('');
     // Riktigt ljud om hela texten har det; annars webbläsarens röst.
     if (this.hasAudio() && (await this.audio.play(this.cues().flat()))) return;
     const voice = this.voice();
-    if (!this.synth || !voice) return;
-    const utterance = new SpeechSynthesisUtterance(text.sentences.map((s) => s.it).join(' '));
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = 0.85;
-    utterance.onend = utterance.onerror = () => this.synthSpeaking.set(false);
-    this.synth.cancel();
-    this.synth.speak(utterance);
-    this.synthSpeaking.set(true);
+    if (!this.synth || !voice) {
+      this.speechError.set(this.audio.error() || 'Texten gick inte att spela upp.');
+      return;
+    }
+    // Mening för mening: Chrome på Android tystnar på långa stycken, och en
+    // cancel() precis före speak() kan svälja det som ska läsas.
+    if (this.synth.speaking || this.synth.pending) this.synth.cancel();
+    const sentences = text.sentences.map((s) => s.it).filter((s) => s.trim());
+    sentences.forEach((sentence, i) => {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.rate = 0.85;
+      if (i === sentences.length - 1) utterance.onend = () => this.synthSpeaking.set(false);
+      utterance.onerror = (e) => {
+        this.synthSpeaking.set(false);
+        if (e.error !== 'interrupted' && e.error !== 'canceled') {
+          this.speechError.set(`Telefonens röst kunde inte läsa texten (${e.error}).`);
+        }
+      };
+      this.synth!.speak(utterance);
+    });
+    this.synthSpeaking.set(sentences.length > 0);
+    // Startar inget inom några sekunder är telefonens röst trasig — säg det i stället för att tiga.
+    setTimeout(() => {
+      if (this.synthSpeaking() && this.synth && !this.synth.speaking) {
+        this.synth.cancel();
+        this.synthSpeaking.set(false);
+        this.speechError.set(
+          'Telefonens röst svarar inte. Kontrollera talsyntesen i telefonens inställningar.',
+        );
+      }
+    }, 4000);
   }
 
   /** Spelar ett ord eller en mening ur uppslaget. */
@@ -467,6 +494,7 @@ export class Leggi {
   }
 
   private stopSpeaking(): void {
+    this.speechError.set('');
     this.audio.stop();
     this.synth?.cancel();
     this.synthSpeaking.set(false);
