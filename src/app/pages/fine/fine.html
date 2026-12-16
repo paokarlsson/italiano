@@ -112,7 +112,7 @@
           <button class="cta gold" type="button" [routerLink]="['/fine', q.id]">
             Läs uppföljaren: {{ q.title }} →
           </button>
-        } @else if (ai.hasKey()) {
+        } @else if (b.own && ai.hasKey()) {
           <button
             class="cta gold"
             type="button"
