@@ -88,7 +88,8 @@ delar som bygger på samma fyra pelare:
   som är klar, och under den de sju stegen. Varje steg har tre delar som väger lika: _läsa_
   (Trappans texter, där frågan efter texten ska ha blivit rätt någon gång, och sidorna i
   böckerna som följer med appen), _öva_ (gymmets mazzi på steget, där en fråga är klar när den
-  har besvarats rätt på två olika dagar och senast var rätt) och _ord_ (orden i stegets texter
+  har besvarats rätt utan ledtråd och inte gått fel efter det; öppnas ett mazzo från Jag tar
+  rundan alla frågor som inte sitter än, och tillbaka leder till Jag) och _ord_ (orden i stegets texter
   som sitter). Egna texter och böcker från Claude är extra och räknas inte. Vilket steg varje
   mazzo hör till står i `core/kurs.ts`.
 - **Jag** — det appen vet om dig: kursen i procent, steget, hur mycket du har läst och hur stor del på egen

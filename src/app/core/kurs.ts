@@ -8,17 +8,14 @@ import { MAX_LEVEL } from './levels';
  * - **Läsa:** Trappans texter och de inbyggda böckernas sidor på steget. En text i Trappan
  *   är klar när den är läst och frågan efter den har besvarats rätt någon gång; en boksida
  *   när den är läst.
- * - **Öva:** gymmets mazzi på steget. En fråga är klar när det senaste svaret var rätt och den
- *   har besvarats rätt på två olika dagar. Frågor som Claude har skrivit till räknas inte.
+ * - **Öva:** gymmets mazzi på steget. En fråga är klar när den har besvarats rätt utan
+ *   ledtråd och inte gått fel efter det. Frågor som Claude har skrivit till räknas inte.
  * - **Ord:** orden i stegets texter. Ett ord är klart när det sitter: lästs utan uppslag,
  *   eller slagits upp och sedan gått hela vägen i repetitionen.
  *
  * Det som Claude skriver — egna texter och böcker — räknas inte: det är extra läsning, och
  * kursen har ett fast slut.
  */
-
-/** Så många olika dagar en fråga i gymmet ska ha besvarats rätt för att vara klar. */
-export const RIGHT_DAYS = 2;
 
 /** Vilket steg varje mazzo i gymmet hör till — efter nivåerna i core/levels.ts. */
 export const DECK_STEP: Readonly<Record<string, number>> = {
@@ -106,10 +103,9 @@ export function dayKey(t: number): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-/** Sant när en fråga i gymmet är klar: rätt senast, och rätt på två olika dagar. */
+/** Sant när en fråga i gymmet är klar: rätt utan ledtråd, och inget fel efter det. */
 export function itemDone(s: ItemStat | undefined): boolean {
-  if (!s || s.streak < 1) return false;
-  return (s.rightDays ?? 1) >= RIGHT_DAYS;
+  return !!s && s.streak >= 1 && !s.hinted;
 }
 
 /** Sant när en text i Trappan är klar: läst, och frågan rätt någon gång. */

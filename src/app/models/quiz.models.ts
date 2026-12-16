@@ -107,6 +107,11 @@ export interface ItemStat {
   rightDays?: number;
   /** Dagen frågan senast besvarades rätt, «ÅÅÅÅ-MM-DD» i läsarens tidszon. */
   lastRightDay?: string;
+  /**
+   * Sant när de rätta svaren sedan senaste felet alla kom efter en ledtråd — då sitter
+   * frågan inte än. Saknas i äldre data, och då räknas svaret som utan ledtråd.
+   */
+  hinted?: boolean;
 }
 
 export interface StatsData {

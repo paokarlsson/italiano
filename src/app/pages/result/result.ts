@@ -17,6 +17,9 @@ export class Result {
   private readonly data = inject(DataService);
   protected readonly quiz = inject(QuizService);
 
+  /** Öppnades mazzot från Jag följer det med till nästa runda, så att tillbaka leder dit. */
+  protected readonly fran = computed(() => (this.quiz.fromJag() ? { fran: 'jag' } : null));
+
   protected readonly nextDeck = computed(() => this.data.nextDeck(this.deckId()) ?? null);
 
   protected readonly summary = computed(() => {

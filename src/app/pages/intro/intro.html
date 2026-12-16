@@ -1,7 +1,7 @@
 @let d = deck();
 @let ex = example();
 @if (d) {
-  <app-topbar [step]="quiz.stepLabel()" [title]="d.title" />
+  <app-topbar [step]="quiz.stepLabel()" [title]="d.title" [back]="quiz.backTo()" />
 
   <div class="stage">
     <div class="intro-card">
@@ -35,13 +35,25 @@
         <button
           type="button"
           [disabled]="len.disabled"
-          [class.on]="!len.disabled && quiz.desiredCount() === len.value"
+          [class.on]="!len.disabled && !quiz.all() && quiz.desiredCount() === len.value"
           (click)="choose(len.value)"
         >
           {{ len.value }}<span class="u">{{ len.label }}</span>
         </button>
       }
+      @let left = quiz.openCount();
+      @if (left > 12 || quiz.all()) {
+        <button type="button" [class.on]="quiz.all()" (click)="chooseAll()">
+          {{ left }}<span class="u">alla kvar</span>
+        </button>
+      }
     </div>
+
+    @if (quiz.all()) {
+      <p class="intro-added">
+        Alla frågor som inte sitter än. En fråga sitter när du svarat rätt utan ledtråd.
+      </p>
+    }
 
     <button class="cta gold push-bottom" type="button" (click)="start()">Börja öva →</button>
   </div>

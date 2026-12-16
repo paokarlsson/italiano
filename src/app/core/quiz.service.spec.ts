@@ -158,4 +158,27 @@ describe('QuizService', () => {
     expect(quiz.asked()).toBe(2);
     expect(quiz.hasRepeats()).toBe(true);
   });
+
+  it('tar alla frågor som inte sitter när mazzot öppnas från Jag', () => {
+    stats.recordItem('T1.1', 'a1', true);
+    stats.recordItem('T1.1', 'a2', true, true);
+    quiz.selectDeck('T1.1', true);
+    expect(quiz.fromJag()).toBe(true);
+    expect(quiz.backTo()).toBe('/jag');
+    expect(quiz.all()).toBe(true);
+    expect(quiz.openCount()).toBe(3);
+    quiz.begin();
+    expect(
+      quiz
+        .queue()
+        .map((q) => q._k)
+        .sort(),
+    ).toEqual(['a2', 'a3', 'a4']);
+  });
+
+  it('tar en vanlig runda utanför Jag', () => {
+    quiz.selectDeck('T1.1');
+    expect(quiz.all()).toBe(false);
+    expect(quiz.backTo()).toBeNull();
+  });
 });

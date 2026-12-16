@@ -54,7 +54,7 @@ export class StatsService {
   }
 
   /** Bokför ett svar på en enskild fråga — se core/round.ts. */
-  recordItem(deckId: string, key: string, isCorrect: boolean): void {
+  recordItem(deckId: string, key: string, isCorrect: boolean, hinted = false): void {
     this._stats.update((prev) => {
       const deck = prev.items?.[deckId] ?? {};
       const s: ItemStat = deck[key] ?? { seen: 0, streak: 0, missed: false, lastSeen: 0 };
@@ -73,6 +73,10 @@ export class StatsService {
         const days = s.rightDays ?? (s.streak > 0 ? 1 : 0);
         next.rightDays = last === today ? Math.max(1, days) : days + 1;
         next.lastRightDay = today;
+        // Ett rätt svar utan ledtråd står sig tills nästa fel, även om ledtråden tas fram senare.
+        const cleanBefore = s.streak > 0 && !s.hinted;
+        if (hinted && !cleanBefore) next.hinted = true;
+        else delete next.hinted;
       }
       return { ...prev, items: { ...prev.items, [deckId]: { ...deck, [key]: next } } };
     });
