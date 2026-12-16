@@ -3,9 +3,9 @@ import { QueuedQuestion } from '../models/quiz.models';
 import { DataService } from './data.service';
 import { StatsService } from './stats.service';
 import { pillarLabel } from './profile';
-import { buildRound } from './round';
+import { buildRound, openQuestions } from './round';
 
-/** Så många extra repetitioner en runda kan få. */
+/** Så många extra repetitioner en runda kan få — fler i en lång runda, en per sex frågor. */
 const MAX_RETRIES = 4;
 /** Så många frågor efter den missade som samma fråga kommer tillbaka. */
 const RETRY_GAP = 2;
@@ -27,6 +27,10 @@ export class QuizService {
   private readonly _correct = signal(0);
   private readonly _asked = signal(0);
   private readonly _plannedCount = signal(0);
+  /** Rundan tar alla frågor i mazzot som inte sitter än. */
+  private readonly _all = signal(false);
+  /** Mazzot öppnades från kursen under Jag — tillbaka leder dit. */
+  private readonly _fromJag = signal(false);
 
   private retried = new Set<string>();
 
@@ -37,6 +41,16 @@ export class QuizService {
   readonly correct = this._correct.asReadonly();
   readonly asked = this._asked.asReadonly();
   readonly plannedCount = this._plannedCount.asReadonly();
+  readonly all = this._all.asReadonly();
+  readonly fromJag = this._fromJag.asReadonly();
+  /** Vart tillbaka leder från mazzots sidor: Jag om det öppnades därifrån. */
+  readonly backTo = computed(() => (this._fromJag() ? '/jag' : null));
+  /** Frågorna i mazzot som inte sitter än. */
+  readonly openCount = computed(() => {
+    const deck = this.deck();
+    this.stats.stats();
+    return deck ? openQuestions(deck.pool, this.stats.itemsOf(deck.deckId)).length : 0;
+  });
 
   readonly current = computed<QueuedQuestion | null>(() => this._queue()[this._pos()] ?? null);
   readonly isRetry = computed(() => !!this.current()?._retry);
@@ -62,18 +76,29 @@ export class QuizService {
     () => this._queue().length > 0 && this._pos() >= this._queue().length,
   );
 
-  /** Väljer mazzo och nollställer rundan (utan att bygga kön ännu). */
-  selectDeck(deckId: string): boolean {
+  /**
+   * Väljer mazzo och nollställer rundan (utan att bygga kön ännu). Från Jag tar rundan
+   * som standard alla frågor som inte sitter än, så att mazzot går att klara på en gång.
+   */
+  selectDeck(deckId: string, fromJag = false): boolean {
     const deck = this.data.deck(deckId);
     if (!deck) return false;
     this._deckId.set(deckId);
+    this._fromJag.set(fromJag);
     this._desiredCount.set(Math.min(8, deck.pool.length));
+    this._all.set(fromJag && this.openCount() > 0);
     this.resetRound();
     return true;
   }
 
   setDesiredCount(n: number): void {
     this._desiredCount.set(n);
+    this._all.set(false);
+  }
+
+  /** Rundan tar alla frågor som inte sitter än. */
+  chooseAll(): void {
+    this._all.set(true);
   }
 
   /**
@@ -83,9 +108,11 @@ export class QuizService {
   begin(): void {
     const deck = this.deck();
     if (!deck) return;
-    const n = Math.min(this._desiredCount(), deck.pool.length);
+    const items = this.stats.itemsOf(deck.deckId);
+    const open = this._all() ? openQuestions(deck.pool, items) : [];
+    const n = open.length || Math.min(this._desiredCount(), deck.pool.length);
     this.resetRound();
-    this._queue.set(buildRound(deck.pool, this.stats.itemsOf(deck.deckId), n) as QueuedQuestion[]);
+    this._queue.set((open.length ? open : buildRound(deck.pool, items, n)) as QueuedQuestion[]);
     this._plannedCount.set(n);
     this.advance();
   }
@@ -106,13 +133,13 @@ export class QuizService {
    * Bokför ett svar på den aktuella frågan.
    * Returnerar true om frågan lades in i kön igen.
    */
-  submit(isCorrect: boolean): boolean {
+  submit(isCorrect: boolean, hinted = false): boolean {
     const q = this.current();
     if (!q) return false;
     if (isCorrect) this._correct.update((c) => c + 1);
     this.stats.recordAnswer(q.statKey, isCorrect);
     const deckId = this._deckId();
-    if (deckId) this.stats.recordItem(deckId, q._k, isCorrect);
+    if (deckId) this.stats.recordItem(deckId, q._k, isCorrect, hinted);
     return isCorrect ? false : this.enqueueRetry(q);
   }
 
@@ -122,7 +149,8 @@ export class QuizService {
    * tar nästa runda upp den.
    */
   private enqueueRetry(q: QueuedQuestion): boolean {
-    if (this.retried.has(q._k) || this.retried.size >= MAX_RETRIES) return false;
+    const max = Math.max(MAX_RETRIES, Math.ceil(this._plannedCount() / 6));
+    if (this.retried.has(q._k) || this.retried.size >= max) return false;
     const clone: QueuedQuestion = { ...q, _retry: true };
     this._queue.update((queue) => {
       const next = queue.slice();

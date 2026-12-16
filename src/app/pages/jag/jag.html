@@ -73,8 +73,8 @@
       hålla orden vid liv.
     } @else {
       Allt i appen är en kurs i sju steg, och den har ett slut. Ett steg är klart när texterna är
-      lästa, gymmets frågor har suttit två olika dagar och orden sitter. Egna texter är extra och
-      räknas inte.
+      lästa, gymmets frågor har besvarats rätt utan ledtråd och orden sitter. Egna texter är extra
+      och räknas inte.
     }
   </p>
   <details class="kurs-steps">
@@ -106,7 +106,9 @@
           <li>
             <span class="kurs-part">Öva {{ part(s.drill) }} frågor</span>
             @if (t.drill; as d) {
-              <a class="kurs-go" [routerLink]="d.link">{{ d.label }} →</a>
+              <a class="kurs-go" [routerLink]="d.link" [queryParams]="{ fran: 'jag' }"
+                >{{ d.label }} →</a
+              >
             } @else {
               <span class="kurs-done">klart</span>
             }
@@ -139,7 +141,11 @@
 @for (section of sections(); track section.title) {
   <div class="stat-section-title">{{ section.title }} ({{ section.rows.length }})</div>
   @for (row of section.rows; track row.key) {
-    <a class="stat-row stat-link" [routerLink]="['/deck', row.deckId]">
+    <a
+      class="stat-row stat-link"
+      [routerLink]="['/deck', row.deckId]"
+      [queryParams]="{ fran: 'jag' }"
+    >
       <div class="stat-top">
         <span class="stat-name">
           {{ row.tagLabel }}

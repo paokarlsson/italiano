@@ -28,12 +28,12 @@ const q = (k: string, ai = false): McQuestion => ({
   ...(ai ? { ai: true } : {}),
 });
 
-const stat = (streak: number, rightDays?: number): ItemStat => ({
+const stat = (streak: number, hinted = false): ItemStat => ({
   seen: 3,
   streak,
   missed: false,
   lastSeen: 0,
-  ...(rightDays === undefined ? {} : { rightDays }),
+  ...(hinted ? { hinted } : {}),
 });
 
 const empty = (): CourseInput => ({
@@ -56,13 +56,11 @@ describe('kursen', () => {
     }
   });
 
-  it('en fråga är klar först när den har suttit två olika dagar, och rätt senast', () => {
+  it('en fråga är klar när den har besvarats rätt utan ledtråd, och rätt senast', () => {
     expect(itemDone(undefined)).toBe(false);
-    expect(itemDone(stat(3, 1))).toBe(false);
-    expect(itemDone(stat(1, 2))).toBe(true);
-    expect(itemDone(stat(0, 4))).toBe(false);
-    // Äldre data utan dagar: en dag räknas.
-    expect(itemDone(stat(5))).toBe(false);
+    expect(itemDone(stat(1))).toBe(true);
+    expect(itemDone(stat(0))).toBe(false);
+    expect(itemDone(stat(2, true))).toBe(false);
   });
 
   it('en text i Trappan är klar när frågan har blivit rätt; äldre läsningar räknas', () => {
@@ -97,7 +95,7 @@ describe('kursen', () => {
         p1: { at: 0, words: 1, looked: 0, times: 1 },
       },
       decks: [deck],
-      items: { 'D1.1': { a: stat(1, 2), b: stat(1, 1), c: stat(1, 2) } },
+      items: { 'D1.1': { a: stat(1), b: stat(1, true), c: stat(1) } },
       stepWords: [['x', 'y']],
       words: { x: { seen: 1, looked: 0, open: false }, y: { seen: 1, looked: 1, open: true } },
     };
@@ -141,7 +139,7 @@ describe('kursen', () => {
   });
 });
 
-describe('dagarna en fråga suttit', () => {
+describe('när en fråga sitter', () => {
   let stats: StatsService;
 
   beforeEach(() => {
@@ -150,24 +148,34 @@ describe('dagarna en fråga suttit', () => {
     stats = TestBed.inject(StatsService);
   });
 
-  it('räknar varje dag med rätt svar en gång', () => {
+  it('räcker med ett rätt svar utan ledtråd', () => {
+    stats.recordItem('D1.1', 'a', true);
+    expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(true);
+    stats.recordItem('D1.1', 'a', false);
+    expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(false);
+  });
+
+  it('räknar inte ett rätt svar efter en ledtråd, men tar inte bort ett som redan sitter', () => {
+    stats.recordItem('D1.1', 'a', true, true);
+    expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(false);
+    stats.recordItem('D1.1', 'a', true);
+    expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(true);
+    stats.recordItem('D1.1', 'a', true, true);
+    expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(true);
+  });
+
+  it('räknar fortfarande dagarna', () => {
     vi.useFakeTimers();
     try {
       vi.setSystemTime(new Date(2026, 11, 15, 9));
       stats.recordItem('D1.1', 'a', true);
       stats.recordItem('D1.1', 'a', true);
-      expect(stats.itemsOf('D1.1')['a']).toMatchObject({ rightDays: 1, streak: 2 });
-      expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(false);
-
       vi.setSystemTime(new Date(2026, 11, 16, 9));
-      stats.recordItem('D1.1', 'a', false);
-      expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(false);
       stats.recordItem('D1.1', 'a', true);
       expect(stats.itemsOf('D1.1')['a']).toMatchObject({
         rightDays: 2,
         lastRightDay: dayKey(Date.now()),
       });
-      expect(itemDone(stats.itemsOf('D1.1')['a'])).toBe(true);
     } finally {
       vi.useRealTimers();
     }

@@ -52,6 +52,8 @@ export class Quiz {
   protected readonly feedback = signal<Feedback | null>(null);
   /** Alternativet som valdes på den aktuella flervalsfrågan. */
   private picked: string | null = null;
+  /** Sant när en ledtråd togs fram på den aktuella frågan. */
+  private hinted = false;
 
   /** Ordet och exempelmeningen att lyssna på, i en ordfråga. */
   protected readonly listen = computed(() => {
@@ -87,8 +89,12 @@ export class Quiz {
     const deck = this.quiz.deck();
     const why =
       q.type === 'match' ? null : answerPrompt({ question: q, picked: this.picked, correct, deck });
-    const retried = this.quiz.submit(correct);
+    const retried = this.quiz.submit(correct, this.hinted);
     this.feedback.set({ ...buildFeedback(q, correct, retried), why });
+  }
+
+  protected onHint(): void {
+    this.hinted = true;
   }
 
   protected onPicked(option: string): void {
@@ -97,6 +103,7 @@ export class Quiz {
 
   protected next(): void {
     this.picked = null;
+    this.hinted = false;
     this.feedback.set(null);
     if (!this.quiz.advance()) {
       void this.router.navigate(['/deck', this.deckId(), 'result']);

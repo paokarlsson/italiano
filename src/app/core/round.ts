@@ -1,4 +1,5 @@
 import { ItemStat, Question } from '../models/quiz.models';
+import { itemDone } from './kurs';
 import { shuffle } from './utils';
 
 /**
@@ -45,4 +46,22 @@ export function buildRound<Q extends Question>(
   take(learning, n);
   take(fresh, n);
   return shuffle(picked);
+}
+
+/**
+ * Frågorna i mazzot som inte sitter än — en runda som tar hela resten av mazzot på en gång.
+ * Missade först, sedan resten i mazzots ordning. Frågor som Claude har skrivit tas bara med
+ * när kortlekens egna är klara, eftersom de inte räknas i kursen.
+ */
+export function openQuestions<Q extends Question>(
+  pool: readonly Q[],
+  items: Readonly<Record<string, ItemStat>>,
+): Q[] {
+  const open = pool.filter((q) => !itemDone(items[q._k]));
+  const own = open.filter((q) => !q.ai);
+  const left = own.length ? own : open;
+  return [
+    ...shuffle(left.filter((q) => isLearning(items[q._k]))),
+    ...left.filter((q) => !isLearning(items[q._k])),
+  ];
 }

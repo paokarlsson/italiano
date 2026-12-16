@@ -29,6 +29,8 @@ interface ExampleCard {
 export class Intro {
   /** Från routens :deckId. */
   readonly deckId = input.required<string>();
+  /** Från query-parametern `fran` — «jag» när mazzot öppnades från kursen under Jag. */
+  readonly fran = input<string>();
 
   private readonly router = inject(Router);
   protected readonly quiz = inject(QuizService);
@@ -54,8 +56,9 @@ export class Intro {
   constructor() {
     effect(() => {
       const deckId = this.deckId();
+      const fromJag = this.fran() === 'jag';
       untracked(() => {
-        this.quiz.selectDeck(deckId);
+        this.quiz.selectDeck(deckId, fromJag);
         const deck = this.quiz.deck();
         this.example.set(deck ? pickExample(deck.pool) : null);
       });
@@ -64,6 +67,10 @@ export class Intro {
 
   protected choose(n: number): void {
     this.quiz.setDesiredCount(n);
+  }
+
+  protected chooseAll(): void {
+    this.quiz.chooseAll();
   }
 
   protected start(): void {

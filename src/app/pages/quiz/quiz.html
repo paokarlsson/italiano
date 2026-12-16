@@ -5,6 +5,7 @@
     [step]="quiz.stepLabel()"
     [title]="deck.title"
     [score]="quiz.pos() + 1 + ' av ' + quiz.queue().length"
+    [back]="quiz.backTo()"
   />
 
   <div class="dots">
@@ -40,6 +41,7 @@
             [answer]="asMc(q).gap ?? asMc(q).answer"
             [answered]="!!feedback()"
             [listen]="listen()"
+            (used)="onHint()"
           />
           <app-mc-question
             [question]="asMc(q)"
@@ -50,7 +52,11 @@
         }
         @case ('tf') {
           <div class="qtext" [innerHTML]="bold(asTf(q).q)"></div>
-          <app-hint-ladder [hints]="asTf(q).hints ?? []" [answered]="!!feedback()" />
+          <app-hint-ladder
+            [hints]="asTf(q).hints ?? []"
+            [answered]="!!feedback()"
+            (used)="onHint()"
+          />
           <app-tf-question
             [question]="asTf(q)"
             [answered]="!!feedback()"

@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  output,
   signal,
   untracked,
 } from '@angular/core';
@@ -76,6 +77,8 @@ export class HintLadder {
   readonly answered = input(false);
   /** Ordfrågornas uppläsning — då är första ledtråden italiensk och den andra svensk. */
   readonly listen = input<ListenParts | null>(null);
+  /** Läsaren tog fram en ledtråd innan svaret — då räknas ett rätt svar inte som att frågan sitter. */
+  readonly used = output<void>();
 
   protected readonly open = signal(0);
   protected readonly shown = computed(() => this.hints().slice(0, this.open()));
@@ -99,6 +102,7 @@ export class HintLadder {
 
   protected more(): void {
     this.open.update((n) => n + 1);
+    if (!this.answered()) this.used.emit();
   }
 
   protected isItalian(index: number, h: string): boolean {
