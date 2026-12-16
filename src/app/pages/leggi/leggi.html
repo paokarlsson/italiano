@@ -159,6 +159,9 @@
             Färga orden
           </button>
         </div>
+        @if (speechError() || (!speaking() && audio.error())) {
+          <div class="ai-error" role="alert">{{ speechError() || audio.error() }}</div>
+        }
 
         @if (skeleton()) {
           <div class="lt-legend">
