@@ -18,7 +18,8 @@ const DAY = 24 * 60 * 60 * 1000;
 /**
  * Bokens fram- och baksida. Obörjad är den framsidan: omslaget, vad den handlar om, och
  * första sidan. Läst till slut är den baksidan — Fine: hur det gick, läsarens omdöme, och
- * tre vägar vidare: uppföljaren, att öva på det som skavde, eller startsidan.
+ * vägarna vidare: uppföljaren (bara till en egen bok — kursens böcker får ingen), att öva
+ * på det som skavde, eller startsidan.
  */
 @Component({
   selector: 'app-fine',
