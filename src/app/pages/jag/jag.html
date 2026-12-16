@@ -61,7 +61,7 @@
 @let c = course();
 <section class="kurs" aria-labelledby="kurs-title">
   <div class="jag-row">
-    <h2 class="kurs-title" id="kurs-title">Kursen</h2>
+    <h2 class="kurs-title" id="kurs-title">Hela kursen</h2>
     <span class="kurs-total">{{ c.done ? 'Klar!' : c.pct + ' %' }}</span>
   </div>
   <div class="stat-bar">
@@ -69,10 +69,12 @@
   </div>
   <p class="jag-label">
     @if (c.done) {
-      Du har klarat hela kursen. Repetitionen finns kvar för att hålla orden vid liv.
+      Du har klarat hela kursen, allt som appen har att lära ut. Repetitionen finns kvar för att
+      hålla orden vid liv.
     } @else {
-      Ett steg är klart när texterna är lästa, gymmets frågor har suttit två olika dagar och orden
-      sitter. Egna texter är extra och räknas inte.
+      Allt i appen är en kurs i sju steg, och den har ett slut. Ett steg är klart när texterna är
+      lästa, gymmets frågor har suttit två olika dagar och orden sitter. Egna texter är extra och
+      räknas inte.
     }
   </p>
   <details class="kurs-steps">
