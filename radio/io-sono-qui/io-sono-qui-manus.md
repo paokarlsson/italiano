@@ -2,57 +2,57 @@
 
 *Efter följetongen «Io sono qui» i appen. Radioversion av alla tolv kapitel, med musik av Lontano ur «Pop per ogni momento 1».*
 
-*Ungefär 34 minuter (uppskattat; uppdateras efter mixen). Ljud: `io-sono-qui.mp3` och en fil per kapitel, `io-sono-qui-01.mp3` … `-12.mp3`. Röster och ljudeffekter görs med ElevenLabs och mixas med ffmpeg. Musiken är Lontanos egna låtar, tagna ur Cantabile.*
+*26:51 minuter, kapitlen 2:00–2:55 vardera. Ljud: `io-sono-qui.mp3` och en fil per kapitel, `io-sono-qui-01.mp3` … `-12.mp3`. Röster och ljudeffekter görs med ElevenLabs och mixas med ffmpeg. Musiken är Lontanos egna låtar, tagna ur Cantabile.*
 
-**Status: utkast. Inget är inspelat.**
+**Status: inspelat och mixat 20 december 2026. Ingen människa har lyssnat igenom än.**
 
 ## Grundval
 
 - **Bokens meningar läses ord för ord.** Texten är redan kort och skriven efter nivå, så inget stryks. Allt som sägs är italienska.
 - **Hjalmar berättar själv**, med svensk röst och svensk brytning. Marta berättar kapitel 9.
-- **Tempo för den som lär sig:** ett klipp per mening och 0,8–1,2 s mellan meningarna, 2–3 s vid scenbyte.
+- **Tempo för den som lär sig:** berättarens stycken delas upp i meningar med 0,85 s mellan dem och 1,3 s mellan stycken, och berättarrösten är sänkt till 93 % tempo, 2–3 s vid scenbyte.
 - **Musiken är Lontanos låt för kapitlet:** instrumentala början under titeln och den sjungna refrängen sist i kapitlet, samma refräng som appen visar. Mellan sidorna i ett kapitel kan låtens instrumentala mellanspel eller slut ligga lågt under ett scenbyte.
 
 ## Roller
 
 | Roll | ElevenLabs-röst | Språk | Anteckning |
 |---|---|---|---|
-| Berättare / HJALMAR, 20 | *(väljs)* svensk ung man | italienska med svensk brytning | Lugn, lite stel, säger mindre än han känner. Inga känslotaggar som berättare, stabilitet 0,85. |
-| MARTA, ca 30 | *(väljs)* italiensk kvinna | italienska, södra Italien | Snabb, varm, skrattar lätt. Berättar kapitel 9. |
-| MATTEO, ca 25 | *(väljs)* italiensk man | italienska, romersk | Pratar mycket, stor och vänlig. |
-| MAMMA | *(väljs)* svensk kvinna, 50 | italienska med svensk brytning | Trött men stark. Hörs bara i telefon. |
-| PAPÀ | *(väljs)* svensk man, 55 | italienska med svensk brytning | Glad, lite för säker. Bara i telefon. |
-| VIKTOR, 20 | *(väljs)* svensk ung man | italienska med svensk brytning | Bara röstmeddelanden. |
-| INSEGNANTE | *(väljs)* italiensk kvinna, 55 | italienska | Lärare med glasögon, tydlig. |
-| COMPAGNA | *(väljs)* italiensk kvinna, 40 | italienska | Sjuksköterskan i klassen. |
-| BARISTA | *(väljs)* italiensk kvinna, 50 | italienska | Kapitel 11, en replik. |
-| ANNUNCIATORE | *(väljs)* italiensk röst, neutral | italienska | Läser titlarna, så att varje kapitel börjar med infött uttal. |
+| Berättare / HJALMAR, 20 | Max (JhAQDwsLijg4qbxGNQGH) | italienska med svensk brytning | Lugn, lite stel, säger mindre än han känner. Inga känslotaggar som berättare, stabilitet 0,85. |
+| MARTA, ca 30 | Tatiana, napolitansk (0agAAs6kdPUv4MFeK9wx) | italienska, södra Italien | Snabb, varm, skrattar lätt. Berättar kapitel 9. |
+| MATTEO, ca 25 | Gianmarco, romersk (5Tx1MD6uSVkbnlQz0OkN) | italienska, romersk | Pratar mycket, stor och vänlig. |
+| MAMMA | Karin (2z4pujvcLHrr5ilDhLnD) | italienska med svensk brytning | Trött men stark. Hörs bara i telefon. |
+| PAPÀ | Anton (oPbMxng4aMCRuLNmbBtV) | italienska med svensk brytning | Glad, lite för säker. Bara i telefon. |
+| VIKTOR, 20 | Filip (ISDDl0xPNLMD73L5PQj4) | italienska med svensk brytning | Bara röstmeddelanden. |
+| INSEGNANTE | Cristina (5HXcxRzFtleufHXVGG6h) | italienska | Lärare med glasögon, tydlig. |
+| COMPAGNA | Simona (HKiPKi8GDXhcIoBzK4ZE) | italienska | Sjuksköterskan i klassen. |
+| BARISTA | Beatrice (WBx2xtRDpmU1asfKMKai) | italienska | Kapitel 11, en replik. |
+| ANNUNCIATORE | Lorenzo (QirolVcmAXzNRz6tKzaW) | italienska | Läser titlarna, så att varje kapitel börjar med infött uttal. |
 
 ## Uppmärksamhetskurva
 
 Varje kapitel byter ljudvärld, och varje kapitel börjar och slutar med musik. Inget avsnitt utan händelse blir längre än ett kapitel, ungefär 2,5 minuter.
 
-| Tid (uppsk.) | Händelse | Vad ändras |
+| Tid | Händelse | Vad ändras |
 |---|---|---|
 | 0:00 | Titel och början av «Buonasera città» | Öppning |
-| 0:40 | Gianicolo på kvällen | Första utomhusvärlden, staden under honom |
-| 2:30 | Refrängen «Oh-oh, amico mio» | Musik in |
-| 3:00 | Kap 2, klassrummet | Inomhus, nya röster, skratt |
-| 5:40 | Kap 3, bron över Tibern | Kall morgon, cykel, barnklass |
-| 8:20 | Kap 4, röstmeddelande från Viktor | Ny röst i telefon, minne |
-| 9:00 | Spårvagnshållplatsen | Spårvagn som går, tystnad |
-| 11:00 | Kap 5, Ostia | Vind och hav, Matteo pratar |
-| 13:40 | Kap 6, baren i sol | Espressomaskin, Marta första gången |
-| 16:20 | Kap 7, balkongen och videosamtal | Långt borta och nära: mamma och pappa |
-| 19:00 | Kap 8, bageriet och samtalet | «Sto bene. Sto male.» och en lång tystnad |
-| 21:40 | Kap 9, ny berättare: Marta | Ny röst bär hela kapitlet |
-| 22:40 | Martas minne | Ett varmt kök i ett eget rum |
-| 24:30 | Kap 10, mokan | Kaffet som puttrar, skratt |
-| 27:10 | Kap 11, regnet, lappen | Martas röst som minne |
-| 28:00 | Baren tom | Telefon, en kopp bärs bort |
-| 30:00 | Kap 12, videosamtal med hela familjen | Många röster, sedan tystnad |
-| 32:00 | Gianicolo igen | Samma ljudvärld som kap 1, cirkeln sluts |
-| 33:00 | Refrängen «Voi non capite» | Slut |
+| 0:45 | Gianicolo på kvällen | Första utomhusvärlden, staden under honom |
+| 1:39 | Refrängen «Oh-oh, amico mio» | Musik in |
+| 2:12 | Kap 2, klassrummet | Inomhus, nya röster, skratt |
+| 4:55 | Kap 3, bron över Tibern | Kall morgon, cykel, barnklass |
+| 6:43 | Kap 4, meddelande från Viktor | Ny röst i telefon, minne |
+| 7:02 | Spårvagnshållplatsen | Spårvagn som går, tystnad |
+| 9:06 | Kap 5, Ostia | Vind och hav, Matteo pratar |
+| 10:50 | Kap 6, baren i sol | Espressomaskin, Marta första gången |
+| 12:56 | Kap 7, balkongen och videosamtal | Långt borta och nära: mamma och pappa |
+| 15:30 | Kap 8, bageriet och samtalet | «Sto bene. Sto male.» (16:26) och en lång tystnad |
+| 17:15 | Kap 9, ny berättare: Marta | Ny röst bär hela kapitlet |
+| 17:55 | Martas minne | Ett varmt kök i ett eget rum |
+| 20:10 | Kap 10, mokan | Kaffet som puttrar, skratt |
+| 22:01 | Kap 11, lappen | Martas röst som minne |
+| 22:56 | Baren tom | Telefon, en kopp bärs bort |
+| 24:13 | Kap 12, videosamtal med hela familjen | Många röster, sedan tystnad |
+| 25:28 | Gianicolo igen | Samma ljudvärld som kap 1, cirkeln sluts |
+| 26:09 | Refrängen «Voi non capite» och låtens slut | Slut |
 
 ## Manus
 
@@ -759,3 +759,10 @@ Bokens meningar läses alla, i ordning och ordagrant. Det här är vad som har l
 - **Martas minne** (kap 9) får ett eget rum, ett varmt kök med mjölk som värms, som ett hörbart byte av plats.
 - **Musiken** är Lontanos egna låtar. Varje kapitel börjar med låtens instrumentala inledning och slutar med refrängen som appen visar.
 - **Tystnader** på 1,5–2 s efter «Sto bene. / Sto male.» (kap 8), «Io resto qui» (kap 12) och före «Ma io capisco».
+
+## Ändringar i produktionen
+
+- Kapitel 2, 8 och 12 öppnar med ett instrumentalt stycke ur låtens mellanspel i stället för de två första sekunderna av låten, eftersom en skarv efter 2 s lät abrupt i planen.
+- Viktors meddelande i kapitel 4 inleds med ett notisljud i stället för ett tryck på skärmen.
+- «Telefonens svaga brus» under tystnaderna i kapitel 8 och 12 är inte med; tystnaden ligger på gatans och rummets miljöljud.
+- Kapitel 12 slutar med refrängen och sedan låtens sista 25 sekunder, med eftertexten lågt över musiken.
