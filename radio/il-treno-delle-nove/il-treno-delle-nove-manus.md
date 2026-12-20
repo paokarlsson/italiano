@@ -2,9 +2,13 @@
 
 *Efter följetongen «Il treno delle nove» i appen. Radioversion av alla tretton kapitel, med musik av Lontano ur «Pop per ogni momento 2».*
 
-*Längd: fylls i efter mixen. Ljud: `il-treno-delle-nove.mp3` och en fil per kapitel, `il-treno-delle-nove-01.mp3` … `-13.mp3`. Röster och ljudeffekter görs med ElevenLabs och mixas med ffmpeg. Musiken är Lontanos egna låtar, tagna ur Cantabile.*
+*Längd: 31:47 (kapitlen 2:08–3:03). Ljud: `il-treno-delle-nove.mp3` och en fil per kapitel, `il-treno-delle-nove-01.mp3` … `-13.mp3`. Röster och ljudeffekter görs med ElevenLabs och mixas med ffmpeg. Musiken är Lontanos egna låtar, tagna ur Cantabile.*
 
-**Status: manus klart, inspelning pågår.**
+**Status: inspelat och mixat.** Kapitlen ligger på −16 LUFS, hela pjäsen −16,5 LUFS med topp −1,7 dBTP.
+
+| Kap | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Längd | 2:24 | 2:16 | 2:15 | 2:17 | 2:23 | 2:25 | 2:27 | 2:08 | 2:28 | 2:27 | 2:16 | 2:34 | 3:03 |
 
 ## Grundval
 
@@ -718,3 +722,8 @@ ANNUNCIATORE: Il treno delle nove. Musica: Lontano, «Pop per ogni momento due»
 - **Bakgrundsröster:** vännerna på piazzan i kapitel 8.
 - **Tystnader:** 1,5 s i kapitel 7, 2 s i kapitel 11.
 - **Den gamle mannen sjunger** i baren i kapitel 1 och 12: det är Lontanos låt «Tavolo blu», lågt och färgad som om den hörs inifrån baren.
+- **Under produktionen:**
+  - Kapitel 2: trappan och dörren hörs efter berättelsen om Sara, precis före hennes replik.
+  - Kapitel 6: minnesstycket med Pietro har inga egna steg eller gitarr; floden fortsätter under.
+  - Kapitel 12: sommarlåten på radion i tåget är Lontanos «Come quella sera», lågt och radiofärgad.
+  - Kapitel 13: eftertexten läses över låtens sista takter, efter refrängen.
